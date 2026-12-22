@@ -7,6 +7,8 @@ Website: <https://abderrahim-lectures.github.io/zero-product-determined/> · Int
 
 Supported by the Open Math Model (OMM) platform, team 1337_M4th.
 
+The programme uses the Open Math OS project `zero-product-determined` and a durable 30-minute OMM research loop (crontab minutes 17 and 47). The first chats cover the reference map, the ranked questions and first papers, and the Lean foundation.
+
 ## Scope
 
 This programme studies the algebraic theory of zero-product-determined (zpd) algebras. It starts from Matej Brešar's monograph *Zero Product Determined Algebras* (Frontiers in Mathematics, Birkhäuser/Springer, 2021) and the algebraic literature. Banach-algebra theory is out of scope.
