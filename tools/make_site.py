@@ -209,8 +209,8 @@ MILESTONES = [
     "Public repository and programme site launched; the first paper directions are ordered easiest-first.",
 ]
 
-BIBTEX = """@misc{AdrabiBennisZPDProgramme,
-  author = {Adrabi, Abderrahim and Bennis, Driss},
+BIBTEX = """@misc{AdrabiZPDProgramme,
+  author = {Adrabi, Abderrahim},
   title = {Zero Product Determined Algebras: the algebraic programme},
   year = {2026},
   howpublished = {\\url{https://github.com/abderrahim-lectures/zero-product-determined}}
@@ -462,7 +462,7 @@ def main():
   <span class="eyebrow">Research programme · 2026</span>
   <h1>{esc(TITLE)}</h1>
   <p class="sub">{esc(SUBTITLE)}</p>
-  <div class="authors">Abderrahim Adrabi, Driss Bennis <span>· Mohammed V University in Rabat</span></div>
+  <div class="authors">Abderrahim Adrabi <span>· Mohammed V University in Rabat</span></div>
   <div class="hero-actions">
     <a class="btn primary" href="#results">Results in simple terms</a>
     <a class="btn" href="#timeline">Timeline</a>

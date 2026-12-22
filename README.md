@@ -1,6 +1,6 @@
 # Zero Product Determined Algebras: the algebraic programme
 
-Authors: Abderrahim Adrabi, Driss Bennis.
+Author: Abderrahim Adrabi.
 Year: 2026.
 
 Website: <https://abderrahim-lectures.github.io/zero-product-determined/> · Interactive axiom path: <https://abderrahim-lectures.github.io/zero-product-determined/axiom-path.html>
@@ -68,8 +68,8 @@ The programme site lists the fetched sources with DOI or arXiv links:
 ## Cite
 
 ```bibtex
-@misc{AdrabiBennisZPDProgramme,
-  author = {Adrabi, Abderrahim and Bennis, Driss},
+@misc{AdrabiZPDProgramme,
+  author = {Adrabi, Abderrahim},
   title = {Zero Product Determined Algebras: the algebraic programme},
   year = {2026},
   howpublished = {\url{https://github.com/abderrahim-lectures/zero-product-determined}}

@@ -4,7 +4,7 @@
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-RESEARCH_IDEAS="${RESEARCH_IDEAS:-/home/adrabi/dev/ri-worktrees/zpd-programme}"
+RESEARCH_IDEAS="${RESEARCH_IDEAS:-/home/adrabi/dev/ri-worktrees/zpd-loop}"
 LEDGER="$RESEARCH_IDEAS/ledger/projects/zero-product-determined/axiom-path.json"
 AXIOM_TOOL="$RESEARCH_IDEAS/tools/scripts/axiom-path.py"
 LAYOUT="$RESEARCH_IDEAS/tools/scripts/check-page-layout.mjs"
