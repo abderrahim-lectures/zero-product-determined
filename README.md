@@ -32,6 +32,17 @@ Other central items are the zJpd/zpd equivalence (Jia–Xiao 2026, Conjecture 2.
 - `tools/update_site.sh` — rebuilds the axiom path and the page, checks the layout and can push.
 - `axiom-path.json` — the programme axiom path (74 nodes: definitions, known results, references and 20 open questions).
 
+## New directions started
+
+The first OMM reports opened six algebraic directions, tracked as issues #1710–#1715:
+
+- **ZPD-A04** #1710: zJpd versus zpd in characteristic 2 and outside the unital class.
+- **ZPD-A13** #1711: the sharp multilinear Nullstellensatz for M₂(F), N(2) = 4.
+- **ZPD-A12** #1712: low-degree f-zpd matrix algebras.
+- **ZPD-A09** #1713: nonunital matrix algebras and ideals of zpd algebras.
+- **ZPD-A07** #1714: finite-dimensional two-sided zero-product determined algebras.
+- **ZPD-A02/A03** #1715: four-dimensional Lie algebras, a zpd census and the H² comparison.
+
 ## Results at launch
 
 No programme theorem has been published yet. The site lists the known algebraic results the programme builds on, the known separations and counterexamples, and all 20 open questions. The first directions, ordered easiest-first, are:
