@@ -1,0 +1,11 @@
+associative
+idempotent
+idempotents
+nonassociative
+nonunital
+unital
+unitality
+unitization
+zlpd
+zjpd
+zpd

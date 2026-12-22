@@ -1,0 +1,12 @@
+item	exact_data
+Lie_algebra_L4_basis	a,x,y,z
+Lie_algebra_L4_brackets	[a,x]=x; [a,y]=y; [a,z]=2z; [x,y]=z; other brackets from skew-symmetry
+Jacobi_identity	checked on all 64 basis triples (all true)
+cocycle_residual_coefficients	(a,x,y): [0,0,-1,2,0,0]; (a,x,z): [0,0,0,0,3,0]; (a,y,z): [0,0,0,0,0,3]; (x,y,z): zero; other triples signed rescalings of the same forms
+cocycle_equations	C=2D; E=0; G=0 for the values A=phi(a,x), B=phi(a,y), C=phi(a,z), D=phi(x,y), E=phi(x,z), G=phi(y,z)
+coboundary_vectors	tau=x: [1,0,0,0,0,0]; tau=y: [0,1,0,0,0,0]; tau=z: [0,0,2,1,0,0]; tau=a: [0,0,0,0,0,0]
+coboundary_dimension	3, equal to the cocycle dimension 3, so H^2(L_4,Q)=0
+functional_phi	phi(u,v)=u_x v_y - u_y v_x
+non_coboundary_witness	phi(x,y)=1 with [x,y]=z; phi(a,z/2)=0 with [a,z/2]=z
+abelian_example	2-dimensional abelian Lie algebra: zero bracket; H^2 is one-dimensional; zpd
+conclusion	both implications between zpd and vanishing H^2 fail

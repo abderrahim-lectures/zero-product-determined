@@ -1,0 +1,332 @@
+\documentclass[]{interact}
+% Version: v1 (2026-12-22) — initial draft: zero product determined Lie algebras and vanishing second cohomology
+% Search skipped: elicit (no Elicit MCP tool is connected in this session; the prior-art sweep is recorded in the programme search log)
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={Zero Product Determined Lie Algebras and Vanishing Second Cohomology},pdfauthor={Abderrahim Adrabi}}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/22}
+
+\begin{document}
+\title{Zero Product Determined Lie Algebras and Vanishing Second Cohomology}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Faculty of Educational Sciences, Mohammed V University in Rabat, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+
+\begin{abstract}
+Let $F$ be a field and let $L$ be a Lie algebra over $F$.
+We say that $L$ is zero product determined (zpd) when every bilinear functional that vanishes on commuting pairs factors through the commutator map.
+We say that the second cohomology $H^2(L,F)$ vanishes when every 2-cocycle is a coboundary.
+We compare these two properties.
+For every field $F$, the two-dimensional abelian Lie algebra is zpd and has $H^2(L,F)\neq0$.
+Thus zpd does not imply vanishing second cohomology.
+Over a field of characteristic zero, a four-dimensional Lie algebra with brackets $[a,x]=x$, $[a,y]=y$, $[a,z]=2z$, and $[x,y]=z$ has $H^2(L,F)=0$ and is not zpd.
+Thus vanishing second cohomology does not imply zpd either.
+\end{abstract}
+
+\begin{keywords}
+zero product determined; 2-cocycle; coboundary; second cohomology
+\end{keywords}
+
+\begin{amscode}
+17B05; 17B40; 17B99
+\end{amscode}
+
+\section{Introduction}
+
+We recall the two definitions used in the paper.
+
+\begin{definition}[{\cite[Section 1]{BresarGuoLiuLuZhao2019}}]\label{def:zpd}
+A Lie algebra $L$ over a field $F$ is \emph{zero product determined} (zpd) if for every bilinear map $f:L\times L\to F$ with $f(x,y)=0$ whenever $[x,y]=0$, there is a linear map $\Phi:[L,L]\to F$ with $f(x,y)=\Phi([x,y])$ for all $x,y\in L$.
+\end{definition}
+
+We next recall the second cohomology.
+
+\begin{definition}[{\cite[Remark 3.4]{Bresar2021}}]\label{def:h2}
+Let $L$ be a Lie algebra over a field $F$.
+A bilinear functional $\varphi:L\times L\to F$ is a \emph{2-cocycle} if it is skew-symmetric and satisfies
+\[
+\varphi([x,y],z)+\varphi([z,x],y)+\varphi([y,z],x)=0
+\]
+for all $x,y,z\in L$.
+A \emph{coboundary} is a bilinear functional of the form $\varphi(x,y)=\tau([x,y])$ for a linear functional $\tau$ on $L$.
+The second cohomology $H^2(L,F)$ is the space of 2-cocycles modulo the space of coboundaries.
+We write $H^2(L,F)=0$ when every 2-cocycle is a coboundary.
+\end{definition}
+
+We record one elementary observation about coboundaries.
+
+\begin{remark}\label{rem:coboundary-cocycle}
+Every coboundary is a 2-cocycle.
+Indeed, $\tau([x,y])$ is skew-symmetric, and the cocycle identity follows from the Jacobi identity \citep[Definition 3.1]{Bresar2021}.
+\end{remark}
+
+The notion of a zero product determined algebra was introduced by \citet[Section 1]{BresarGrasicOrtega2009} for matrix algebras and for general algebras.
+For Lie algebras it has a natural form.
+A Lie algebra $L$ over a field $F$ is zero product determined when every bilinear functional that vanishes on commuting pairs is a coboundary \citep[Section 1]{BresarGuoLiuLuZhao2019}.
+The book of \citet[Remark 3.4]{Bresar2021} points out a strong resemblance between this property and the vanishing of the second cohomology $H^2(L,F)$.
+The book also says that the two problems are independent in general.
+It does not give explicit separating examples for both implications.
+
+The main purpose of this paper is to give such examples.
+This paper belongs to the series Zero Product Determined Algebras: the algebraic programme; it settles the comparison between zero product determined Lie algebras and Lie algebras with vanishing second cohomology. % claim-ok: series statement about this paper
+We show that both implications fail.
+Section~\ref{sec:abelian} treats the two-dimensional abelian Lie algebra.
+It is zpd and has a nonzero second cohomology.
+Section~\ref{sec:l4} treats a four-dimensional Lie algebra over a field of characteristic zero.
+Its second cohomology vanishes, and it is not zpd.
+
+\section{The two-dimensional abelian Lie algebra}\label{sec:abelian}
+
+Throughout this section $F$ is a field and $L$ is the two-dimensional abelian Lie algebra over $F$.
+We show that $L$ is zpd and that $H^2(L,F)$ is not zero.
+
+\begin{proposition}\label{prop:abelian}
+Let $L$ be the two-dimensional abelian Lie algebra over a field $F$.
+Then $L$ is zpd and $H^2(L,F)\neq0$.
+\end{proposition}
+
+\begin{proof}
+The bracket of $L$ is zero on all pairs.
+Let $f:L\times L\to F$ be a bilinear map with $f(x,y)=0$ whenever $[x,y]=0$.
+Since $[x,y]=0$ for all $x,y\in L$, we have $f(x,y)=0$ for all $x,y\in L$.
+Hence $f=0$, and $f(x,y)=0=\Phi([x,y])$ for the zero map $\Phi:[L,L]\to F$.
+Thus $L$ is zpd.
+
+We compute $H^2(L,F)$.
+Let $e_1,e_2$ be a basis of $L$.
+The space of skew-symmetric bilinear forms on $L$ is one-dimensional, and its nonzero elements take the value $\varphi(e_1,e_2)\ne0$.
+The cocycle identity holds for every alternating form because all brackets are zero.
+So the space of 2-cocycles is this one-dimensional space.
+Every coboundary is zero because $[x,y]=0$ for all $x,y\in L$.
+Thus $H^2(L,F)$ is one-dimensional, and in particular $H^2(L,F)\neq0$.
+\end{proof}
+
+We record the first consequence for the arrows between the two properties.
+
+\begin{remark}\label{rem:abelian-separation}
+Proposition~\ref{prop:abelian} shows that zpd does not imply vanishing second cohomology.
+\end{remark}
+
+\section{A four-dimensional Lie algebra}\label{sec:l4}
+
+Throughout this section $F$ is a field of characteristic zero.
+We study a four-dimensional Lie algebra $L_4$ whose second cohomology vanishes and which is not zpd.
+
+\begin{definition}\label{def:l4}% ours: the Lie algebra is defined in this paper
+Let $L_4$ be the four-dimensional vector space over $F$ with basis $a,x,y,z$ and alternating bracket determined by
+\[
+[a,x]=x,\qquad [a,y]=y,\qquad [a,z]=2z,\qquad [x,y]=z.
+\]
+\end{definition}
+
+We check that Definition~\ref{def:l4} gives a Lie algebra.
+The bracket is alternating by construction, so $[u,u]=0$ for all $u\in L_4$.
+The Jacobi identity is alternating in the three arguments, so it is enough to check three distinct basis elements.
+For $(a,x,y)$, we have
+\[
+[a,[x,y]]+[x,[y,a]]+[y,[a,x]]=[a,z]+[x,-y]+[y,x]=2z-z-z=0.
+\]
+For $(a,x,z)$, we have
+\[
+[a,[x,z]]+[x,[z,a]]+[z,[a,x]]=0+[x,-2z]+[z,x]=0.
+\]
+For $(a,y,z)$, the same computation gives zero.
+For $(x,y,z)$, we have
+\[
+[x,[y,z]]+[y,[z,x]]+[z,[x,y]]=0+0+[z,z]=0.
+\]
+Hence $L_4$ is a Lie algebra.
+
+We first compute its second cohomology.
+
+\begin{proposition}\label{prop:l4-h2}
+Let $L_4$ be the Lie algebra of Definition~\ref{def:l4} over a field $F$ of characteristic zero.
+Then $H^2(L_4,F)=0$.
+\end{proposition}
+
+\begin{proof}
+Let $\varphi$ be a 2-cocycle on $L_4$.
+Write
+\[
+\begin{aligned}
+A&=\varphi(a,x),& B&=\varphi(a,y),& C&=\varphi(a,z),\\
+D&=\varphi(x,y),& E&=\varphi(x,z),& G&=\varphi(y,z).
+\end{aligned}
+\]
+We evaluate the cocycle identity on sets of three distinct basis elements.
+For $(a,x,y)$, the identity gives
+\[
+\begin{aligned}
+&\varphi([a,x],y)+\varphi([y,a],x)+\varphi([x,y],a)\\
+&\qquad =\varphi(x,y)+\varphi(-y,x)+\varphi(z,a)=D+D-C.
+\end{aligned}
+\]
+Hence $C=2D$.
+For $(a,x,z)$, the identity gives
+\[
+\begin{aligned}
+&\varphi([a,x],z)+\varphi([z,a],x)+\varphi([x,z],a)\\
+&\qquad =\varphi(x,z)+\varphi(-2z,x)=E+2E=3E.
+\end{aligned}
+\]
+Hence $E=0$.
+For $(a,y,z)$, the identity gives
+\[
+\begin{aligned}
+&\varphi([a,y],z)+\varphi([z,a],y)+\varphi([y,z],a)\\
+&\qquad =\varphi(y,z)+\varphi(-2z,y)=G+2G=3G.
+\end{aligned}
+\]
+Hence $G=0$.
+The triple $(x,y,z)$ gives $\varphi(z,z)=0$.
+Therefore every 2-cocycle has the values
+\[
+\begin{aligned}
+A&=\varphi(a,x),& B&=\varphi(a,y),& C&=2D,\\
+D&=\varphi(x,y),& E&=0,& G&=0.
+\end{aligned}
+\]
+Define a linear functional $\tau$ on $L_4$ by $\tau(x)=A$, $\tau(y)=B$, and $\tau(z)=D$, and set $\tau(a)=0$.
+Then for all basis pairs $(u,v)$ we have $\tau([u,v])=\varphi(u,v)$:
+\[
+\begin{aligned}
+\tau([a,x])&=\tau(x)=A=\varphi(a,x),&
+\tau([a,y])&=B=\varphi(a,y),\\
+\tau([a,z])&=2D=C=\varphi(a,z).
+\end{aligned}
+\]
+and
+\[
+\tau([x,y])=\tau(z)=D=\varphi(x,y),\qquad
+\tau([x,z])=0=E,\qquad
+\tau([y,z])=0=G.
+\]
+Both sides are alternating bilinear forms, so they agree on all of $L_4\times L_4$.
+Thus $\varphi$ is a coboundary.
+Hence every 2-cocycle is a coboundary, and $H^2(L_4,F)=0$.
+\end{proof}
+
+We next show that $L_4$ is not zpd.
+Write an element $u\in L_4$ as
+\[
+u=u_a a+u_x x+u_y y+u_z z
+\]
+with coordinates in $F$.
+For $u,v\in L_4$, define
+\[
+\varphi(u,v)=u_x v_y-u_y v_x.
+\]
+
+\begin{lemma}\label{lem:l4-commuting}
+For $u,v\in L_4$, the commutator is
+\[
+[u,v]=(u_a v_x-u_x v_a)x+(u_a v_y-u_y v_a)y+\bigl(2(u_a v_z-u_z v_a)+(u_x v_y-u_y v_x)\bigr)z.
+\]
+If $[u,v]=0$, then $\varphi(u,v)=0$.
+\end{lemma}
+
+\begin{proof}
+The coordinate formula follows from the defining brackets and the linearity of the bracket in both arguments.
+Assume that $[u,v]=0$.
+Put $A=u_x v_y-u_y v_x$.
+If $u_a=0$, then the coefficient of $z$ in $[u,v]$ equals $A$, so $A=0$.
+Suppose now that $u_a\ne0$.
+The coefficients of $x$ and $y$ in $[u,v]$ are zero, so
+\[
+v_x=\frac{u_x v_a}{u_a},\qquad v_y=\frac{u_y v_a}{u_a}.
+\]
+Then
+\[
+A=u_x v_y-u_y v_x=u_x\frac{u_y v_a}{u_a}-u_y\frac{u_x v_a}{u_a}=0.
+\]
+Thus $\varphi(u,v)=0$ in both cases.
+\end{proof}
+
+We now show that $\varphi$ is not a coboundary.
+
+\begin{theorem}\label{thm:l4-not-zpd}
+Let $L_4$ be the Lie algebra of Definition~\ref{def:l4} over a field $F$ of characteristic zero.
+Then $L_4$ is not zpd.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:l4-commuting}, the bilinear functional $\varphi(u,v)=u_x v_y-u_y v_x$ vanishes on every commuting pair.
+Suppose that $\varphi(u,v)=\tau([u,v])$ for a linear functional $\tau$ on $L_4$.
+We evaluate on the pair $(x,y)$.
+We have $[x,y]=z$ and $\varphi(x,y)=1$, so $\tau(z)=1$.
+We evaluate on the pair $(a,z/2)$.
+We have $[a,z/2]=z$ and $\varphi(a,z/2)=0$, so $\tau(z)=0$.
+This is a contradiction.
+Hence $L_4$ is not zpd.
+\end{proof}
+
+We record the second consequence for the arrows between the two properties.
+
+\begin{remark}\label{rem:l4-separation}
+Proposition~\ref{prop:l4-h2} and Theorem~\ref{thm:l4-not-zpd} show that vanishing second cohomology does not imply zpd.
+\end{remark}
+
+We combine the two remarks.
+
+\begin{remark}\label{rem:independent}
+Together, Proposition~\ref{prop:abelian} and Theorem~\ref{thm:l4-not-zpd} show that neither implication between the two properties holds in general.
+These examples make explicit the independence stated in \citet[Remark 3.4]{Bresar2021}.
+\end{remark}
+
+\section*{Acknowledgements}
+
+We carried out this work within the algebraic zero-product-determined programme.
+We thank the Open Math Model platform for supporting the exploration of the examples.
+
+\begin{thebibliography}{99}
+
+\bibitem[Bre\v{s}ar(2009)]{BresarGrasicOrtega2009}
+M. Bre\v{s}ar, M. Gra\v{s}i\v{c}, J. S\'anchez Ortega:
+Zero product determined matrix algebras.
+Linear Algebra Appl. \textbf{430}, 1486--1498 (2009).
+DOI 10.1016/j.laa.2007.11.018.
+
+\bibitem[Bre\v{s}ar(2021)]{Bresar2021}
+M. Bre\v{s}ar:
+\emph{Zero Product Determined Algebras}.
+Frontiers in Mathematics, Birkh\"auser/Springer, Cham (2021).
+DOI 10.1007/978-3-030-80242-4.
+
+\bibitem[Bre\v{s}ar, Guo, Liu, L\"u and Zhao(2019)]{BresarGuoLiuLuZhao2019}
+M. Bre\v{s}ar, X. Guo, G. Liu, R. L\"u, K. Zhao:
+Zero product determined Lie algebras.
+Eur. J. Math. \textbf{5}, 424--453 (2019).
+DOI 10.1007/s40879-018-0225-1.
+
+\end{thebibliography}
+
+\end{document}
