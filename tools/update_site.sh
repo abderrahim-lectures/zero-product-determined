@@ -39,9 +39,13 @@ if [ -f "$LAYOUT" ]; then
 fi
 
 if [ "${1:-}" = "--push" ]; then
-  git add -A
-  git -c user.name="Abderrahim Adrabi" \
-      -c user.email="184391033+abderrahim-lectures@users.noreply.github.com" \
-      commit -m "site: rebuild programme page and axiom path"
-  git push origin main
+  if [ -n "$(git status --porcelain)" ]; then
+    git add README.md CONTRIBUTORS.md docs axiom-path.json axiom-path.html tools paper pdf checks lean-omm
+    if ! git diff --cached --quiet; then
+      git -c user.name="Abderrahim Adrabi" \
+          -c user.email="184391033+abderrahim-lectures@users.noreply.github.com" \
+          commit -m "site: rebuild programme page and axiom path"
+      git push origin main
+    fi
+  fi
 fi
