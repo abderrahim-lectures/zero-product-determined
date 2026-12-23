@@ -1,0 +1,17 @@
+section	key	value
+degree3	support_tuple	(E11,E12,E22) and six relabellings
+degree3	cycle_edges	2 templates covering 6 edges
+degree3	distance_two	2 templates covering 12 oriented triples
+degree3	opposite_pairs	diag(1,-p/q), E12, I and two matrix-unit triples
+degree3	M_matrices	M1,M2,M3 of equation (3.2)
+degree3	K_bases	K1,K2,K3 of equation (3.5)
+degree3	L_plane	u=(0,-1,1,-1,1,0); v=(1,-1,0,-1,0,1)
+degree3	separating_triple	(E22, E21+E22, A(E21+E22)+B E22)
+degree2	witness	E12*diag(alpha,-beta) and diag(alpha,-beta)*E12
+degree4	witness	(E11,E12,E22,-E21) gives f4=-E11, g4=-E22, s4=0
+degree4	minor_rows	0,1,2,3,4,5,6,7,8,9,10,11,13,14,15,16,18,19,20,21,22,28,29
+degree4	minor_cols	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22
+degree4	minor_det	-1
+degree4	nonzero_rows	222 of 1024 rows
+f2_exhaustive	nonzero_f	63 of 63
+f2_exhaustive	zero_constraint_rank	5 of 6

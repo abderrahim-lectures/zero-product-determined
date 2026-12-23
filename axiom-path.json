@@ -901,15 +901,16 @@
    "id": "q_nullstellensatz_n",
    "kind": "conjecture",
    "name": "ZPD-A13: sharp bound N(d) in the multilinear Nullstellensatz",
-   "statement": "What is the maximal N(d) such that m < N(d) forces a multilinear polynomial g vanishing on the zeros of a multilinear f in M_d(F)^m to be a linear combination of f and a polynomial identity?",
+   "statement": "What is the maximal N(d) such that m < N(d) forces a multilinear polynomial g vanishing on the zeros of a multilinear f in M_d(F)^m to be a linear combination of f and a polynomial identity? For d = 2 the value is N(2) = 4: the bound holds for m <= 3 and fails at m = 4. For d >= 3 the value remains open.",
    "status": "open",
    "depends_on": [
-    "def_f_zpd"
+    "def_f_zpd",
+    "res_nd_n2"
    ],
    "refs": [
     "BajukBresarFagundesIoppolo2024"
    ],
-   "task": "Determine N(d). Known: N(d) ≥ 2d − 3 (Theorem 4.5), with a proof that may give 2d − 2; N(2) ≤ 4 from the explicit degree-4 pair [x1,x2][x3,x4] and [x3,x4][x1,x2]; N(2) ≥ 3 from the degree-2 proof. The m = 3 case for d = 2 is open and would settle N(2) = 4."
+   "task": "N(2)=4 settled by paper zpd-nullstellensatz-m2 (2026-12-23): the degree-three theorem gives the bound for m <= 3 and the degree-four pair gives the failure at m = 4. Remaining: determine N(d) for d >= 3; known bounds are 2d-3 (possibly 2d-2) below and m_d+1 above, where m_d is the minimal degree of a central polynomial."
   },
   {
    "id": "q_zero_prod_maps",
@@ -1065,7 +1066,8 @@
    "depends_on": [
     "def_zJpd",
     "def_zLpd"
-   ]
+   ],
+   "lean": "lean/Research/Zpd/Foundation.lean:jordanBilin_eq_lieBilin_of_charP_two"
   },
   {
    "id": "res_comm_char2",
@@ -1075,7 +1077,8 @@
    "status": "proved",
    "depends_on": [
     "def_zJpd"
-   ]
+   ],
+   "lean": "lean/Research/Zpd/Foundation.lean:isZJPDAlgebra_of_commutative_ring_of_charP_two"
   },
   {
    "id": "res_dual_char2",
@@ -1086,7 +1089,8 @@
    "depends_on": [
     "res_comm_char2",
     "def_zpd"
-   ]
+   ],
+   "lean": "lean/Research/Zpd/Foundation.lean:dualNumber_isZJPDAlgebra"
   },
   {
    "id": "res_matrix_char2",
@@ -1279,6 +1283,164 @@
    ],
    "refs": [
     "Bresar2021"
+   ]
+  },
+  {
+   "id": "res_nd_proportionality",
+   "kind": "lemma",
+   "name": "Two-variable proportionality (Lemma 2.1)",
+   "statement": "Let x,y,x',y' in F. If xu+yv=0 implies x'u+y'v=0 for all u,v in F, then (x',y')=lambda(x,y) for some lambda in F.",
+   "status": "proved",
+   "depends_on": [
+    "ref_BajukBresarFagundesIoppolo2024"
+   ]
+  },
+  {
+   "id": "res_nd_pi23_support",
+   "kind": "lemma",
+   "name": "Support inclusion for degree-three polynomials (Lemma 2.2)",
+   "statement": "Let F be a field and let f,g in P_3 with Z(f) contained in Z(g) on M_2(F)^3. For every sigma in S_3, alpha_sigma=0 implies beta_sigma=0.",
+   "status": "proved",
+   "depends_on": [
+    "def_f_zpd",
+    "res_nd_proportionality"
+   ]
+  },
+  {
+   "id": "res_nd_pi23_zero",
+   "kind": "corollary",
+   "name": "Degree-three identities of M_2(F) vanish (Corollary 2.3)",
+   "statement": "For every field F we have PI_{2,3}=0.",
+   "status": "proved",
+   "depends_on": [
+    "res_nd_pi23_support"
+   ]
+  },
+  {
+   "id": "res_nd_adjacent",
+   "kind": "lemma",
+   "name": "Adjacent cycle vertices (Lemma 2.4)",
+   "statement": "For adjacent vertices sigma,tau of the six-cycle of words in P_3 with nonzero alpha_sigma,alpha_tau, the ratios beta_sigma/alpha_sigma and beta_tau/alpha_tau are equal.",
+   "status": "proved",
+   "depends_on": [
+    "res_nd_proportionality"
+   ]
+  },
+  {
+   "id": "res_nd_bridge",
+   "kind": "lemma",
+   "name": "Distance-two bridge (Lemma 2.5)",
+   "statement": "Three consecutive vertices give evaluations with f=(q alpha_u+p(alpha_w+alpha_v))E and g=(q beta_u+p(beta_w+beta_v))E; if alpha_w=beta_w=0 and alpha_u,alpha_v are nonzero, the ratios at u and v are equal.",
+   "status": "proved",
+   "depends_on": [
+    "res_nd_proportionality"
+   ]
+  },
+  {
+   "id": "res_nd_opposite",
+   "kind": "lemma",
+   "name": "Opposite pairs (Lemma 2.6)",
+   "statement": "If f=p e_123+q e_321 and g=r e_123+s e_321 satisfy Z(f) contained in Z(g) on M_2(F)^3, then (r,s)=lambda(p,q) for some lambda in F.",
+   "status": "proved",
+   "depends_on": [
+    "res_nd_pi23_zero"
+   ]
+  },
+  {
+   "id": "res_nd_m3",
+   "kind": "theorem",
+   "name": "Degree-three multilinear Nullstellensatz for M_2(F) (Theorem 2.7)",
+   "statement": "Let F be a field and let f,g in P_3. If Z(f) is contained in Z(g) on M_2(F)^3, then g is in Ff.",
+   "status": "proved",
+   "depends_on": [
+    "res_nd_pi23_support",
+    "res_nd_adjacent",
+    "res_nd_bridge",
+    "res_nd_opposite"
+   ]
+  },
+  {
+   "id": "res_nd_bilinear",
+   "kind": "lemma",
+   "name": "Bilinear zero inclusion (Lemma 3.1)",
+   "statement": "Let A,B in M_2(F). If u^T A v=0 implies u^T B v=0 for all u,v in F^2, then B=lambda A for some lambda in F.",
+   "status": "proved",
+   "depends_on": [
+    "ref_BajukBresarFagundesIoppolo2024"
+   ]
+  },
+  {
+   "id": "res_nd_plane",
+   "kind": "lemma",
+   "name": "Unique exceptional two-plane (Lemma 3.2)",
+   "statement": "The only two-dimensional subspace P of F^6 that meets each of K_1,K_2,K_3 nontrivially is the plane L spanned by (0,-1,1,-1,1,0) and (1,-1,0,-1,0,1).",
+   "status": "proved",
+   "depends_on": [
+    "res_nd_bilinear"
+   ]
+  },
+  {
+   "id": "res_nd_constraints",
+   "kind": "proposition",
+   "name": "Bilinear constraints on coefficient vectors (Proposition 3.3)",
+   "statement": "Let f,g in P_3 satisfy Z(f) contained in Z(g). If the coefficient vectors alpha,beta are linearly independent, then both lie in L.",
+   "status": "proved",
+   "depends_on": [
+    "res_nd_bilinear",
+    "res_nd_plane"
+   ]
+  },
+  {
+   "id": "res_nd_lieplane",
+   "kind": "lemma",
+   "name": "The exceptional Lie plane is harmless (Lemma 3.4)",
+   "statement": "Let f=A L_1+B L_2 be a nonzero element of L and let g=C L_1+D L_2. If Z(f) is contained in Z(g) on M_2(F)^3, then g is in Ff.",
+   "status": "proved",
+   "depends_on": [
+    "res_nd_constraints"
+   ]
+  },
+  {
+   "id": "res_nd_pi2_zero",
+   "kind": "example",
+   "name": "Degree-two identities of M_2(F) vanish (Example 4.1)",
+   "statement": "For every field F we have PI_{2,2}=0.",
+   "status": "proved",
+   "depends_on": [
+    "def_f_zpd"
+   ]
+  },
+  {
+   "id": "res_nd_degree_two",
+   "kind": "lemma",
+   "name": "Degree-two multilinear Nullstellensatz for M_2(F) (Lemma 4.2)",
+   "statement": "Let f,g in P_2 and suppose Z(f) is contained in Z(g) on M_2(F)^2. Then g is in Ff.",
+   "status": "proved",
+   "depends_on": [
+    "res_nd_pi2_zero"
+   ]
+  },
+  {
+   "id": "res_nd_pi24",
+   "kind": "lemma",
+   "name": "Degree-four identities of M_2(F) are spanned by s_4 (Lemma 4.3)",
+   "statement": "For every field F we have PI_{2,4}=F s_4.",
+   "status": "proved",
+   "depends_on": [
+    "def_f_zpd",
+    "ref_BajukBresarFagundesIoppolo2024"
+   ]
+  },
+  {
+   "id": "res_nd_n2",
+   "kind": "theorem",
+   "name": "Sharp bound N(2)=4 (Theorem 4.4)",
+   "statement": "For every field F we have N(2)=4, with PI_{2,m}=0 for m <= 3 and PI_{2,4}=F s_4; the polynomials [x_1,x_2][x_3,x_4] and [x_3,x_4][x_1,x_2] have the same zero set and are not linearly dependent modulo identities.",
+   "status": "proved",
+   "depends_on": [
+    "res_nd_m3",
+    "res_nd_degree_two",
+    "res_nd_pi24"
    ]
   }
  ],

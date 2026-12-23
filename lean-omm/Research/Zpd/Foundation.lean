@@ -775,3 +775,508 @@ theorem isFZPD_mulMultilinear_iff_isZPDAlgebra :
       _ = τ (mulMultilinear (K := K) (A := A) a) := by simp
 
 end Research.Zpd
+
+/-! ## Characteristic-two extension (standalone copy of CharTwo.lean) -/
+
+/-!
+# Characteristic-two collapse of the Jordan and Lie products
+
+Over a field `K` of characteristic `2`, for any non-unital non-associative
+`K`-algebra in the foundation's typeclass setting
+`[Field K] [NonUnitalNonAssocRing A] [Module K A]`
+`[IsScalarTower K A A] [SMulCommClass K A A]`,
+the Jordan product `x * y + y * x` equals the Lie commutator `x * y - y * x`.
+The results are stated both with the explicit hypothesis `(2 : K) = 0` and
+with the class assumption `[CharP K 2]`.
+-/
+
+namespace Research.Zpd
+
+section CharP
+
+variable {K : Type*} [Field K]
+
+/-- `CharP K 2` gives `(2 : K) = 0`. -/
+lemma two_eq_zero_of_charP_two [CharP K 2] : (2 : K) = 0 := by
+  simpa using CharP.cast_eq_zero K 2
+
+end CharP
+
+section Additive
+
+variable {K A : Type*} [Field K] [AddCommGroup A] [Module K A]
+
+/-- In characteristic two, every element is its own negative. -/
+lemma add_self_eq_zero_of_two_eq_zero (h2 : (2 : K) = 0) (y : A) : y + y = 0 := by
+  have h : (2 : K) • y = 0 := by rw [h2, zero_smul]
+  rwa [two_smul K y] at h
+
+/-- In characteristic two, negation is the identity. -/
+lemma neg_eq_self_of_two_eq_zero (h2 : (2 : K) = 0) (y : A) : -y = y := by
+  rw [neg_eq_iff_add_eq_zero]
+  exact add_self_eq_zero_of_two_eq_zero h2 y
+
+/-- In characteristic two, addition and subtraction coincide. -/
+lemma add_eq_sub_of_two_eq_zero (h2 : (2 : K) = 0) (x y : A) : x + y = x - y := by
+  rw [sub_eq_add_neg, neg_eq_self_of_two_eq_zero h2 y]
+
+end Additive
+
+section Mul
+
+variable {K A : Type*} [Field K] [NonUnitalNonAssocRing A] [Module K A]
+
+/-- Pointwise equality of the Jordan product and the commutator. -/
+lemma mul_add_mul_eq_mul_sub_mul_of_two_eq_zero (h2 : (2 : K) = 0) (x y : A) :
+    x * y + y * x = x * y - y * x :=
+  add_eq_sub_of_two_eq_zero h2 (x * y) (y * x)
+
+end Mul
+
+section Algebra
+
+variable {K A : Type*} [Field K] [NonUnitalNonAssocRing A] [Module K A]
+  [IsScalarTower K A A] [SMulCommClass K A A]
+
+/-- Over a field with `(2 : K) = 0`, the bilinear Jordan and Lie maps agree. -/
+theorem jordanBilin_eq_lieBilin_of_two_eq_zero (h2 : (2 : K) = 0) :
+    jordanBilin (K := K) (A := A) = lieBilin (K := K) (A := A) := by
+  ext x y
+  rw [jordanBilin_apply, lieBilin_apply]
+  exact mul_add_mul_eq_mul_sub_mul_of_two_eq_zero h2 x y
+
+/-- Over a field of characteristic `2`, the bilinear Jordan and Lie maps agree. -/
+theorem jordanBilin_eq_lieBilin_of_charP_two [CharP K 2] :
+    jordanBilin (K := K) (A := A) = lieBilin (K := K) (A := A) :=
+  jordanBilin_eq_lieBilin_of_two_eq_zero (A := A) (two_eq_zero_of_charP_two (K := K))
+
+/-- Induced tensor multiplication maps agree in characteristic two. -/
+lemma tensorMul_jordanBilin_eq_tensorMul_lieBilin_of_two_eq_zero (h2 : (2 : K) = 0) :
+    tensorMul (jordanBilin (K := K) (A := A)) =
+      tensorMul (lieBilin (K := K) (A := A)) := by
+  rw [jordanBilin_eq_lieBilin_of_two_eq_zero h2]
+
+/-- Induced tensor multiplication maps agree under `[CharP K 2]`. -/
+lemma tensorMul_jordanBilin_eq_tensorMul_lieBilin_of_charP_two [CharP K 2] :
+    tensorMul (jordanBilin (K := K) (A := A)) =
+      tensorMul (lieBilin (K := K) (A := A)) :=
+  tensorMul_jordanBilin_eq_tensorMul_lieBilin_of_two_eq_zero
+    (A := A) (two_eq_zero_of_charP_two (K := K))
+
+/-- The Jordan and Lie zero-product tensor spans coincide in characteristic two. -/
+lemma Z2Jordan_eq_Z2Lie_of_two_eq_zero (h2 : (2 : K) = 0) :
+    Z2Jordan (K := K) (A := A) = Z2Lie (K := K) (A := A) := by
+  unfold Z2Jordan Z2Lie
+  rw [jordanBilin_eq_lieBilin_of_two_eq_zero h2]
+
+/-- The Jordan and Lie zero-product tensor spans coincide under `[CharP K 2]`. -/
+lemma Z2Jordan_eq_Z2Lie_of_charP_two [CharP K 2] :
+    Z2Jordan (K := K) (A := A) = Z2Lie (K := K) (A := A) :=
+  Z2Jordan_eq_Z2Lie_of_two_eq_zero (A := A) (two_eq_zero_of_charP_two (K := K))
+
+/-- For a fixed bilinear map, zpd transfers across equality of products. -/
+theorem isZPD_jordanBilin_iff_lieBilin_of_two_eq_zero (h2 : (2 : K) = 0) :
+    IsZPD (jordanBilin (K := K) (A := A)) ↔
+      IsZPD (lieBilin (K := K) (A := A)) := by
+  rw [jordanBilin_eq_lieBilin_of_two_eq_zero h2]
+
+/-- Over a field with `(2 : K) = 0`, `A` is zJpd iff it is zLpd. -/
+theorem isZJPDAlgebra_iff_isZLPDAlgebra_of_two_eq_zero (h2 : (2 : K) = 0) :
+    IsZJPDAlgebra (K := K) (A := A) ↔ IsZLPDAlgebra (K := K) (A := A) :=
+  isZPD_jordanBilin_iff_lieBilin_of_two_eq_zero h2
+
+/-- Over a field of characteristic `2`, `A` is zJpd iff it is zLpd. -/
+theorem isZJPDAlgebra_iff_isZLPDAlgebra_of_charP_two [CharP K 2] :
+    IsZJPDAlgebra (K := K) (A := A) ↔ IsZLPDAlgebra (K := K) (A := A) :=
+  isZJPDAlgebra_iff_isZLPDAlgebra_of_two_eq_zero
+    (A := A) (two_eq_zero_of_charP_two (K := K))
+
+end Algebra
+
+end Research.Zpd
+
+
+
+
+/-!
+# Dual numbers over a field of characteristic two
+
+This file extends the machinery of `ZpdDerived.lean` with the dual-number
+example.  For a field `K`:
+
+* `Zpd.dualNumber_isZLPDAlgebra` : `DualNumber K` is zLpd (over any field,
+  by commutativity of the dual numbers);
+* `Zpd.dualNumber_not_isZPDAlgebra` : `DualNumber K` is **not** zpd (over any
+  field); the separating bilinear form is `dualForm K (x, y) = x.fst * y.snd`;
+* `Zpd.dualNumber_isZJPDAlgebra` : over `K` of characteristic `2`,
+  `DualNumber K` is zJpd, because the Jordan product is identically zero.
+
+The non-unital non-associative algebra structure used by `Zpd.IsZPD` requires
+`SMulCommClass K A A` and `IsScalarTower K A A`; these instances are not
+synthesized automatically for `DualNumber K` in Mathlib 4.35 (where
+`DualNumber R = TrivSqZeroExt R R`), so they are supplied explicitly below.
+-/
+
+open scoped TensorProduct
+open LinearMap
+
+set_option linter.unusedSectionVars false
+
+namespace Research.Zpd
+
+/-! ## Missing scalar-compatibility instances for `DualNumber` -/
+
+section DualNumberInstances
+
+variable (K : Type*) [Field K]
+
+/-- The `K`-scalar action on `DualNumber K` commutes with multiplication. -/
+instance dualNumberSMulCommClass :
+    SMulCommClass K (DualNumber K) (DualNumber K) where
+  smul_comm c x y := by
+    apply TrivSqZeroExt.ext
+    · simp [TrivSqZeroExt.fst_mul, TrivSqZeroExt.fst_smul, smul_eq_mul]
+      ring
+    · simp [TrivSqZeroExt.snd_mul, TrivSqZeroExt.snd_smul, smul_eq_mul]
+      ring
+
+/-- The `K`-scalar action on `DualNumber K` is compatible with multiplication
+as a scalar tower. -/
+instance dualNumberIsScalarTower :
+    IsScalarTower K (DualNumber K) (DualNumber K) where
+  smul_assoc c x y := by
+    apply TrivSqZeroExt.ext
+    · simp [TrivSqZeroExt.fst_mul, TrivSqZeroExt.fst_smul, smul_eq_mul]
+      ring
+    · simp [TrivSqZeroExt.snd_mul, TrivSqZeroExt.snd_smul, smul_eq_mul]
+      ring
+
+end DualNumberInstances
+
+/-! ## The separating bilinear form and non-zpd -/
+
+section DualNumberModel
+
+variable (K : Type*) [Field K]
+
+/-- The bilinear form `B(x, y) = x.fst * y.snd` on the dual numbers. -/
+noncomputable def dualForm : DualNumber K →ₗ[K] DualNumber K →ₗ[K] K :=
+  LinearMap.mk₂ K
+    (fun x y : DualNumber K => TrivSqZeroExt.fst x * TrivSqZeroExt.snd y)
+    (by intro x₁ x₂ y; simp [add_mul])
+    (by intro c x y; simp [smul_eq_mul, mul_assoc])
+    (by intro x y₁ y₂; simp [mul_add])
+    (by intro c x y; simp [smul_eq_mul, mul_left_comm])
+
+@[simp]
+theorem dualForm_apply (x y : DualNumber K) :
+    dualForm K x y = TrivSqZeroExt.fst x * TrivSqZeroExt.snd y := rfl
+
+/-- Coordinate decomposition `x = fst x • 1 + snd x • ε` in the dual numbers. -/
+theorem dualNumber_eq_fst_smul_one_add_snd_smul_eps (x : DualNumber K) :
+    x = TrivSqZeroExt.fst x • (1 : DualNumber K) +
+        TrivSqZeroExt.snd x • DualNumber.eps := by
+  ext
+  · simp only [TrivSqZeroExt.fst_add, TrivSqZeroExt.fst_smul,
+      TrivSqZeroExt.fst_one, DualNumber.fst_eps, smul_eq_mul, mul_zero, add_zero,
+      mul_one]
+  · simp only [TrivSqZeroExt.snd_add, TrivSqZeroExt.snd_smul,
+      TrivSqZeroExt.snd_one, DualNumber.snd_eps, mul_zero, smul_eq_mul, zero_add,
+      mul_one]
+
+/-- `dualForm K` vanishes on zero products of dual numbers. -/
+theorem dualForm_eq_zero_of_mul_eq_zero {x y : DualNumber K} (hxy : x * y = 0) :
+    dualForm K x y = 0 := by
+  have h1 : TrivSqZeroExt.fst x * TrivSqZeroExt.fst y = 0 := by
+    have := congrArg TrivSqZeroExt.fst hxy
+    simpa using this
+  have h2 : TrivSqZeroExt.fst x * TrivSqZeroExt.snd y +
+      TrivSqZeroExt.snd x * TrivSqZeroExt.fst y = 0 := by
+    have := congrArg TrivSqZeroExt.snd hxy
+    simpa [DualNumber.snd_mul] using this
+  rw [dualForm_apply]
+  by_cases hx : TrivSqZeroExt.fst x = 0
+  · simp [hx]
+  · have hy : TrivSqZeroExt.fst y = 0 :=
+      (mul_eq_zero.mp h1).resolve_left hx
+    have := h2
+    simpa [hy] using this
+
+/-- The dual numbers over any field are not zpd (Brešar Example 2.23). -/
+theorem dualNumber_not_isZPDAlgebra : ¬ IsZPDAlgebra (K := K) (A := DualNumber K) := by
+  intro h
+  have hcond : ∀ x y : DualNumber K,
+      mulBilin (K := K) x y = 0 → dualForm K x y = 0 := by
+    intro x y hxy
+    apply dualForm_eq_zero_of_mul_eq_zero K
+    simpa [mulBilin] using hxy
+  obtain ⟨τ, hτ⟩ := h (dualForm K) hcond
+  have h1 : τ (DualNumber.eps) = 1 := by
+    have h' := hτ 1 DualNumber.eps
+    rw [dualForm_apply] at h'
+    have hm : mulBilin (K := K) (1 : DualNumber K) DualNumber.eps = DualNumber.eps := by
+      simp [mulBilin]
+    rw [hm] at h'
+    have hval : TrivSqZeroExt.fst (1 : DualNumber K) *
+        TrivSqZeroExt.snd (DualNumber.eps) = 1 := by
+      rw [TrivSqZeroExt.fst_one, DualNumber.snd_eps, mul_one]
+    rw [hval] at h'
+    exact h'.symm
+  have h2 : τ (DualNumber.eps) = 0 := by
+    have h' := hτ DualNumber.eps 1
+    rw [dualForm_apply] at h'
+    have hm : mulBilin (K := K) DualNumber.eps (1 : DualNumber K) = DualNumber.eps := by
+      simp [mulBilin]
+    rw [hm] at h'
+    have hval : TrivSqZeroExt.fst (DualNumber.eps) *
+        TrivSqZeroExt.snd (1 : DualNumber K) = 0 := by
+      rw [DualNumber.fst_eps, zero_mul]
+    rw [hval] at h'
+    exact h'.symm
+  rw [h1] at h2
+  norm_num at h2
+
+/-- The dual numbers over any field are zLpd (by commutativity). -/
+theorem dualNumber_isZLPDAlgebra : IsZLPDAlgebra (K := K) (A := DualNumber K) :=
+  isZLPD_of_commutative (fun x y => mul_comm x y)
+
+/-! ## Characteristic two: the dual numbers are zJpd -/
+
+/-- The Jordan product on the dual numbers vanishes when `2 = 0` in `K`. -/
+theorem dualNumber_jordanBilin_eq_zero_of_two_eq_zero (h2 : (2 : K) = 0)
+    (x y : DualNumber K) :
+    jordanBilin (K := K) x y = 0 := by
+  rw [jordanBilin_apply, mul_comm y x]
+  calc x * y + x * y = (2 : K) • (x * y) := (two_smul K (x * y)).symm
+    _ = 0 := by rw [h2, zero_smul]
+
+/-- In characteristic two, the Jordan product on the dual numbers vanishes
+identically. -/
+theorem dualNumber_jordanBilin_eq_zero [CharP K 2] (x y : DualNumber K) :
+    jordanBilin (K := K) x y = 0 :=
+  dualNumber_jordanBilin_eq_zero_of_two_eq_zero K (CharP.cast_eq_zero K 2) x y
+
+/-- Over a field in which `2 = 0`, the dual numbers are zJpd. -/
+theorem dualNumber_isZJPDAlgebra_of_two_eq_zero (h2 : (2 : K) = 0) :
+    IsZJPDAlgebra (K := K) (A := DualNumber K) := by
+  intro φ hzero
+  refine ⟨0, ?_⟩
+  intro x y
+  have hj := dualNumber_jordanBilin_eq_zero_of_two_eq_zero K h2 x y
+  have hφ : φ x y = 0 := hzero x y hj
+  rw [hφ]
+  rfl
+
+/-- Over a field of characteristic two, the dual numbers are zJpd. -/
+theorem dualNumber_isZJPDAlgebra [CharP K 2] :
+    IsZJPDAlgebra (K := K) (A := DualNumber K) :=
+  dualNumber_isZJPDAlgebra_of_two_eq_zero K (CharP.cast_eq_zero K 2)
+
+/-- Kernel/zero-product-span form of the dual-number counterexample. -/
+theorem dualNumber_ker_ne_Z2 :
+    LinearMap.ker (tensorMul (mulBilin (K := K) (A := DualNumber K))) ≠
+      Z2 (mulBilin (K := K) (A := DualNumber K)) := by
+  intro h
+  exact dualNumber_not_isZPDAlgebra K
+    ((isZPD_iff_ker_eq (mulBilin (K := K) (A := DualNumber K))).mpr h)
+
+/-! ## Explicit zero-product tensor computation -/
+
+/-- The linear functional on `D ⊗ D` induced by `dualForm`. -/
+noncomputable def dualTensorForm :
+    DualNumber K ⊗[K] DualNumber K →ₗ[K] K :=
+  TensorProduct.lift (dualForm K)
+
+@[simp]
+theorem dualTensorForm_tmul (x y : DualNumber K) :
+    dualTensorForm K (x ⊗ₜ[K] y) =
+      TrivSqZeroExt.fst x * TrivSqZeroExt.snd y := by
+  simp [dualTensorForm]
+
+/-- Exact computation: `Z₂(DualNumber K)` is the one-dimensional span of
+`ε ⊗ ε` over any field. -/
+theorem dualNumber_Z2Algebra :
+    Z2Algebra (K := K) (A := DualNumber K) =
+      K ∙ (DualNumber.eps ⊗ₜ[K] DualNumber.eps) := by
+  rw [Z2Algebra_eq_span]
+  apply le_antisymm
+  · rw [Submodule.span_le]
+    rintro t ⟨x, y, hxy, rfl⟩
+    change x ⊗ₜ[K] y ∈ K ∙ (DualNumber.eps ⊗ₜ[K] DualNumber.eps)
+    rw [Submodule.mem_span_singleton]
+    have h1 : TrivSqZeroExt.fst x * TrivSqZeroExt.fst y = 0 := by
+      have := congrArg TrivSqZeroExt.fst hxy
+      simpa using this
+    have h2 : TrivSqZeroExt.fst x * TrivSqZeroExt.snd y +
+        TrivSqZeroExt.snd x * TrivSqZeroExt.fst y = 0 := by
+      have := congrArg TrivSqZeroExt.snd hxy
+      simpa [DualNumber.snd_mul] using this
+    by_cases hx : TrivSqZeroExt.fst x = 0
+    · have hx_eq : x = TrivSqZeroExt.snd x • DualNumber.eps := by
+        have h := dualNumber_eq_fst_smul_one_add_snd_smul_eps K x
+        simp only [hx, zero_smul, zero_add] at h
+        exact h
+      by_cases hxb : TrivSqZeroExt.snd x = 0
+      · have hx0 : x = 0 := by
+          apply TrivSqZeroExt.ext
+          · exact hx
+          · exact hxb
+        refine ⟨0, ?_⟩
+        simp [hx0]
+      · have hy : TrivSqZeroExt.fst y = 0 := by
+          have hzero : TrivSqZeroExt.snd x * TrivSqZeroExt.fst y = 0 := by
+            simpa [hx] using h2
+          exact (mul_eq_zero.mp hzero).resolve_left hxb
+        have hy_eq : y = TrivSqZeroExt.snd y • DualNumber.eps := by
+          have h := dualNumber_eq_fst_smul_one_add_snd_smul_eps K y
+          simp only [hy, zero_smul, zero_add] at h
+          exact h
+        refine ⟨TrivSqZeroExt.snd x * TrivSqZeroExt.snd y, ?_⟩
+        conv_rhs => rw [hx_eq, hy_eq]
+        exact (TensorProduct.smul_tmul_smul (R := K) (M := DualNumber K)
+          (N := DualNumber K) (TrivSqZeroExt.snd x)
+          (TrivSqZeroExt.snd y)
+          (DualNumber.eps : DualNumber K) (DualNumber.eps : DualNumber K)).symm
+    · have hy : TrivSqZeroExt.fst y = 0 := by
+        rcases mul_eq_zero.mp h1 with h' | h'
+        · exact absurd h' hx
+        · exact h'
+      have hyb : TrivSqZeroExt.snd y = 0 := by
+        have hzero : TrivSqZeroExt.fst x * TrivSqZeroExt.snd y = 0 := by
+          simpa [hy] using h2
+        exact (mul_eq_zero.mp hzero).resolve_left hx
+      have hy0 : y = 0 := by
+        apply TrivSqZeroExt.ext
+        · exact hy
+        · exact hyb
+      refine ⟨0, ?_⟩
+      simp [hy0]
+  · rw [Submodule.span_le]
+    intro t ht
+    rw [Set.mem_singleton_iff] at ht
+    subst t
+    exact Submodule.subset_span ⟨DualNumber.eps, DualNumber.eps,
+      DualNumber.eps_mul_eps, rfl⟩
+
+/-- The explicit witness: `ε ⊗ 1 - 1 ⊗ ε` lies in the kernel of the
+multiplication map `D ⊗ D → D` but not in the zero-product tensor span
+`Z₂(D)`. -/
+theorem dualNumber_witness_ker_not_Z2 :
+    (DualNumber.eps ⊗ₜ[K] (1 : DualNumber K) -
+        (1 : DualNumber K) ⊗ₜ[K] DualNumber.eps) ∈
+      LinearMap.ker (tensorMul (mulBilin (K := K) (A := DualNumber K))) ∧
+    (DualNumber.eps ⊗ₜ[K] (1 : DualNumber K) -
+        (1 : DualNumber K) ⊗ₜ[K] DualNumber.eps) ∉
+      Z2Algebra (K := K) (A := DualNumber K) := by
+  constructor
+  · rw [LinearMap.mem_ker, map_sub]
+    simp [tensorMul, mulBilin]
+  · rw [dualNumber_Z2Algebra]
+    intro hmem
+    rw [Submodule.mem_span_singleton] at hmem
+    obtain ⟨c, hc⟩ := hmem
+    have hval := congrArg (dualTensorForm K) hc
+    have hcval : dualTensorForm K
+        (c • (DualNumber.eps ⊗ₜ[K] DualNumber.eps)) = 0 := by
+      rw [map_smul, dualTensorForm_tmul, DualNumber.fst_eps, zero_mul, smul_zero]
+    rw [hcval] at hval
+    have hleft : dualTensorForm K
+        (DualNumber.eps ⊗ₜ[K] (1 : DualNumber K) -
+          (1 : DualNumber K) ⊗ₜ[K] DualNumber.eps) = -1 := by
+      rw [map_sub, dualTensorForm_tmul, dualTensorForm_tmul, TrivSqZeroExt.fst_one,
+        TrivSqZeroExt.snd_one, DualNumber.fst_eps, DualNumber.snd_eps, mul_zero,
+        mul_one, zero_sub]
+    rw [hleft] at hval
+    norm_num at hval
+
+end DualNumberModel
+
+end Research.Zpd
+
+
+namespace Research.Zpd
+
+variable {K A : Type*} [Field K] [NonUnitalNonAssocRing A] [Module K A]
+  [IsScalarTower K A A] [SMulCommClass K A A]
+
+/-! ## Characteristic-two results for commutative algebras -/
+
+-- The additive-order-zero lemma `add_self_eq_zero_of_two_eq_zero` is reused from
+-- the general characteristic-two section above (it needs only `AddCommGroup` and `Module`).
+
+/-- The identically zero bilinear multiplication is zpd. -/
+lemma isZPD_zero : IsZPD (0 : A →ₗ[K] A →ₗ[K] A) := by
+  intro φ hzero
+  refine ⟨0, ?_⟩
+  intro x y
+  have h : φ x y = 0 := hzero x y (by simp)
+  simp [h]
+
+/-- If the Jordan product vanishes identically, the algebra is zJpd. -/
+lemma isZJPDAlgebra_of_jordanBilin_eq_zero
+    (hj : jordanBilin (K := K) (A := A) = 0) :
+    IsZJPDAlgebra (K := K) (A := A) := by
+  change IsZPD (jordanBilin (K := K) (A := A))
+  rw [hj]
+  exact isZPD_zero
+
+/-- In a commutative algebra over a field of characteristic two the Jordan
+product `x ∘ y = x * y + y * x` is identically zero. -/
+lemma jordanBilin_eq_zero_of_commutative_of_two_eq_zero
+    (hcomm : ∀ x y : A, x * y = y * x) (h2 : (2 : K) = 0) :
+    jordanBilin (K := K) (A := A) = 0 := by
+  ext x y
+  simp only [LinearMap.zero_apply, jordanBilin_apply]
+  rw [hcomm y x]
+  exact add_self_eq_zero_of_two_eq_zero (K := K) h2 (x * y)
+
+/-- Every commutative algebra over a field of characteristic two is zJpd. -/
+theorem isZJPDAlgebra_of_commutative_of_two_eq_zero
+    (hcomm : ∀ x y : A, x * y = y * x) (h2 : (2 : K) = 0) :
+    IsZJPDAlgebra (K := K) (A := A) :=
+  isZJPDAlgebra_of_jordanBilin_eq_zero
+    (jordanBilin_eq_zero_of_commutative_of_two_eq_zero hcomm h2)
+
+lemma jordanBilin_eq_zero_of_commutative_of_charP_two [CharP K 2]
+    (hcomm : ∀ x y : A, x * y = y * x) :
+    jordanBilin (K := K) (A := A) = 0 :=
+  jordanBilin_eq_zero_of_commutative_of_two_eq_zero hcomm
+    (CharP.cast_eq_zero (R := K) (p := 2))
+
+/-- Every commutative algebra over a field of characteristic `2` is zJpd. -/
+theorem isZJPDAlgebra_of_commutative_of_charP_two [CharP K 2]
+    (hcomm : ∀ x y : A, x * y = y * x) :
+    IsZJPDAlgebra (K := K) (A := A) :=
+  isZJPDAlgebra_of_commutative_of_two_eq_zero hcomm
+    (CharP.cast_eq_zero (R := K) (p := 2))
+
+section Associative
+
+variable {K A : Type*} [Field K] [NonUnitalRing A] [Module K A]
+  [IsScalarTower K A A] [SMulCommClass K A A]
+
+/-- Every commutative associative algebra over a field of characteristic `2`
+is zJpd. Associativity is not actually needed; this is the associative
+specialisation of `isZJPDAlgebra_of_commutative_of_charP_two`. -/
+theorem isZJPDAlgebra_of_commutative_ring_of_charP_two [CharP K 2]
+    (hcomm : ∀ x y : A, x * y = y * x) :
+    IsZJPDAlgebra (K := K) (A := A) :=
+  isZJPDAlgebra_of_commutative_of_charP_two (K := K) (A := A) hcomm
+
+end Associative
+
+section CommutativeRing
+
+variable {K A : Type*} [Field K] [CommRing A] [Algebra K A]
+
+/-- Every commutative associative unital algebra over a field of
+characteristic `2` is zJpd. No commutativity hypothesis is needed: the
+`CommRing` instance supplies it. -/
+theorem isZJPDAlgebra_of_commutative_ring [CharP K 2] :
+    IsZJPDAlgebra (K := K) (A := A) :=
+  isZJPDAlgebra_of_commutative_ring_of_charP_two (K := K) (A := A)
+    (fun x y => mul_comm x y)
+
+end CommutativeRing
+
+end Research.Zpd

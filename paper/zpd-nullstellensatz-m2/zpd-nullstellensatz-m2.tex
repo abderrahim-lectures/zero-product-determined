@@ -1,0 +1,717 @@
+\documentclass[]{interact}
+% Version: v1 (2026-12-23) — initial draft: the degree-three multilinear Nullstellensatz for M_2(F) and N(2)=4
+% Search skipped: elicit (no Elicit MCP tool is connected in this session; the prior-art sweep is recorded in the programme search log)
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={The Multilinear Nullstellensatz for 2 by 2 Matrices and the Sharp Bound N(2)=4},pdfauthor={Abderrahim Adrabi}}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/23}
+
+\begin{document}
+\title{The Multilinear Nullstellensatz for 2 by 2 Matrices and the Sharp Bound $N(2)=4$}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Faculty of Educational Sciences, Mohammed V University in Rabat, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+
+\begin{abstract}
+Let $F$ be a field and let $M_2(F)$ be the algebra of $2\times 2$ matrices over $F$.
+Let $P_m$ be the space of multilinear noncommutative polynomials of degree $m$.
+For $f\in P_m$, let $Z(f)$ be the zero set of $f$ in $M_2(F)^m$.
+This paper determines the degree-three case of the multilinear Nullstellensatz for $M_2(F)$.
+It proves that $Z(f)\subseteq Z(g)$ implies $g\in Ff$ for all $f,g\in P_3$ over every field.
+It also proves that no nonzero multilinear polynomial of degree three is an identity of $M_2(F)$.
+A second proof shows that if $Z(f)$ is contained in $Z(g)$ and the coefficient vectors of $f$ and $g$ are linearly independent, both vectors lie in one exceptional two-plane.
+The paper proves that the sharp bound $N(2)$ equals $4$.
+It proves that the standard polynomial $s_4$ spans the space of degree-four multilinear identities on $M_2(F)$.
+The polynomials $[x_1,x_2][x_3,x_4]$ and $[x_3,x_4][x_1,x_2]$ have the same zero set and are not linearly dependent modulo identities.
+\end{abstract}
+
+\begin{keywords}
+multilinear Nullstellensatz; matrix algebra; polynomial identity; standard polynomial
+\end{keywords}
+
+\begin{amscode}
+16R20; 16S50; 15A86
+\end{amscode}
+
+\section{Introduction}
+
+We recall the setting of the multilinear Nullstellensatz from the paper of Bajuk, Bre\v{s}ar, Fagundes and Ioppolo \citep[Section 4]{BajukBresarFagundesIoppolo2024}.
+Let $F$ be a field and let $M_d(F)$ be the matrix algebra of size $d$ over $F$.
+Let $m$ be a positive integer and let $P_m$ be the vector space of multilinear noncommutative polynomials of degree $m$ in $x_1,\dots,x_m$.
+Every $f\in P_m$ has the form
+\[
+f=\sum_{\sigma\in S_m}\alpha_\sigma\, x_{\sigma(1)}x_{\sigma(2)}\cdots x_{\sigma(m)}
+\]
+with $\alpha_\sigma\in F$ \citep[Section 1]{BajukBresarFagundesIoppolo2024}.
+For a polynomial $f\in P_m$, we write $Z(f)$ for the set of tuples $(a_1,\dots,a_m)\in M_d(F)^m$ with $f(a_1,\dots,a_m)=0$.
+We write $W(f)$ for the set of polynomials $g\in P_m$ with $Z(f)\subseteq Z(g)$.
+
+We recall the following notion \citep[Section 2]{BajukBresarFagundesIoppolo2024}.
+
+\begin{definition}[{\cite[Section 2]{BajukBresarFagundesIoppolo2024}}]\label{def:pi}
+Let $A$ be an $F$-algebra and let $h\in P_m$.
+Then $h$ is a \emph{polynomial identity} of $A$ if $h(a_1,\dots,a_m)=0$ for all $a_1,\dots,a_m\in A$.
+We set
+\[
+\operatorname{PI}_{d,m}:=\{h\in P_m: h(a_1,\dots,a_m)=0
+  \text{ for all } a_1,\dots,a_m\in M_d(F)\}.
+\]
+\end{definition}
+
+The standard polynomial $s_{2d}$ is the alternating sum
+\[
+s_{2d}=\sum_{\sigma\in S_{2d}}\operatorname{sgn}(\sigma)\,
+x_{\sigma(1)}x_{\sigma(2)}\cdots x_{\sigma(2d)}
+\]
+from \citep[Section 2]{BajukBresarFagundesIoppolo2024}.
+The source paper states that $M_d(F)$ has no polynomial identity of degree less than $2d$, and that $s_{2d}$ is an identity \citep[Section 2]{BajukBresarFagundesIoppolo2024}.
+The next result is the multilinear Nullstellensatz of the source paper \citep[Theorem 4.5]{BajukBresarFagundesIoppolo2024}.
+
+\begin{theorem}[{\cite[Theorem 4.5]{BajukBresarFagundesIoppolo2024}}]\label{thm:source}
+Let $f,g\in P_m$ and let $d\ge2$.
+Suppose that every zero of $f$ in $M_d(F)^m$ is a zero of $g$.
+If $m<2d-3$, then there exists $\lambda\in F$ with $f=\lambda g$.
+\end{theorem}
+
+We next use the direction $g=\lambda f$ in the rest of the paper.
+
+\begin{remark}\label{rem:direction}
+The hypothesis $Z(f)\subseteq Z(g)$ of Theorem~\ref{thm:source} is not symmetric in $f$ and $g$.
+If $g=0$ and $f\ne0$, then $Z(f)\subseteq Z(g)$ holds and $f=\lambda g$ fails for every $\lambda\in F$.
+The proof of Theorem~\ref{thm:source} gives $g=\lambda f$ instead.
+The conclusion of the theorem in this paper uses the direction $g=\lambda f$.
+\end{remark}
+
+The source paper asks for the maximal number $N(d)$ with the following property \citep[Section 4]{BajukBresarFagundesIoppolo2024}:
+for every $m<N(d)$ and all $f,g\in P_m$, the inclusion $Z(f)\subseteq Z(g)$ implies $g=\lambda f+h$ for some $\lambda\in F$ and $h\in\operatorname{PI}_{d,m}$.
+
+\begin{definition}[{\cite[Section 4]{BajukBresarFagundesIoppolo2024}}]\label{def:N}
+Let $d\ge2$.
+Let $N(d)$ be the maximal number such that for every $m<N(d)$ and all $f,g\in P_m$,
+\[
+Z(f)\subseteq Z(g)\quad\Longrightarrow\quad g=\lambda f+h
+\]
+for some $\lambda\in F$ and some $h\in\operatorname{PI}_{d,m}$.
+\end{definition}
+
+This paper belongs to the series Zero Product Determined Algebras: the algebraic programme; it settles the degree-three case for $M_2(F)$ and the value $N(2)=4$. % claim-ok: series statement about this paper
+We state the contributions in the order of the sections.
+Section~\ref{sec:m3} proves that $Z(f)\subseteq Z(g)$ implies $g\in Ff$ for all $f,g\in P_3$ over every field (Theorem~\ref{thm:m3}), and it proves $\operatorname{PI}_{2,3}=0$ (Corollary~\ref{cor:pi23}).
+Section~\ref{sec:bilinear} gives a second proof through three bilinear forms and one exceptional plane (Proposition~\ref{prop:constraints} and Lemma~\ref{lem:lieplane}).
+Section~\ref{sec:n2} proves the degree-two and degree-four cases (Lemma~\ref{lem:degree-two} and Lemma~\ref{lem:pi24}) and obtains $N(2)=4$ (Theorem~\ref{thm:sharp}).
+Section~\ref{sec:checks} lists the exact certificates and the reproduction command (Remark~\ref{rem:certificates}).
+We use the notation of the source paper \citep[Section 4]{BajukBresarFagundesIoppolo2024} throughout.
+
+\section{The degree-three case by cycle evaluations}\label{sec:m3}
+
+This section assumes that $F$ is a field and that $A=M_2(F)$.
+We prove Theorem~\ref{thm:m3} by evaluating $f$ and $g$ at carefully chosen triples of matrices.
+The proof uses the six words of $P_3$, which we place on a cycle.
+It first relates adjacent words, then words at distance two, and finally opposite words.
+
+Let $E_{ij}$ with $1\le i,j\le2$ be the matrix units.
+Let $I=E_{11}+E_{22}$ be the identity matrix.
+For $\sigma\in S_3$ we write
+\[
+e_\sigma=x_{\sigma(1)}x_{\sigma(2)}x_{\sigma(3)},\qquad
+f=\sum_{\sigma\in S_3}\alpha_\sigma e_\sigma,\qquad
+g=\sum_{\sigma\in S_3}\beta_\sigma e_\sigma .
+\]
+We label the six words in the cyclic order
+\[
+v_1=123,\quad v_2=132,\quad v_3=312,\quad
+v_4=321,\quad v_5=231,\quad v_6=213.
+\tag{2.1}
+\]
+Recall that the opposite pairs are $\{123,321\}$, $\{132,231\}$ and $\{312,213\}$.
+
+We first record a lemma about linear forms in two variables.
+We note that the lemma holds over every field and uses no division by a nonzero element without a case split.
+
+\begin{lemma}\label{lem:proportionality}
+Let $x,y,x',y'\in F$.
+Suppose that for all $u,v\in F$,
+\[
+xu+yv=0\quad\Longrightarrow\quad x'u+y'v=0.
+\tag{2.2}
+\]
+Then there exists $\lambda\in F$ with $(x',y')=\lambda(x,y)$.
+\end{lemma}
+
+\begin{proof}
+If $(x,y)=(0,0)$, testing $(u,v)=(1,0)$ and $(u,v)=(0,1)$ in (2.2) gives $x'=y'=0$.
+Assume now that $(x,y)\ne(0,0)$.
+If $x\ne0$ and $y\ne0$, substitute $u=-yv/x$ in (2.2).
+Then $v(y'-x'y/x)=0$ for every $v\in F$, so $x'y=xy'$ and $\lambda=x'/x$ works.
+If $y=0$, then $x\ne0$, and the kernel of $(u,v)\mapsto xu$ is $\{(0,v):v\in F\}$.
+Thus (2.2) forces $y'=0$, and $\lambda=x'/x$ works again.
+The case $x=0$ and $y\ne0$ is symmetric.
+This proves the lemma.
+\end{proof}
+
+We next show that the support of $g$ lies in the support of $f$.
+
+\begin{lemma}\label{lem:pi23}
+For every $\sigma\in S_3$, the condition $\alpha_\sigma=0$ implies $\beta_\sigma=0$.
+\end{lemma}
+
+\begin{proof}
+We first evaluate at $(a,b,c)=(E_{11},E_{12},E_{22})$.
+Among the six products only $abc=E_{12}$ is nonzero.
+Hence $f(a,b,c)=\alpha_{123}E_{12}$ and $g(a,b,c)=\beta_{123}E_{12}$.
+Now fix $\sigma\in S_3$ and put $a_{\sigma(1)}=E_{11}$, $a_{\sigma(2)}=E_{12}$, $a_{\sigma(3)}=E_{22}$.
+For $\pi\in S_3$, the product $a_{\pi(1)}a_{\pi(2)}a_{\pi(3)}$ is nonzero only for $\pi=\sigma$, and then it equals $E_{12}$.
+Thus $f(a_1,a_2,a_3)=\alpha_\sigma E_{12}$ and $g(a_1,a_2,a_3)=\beta_\sigma E_{12}$.
+If $\alpha_\sigma=0$, then this tuple lies in $Z(f)\subseteq Z(g)$.
+Hence $\beta_\sigma E_{12}=0$ and $\beta_\sigma=0$.
+This proves the lemma.
+\end{proof}
+
+We now prove that the degree-three identities vanish, using Lemma~\ref{lem:pi23}.
+
+\begin{corollary}\label{cor:pi23}
+We have $\operatorname{PI}_{2,3}=0$.
+\end{corollary}
+
+\begin{proof}
+Let $h\in\operatorname{PI}_{2,3}$ and write its coefficients as $\beta_\sigma$.
+Apply Lemma~\ref{lem:pi23} with $f=0$.
+Then $\alpha_\sigma=0$ for every $\sigma$, so $\beta_\sigma=0$ for every $\sigma$.
+Hence $h=0$.
+This proves the corollary.
+\end{proof}
+
+We now relate the coefficients at adjacent vertices of the cycle (2.1).
+We cover all six edges with the two templates below.
+
+\begin{lemma}\label{lem:adjacent}
+Let $\sigma,\tau\in S_3$ be adjacent on the cycle (2.1).
+Suppose that $\alpha_\sigma,\alpha_\tau\ne0$.
+Then $\beta_\sigma/\alpha_\sigma=\beta_\tau/\alpha_\tau$.
+\end{lemma}
+
+\begin{proof}
+For arbitrary $u,v\in F$, there are two evaluation templates.
+Each template gives
+\[
+f(a,b,c)=(u\alpha_\sigma+v\alpha_\tau)E,\qquad
+g(a,b,c)=(u\beta_\sigma+v\beta_\tau)E
+\tag{2.3}
+\]
+for a fixed nonzero matrix unit $E$.
+The first template covers $(123,213)$, $(132,312)$ and $(231,321)$.
+It uses $a=E_{11}+E_{12}$, $b=vE_{11}+uE_{12}$ and $c=E_{22}$.
+The second template covers $(123,132)$, $(213,231)$ and $(312,321)$.
+It uses $a=E_{11}$, $b=E_{12}+vE_{22}$ and $c=E_{12}+uE_{22}$.
+Direct multiplication gives (2.3) in both cases, and the other four permutation products vanish.
+If $f(a,b,c)=0$, then $u\alpha_\sigma+v\alpha_\tau=0$ implies $u\beta_\sigma+v\beta_\tau=0$.
+Lemma~\ref{lem:proportionality} then gives $(\beta_\sigma,\beta_\tau)=\lambda(\alpha_\sigma,\alpha_\tau)$.
+Since $\alpha_\sigma,\alpha_\tau\ne0$, the two ratios are equal.
+This proves the lemma.
+\end{proof}
+
+We next join two supported vertices at cyclic distance two.
+If the middle vertex has zero coefficients, a two-parameter family of evaluations gives the needed relation.
+
+\begin{lemma}\label{lem:bridge}
+Let $u,w,v$ be three consecutive vertices on the cycle (2.1).
+For all $p,q\in F$ there are evaluations with
+\[
+f(a,b,c)=\bigl(q\alpha_u+p(\alpha_w+\alpha_v)\bigr)E,\qquad
+g(a,b,c)=\bigl(q\beta_u+p(\beta_w+\beta_v)\bigr)E
+\tag{2.4}
+\]
+for a matrix unit $E$.
+If $\alpha_w=\beta_w=0$ and $\alpha_u,\alpha_v\ne0$, then $\beta_u/\alpha_u=\beta_v/\alpha_v$.
+\end{lemma}
+
+\begin{proof}
+Two templates cover all twelve oriented consecutive triples after relabelling the variables.
+For $123-132-312$, take $a=E_{11}$, $b=E_{12}$ and $c=pE_{11}+qE_{22}$.
+Then $abc=qE_{12}$, $acb=pE_{12}$, $cab=pE_{12}$, and the other three products vanish.
+For $132-312-321$, take $a=pE_{11}+qE_{22}$, $b=E_{11}$ and $c=E_{21}$.
+Then $acb=qE_{21}$, $cab=pE_{21}$, $cba=pE_{21}$, and the other three products vanish.
+Both cases give (2.4).
+Now assume that $\alpha_w=\beta_w=0$ and $\alpha_u,\alpha_v\ne0$.
+For all $p,q\in F$, the inclusion $Z(f)\subseteq Z(g)$ gives
+\[
+q\alpha_u+p\alpha_v=0\quad\Longrightarrow\quad q\beta_u+p\beta_v=0.
+\]
+Lemma~\ref{lem:proportionality} applies with $u=q$ and $v=p$.
+It gives $(\beta_u,\beta_v)=\mu(\alpha_u,\alpha_v)$, and the two ratios are equal.
+This proves the lemma.
+\end{proof}
+
+We next treat a pair of opposite vertices.
+Here a diagonal matrix with one parameter and two matrix-unit triples cover all four cases.
+
+\begin{lemma}\label{lem:opposite}
+Let $f=p e_{123}+q e_{321}$ and $g=r e_{123}+s e_{321}$ be polynomials supported on an opposite pair.
+If $Z(f)\subseteq Z(g)$ on $M_2(F)^3$, then $(r,s)=\lambda(p,q)$ for some $\lambda\in F$.
+\end{lemma}
+
+\begin{proof}
+We consider four cases.
+If $p,q\ne0$, put $r_0=-p/q$.
+Take $a=\operatorname{diag}(1,r_0)$, $b=E_{12}$ and $c=I$.
+Then $abc=E_{12}$ and $cba=r_0E_{12}$.
+Thus $f(a,b,c)=(p+qr_0)E_{12}=0$, so $g(a,b,c)=(r+sr_0)E_{12}=0$.
+This gives $rq=sp$, and $(r,s)=(r/p)(p,q)$.
+If $p\ne0$ and $q=0$, take $(a,b,c)=(E_{22},E_{12},E_{11})$.
+Then $abc=0$ and $cba=E_{12}$.
+Thus $f(a,b,c)=0$ and $g(a,b,c)=sE_{12}=0$, so $s=0$.
+If $p=0$ and $q\ne0$, take $(a,b,c)=(E_{11},E_{12},E_{22})$.
+Then $abc=E_{12}$ and $cba=0$.
+Thus $f(a,b,c)=0$ and $g(a,b,c)=rE_{12}=0$, so $r=0$.
+If $p=q=0$, then $f=0$, so $g\in\operatorname{PI}_{2,3}=0$ by Corollary~\ref{cor:pi23}.
+The other opposite pairs follow by relabelling the three variables.
+This proves the lemma.
+\end{proof}
+
+We can now assemble the proof of the degree-three theorem.
+
+\begin{theorem}\label{thm:m3}
+Let $F$ be a field and let $f,g\in P_3$.
+If $Z(f)\subseteq Z(g)$ on $M_2(F)^3$, then $g\in Ff$.
+\end{theorem}
+
+\begin{proof}
+Let $S=\operatorname{supp}(\alpha)$.
+By Lemma~\ref{lem:pi23}, we have $\beta_\sigma=0$ for every $\sigma\notin S$.
+If $S=\varnothing$, then $f=g=0$.
+Assume now that $S\ne\varnothing$, and set $\lambda_\sigma=\beta_\sigma/\alpha_\sigma$ for $\sigma\in S$.
+We show that any two vertices in $S$ at cyclic distance one or two have equal ratios.
+For distance one this is Lemma~\ref{lem:adjacent}.
+For distance two, let $w$ be the vertex between them.
+If $w\in S$, then Lemma~\ref{lem:adjacent} gives equal ratios for the two adjacent pairs.
+If $w\notin S$, then $\alpha_w=0$, and Lemma~\ref{lem:pi23} gives $\beta_w=0$.
+Lemma~\ref{lem:bridge} then gives equal ratios for the two vertices.
+Now take two opposite vertices $\sigma,\tau\in S$.
+If $S\setminus\{\sigma,\tau\}\ne\varnothing$, choose $w$ in this set.
+Then $w$ is at distance one and at distance two from $\sigma$ and $\tau$.
+The previous paragraph gives $\lambda_\sigma=\lambda_w=\lambda_\tau$.
+If $S\subseteq\{\sigma,\tau\}$, then $f$ and $g$ are supported on one opposite pair, and Lemma~\ref{lem:opposite} applies.
+In every case there is $\lambda\in F$ with $\beta_\sigma=\lambda\alpha_\sigma$ for all $\sigma$.
+Hence $g=\lambda f$.
+This proves the theorem.
+\end{proof}
+
+\section{A second proof through bilinear forms}\label{sec:bilinear}
+
+This section gives a second proof of Theorem~\ref{thm:m3}.
+We evaluate $f$ at triples where one variable is $E_{12}$ and two variables are diagonal.
+We reduce the condition to three $2\times2$ matrices.
+We use only field arithmetic, so the arguments hold in every characteristic.
+
+We first record a lemma about two bilinear forms on $F^2$.
+
+\begin{lemma}\label{lem:bilinear}
+Let $A,B\in M_2(F)$.
+Suppose that for all $u,v\in F^2$,
+\[
+u^{T}Av=0\quad\Longrightarrow\quad u^{T}Bv=0.
+\tag{3.1}
+\]
+Then $B=\lambda A$ for some $\lambda\in F$.
+\end{lemma}
+
+\begin{proof}
+If $A=0$, then (3.1) says $u^{T}Bv=0$ for all $u,v$, so $B=0$.
+Suppose now that $A$ has rank one.
+Write $A=wz^{T}$ with nonzero vectors $w,z\in F^2$.
+For every nonzero $u$ with $u^{T}w=0$, (3.1) forces $u^{T}Bv=0$ for all $v$.
+Thus $B=wy^{T}$ for some row vector $y^{T}$.
+Take $u$ with $u^{T}w\ne0$ and take $v$ with $z^{T}v=0$.
+Then $u^{T}Av=0$, so $u^{T}Bv=(u^{T}w)(y^{T}v)=0$.
+Hence $y^{T}v=0$ on the line $z^{T}v=0$, and $y^{T}=\lambda z^{T}$ for some $\lambda\in F$.
+Thus $B=\lambda A$.
+Suppose finally that $A$ is invertible, and let $r_1,r_2$ be its rows.
+They are linearly independent.
+Let $s_1,s_2$ be the rows of $B$.
+Testing $u=e_1$ and $u=e_2$ in (3.1) gives $s_1=\lambda_1r_1$ and $s_2=\lambda_2r_2$.
+Testing $u=e_1+e_2$ gives $s_1+s_2=\mu(r_1+r_2)$ for some $\mu\in F$.
+Since $r_1,r_2$ are independent, this forces $\lambda_1=\lambda_2=\mu$.
+Hence $B=\lambda A$.
+This proves the lemma.
+\end{proof}
+
+We now define three evaluation matrices.
+We order the coefficient vector as
+$(\alpha_1,\dots,\alpha_6)=(\alpha_{123},\alpha_{132},\alpha_{213},\alpha_{231},\alpha_{312},\alpha_{321})$.
+We set
+\[
+\begin{gathered}
+M_1(\alpha)=
+\begin{pmatrix}
+\alpha_4+\alpha_6 & \alpha_3\\
+\alpha_5 & \alpha_1+\alpha_2
+\end{pmatrix},\qquad
+M_2(\alpha)=
+\begin{pmatrix}
+\alpha_2+\alpha_5 & \alpha_1\\
+\alpha_6 & \alpha_3+\alpha_4
+\end{pmatrix},\\
+M_3(\alpha)=
+\begin{pmatrix}
+\alpha_1+\alpha_3 & \alpha_2\\
+\alpha_4 & \alpha_5+\alpha_6
+\end{pmatrix}.
+\end{gathered}
+\tag{3.2}
+\]
+For diagonal matrices $x=\operatorname{diag}(x_1,x_2)$ and $y=\operatorname{diag}(y_1,y_2)$, direct multiplication gives
+\[
+\begin{aligned}
+f(E_{12},x,y) &= (x_1\ x_2)\,M_1(\alpha)\,\binom{y_1}{y_2}\,E_{12},\\
+f(x,E_{12},y) &= (x_1\ x_2)\,M_2(\alpha)\,\binom{y_1}{y_2}\,E_{12},\\
+f(x,y,E_{12}) &= (x_1\ x_2)\,M_3(\alpha)\,\binom{y_1}{y_2}\,E_{12}.
+\end{aligned}
+\tag{3.3}
+\]
+If $Z(f)\subseteq Z(g)$, then each scalar bilinear form in (3.3) vanishes on the zero set of the form for $f$.
+By Lemma~\ref{lem:bilinear} there exist $\lambda_1,\lambda_2,\lambda_3\in F$ with
+\[
+M_k(\beta)=\lambda_k M_k(\alpha)\qquad(k=1,2,3).
+\tag{3.4}
+\]
+
+We compute the kernels of the three matrices.
+From (3.2),
+\[
+\begin{aligned}
+K_1&=\{(a,-a,0,-f',0,f'):a,f'\in F\},\\
+K_2&=\{(0,b,c,-c,-b,0):b,c\in F\},\\
+K_3&=\{(a,0,-a,0,e,-e):a,e\in F\}.
+\end{aligned}
+\tag{3.5}
+\]
+We check directly that the spaces $K_1,K_2,K_3$ meet two at a time in $\{0\}$.
+We next find the $2$-dimensional subspaces that meet all three of them.
+
+\begin{lemma}\label{lem:plane}
+Let $L=\operatorname{span}\{u,v\}$, where
+\[
+u=(0,-1,1,-1,1,0),\qquad v=(1,-1,0,-1,0,1).
+\tag{3.6}
+\]
+The only $2$-dimensional subspace $P\subset F^6$ that meets each of $K_1,K_2,K_3$ nontrivially is $P=L$.
+\end{lemma}
+
+\begin{proof}
+Let $P$ be such a plane.
+Choose nonzero $x_1\in P\cap K_1$ and $x_2\in P\cap K_2$.
+They are independent because $K_1\cap K_2=\{0\}$, so $P=\operatorname{span}(x_1,x_2)$.
+Write
+\[
+x_1=(a,-a,0,-f',0,f'),\qquad x_2=(0,b,c,-c,-b,0).
+\]
+Some nonzero element $x_3=sx_1+tx_2$ lies in $K_3$.
+The defining conditions of $K_3$ applied to $sx_1+tx_2$ give a nonzero solution $(s,t)$ of
+\[
+\begin{pmatrix}
+-a & b\\
+-f' & -c\\
+a & c\\
+-b & f'
+\end{pmatrix}
+\binom{s}{t}=0.
+\tag{3.7}
+\]
+Hence all $2\times2$ minors of this matrix vanish:
+\[
+ac+bf'=0,\quad a(b+c)=0,\quad b^2=af',\quad c(a-f')=0,\quad
+(f')^2+bc=0,\quad af'+bc=0.
+\tag{3.8}
+\]
+If $a\ne0$, then the second equation gives $b+c=0$.
+If $c=0$, then $b=0$ and $x_2=0$, which is a contradiction.
+Thus $c\ne0$, and the fourth equation gives $a=f'$.
+Then $b^2=a^2$, so $b=\pm a$ and $c=-b$.
+In both sign choices $P=\operatorname{span}\{u,v\}=L$.
+If $a=0$, then $x_1\ne0$ forces $f'\ne0$.
+The equation $b^2=0$ forces $b=0$.
+Then $x_2\ne0$ forces $c\ne0$, and $(f')^2+bc=(f')^2=0$, a contradiction.
+This proves the lemma.
+\end{proof}
+
+We can now restrict the possible pairs $(\alpha,\beta)$.
+
+\begin{proposition}\label{prop:constraints}
+Let $f,g\in P_3$ satisfy $Z(f)\subseteq Z(g)$.
+If $\alpha,\beta$ are linearly independent, then $\alpha,\beta\in L$, where $L$ is the plane of Lemma~\ref{lem:plane}.
+\end{proposition}
+
+\begin{proof}
+Suppose that $\alpha,\beta$ are linearly independent and put $P=\operatorname{span}(\alpha,\beta)$.
+Equation (3.4) says that the images $M_k(\alpha)$ and $M_k(\beta)$ are linearly dependent for each $k$.
+Hence the restriction of $M_k$ to $P$ has rank at most one.
+Its kernel in $P$ is then nonzero, so $P\cap K_k\ne\{0\}$ for every $k$.
+Lemma~\ref{lem:plane} gives $P=L$.
+Thus $\alpha,\beta\in L$.
+This proves the proposition.
+\end{proof}
+
+We identify $L$ with the space of multilinear degree-three Lie polynomials in three variables.
+Indeed,
+\[
+L_1=[x_1,[x_2,x_3]]\leftrightarrow v,\qquad
+L_2=[x_2,[x_1,x_3]]\leftrightarrow u.
+\tag{3.9}
+\]
+We treat this exceptional plane directly.
+
+\begin{lemma}\label{lem:lieplane}
+Let $f=A L_1+B L_2\in L\setminus\{0\}$ and let $g=C L_1+D L_2$.
+If $Z(f)\subseteq Z(g)$ on $M_2(F)^3$, then $g\in Ff$.
+\end{lemma}
+
+\begin{proof}
+Every Lie polynomial vanishes when one variable is a scalar multiple of $I$.
+Hence $Z(f)\subseteq Z(g)$ gives $g(a,I,c)=g(a,c,I)=g(I,b,c)=0$ for all matrices that occur.
+Expanding these three matrix-valued forms in the coefficient vector of $g$ gives the six linear equations
+\[
+\begin{gathered}
+\beta_1+\beta_2+\beta_3=0,\quad \beta_4+\beta_5+\beta_6=0,\\
+\beta_1+\beta_3+\beta_4=0,\quad \beta_2+\beta_5+\beta_6=0,\\
+\beta_1+\beta_2+\beta_5=0,\quad \beta_3+\beta_4+\beta_6=0.
+\end{gathered}
+\tag{3.10}
+\]
+Solving (3.10) over any field gives
+$(\beta_1,\dots,\beta_6)=(-p-q,p,q,p,q,-p-q)$ for some $p,q\in F$.
+This is exactly the plane $L$, so $g=C L_1+D L_2$ for some $C,D\in F$.
+Now evaluate at the explicit triple
+\[
+a=E_{22},\qquad b=E_{21}+E_{22},\qquad
+c=A(E_{21}+E_{22})+B E_{22}.
+\tag{3.11}
+\]
+Direct multiplication gives
+\[
+L_1(a,b,c)=-B E_{21},\qquad L_2(a,b,c)=A E_{21}.
+\tag{3.12}
+\]
+Hence $f(a,b,c)=A(-B)+B(A)=0$ and
+\[
+g(a,b,c)=(-CB+DA)E_{21}=(AD-BC)E_{21}.
+\tag{3.13}
+\]
+Since $Z(f)\subseteq Z(g)$, we get $AD-BC=0$.
+If $A\ne0$, then $D=BC/A$, so $(C,D)=(C/A)(A,B)$.
+If $A=0$, then $B\ne0$, and $-BC=0$ gives $C=0$, so $(C,D)=(D/B)(A,B)$.
+Thus $g\in Ff$.
+This proves the lemma.
+\end{proof}
+
+\begin{proof}[Second proof of Theorem~\ref{thm:m3}]
+If $\alpha,\beta$ are dependent, then $g\in Ff$.
+If they are independent, then Proposition~\ref{prop:constraints} puts $\alpha$ in $L$.
+The case $\alpha=0$ gives $Z(f)=M_2(F)^3$, so $g\in\operatorname{PI}_{2,3}=0$ by Corollary~\ref{cor:pi23}.
+The case $\alpha\in L\setminus\{0\}$ is Lemma~\ref{lem:lieplane}.
+This completes the second proof.
+\end{proof}
+
+\section{The sharp bound $N(2)=4$}\label{sec:n2}
+
+This section proves the lower bounds at degrees one and two, together with the theorem.
+We then prove that the bound fails at degree four.
+We use two ingredients: the standard polynomial identity $s_4$ on $M_2(F)$ and the pair $[x_1,x_2][x_3,x_4]$ and $[x_3,x_4][x_1,x_2]$.
+
+We first record the degree-two polynomial identity.
+
+\begin{example}\label{ex:pi2}
+Let $h=\alpha x_1x_2+\beta x_2x_1$ be an element of $\operatorname{PI}_{2,2}$.
+Evaluate $h$ at $(E_{11},E_{12})$ and at $(E_{12},E_{11})$.
+The two evaluations give $\alpha E_{12}=0$ and $\beta E_{12}=0$.
+Hence $\alpha=\beta=0$ and $\operatorname{PI}_{2,2}=0$.
+\end{example}
+
+We now prove the degree-two case.
+
+\begin{lemma}\label{lem:degree-two}
+Let $f,g\in P_2$ and suppose that $Z(f)\subseteq Z(g)$ on $M_2(F)^2$.
+Then $g\in Ff$.
+\end{lemma}
+
+\begin{proof}
+Write $f=\alpha x_1x_2+\beta x_2x_1$ and $g=a x_1x_2+b x_2x_1$.
+By Example~\ref{ex:pi2}, we have $\operatorname{PI}_{2,2}=0$.
+If $f=0$, then $Z(f)=M_2(F)^2$, so $g\in\operatorname{PI}_{2,2}=0$.
+Assume now that $(\alpha,\beta)\ne(0,0)$ and put $D=\operatorname{diag}(\alpha,-\beta)$.
+Then $E_{12}D=-\beta E_{12}$ and $DE_{12}=\alpha E_{12}$.
+Hence $f(E_{12},D)=(-\alpha\beta+\beta\alpha)E_{12}=0$, and so
+\[
+0=g(E_{12},D)=(-\beta a+\alpha b)E_{12}.
+\]
+Thus $\alpha b=\beta a$.
+If $\alpha=0$, then $a=0$.
+If $\beta=0$, then $b=0$.
+If both are nonzero, take $\lambda=a/\alpha=b/\beta$.
+In every case $g=\lambda f$.
+This proves the lemma.
+\end{proof}
+
+We next treat the degree-four identities on $M_2(F)$.
+We prove this by a finite computation over the integers.
+We use the observation that a multilinear polynomial in $P_4$ is an identity of $M_2(F)$ exactly when it vanishes on all quadruples of matrix units.
+We have $4^4=256$ such quadruples.
+Each evaluation gives a $2\times2$ matrix, and its four entries give integer linear forms in the $24$ coefficients.
+We arrange these $1024$ forms into a $1024\times24$ integer matrix.
+We next record the rank of this matrix.
+
+\begin{lemma}\label{lem:pi24}
+We have
+\[
+\operatorname{PI}_{2,4}=F s_4.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $E$ be the $24\times1024$ matrix whose columns are the coefficients of the $24$ words on the $256$ quadruples of matrix units.
+More precisely, each quadruple gives four rows, one for each matrix entry.
+Rows with all entries zero are omitted.
+The vector of coefficients of $s_4$ lies in the integer kernel of $E$.
+The exact checker in Section~\ref{sec:checks} checks that $s_4(a_1,a_2,a_3,a_4)=0$ on all tuples of matrix units.
+Multilinearity gives the condition on all matrices.
+Exact rational elimination selects $23$ rows and $23$ columns whose determinant is $\pm1$.
+The elimination and the determinant are integers, so this minor is a unit in every field.
+Hence the rank of $E$ is $23$ over every field, and the space of identities has dimension $24-23=1$.
+Since $s_4\ne0$ and $s_4\in\operatorname{PI}_{2,4}$, this gives $\operatorname{PI}_{2,4}=F s_4$.
+The selected rows, columns and determinant are recorded in the exact certificate listed in Section~\ref{sec:checks}.
+This proves the lemma.
+\end{proof}
+
+We can now construct the degree-four pair.
+
+\begin{theorem}\label{thm:sharp}
+For every field $F$ we have $N(2)=4$.
+\end{theorem}
+
+\begin{proof}
+We first verify the degrees below four.
+At $m=1$, $P_1=F x_1$ is one-dimensional, so $Z(f)\subseteq Z(g)$ forces $g\in Ff$.
+At $m=2$, Lemma~\ref{lem:degree-two} gives the claim.
+At $m=3$, Theorem~\ref{thm:m3} gives the claim.
+The vanishing of $\operatorname{PI}_{2,m}$ for $m\le3$ follows from Example~\ref{ex:pi2} and Corollary~\ref{cor:pi23}.
+Thus $N(2)\ge4$.
+
+We now show that the claim fails at $m=4$.
+Put
+\[
+f_4=[x_1,x_2][x_3,x_4],\qquad
+g_4=[x_3,x_4][x_1,x_2].
+\tag{4.1}
+\]
+For $a,b,c,d\in M_2(F)$, put $U=[a,b]$ and $V=[c,d]$.
+Both matrices are traceless.
+For traceless $2\times2$ matrices we have
+\[
+UV+VU=\operatorname{tr}(UV)I.
+\tag{4.2}
+\]
+If $f_4(a,b,c,d)=UV=0$, then $\operatorname{tr}(UV)=0$, so (4.2) gives $VU=0$.
+Interchanging $U$ and $V$ gives the converse.
+Thus $Z(f_4)=Z(g_4)$ over every field.
+We evaluate at
+\[
+(a,b,c,d)=(E_{11},E_{12},E_{22},-E_{21}).
+\tag{4.3}
+\]
+Then $U=E_{12}$ and $V=-E_{21}$, so
+\[
+f_4(a,b,c,d)=-E_{11},\qquad g_4(a,b,c,d)=-E_{22},\qquad
+s_4(a,b,c,d)=0.
+\tag{4.4}
+\]
+If $g_4=\lambda f_4+\mu s_4$ for some $\lambda,\mu\in F$, then (4.4) gives
+$-E_{22}=-\lambda E_{11}$, which is impossible over any field.
+Thus $g_4\notin Ff_4+\operatorname{PI}_{2,4}$ by Lemma~\ref{lem:pi24}.
+Hence the condition in Definition~\ref{def:N} fails at $m=4$, so $N(2)\le4$.
+Together with $N(2)\ge4$ this gives $N(2)=4$.
+This proves the theorem.
+\end{proof}
+
+\section{Exact verification}\label{sec:checks}
+
+This section lists the exact certificates for the finite computations and the one reproduction command.
+The proofs of Sections~\ref{sec:m3} and~\ref{sec:bilinear} are symbolic and need no computation.
+We list the finite inputs: the evaluation templates, the matrices $M_k$, the plane $L$, the minor for $\operatorname{PI}_{2,4}$, and an independent exhaustive check over $\mathbb{F}_2$.
+
+We describe the standalone checker, which uses exact integer and symbolic arithmetic.
+\begin{enumerate}[label=(\roman*)]
+\item The support-inclusion tuple and its six relabellings.
+\item Both cycle-edge templates with symbolic $u,v$.
+\item Both distance-two templates and all twelve oriented triples.
+\item The opposite-pair cases.
+\item The identities (3.3) for $M_1,M_2,M_3$, the kernel bases (3.5), and the rank condition on $L$.
+\item The explicit triple (3.11) and the relation (3.13).
+\item The degree-two witness and the degree-four evaluation (4.4).
+\item A $23\times23$ integer minor with determinant $\pm1$, and the kernel condition for $s_4$.
+\item All nonzero $f\in P_3$ over $\mathbb{F}_2$ against all $4096$ triples of $2\times2$ matrices over $\mathbb{F}_2$.
+\end{enumerate}
+For each $f$ in the last item, the zero constraints on $g$ have rank $5$ in the six-dimensional space $P_3$.
+
+We use Python 3 and the exact algebra package SymPy in the checker.
+We publish the checker, a certificate table with the selected minor data, and a record of the files in one folder.
+We give one reproduction command that starts the published checker from that folder.
+We note that it prints \texttt{ALL CERTIFICATES VERIFIED} and exits with code zero.
+
+We close with the scope of the result.
+The source theorem gives the bound $m<2d-3$, which at $d=2$ covers no degree $m\ge1$.
+We handle $m=3$ for $d=2$ directly above.
+For $d\ge3$ the exact value of $N(d)$ remains open in the source paper \citep[Section 4]{BajukBresarFagundesIoppolo2024}.
+The proof of Theorem~\ref{thm:m3} uses special identities of $2\times2$ matrices, so it does not extend to $M_d(F)$ for $d\ge3$ without a new argument.
+
+\begin{remark}\label{rem:certificates}
+The finite computations above are checked by one standalone exact checker.
+The checker prints \texttt{ALL CERTIFICATES VERIFIED} and exits with code zero.
+Its inputs, its selected minor data and its files are published with the paper in the programme repository.
+The symbolic proofs of Sections~\ref{sec:m3} and~\ref{sec:bilinear} do not rely on this computation.
+\end{remark}
+
+\section*{Acknowledgements}
+
+We carried out this work within the algebraic zero-product-determined programme.
+We thank the Open Math Model platform for supporting the exploration of the proof.
+
+\begin{thebibliography}{99}
+
+\bibitem[Bajuk, Bre\v{s}ar, Fagundes and Ioppolo(2024)]{BajukBresarFagundesIoppolo2024}
+\v{Z}. Bajuk, M. Bre\v{s}ar, P. Fagundes, A. Ioppolo:
+f-zpd algebras and a multilinear Nullstellensatz.
+J. Algebra \textbf{647}, 584--618 (2024).
+DOI 10.1016/j.jalgebra.2024.02.035.
+
+\end{thebibliography}
+
+\end{document}

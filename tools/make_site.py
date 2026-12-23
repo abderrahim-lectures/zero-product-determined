@@ -150,6 +150,18 @@ REFERENCES = [
      "cite": "Exact certificate and Lean checker for <em>zpd-nonunital-matrix</em>.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-nonunital-matrix/README.md",
      "simple": "Multiplication table, matrix counterexample and rank lemma, verified by a standalone Lean 4 checker."},
+    {"key": "ZpdNullstellensatz", "label": "zpd-nullstellensatz-m2 v1 (PDF)",
+     "cite": "A. Adrabi, <em>The Multilinear Nullstellensatz for 2 by 2 Matrices and the Sharp Bound N(2)=4</em>, programme paper v1 (2026).",
+     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/pdf/zpd-nullstellensatz-m2-v1.pdf",
+     "simple": "The programme paper proving the degree-three multilinear Nullstellensatz for M_2(F) and N(2)=4."},
+    {"key": "ZpdNullstellensatzSrc", "label": "zpd-nullstellensatz-m2 source",
+     "cite": "A. Adrabi, <em>The Multilinear Nullstellensatz for 2 by 2 Matrices and the Sharp Bound N(2)=4</em>, LaTeX source.",
+     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/paper/zpd-nullstellensatz-m2/zpd-nullstellensatz-m2.tex",
+     "simple": "The LaTeX source of the fourth programme paper."},
+    {"key": "ZpdNullstellensatzCheck", "label": "check zpd-nullstellensatz-m2",
+     "cite": "Exact certificate and standalone checker for <em>zpd-nullstellensatz-m2</em>.",
+     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-nullstellensatz-m2/README.md",
+     "simple": "Evaluation templates, the exceptional plane, the degree-four minor and an F_2 check, verified by a Python 3 + SymPy checker."},
 ]
 
 SIMPLE_PROVED = [
@@ -170,6 +182,10 @@ SIMPLE_PROVED = [
     "**A matrix-unit criterion for nonunital matrix algebras (zpd-nonunital-matrix, Theorem 2.1).** For an associative algebra $A$ and $n\\ge2$, the quotient $\\ker m_{M_n(A)}/Z_2(M_n(A))$ has dimension $n^2(\\dim\\ker m_A-\\dim R_n(A))$, where $R_n(A)$ is spanned by the kernel elements of tensor rank at most $n$. The proof also gives an explicit failure functional [[ZpdNonunitalMatrix,ZpdNonunitalMatrixCheck]].",
     "**Not every nonunital matrix algebra is zpd (zpd-nonunital-matrix, Theorem 3.3).** For every field $F$ and every $n\\ge2$, the algebra $A$ of dimension $(n^2+5n+2)/2$ with $A^3=0$ has $M_n(A)$ zero-product balanced and not zero product determined. Its kernel quotient satisfies $R_n(A)=Z_2(A)$ and $\\dim(\\ker m_A/Z_2(A))=1$ [[ZpdNonunitalMatrix,ZpdNonunitalMatrixCheck]].",
     "**Ideal closure fails (zpd-nonunital-matrix, Corollary 4.1).** The algebra $M_n(A)$ is a two-sided ideal of the unital zpd algebra $M_n(A^{\\#})$, and $M_n(A)$ is not zpd. This holds for every field and every $n\\ge2$ [[ZpdNonunitalMatrix,ZpdNonunitalMatrixCheck]].",
+    "**Degree-three multilinear Nullstellensatz for $M_2(F)$ (zpd-nullstellensatz-m2, Theorem 2.7).** Over every field, if $Z(f)\\subseteq Z(g)$ for multilinear polynomials $f,g$ of degree three on $M_2(F)$, then $g\\in Ff$. The paper also proves that no nonzero multilinear polynomial of degree three is an identity of $M_2(F)$ (Corollary 2.3) [[ZpdNullstellensatz,ZpdNullstellensatzCheck]].",
+    "**A second proof through three bilinear forms (zpd-nullstellensatz-m2, Proposition 3.3).** If $Z(f)\\subseteq Z(g)$ and the coefficient vectors of $f,g$ are linearly independent, then both lie in one exceptional two-plane; an explicit zero triple settles that plane and gives a second proof of Theorem 2.7 [[ZpdNullstellensatz,ZpdNullstellensatzCheck]].",
+    "**Degree-four identities and $N(2)=4$ (zpd-nullstellensatz-m2, Lemma 4.3 and Theorem 4.4).** The space of degree-four multilinear identities of $M_2(F)$ is spanned by the standard polynomial $s_4$; a $23\\times23$ integer minor of determinant $-1$ proves this over every field. The polynomials $[x_1,x_2][x_3,x_4]$ and $[x_3,x_4][x_1,x_2]$ have the same zero set but are not linearly dependent modulo identities. Hence $N(2)=4$ [[ZpdNullstellensatz,ZpdNullstellensatzCheck]].",
+    "**Characteristic-two results are formalized in Lean (zpd-char2-nonunital).** `lean-omm/Research/Zpd/Foundation.lean` now proves Lemma 2.1, Theorem 2.3 and Corollary 2.5 with 39 declarations and no new axioms [[ZpdChar2,ZpdChar2Check]].",
 ]
 
 SIMPLE_REFUTED = [
@@ -185,10 +201,11 @@ SIMPLE_REFUTED = [
     "**zpd does not imply vanishing second cohomology for Lie algebras (zpd-lie-h2, Proposition 2.1).** The two-dimensional abelian Lie algebra is zpd and has $H^2(L,F)\\ne0$ [[ZpdLieH2,ZpdLieH2Check]].",
     "**Not every nonunital matrix algebra is zpd (zpd-nonunital-matrix, Theorem 3.3).** This answers Gardella–Thiel Question 3.9 in the negative for every field and every $n\\ge2$ [[GardellaThiel2023,ZpdNonunitalMatrix,ZpdNonunitalMatrixCheck]].",
     "**An ideal of a zpd algebra need not be zpd (zpd-nonunital-matrix, Corollary 4.1).** The ideal $M_n(A)$ of the unital zpd algebra $M_n(A^{\\#})$ is zero-product balanced and not zpd [[ZpdNonunitalMatrix,ZpdNonunitalMatrixCheck]].",
+    "**The printed direction of a published theorem is corrected (zpd-nullstellensatz-m2, Remark 1.3).** Theorem 4.5 of Bajuk–Brešar–Fagundes–Ioppolo 2024 is printed with the conclusion $f=\\lambda g$. The hypothesis $Z(f)\\subseteq Z(g)$ and the proof give $g=\\lambda f$; the choice $g=0$ and $f\\ne0$ refutes the printed form [[BajukBresarFagundesIoppolo2024,ZpdNullstellensatz]].",
 ]
 
 SIMPLE_OPEN = [
-    "**Target ZPD-A01.** Is there an infinite-dimensional unital zpd algebra over a field that is not generated by idempotents? The book conjectures that one exists and calls it a major problem; the finite-dimensional case cannot provide one [[Bresar2021]]. The target node is `q_inf_zpd` on the axiom path, which has 98 nodes: 21 proved, 57 cited, 18 open and 2 refuted. Closing it needs a candidate infinite-dimensional unital algebra that is zpd with no generating set of idempotents, or a proof that no such algebra exists.",
+    "**Target ZPD-A01.** Is there an infinite-dimensional unital zpd algebra over a field that is not generated by idempotents? The book conjectures that one exists and calls it a major problem; the finite-dimensional case cannot provide one [[Bresar2021]]. The target node is `q_inf_zpd` on the axiom path, which now has 113 nodes: 36 proved, 57 cited, 18 open and 2 refuted. The new result of 2026-12-23 does not depend on the target, so the distance to closing it is unchanged: the target still needs a candidate infinite-dimensional unital algebra that is zpd with no generating set of idempotents, or a proof that no such algebra exists.",
     "**ZPD-A02.** Which Lie algebras are zero product determined? Finite-dimensional semisimple complex Lie algebras and all Lie algebras of dimension less than four are known cases; the general problem is largely open [[Bresar2021]].",
     "**ZPD-A04.** For which algebras does zJpd equal zpd? The equivalence is open for infinite-dimensional unital algebras over a field of characteristic not two; it fails in characteristic two and in the nonunital class, as the programme papers show [[JiaXiao2026,Bresar2021,ZpdChar2]].",
     "**ZPD-A05.** Is every unital zJpd algebra over a field of characteristic not 2 generated by idempotents? Finite dimension is settled by Jia–Xiao (2026); the infinite-dimensional case is open, and in characteristic two the question fails because every commutative algebra is zJpd [[JiaXiao2026,Bresar2021,ZpdChar2]].",
@@ -198,7 +215,7 @@ SIMPLE_OPEN = [
     "**ZPD-A10.** Is there a noncommutative ring $R$ with $ab\\otimes c=a\\otimes bc$ in $R\\otimes_{\\mathbb Z}R$ for all $a,b,c$? (Gardella–Thiel Question 6.4) [[GardellaThiel2023]].",
     "**ZPD-A11.** Is there a uniform bound $N$ such that every element of a unital zero-product balanced algebra generated by its commutators is a sum of $N$ products of pairs of orthogonally factorizable square-zero elements? (Question 8.4) [[GardellaThiel2023]].",
     "**ZPD-A12.** For which multilinear polynomials $f$ is $M_d(F)$ f-zpd? The paper gives positive families and shows that the answer is negative in general [[BajukBresarFagundesIoppolo2024]].",
-    "**ZPD-A13.** What is the sharp bound $N(d)$ in the multilinear Nullstellensatz? The paper proves the result for $m<2d-3$ and asks whether the bound is optimal [[BajukBresarFagundesIoppolo2024]].",
+    "**ZPD-A13.** What is the sharp bound $N(d)$ in the multilinear Nullstellensatz? The source paper proves the result for $m<2d-3$ and asks whether the bound is optimal [[BajukBresarFagundesIoppolo2024]]. The case $d=2$ is now settled: $N(2)=4$, so the bound holds for $m\\le3$ and fails at $m=4$ [[ZpdNullstellensatz]]. The value $N(d)$ for $d\\ge3$ remains open.",
     "**ZPD-A14.** Describe zero product preserving linear maps $T:A\\to B$ when $A$ is zpd and the range of $T$ need not contain an invertible element (Section 7.1) [[Bresar2021]].",
     "**ZPD-A15.** Describe zero Jordan product preserving linear maps without assuming $T(1)=1$ (Section 7.1) [[Bresar2021]].",
     "**ZPD-A16.** Describe arbitrary commutativity preserving linear maps. The book says this may be next to impossible in general and treats surjective or bijective maps and finite-dimensional central simple algebras [[Bresar2021]].",
@@ -235,6 +252,10 @@ TIMELINE = [
      "The second programme paper shows that for Lie algebras neither implication between zpd and vanishing second cohomology holds: the two-dimensional abelian Lie algebra is zpd with $H^2\\ne0$, and a four-dimensional algebra has $H^2=0$ and is not zpd. It is merged with an exact Lean certificate and checker [[ZpdLieH2,ZpdLieH2Src,ZpdLieH2Check]]."),
     ("2026-12-23", "zpd-nonunital-matrix v1",
      "The third programme paper gives a matrix-unit criterion for nonunital matrix algebras, constructs an algebra $A$ with $A^3=0$ such that $M_n(A)$ is zero-product balanced and not zpd for every field and every $n\\ge2$, and shows that $M_n(A)$ is an ideal of the unital zpd algebra $M_n(A^{\\#})$. It is merged with an exact Lean certificate and checker [[ZpdNonunitalMatrix,ZpdNonunitalMatrixSrc,ZpdNonunitalMatrixCheck]]."),
+    ("2026-12-23", "zpd-nullstellensatz-m2 v1",
+     "The fourth programme paper proves the degree-three multilinear Nullstellensatz for $M_2(F)$ over every field, proves $\\operatorname{PI}_{2,3}=0$ and $\\operatorname{PI}_{2,4}=F s_4$, and obtains $N(2)=4$. It gives a second proof through three bilinear forms and one exceptional plane, and corrects the printed direction of Theorem 4.5 of Bajuk–Brešar–Fagundes–Ioppolo 2024. It is merged with a Python 3 + SymPy exact checker [[ZpdNullstellensatz,ZpdNullstellensatzSrc,ZpdNullstellensatzCheck]]."),
+    ("2026-12-23", "Characteristic-two results formalized in Lean",
+     "The characteristic-two statements of `zpd-char2-nonunital` (Lemma 2.1, Theorem 2.3 and Corollary 2.5) are proved in `lean/Research/Zpd/Foundation.lean` at Lean 4.36.0 and Mathlib v4.36.0, with 39 declarations, no `sorry` and no new axioms [[ZpdChar2]]."),
 ]
 
 CONJECTURES = [
@@ -252,6 +273,8 @@ CONJECTURES = [
      "Gardella–Thiel 2023, Question 3.9", "Refuted", "ZPD-A09; the paper shows that $M_n(A)$ is zero-product balanced and not zpd for every field and every $n\\ge2$ [[ZpdNonunitalMatrix]]."),
     ("For which multilinear polynomials $f$ is $M_d(F)$ f-zpd?",
      "Bajuk–Bresar–Fagundes–Ioppolo 2024, §1", "Open", "ZPD-A12; positive for $x_1x_2$, $[x_1,x_2]$ and $x_1\\circ x_2$."),
+    ("What is the sharp bound $N(d)$ in the multilinear Nullstellensatz?",
+     "Bajuk–Bresar–Fagundes–Ioppolo 2024, §4", "Partly settled: $N(2)=4$, open for $d\\ge3$", "ZPD-A13; the programme proves the case $d=2$ with $\\operatorname{PI}_{2,3}=0$, $\\operatorname{PI}_{2,4}=F s_4$ and the degree-four failure pair [[ZpdNullstellensatz]]."),
 ]
 
 PROGRESS_ROWS = [
@@ -262,13 +285,13 @@ PROGRESS_ROWS = [
     ("2-zpd", "Finite-dimensional simple separability criterion; triangular algebras in the 2024 lead", "ZPD-A07", "General finite-dimensional and nonunital classification"),
     ("Zero-product balanced", "More general than zpd; commutator theorem; commutative reduced theorem; every nonunital matrix algebra is balanced but not always zpd", "ZPD-A08–A11", "Answer Questions F, 6.4 and 8.4; classify balanced algebras"),
     ("Nonunital matrix algebras and ideals", "Not every $M_n(A)$ is zpd; ideal closure fails for every field and every $n\\ge2$", "ZPD-A09", "Find the minimal dimension and characterise when $M_n(A)$ is zpd"),
-    ("f-zpd", "Matrix algebras are f-zpd for three basic polynomials; Nullstellensatz for $m<2d-3$", "ZPD-A12, ZPD-A13", "Characterise $f$ and find the sharp $N(d)$"),
+    ("f-zpd", "Matrix algebras are f-zpd for three basic polynomials; Nullstellensatz for $m<2d-3$; $N(2)=4$ with $\\operatorname{PI}_{2,3}=0$ and $\\operatorname{PI}_{2,4}=F s_4$", "ZPD-A12, ZPD-A13", "Characterise $f$ and find $N(d)$ for $d\\ge3$"),
     ("Linear preserver maps", "Zero-product, commutativity and Jordan map theorems under normalisation or surjectivity", "ZPD-A14–A17", "Remove invertibility and normalisation hypotheses"),
     ("Matrix products and square-zero sums", "Classification on $M_n(F)$ for $n\\ge3$; commutators are sums of square-zero elements", "ZPD-A19, ZPD-A20", "Uniform bounds and extensions to general algebras"),
 ]
 
 RANGES = [
-    ("Axiom path", "98 nodes: 21 proved, 57 cited, 18 open and 2 refuted", "The map of definitions, results and questions"),
+    ("Axiom path", "113 nodes: 36 proved, 57 cited, 18 open and 2 refuted", "The map of definitions, results and questions"),
     ("Local library", "Book and 23 zpd-related texts searched; 13 registered sources", "Full-text basis for the register"),
     ("Papergraph", "Hybrid-master search returned 10 algebraic works; web MCP timed out", "Citation graph and local PDFs"),
     ("AlphaXiv", "11 recent works including the 2026 zJpd paper and Munn algebras lead", "Post-2021 leads"),
@@ -281,11 +304,13 @@ MILESTONES = [
     "Book located in the central library and registered in papergraph (id 544575).",
     "Algebraic scope fixed: Part I and the algebraic applications; Banach theory excluded.",
     "20 algebraic open questions entered in the register (`ZPD-A01`–`ZPD-A20`).",
-    "Axiom path built with 98 nodes: 21 proved, 57 cited, 18 open and 2 refuted.",
+    "Axiom path built with 113 nodes: 36 proved, 57 cited, 18 open and 2 refuted.",
     "Public repository and programme site launched; the first paper directions are ordered easiest-first.",
     "Six candidate directions opened as issues #1710–#1715; OMM chats are running on the new directions.",
     "Two programme papers merged (`zpd-char2-nonunital` v1 and `zpd-lie-h2` v1), each with an exact Lean certificate and checker in `checks/`.",
     "Third programme paper merged (`zpd-nonunital-matrix` v1) with its exact Lean checker; Gardella–Thiel Question 3.9 and ideal closure are answered negatively.",
+    "Fourth programme paper merged (`zpd-nullstellensatz-m2` v1) with its exact Python/SymPy checker; $N(2)=4$ and the degree-three multilinear Nullstellensatz are settled.",
+    "Three characteristic-two results of `zpd-char2-nonunital` are formalized in Lean with a clean axiom audit.",
 ]
 
 BIBTEX = """@misc{AdrabiZPDProgramme,
@@ -549,7 +574,7 @@ def main():
     <a class="btn" href="https://github.com/abderrahim-lectures/zero-product-determined" target="_blank" rel="noopener">Source on GitHub</a>
   </div>
   <div class="status" style="margin-top:32px">
-    <div class="cell open"><div class="big"><span class="dot"></span>The algebraic programme is open</div><div class="lbl">20 algebraic questions are registered; three programme papers are published.</div></div>
+    <div class="cell open"><div class="big"><span class="dot"></span>The algebraic programme is open</div><div class="lbl">20 algebraic questions are registered; four programme papers are published.</div></div>
     <div class="cell"><div class="num">{n_papers}</div><div class="lbl">programme papers</div></div>
     <div class="cell"><div class="num">{n_nodes}</div><div class="lbl">nodes in the axiom path</div></div>
     <div class="cell"><div class="num">{n_open}</div><div class="lbl">open nodes</div></div>
@@ -619,8 +644,8 @@ def main():
   <p class="sec-sub">The algebraic foundation is formalised over Mathlib, and the programme papers publish exact Lean certificates that run with the Lean toolchain alone.</p>
   <ul class="bullet-list">
     <li><strong>Foundation.</strong> <code>lean-omm/Research/Zpd/Foundation.lean</code> holds the zpd definitions and the kernel criterion over Mathlib, built with Lean 4.36.0, Mathlib v4.36.0 and TauCeti v4.36.0. The file <code>lean-omm/README.md</code> names the toolchain and the single build command.</li>
-    <li><strong>Published checkers.</strong> <code>checks/zpd-char2-nonunital/</code> checks the multiplication tables, idempotents and kernel ranks of the first paper. <code>checks/zpd-lie-h2/</code> checks the bracket, cocycle and coboundary data of the second paper. Each directory carries <code>Check.lean</code>, <code>certificate.tsv</code>, <code>SHA256SUMS</code> and one reproduction command.</li>
-    <li><strong>Archive files.</strong> The two standalone certificate files are archives outside the Lean library; the Lean README marks them as such. The library itself stays complete and builds.</li>
+    <li><strong>Published checkers.</strong> <code>checks/zpd-char2-nonunital/</code>, <code>checks/zpd-lie-h2/</code> and <code>checks/zpd-nonunital-matrix/</code> hold standalone Lean checks for the first three papers. <code>checks/zpd-nullstellensatz-m2/</code> holds the Python 3 + SymPy checker for the fourth. Each directory carries its checker, <code>certificate.tsv</code>, <code>SHA256SUMS</code> and one reproduction command.</li>
+    <li><strong>Archive files.</strong> The standalone certificate files are archives outside the Lean library; the Lean README marks them as such. The library itself stays complete and builds. The characteristic-two results of <code>zpd-char2-nonunital</code> are formalized in <code>lean-omm/Research/Zpd/Foundation.lean</code>.</li>
     <li><strong>Coverage.</strong> The axiom path currently has {n_lean} nodes with a Lean check and {n_open} open nodes. <code>ledger/projects/zero-product-determined/lean-coverage.md</code> lists the gaps.</li>
   </ul>
   <a class="btn" href="https://github.com/abderrahim-lectures/zero-product-determined/tree/main/checks" target="_blank" rel="noopener">Browse the published checks</a>
