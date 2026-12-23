@@ -1,0 +1,8 @@
+section	key	value
+dim2_F2	tables	256 total; 28 associative; 9 non-zpd (all unital)
+dim3_F2	tables	2^27 total; 1688 associative; 0 with R_2 < ker
+M3_F2	subspaces	dim 4: 3309747 total, 5733 bad; dims 5..8: 0 bad
+commutative_F2	W3_subspaces	2825, all R_2 = ker
+A3	F2_invariants	dim ker mu=59; dim Z_2=dim R_2=58; dim R_3=59; n_0=3
+M2(A3)	F2_defect	dim ker=1004; dim Z_2=1000; defect=4
+family_Ak	thresholds	n_0(A_k)=k for k=2,3,4,5

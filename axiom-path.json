@@ -851,7 +851,7 @@
    "refs": [
     "GardellaThiel2023"
    ],
-   "task": "Refuted by the paper zpd-nonunital-matrix. Remaining: find the minimal dimension of A and characterise when M_n(A) is zpd; the same paper shows ideal closure fails."
+   "task": "Refuted by the paper zpd-nonunital-matrix. The paper zpd-minimal-nonunital proves 7 <= d_min(K) <= 8 for every field and exact minimum 8 in the class A^3 = 0; the remaining open case is a 7-dimensional nilpotent counterexample with dim A^2 = 5. Ideal closure also fails."
   },
   {
    "id": "q_ring_tensor",
@@ -1441,6 +1441,123 @@
     "res_nd_m3",
     "res_nd_degree_two",
     "res_nd_pi24"
+   ]
+  },
+  {
+   "id": "res_min_filtration",
+   "kind": "theorem",
+   "name": "Filtration formula for matrix algebras (Theorem 2.1)",
+   "statement": "For an associative algebra A, n >= 2 and B = M_n(A), R_r(B) = pi^{-1}(M_n(R_{rn}(A))) for every r >= 1, and n_0(M_n(A)) = ceil(n_0(A)/n).",
+   "status": "proved",
+   "depends_on": [
+    "res_rank_criterion"
+   ]
+  },
+  {
+   "id": "res_min_threshold",
+   "kind": "theorem",
+   "name": "Matrix algebra zpd threshold and one-way implication (Theorem 2.2)",
+   "statement": "M_n(A) is zpd iff n >= n_0(A). If A is zpd then M_n(A) is zpd. The converse fails for the dual numbers and t K[t]/(t^4).",
+   "status": "proved",
+   "depends_on": [
+    "res_min_filtration",
+    "res_rank_criterion"
+   ]
+  },
+  {
+   "id": "res_min_affine_rank",
+   "kind": "theorem",
+   "name": "Affine-rank bound on A^2 (Theorem 3.2)",
+   "statement": "If A is a finite-dimensional associative algebra and n_0(A) >= k >= 2, then dim A^2 >= binom(k+1,2) - 1.",
+   "status": "proved",
+   "depends_on": [
+    "ref_BajukBresarFagundesIoppolo2024"
+   ]
+  },
+  {
+   "id": "res_min_rank_lemma",
+   "kind": "lemma",
+   "name": "Rank lemma for K I_r plus strictly upper triangular matrices (Lemma 3.3)",
+   "statement": "If T = lambda I_r + U lies in K I_r plus the strictly upper triangular matrices and rank(T) <= r - 1, then lambda = 0.",
+   "status": "proved",
+   "depends_on": [
+    "def_zpd"
+   ]
+  },
+  {
+   "id": "res_min_matrix_space",
+   "kind": "theorem",
+   "name": "Sharp rank-threshold bound for matrix spaces (Theorem 3.4)",
+   "statement": "For a field K, w >= 1 and 1 <= k <= w, the maximum dimension of S <= M_w(K) with tau(S) >= k is w^2 - binom(k+1,2) + 1.",
+   "status": "proved",
+   "depends_on": [
+    "res_min_affine_rank",
+    "res_min_rank_lemma"
+   ]
+  },
+  {
+   "id": "res_min_two_step",
+   "kind": "theorem",
+   "name": "Sharp minimum dimension in the class A^3 = 0 (Theorem 4.2)",
+   "statement": "If A^3 = 0 and n_0(A) >= k >= 2, then dim A >= (k^2 + 3k - 2)/2, with equality attained by the algebra A_k.",
+   "status": "proved",
+   "depends_on": [
+    "res_min_matrix_space",
+    "res_min_rank_lemma"
+   ]
+  },
+  {
+   "id": "res_min_eight",
+   "kind": "corollary",
+   "name": "Minimal A^3 = 0 counterexample has dimension eight (Corollary 4.3)",
+   "statement": "Over every field, the minimal dimension of an associative algebra A with A^3 = 0 and M_2(A) not zpd is 8, attained by A_3.",
+   "status": "proved",
+   "depends_on": [
+    "res_min_two_step",
+    "res_rank_criterion"
+   ]
+  },
+  {
+   "id": "res_min_peirce",
+   "kind": "lemma",
+   "name": "Peirce reduction for a counterexample of dimension at most 7 (Lemma 4.5)",
+   "statement": "For a minimal counterexample of dimension at most 7 with a nonzero idempotent, a nonfactorized R_2-form vanishes off Y x X after subtracting a factorized form, and nonfactorization forces a nonzero value on I cap C^2.",
+   "status": "proved",
+   "depends_on": [
+    "res_min_affine_rank"
+   ]
+  },
+  {
+   "id": "res_min_nilpotent_corners",
+   "kind": "lemma",
+   "name": "Small nilpotent corners (Lemma 4.6)",
+   "statement": "A nilpotent algebra C of dimension r <= 4 with C^2 nonzero has the listed structure, and every element of Ann(C) cap C^2 for r = 4 is a single product.",
+   "status": "proved",
+   "depends_on": [
+    "res_min_affine_rank"
+   ]
+  },
+  {
+   "id": "res_min_no_idempotent",
+   "kind": "lemma",
+   "name": "No idempotent in a small counterexample (Lemma 4.7)",
+   "statement": "A counterexample of dimension at most 7 has no nonzero idempotent.",
+   "status": "proved",
+   "depends_on": [
+    "res_min_peirce",
+    "res_min_nilpotent_corners"
+   ]
+  },
+  {
+   "id": "res_min_bounds",
+   "kind": "theorem",
+   "name": "General bounds 7 <= d_min(K) <= 8 (Theorem 4.8)",
+   "statement": "For every field K, the minimal dimension of a finite-dimensional associative algebra A with M_2(A) not zpd is between 7 and 8.",
+   "status": "proved",
+   "depends_on": [
+    "res_min_eight",
+    "res_min_no_idempotent",
+    "res_min_affine_rank"
    ]
   }
  ],

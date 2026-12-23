@@ -1,0 +1,668 @@
+\documentclass[]{interact}
+% Version: v1 (2026-12-23) — initial draft: minimal nonunital matrix counterexamples and the R_n-filtration
+% Search skipped: elicit (no Elicit MCP tool is connected in this session; the prior-art sweep is recorded in the programme search log)
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={Minimal Nonunital Matrix Counterexamples and the R_n-Filtration in Zero Product Determined Algebras},pdfauthor={Abderrahim Adrabi}}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/23}
+
+\begin{document}
+\title{Minimal Nonunital Matrix Counterexamples and the $R_n$-Filtration in Zero Product Determined Algebras}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Faculty of Educational Sciences, Mohammed V University in Rabat, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+
+\begin{abstract}
+Let $K$ be a field and let $A$ be a finite-dimensional associative $K$-algebra, which need not be unital.
+Let $M_n(A)$ be the matrix algebra of size $n$ over $A$.
+The paper studies the smallest dimension of $A$ such that $M_2(A)$ is not zero product determined, and the tensor-rank filtration $R_1(A)\subseteq R_2(A)\subseteq\cdots$ that measures this failure.
+It proves that $R_r(M_n(A))=\pi^{-1}(M_n(R_{rn}(A)))$ for every $r\ge1$, and that the threshold $n_0(M_n(A))$ is the ceiling of $n_0(A)/n$.
+It proves that $M_n(A)$ is zero product determined if and only if $n\ge n_0(A)$, that a zero product determined algebra $A$ has $M_n(A)$ zero product determined, and that the converse fails.
+It proves that $n_0(A)\ge k$ forces $\dim A^2\ge\binom{k+1}{2}-1$, and that the maximum dimension of a matrix space $S\le M_w(K)$ not spanned by its matrices of rank at most $k-1$ is $w^2-\binom{k+1}{2}+1$.
+It proves that every algebra with $A^3=0$ and $n_0(A)\ge k$ has dimension at least $(k^2+3k-2)/2$, with equality attained, so the minimum in the class $A^3=0$ is eight.
+It proves $7\le d_{\min}(K)\le8$ for every field $K$.
+It recalls the matrix-unit criterion and the affine rank bound from the literature with located citations.
+\end{abstract}
+
+\begin{keywords}
+nonunital algebras; matrix algebras; tensor rank filtration; affine rank bound
+\end{keywords}
+
+\begin{amscode}
+16S50; 16W10; 16S99
+\end{amscode}
+
+\section{Introduction}
+
+We recall the following definition from the book of Bre\v{s}ar \citep[Definition 1.1]{Bresar2021}.
+
+\begin{definition}[{\cite[Definition 1.1]{Bresar2021}}]\label{def:zpd}
+A nonassociative algebra $A$ over a field $K$ is \emph{zero product determined} (zpd) if every bilinear functional $\varphi:A\times A\to K$ with $\varphi(x,y)=0$ whenever $xy=0$ has the form $\varphi(x,y)=\tau(xy)$ for a linear functional $\tau$ on $A$.
+\end{definition}
+
+The tensor criterion of the book turns this definition into a statement about the kernel of multiplication \citep[Proposition 1.3]{Bresar2021}.
+
+\begin{proposition}[{\cite[Proposition 1.3]{Bresar2021}}]\label{prop:tensor}
+Let $A$ be a nonassociative algebra over a field $K$, and let $m_A:A\otimes_K A\to A$ be the multiplication map.
+Then $A$ is zpd if and only if
+\[
+\ker m_A=\operatorname{span}_K\{x\otimes y\in A\otimes_K A:xy=0\}.
+\]
+\end{proposition}
+
+In an earlier paper of the programme we proved a matrix-unit criterion for nonunital matrix algebras \citep[Theorem 2.1]{AdrabiNonunitalMatrix2026}.
+We recall the notation and the statement.
+
+\begin{definition}[{\cite[Section 2]{AdrabiNonunitalMatrix2026}}]\label{def:Rn}
+For $z\in A\otimes_K A$, let $\operatorname{trank}(z)$ be the least integer $r$ such that $z=\sum_{j=1}^r a_j\otimes b_j$.
+Let
+\[
+Z_2(A)=\operatorname{span}_K\{u\otimes v:uv=0\},\qquad
+R_n(A)=\operatorname{span}_K\{z\in\ker m_A:\operatorname{trank}(z)\le n\}.
+\]
+\end{definition}
+
+We now recall the matrix-unit criterion from the earlier paper.
+
+\begin{theorem}[{\cite[Theorem 2.1]{AdrabiNonunitalMatrix2026}}]\label{thm:recall-criterion}
+Let $A$ be an associative $K$-algebra and let $n\ge2$.
+Then
+\[
+\dim_K\left(\frac{\ker m_{M_n(A)}}{Z_2(M_n(A))}\right)
+=n^2\bigl(\dim_K\ker m_A-\dim_K R_n(A)\bigr).
+\]
+\end{theorem}
+
+We set
+\[
+\delta_n(A):=\dim_K\ker m_A-\dim_K R_n(A),\qquad
+n_0(A):=\min\{n\ge1:R_n(A)=\ker m_A\}.
+\]
+The number $n_0(A)$ exists because every tensor in $A\otimes_K A$ has tensor rank at most $\dim_K A$.
+The first paper shows that $K[\varepsilon]/(\varepsilon^2)$ has $n_0=2$ and that the eight-dimensional algebra $A_3$ below has $n_0=3$.
+We answer two questions.
+We first ask how the filtration $R_1\subseteq R_2\subseteq\cdots$ behaves under matrix amplification.
+We then ask for the smallest dimension of an associative algebra $A$ such that $M_2(A)$ is not zpd.
+
+This paper belongs to the series Zero Product Determined Algebras: the algebraic programme; it studies the minimal nonunital matrix counterexample and the $R_n$-filtration. % claim-ok: series statement about this paper
+We state the contributions in the order of the sections.
+Section~\ref{sec:filtration} gives $R_r(M_n(A))$ (Theorem~\ref{thm:matrix-filtration}) and the threshold for matrix algebras (Theorem~\ref{thm:matrix-threshold}).
+Section~\ref{sec:bounds} proves the affine-rank lower bound (Theorem~\ref{thm:affine-rank}) and the sharp matrix-space bound (Theorem~\ref{thm:matrix-space}).
+Section~\ref{sec:minimum} proves the minimum in the class $A^3=0$ (Theorem~\ref{thm:two-step} and Corollary~\ref{cor:min-eight}) and the general bounds $7\le d_{\min}(K)\le8$ (Theorem~\ref{thm:general-bounds}).
+Section~\ref{sec:checks} lists the exact certificates and the reproduction command.
+We use the notation of \citet[Section 2]{AdrabiNonunitalMatrix2026} throughout.
+
+\section{The $R_n$-filtration and matrix amplification}\label{sec:filtration}
+
+This section gives the filtration $R_r$ for a matrix algebra $B=M_n(A)$.
+We also derive the threshold formula and the failure of the converse implication.
+
+Let $n\ge2$ and put $B=M_n(A)$.
+We recall the map $\pi:B\otimes_K B\to M_n(A\otimes_K A)$ from the proof of Theorem~\ref{thm:recall-criterion}.
+For $X=(x_{ij})$ and $Y=(y_{ij})$ we set
+\[
+\pi(X\otimes Y)=\left(\sum_{j=1}^n x_{ij}\otimes y_{jl}\right)_{i,l}.
+\]
+We next describe all spaces $R_r(B)$.
+
+\begin{theorem}\label{thm:matrix-filtration}
+For an associative $K$-algebra $A$, an integer $n\ge2$, and $B=M_n(A)$, the space $R_r(B)$ equals the preimage under $\pi$ of $M_n(R_{rn}(A))$ for each $r\ge1$:
+\[
+R_r(B)=\pi^{-1}\bigl(M_n(R_{rn}(A))\bigr).
+\tag{2.1}
+\]
+\end{theorem}
+
+\begin{proof}
+Let $T=\sum_{s=1}^r X_s\otimes Y_s\in R_r(B)$.
+Every entry of $\pi(T)$ is a tensor in $\ker m_A$ that is a sum of at most $rn$ simple tensors.
+Thus every entry lies in $R_{rn}(A)$, so $R_r(B)\subseteq\pi^{-1}(M_n(R_{rn}(A)))$.
+
+Conversely, let $z=\sum_{s=1}^r\sum_{j=1}^n a_{sj}\otimes b_{sj}\in R_{rn}(A)$.
+Let $p$ and $q$ be indices between $1$ and $n$.
+We set
+\[
+X_s=\sum_{j=1}^n E_{pj}(a_{sj}),\qquad
+Y_s=\sum_{j=1}^n E_{jq}(b_{sj}).
+\]
+Then
+\[
+\sum_{s=1}^r X_sY_s=E_{pq}\left(\sum_{s=1}^r\sum_{j=1}^n a_{sj}b_{sj}\right)=0,
+\]
+because $z\in\ker m_A$.
+Also $\pi\left(\sum_{s=1}^r X_s\otimes Y_s\right)=E_{pq}(z)$.
+Hence $E_{pq}(z)\in R_r(B)$ for all $p,q$.
+Since $B\otimes_K B$ is spanned by the blocks $E_{pq}(A\otimes_K A)$ and $\ker\pi\subseteq Z_2(B)\subseteq R_r(B)$, this gives $R_r(B)=\pi^{-1}(M_n(R_{rn}(A)))$.
+
+The equality $R_r(B)=\ker m_B$ holds if and only if $R_{rn}(A)=\ker m_A$.
+This proves the theorem.
+\end{proof}
+
+We can now record the threshold formula.
+
+\begin{corollary}\label{cor:filtration-threshold}
+Let $A$ be an associative $K$-algebra and let $n\ge2$.
+Then
+\[
+n_0(M_n(A))=\left\lceil\frac{n_0(A)}{n}\right\rceil.
+\tag{2.2}
+\]
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:matrix-filtration}, $R_r(M_n(A))=\ker m_{M_n(A)}$ if and only if $R_{rn}(A)=\ker m_A$.
+By the definition of $n_0$, this holds if and only if $rn\ge n_0(A)$.
+The smallest such $r$ is $\lceil n_0(A)/n\rceil$.
+This proves the corollary.
+\end{proof}
+
+We next record the resulting threshold and the one-way implication.
+
+\begin{theorem}\label{thm:matrix-threshold}
+Let $A$ be an associative $K$-algebra and let $n\ge2$.
+Then
+\[
+M_n(A)\text{ is zpd}\quad\Longleftrightarrow\quad n\ge n_0(A),
+\tag{2.3}
+\]
+and more generally $M_k(M_n(A))$ is zpd if and only if $kn\ge n_0(A)$.
+If $A$ is zpd, then $M_n(A)$ is zpd for every $n\ge2$.
+The converse fails for the dual numbers $K[\varepsilon]/(\varepsilon^2)$ and for the truncated polynomial algebra $tK[t]/(t^4)$.
+\end{theorem}
+
+\begin{proof}
+Formula (2.3) follows from Theorem~\ref{thm:recall-criterion} and the equality condition $R_n(A)=\ker m_A$.
+The statement about $M_k(M_n(A))$ follows by applying Corollary~\ref{cor:filtration-threshold} twice.
+
+If $A$ is zpd, then $R_1(A)=\ker m_A$ by Proposition~\ref{prop:tensor}.
+Since $R_1(A)\subseteq R_n(A)\subseteq\ker m_A$, we get $R_n(A)=\ker m_A$, so $M_n(A)$ is zpd by Theorem~\ref{thm:recall-criterion}.
+
+For $D=K[\varepsilon]/(\varepsilon^2)$, we have $\dim_K D=2$.
+The element $1\otimes\varepsilon-\varepsilon\otimes1$ lies in $\ker m_D$ and has tensor rank $2$.
+It does not lie in $Z_2(D)=K(\varepsilon\otimes\varepsilon)$, because every zero-product tensor has both factors in $K\varepsilon$.
+Hence $R_1(D)=Z_2(D)\subsetneq\ker m_D$ and $R_2(D)=\ker m_D$.
+Thus $n_0(D)=2$.
+For $N_4=tK[t]/(t^4)$, the same argument with $t\otimes t^2-t^2\otimes t$ gives $n_0(N_4)=2$.
+For every $n\ge2$ we have $n\ge2=n_0(D)$ and $n\ge2=n_0(N_4)$, so $M_n(D)$ and $M_n(N_4)$ are zpd by (2.3), although $D$ and $N_4$ are not zpd.
+This proves the theorem.
+\end{proof}
+
+We record the explicit example $D=K[\varepsilon]/(\varepsilon^2)$ in the proof above.
+We turn next to the lower bounds on the dimension of $A$.
+
+\section{Rank lower bounds}\label{sec:bounds}
+
+This section proves two lower bounds on the dimension of an algebra with large $n_0$.
+We first recall the affine rank bound of de Seguins Pazzis, quoted in the survey of Rubei \citep[Theorem 9]{Rubei2024}.
+
+\begin{theorem}[{\cite[Theorem 9]{Rubei2024}}]\label{thm:rubei}
+Let $s,m,n\in\mathbb N$ with $s\le\min\{m,n\}$ and let $K$ be a field.
+The maximal dimension of an affine subspace $S$ of $K^{m\times n}$ such that $\operatorname{rank}(T)\ge s$ for every $T\in S$ is
+\[
+mn-\binom{s+1}{2}.
+\]
+\end{theorem}
+
+Theorem~\ref{thm:rubei} is due to de Seguins Pazzis.
+We now use it for the square of an algebra.
+
+\begin{theorem}\label{thm:affine-rank}
+Let $A$ be a finite-dimensional associative $K$-algebra and let $k\ge2$.
+If $n_0(A)\ge k$, then
+\[
+\dim_K A^2\ge\binom{k+1}{2}-1.
+\tag{3.1}
+\]
+\end{theorem}
+
+\begin{proof}
+Let $d=\dim_K A$.
+The condition $n_0(A)\ge k$ means that $R_{k-1}(A)\subsetneq\ker m_A$.
+Choose a linear functional $\lambda$ on $\ker m_A$ that vanishes on $R_{k-1}(A)$ and satisfies $\lambda(v)=1$ for some $v\in\ker m_A$.
+Let $H=\ker(\lambda|_{\ker m_A})$ and consider the affine space $v+H$.
+Every element of $v+H$ is a tensor in $\ker m_A$ of tensor rank at least $k$.
+Otherwise it would belong to $R_{k-1}(A)$ and would be killed by $\lambda$.
+
+We identify $A\otimes_K A$ with $M_d(K)$ by choosing a basis of $A$.
+Under this identification the tensor rank is the matrix rank.
+The dimension of $H$ is
+\[
+\dim_K H=\dim_K\ker m_A-1=d^2-\dim_K A^2-1.
+\]
+Theorem~\ref{thm:rubei} with $s=k$, $m=n=d$ gives
+\[
+d^2-\dim_K A^2-1\le d^2-\binom{k+1}{2}.
+\]
+Hence $\dim_K A^2\ge\binom{k+1}{2}-1$.
+This proves the theorem.
+\end{proof}
+
+We now record the exact matrix-space result that is used for algebras with $A^3=0$.
+
+We use the rank lemma from the earlier paper.
+
+\begin{lemma}[{\cite[Lemma 3.2]{AdrabiNonunitalMatrix2026}}]\label{lem:rank-recall}
+Let $T\in K I_r\oplus\mathfrak n_+^{(r)}$ and suppose that $\operatorname{rank}(T)\le r-1$.
+Then $T$ lies in $\mathfrak n_+^{(r)}$; in particular the diagonal entries of $T$ are zero.
+\end{lemma}
+
+For a subspace $S\le M_w(K)$ we put
+\[
+\tau(S):=\min\left\{n:S=\operatorname{span}_K\{T\in S:\operatorname{rank}(T)\le n\}\right\}.
+\]
+
+\begin{theorem}\label{thm:matrix-space}
+Let $K$ be a field, let $w\ge1$ and let $1\le k\le w$.
+Then
+\[
+\max\{\dim_K S:S\le M_w(K),\ \tau(S)\ge k\}=w^2-\binom{k+1}{2}+1.
+\tag{3.2}
+\]
+\end{theorem}
+
+\begin{proof}
+Let $S\le M_w(K)$ satisfy $\tau(S)\ge k$.
+Let $U\subseteq S$ be the span of all $T\in S$ of rank at most $k-1$.
+Then $U\subsetneq S$.
+Choose a hyperplane $U'\subseteq S$ containing $U$, and choose $T_0\in S\setminus U'$.
+Then $T_0+U'$ is an affine subspace of $M_w(K)$ all of whose elements have rank at least $k$.
+Theorem~\ref{thm:rubei} gives
+\[
+\dim_K S-1=\dim_K U'\le w^2-\binom{k+1}{2}.
+\]
+This gives the upper bound in (3.2).
+
+For the lower bound, let $S_{w,k}$ be the subspace of matrices $T\in M_w(K)$ whose top-left $k\times k$ block lies in $K I_k\oplus\mathfrak n_+^{(k)}$.
+Then
+\[
+\dim_K S_{w,k}=w^2-\left(k^2-\dim(K I_k\oplus\mathfrak n_+^{(k)})\right)
+=w^2-\binom{k+1}{2}+1.
+\]
+Let $T\in S_{w,k}$ have rank at most $k-1$.
+Its top-left $k\times k$ block has rank at most $k-1$, so Lemma~\ref{lem:rank-recall} puts this block in $\mathfrak n_+^{(k)}$.
+Hence every element of rank at most $k-1$ in $S_{w,k}$ has zero coefficient of the block $I_k$.
+The block $I_k$ occurs in $S_{w,k}$, and the other entries are spanned by rank-one matrix units that lie in $S_{w,k}$.
+Thus the elements of rank at most $k-1$ span a proper subspace of $S_{w,k}$, so $\tau(S_{w,k})\ge k$.
+This proves (3.2).
+For $k=w$, the same argument gives the case where $S$ is not spanned by singular matrices.
+This proves the theorem.
+\end{proof}
+
+\section{The minimal dimension}\label{sec:minimum}
+
+This section treats the class $A^3=0$, the minimum dimension eight, and the general bounds.
+
+Let $k\ge2$.
+Let $W=K^k$, let $\mathfrak n_+^{(k)}$ be the space of strictly upper triangular $k\times k$ matrices, and let
+\[
+K_0=K I_k\oplus\mathfrak n_+^{(k)}.
+\]
+We set $P=M_k(K)/K_0$ and define the algebra
+\[
+A_k=W\oplus P
+\]
+with product
+\[
+(w+p)(w'+p')=[ww'^{T}]\in P,
+\tag{4.1}
+\]
+where $w,w'$ are column vectors and $[\,\cdot\,]$ denotes the class modulo $K_0$.
+Every product lies in $P$, and $P$ acts as zero on $A_k$, so $A_k^3=0$.
+
+\begin{theorem}\label{thm:two-step}
+Let $A$ be an associative $K$-algebra with $A^3=0$.
+If $n_0(A)\ge k\ge2$, then
+\[
+\dim_K A\ge k+\binom{k+1}{2}-1=\frac{k^2+3k-2}{2}.
+\tag{4.2}
+\]
+Equality is attained by the algebra $A_k$ of (4.1), which satisfies $n_0(A_k)=k$.
+\end{theorem}
+
+\begin{proof}
+Put $P=A^2$.
+Since $A^3=0$, we have $P\subseteq\operatorname{Ann}(A)$.
+Choose a vector space splitting $A=W\oplus P$.
+The multiplication induces a surjection $\beta:W\otimes_K W\to P$.
+We put $S=\ker\beta$.
+The subspaces $W\otimes_K P$, $P\otimes_K W$ and $P\otimes_K P$ consist of zero-product tensors in $\ker m_A$.
+We write $C=W\otimes_K P+P\otimes_K W+P\otimes_K P$.
+Then
+\[
+\ker m_A=C\oplus\ker\beta,\qquad
+R_n(A)=C\oplus R_n^W(S),
+\]
+where $R_n^W(S)$ is the span of the rank-at-most-$n$ elements of $S$ inside $W\otimes_K W$.
+Projection to $W\otimes_K W$ cannot increase tensor rank, and every simple tensor with a factor in $P$ lies in $Z_2(A)$.
+Hence $n_0(A)=\tau(S)$.
+We identify $W\otimes_K W$ with $M_w(K)$ for $w=\dim_K W$.
+Theorem~\ref{thm:matrix-space} with $k$ gives
+\[
+\dim_K P=w^2-\dim_K S\ge\binom{k+1}{2}-1.
+\]
+Also $\tau(S)\ge k$ forces $w\ge k$.
+Therefore
+\[
+\dim_K A=w+\dim_K P\ge k+\binom{k+1}{2}-1.
+\]
+For $A_k$, we have $w=k$ and $S=K_0$.
+By Lemma~\ref{lem:rank-recall}, every element of $S$ of rank at most $n<k$ lies in $\mathfrak n_+^{(k)}$.
+The space $\mathfrak n_+^{(k)}$ is spanned by the rank-one matrix units $E_{ij}$ with $i<j$, and $I_k$ has rank $k$.
+Thus $R_n^W(S)=\mathfrak n_+^{(k)}$ for $n<k$ and $R_k^W(S)=S$.
+Hence $n_0(A_k)=k$.
+This proves the theorem.
+\end{proof}
+
+We record the minimal case for $M_2(A)$.
+
+\begin{corollary}\label{cor:min-eight}
+Over every field $K$, the minimal dimension of an associative algebra $A$ with $A^3=0$ such that $M_2(A)$ is not zpd is $8$.
+It is attained by the algebra $A_3$ of (4.1).
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:recall-criterion}, $M_2(A)$ is not zpd if and only if $R_2(A)\subsetneq\ker m_A$, which means $n_0(A)\ge3$.
+Theorem~\ref{thm:two-step} with $k=3$ gives $\dim_K A\ge(9+9-2)/2=8$.
+The algebra $A_3$ has dimension $8$ and $n_0(A_3)=3$.
+Hence $M_2(A_3)$ is not zpd.
+This proves the corollary.
+\end{proof}
+
+The algebra $A_3$ has basis $e_1,e_2,e_3,v_{21},v_{22},v_{31},v_{32},v_{33}$ with $v_{ij}=[E_{ij}]$ and the nonzero products
+\[
+e_1e_1=-v_{22}-v_{33},\quad e_2e_2=v_{22},\quad e_3e_3=v_{33},
+\]
+\[
+e_2e_1=v_{21},\quad e_3e_1=v_{31},\quad e_3e_2=v_{32}.
+\]
+This is the eight-dimensional algebra of the earlier paper for $n=2$ \citep[Section 3]{AdrabiNonunitalMatrix2026}.
+
+We next treat general associative algebras.
+Let $R_2\text{-}\mathrm{Form}(A)$ be the space of bilinear forms $B:A\times A\to K$ with:
+\[
+B(x,y)=0\ \text{if }xy=0;
+\tag{4.3}
+\]
+\[
+B(x,y)+B(u,v)=0\ \text{if }xy+uv=0;
+\tag{4.4}
+\]
+\[
+B(xy,z)=B(x,yz).
+\tag{4.5}
+\]
+We call a form $B$ in this space factorized when $B(x,y)=\eta(xy)$ for some linear $\eta$ on $A^2$.
+We check the following elementary duality.
+We start with $R_2(A)\subsetneq\ker m_A$ and choose a functional $\lambda$ on $\ker m_A$ vanishing on $R_2(A)$ and put $B(x,y)=\lambda(x\otimes y)$.
+Then $B$ satisfies (4.3), (4.4) and (4.5) and is not factorized.
+Conversely, every form satisfying (4.3), (4.4) and (4.5) vanishes on $R_2(A)$, and it is factorized if and only if it vanishes on $\ker m_A$.
+
+We need three lemmas on a counterexample of dimension at most $7$.
+Let $A$ be such a counterexample.
+By Theorem~\ref{thm:affine-rank} with $k=3$, we have $\dim_K A^2\ge5$.
+We also have $n_0(A)\ge3$.
+If $n_0(A)\ge4$, then Theorem~\ref{thm:affine-rank} with $k=4$ gives $\dim_K A^2\ge9$, a contradiction.
+Hence $n_0(A)=3$.
+
+Let $e\ne0$ be an idempotent in $A$, let $e$ be the sum of a maximal orthogonal family of nonzero idempotents, and put $C=(1-e)A(1-e)$.
+Then $C$ is nilpotent.
+We write $A_{ij}$ for the Peirce spaces of $e$ and $\bar e=1-e$.
+
+\begin{lemma}\label{lem:peirce}
+Let $A$ be a minimal-dimension counterexample with $\dim_K A\le7$, and suppose that $A$ has a nonzero idempotent $e$ as above.
+Let $B$ be a nonfactorized form satisfying (4.3), (4.4) and (4.5).
+Then:
+\begin{enumerate}[label=(\alph*)]
+\item $B(A_{ij},A_{kl})=0$ when $j\ne k$; if $i=1$, then $B(x,y)=B(e,xy)$; if $l=1$, then $B(x,y)=B(xy,e)$.
+\item After subtracting a factorized form, $B$ vanishes on every Peirce pair except $Y\times X$, where $Y=A_{21}$ and $X=A_{12}$; also $B$ vanishes on $C\times C$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Peirce multiplication gives $A_{ij}A_{kl}\subseteq\delta_{jk}A_{il}$.
+It also gives the two factorizations in (a), because $ex=x$ for $x\in A_{1j}$ and $ye=y$ for $y\in A_{i1}$.
+
+Every element of $A_{11}$ is a product $(ez)e$ of elements of $A_1$, every element of $A_{12}$ is $ex$, and every element of $A_{21}$ is $ye$.
+Hence the sum $S=A_{11}+A_{12}+A_{21}$ lies in $A^2$.
+On $S$ define $\phi(z)=B(e,z)$ on $A_{11}+A_{12}$, and define $\phi(z)=B(z,e)$ on $A_{21}$.
+These two definitions agree on $A_{11}$ because $B(ez,e)=B(e,ze)$.
+Extend $\phi$ to $A^2$ and subtract $\phi\circ\mu$.
+This kills all Peirce pairs with first index $1$ or last index $1$.
+The remaining form is supported on $Y\times X$ and $C\times C$.
+Since $C$ has no nonzero idempotent, it is nilpotent.
+Also $\dim_K C<\dim_K A$, so minimality gives no defect for $C$.
+Thus the restriction to $C\times C$ has the form $\eta(cd)$.
+Extend $\eta$ by zero on the other Peirce summands and subtract $\tilde\eta\circ\mu$.
+Products in $C$ come only from $C\times C$ and $Y\times X$.
+Hence this kills $C\times C$ and changes only $Y\times X$.
+This proves (a) and (b).
+\end{proof}
+
+We next treat the defect on the remaining corner.
+
+\begin{lemma}\label{lem:peirce-defect}
+Let $A$ be as in Lemma~\ref{lem:peirce}, let $B$ be a nonfactorized form, and put $\tau:Y\otimes_K X\to C$, $\tau(y\otimes x)=yx$, $I=\operatorname{im}\tau$.
+Then $B(CY,X)=B(Y,XC)=0$ and $B(y,x)=0$ when $yx=0$.
+If $B$ does not factor through $\tau$, then $\dim_K I\ge5$.
+If $B$ factors through $\tau$, then $B(y,x)=\psi(yx)$ for some $\psi\in I^*$ with $\psi(CI+IC)=0$, and nonfactorization gives $t\in I\cap C^2$ with $\psi(t)\ne0$.
+\end{lemma}
+
+\begin{proof}
+Associativity gives $(cy)x=c(yx)$ and $(yx)c=y(xc)$.
+Then (4.5) and vanishing on $C\times C$ give $B(CY,X)=B(Y,XC)=0$.
+Suppose that $B$ is nonzero on $\ker\tau$.
+Choose $v\in\ker\tau$ with $B(v)\ne0$ and let $U$ be the kernel of $B$ on $\ker\tau$.
+Every element of $v+U$ has rank at least $3$, since a rank-at-most-$2$ element of $\ker\tau$ lies in $R_2(A)$ and is killed by $B$.
+Theorem~\ref{thm:rubei} with $s=3$ gives
+\[
+\dim_K\ker\tau-1\le \dim_K Y\cdot\dim_K X-6.
+\]
+Hence $\dim_K I=\operatorname{rank}\tau\ge5$, and so
+\[
+\dim_K A\ge\dim_K A_{11}+\dim_K X+\dim_K Y+\dim_K I\ge1+1+1+5=8,
+\]
+which contradicts $\dim_K A\le7$.
+Therefore $B(y,x)=\psi(yx)$ on $Y\times X$.
+The identities $B(cy,x)=B(y,xc)=0$ give $\psi(CI)=\psi(IC)=0$.
+The $C$-component of $A^2$ is $C^2+I$.
+A factorized extension agreeing with $\psi$ on $I$ and vanishing on $C^2$ exists if and only if $\psi$ vanishes on $I\cap C^2$.
+Thus nonfactorization gives $t\in I\cap C^2$ with $\psi(t)\ne0$.
+This proves the lemma.
+\end{proof}
+
+We also need a classification of small nilpotent corners.
+
+\begin{lemma}\label{lem:nilpotent-corners}
+Let $C$ be a nilpotent algebra of dimension $r\le4$ with $C^2\ne0$.
+\begin{enumerate}[label=(\roman*)]
+\item If $r=2$, then $C=Ka\oplus Ka^2$, $a^3=0$, and every element of $C^2$ is a single product.
+\item If $r=3$, then either $\dim_K C^2=1$, $C^3=0$, and every element of $C^2$ is a single product; or $C\simeq K[a]/(a^4)$ with basis $a,a^2,a^3$, and every element of $C^2$ is a single product.
+\item If $r=4$, then every element of $\operatorname{Ann}(C)\cap C^2$ is a single product.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part (i) follows from the strict decrease of the powers of a nilpotent algebra.
+
+For (ii), if $\dim_K C^2=1$, then $C^3=0$.
+If $\dim_K C^2=2$, lift $a\notin C^2$.
+The space $C^2/C^3$ has dimension at most one, so $\dim_K C^3=1$ and $C^4=0$.
+Then $a,a^2,a^3$ is a basis.
+The last claim follows from the displayed forms.
+
+For (iii), the case $\dim_K C^2=1$ is immediate.
+If $\dim_K C^2=3$, then the graded dimensions are $1,1,1,1$, with basis $a,a^2,a^3,a^4$ and $a^5=0$.
+Then $\operatorname{Ann}(C)\subseteq Ka^4$, and the claim follows.
+Suppose that $\dim_K C^2=2$ and $C^3=0$.
+Then $\operatorname{Ann}(C)\cap C^2=C^2$.
+Let $W=C/C^2$, so $\dim_K W=2$.
+The product gives a surjection $\beta:W\otimes_K W\to C^2$ with kernel of dimension $2$.
+For a nonzero $t\in C^2$, the preimage of $t$ is an affine plane in $M_2(K)$.
+An affine subspace of $M_2(K)$ all of whose elements have rank $2$ has dimension at most $4-\binom{3}{2}=1$ by Theorem~\ref{thm:rubei} with $s=2$.
+Hence the preimage contains a rank-one tensor, and $t$ is a single product.
+Suppose finally that $\dim_K C^2=2$ and $C^3\ne0$.
+Then $\dim_K C^3=1$ and $C^4=0$.
+If some element of $\operatorname{Ann}(C)\cap C^2$ lay outside $C^3$, then $CC^2+C^2C=0$, contradicting $C^3\ne0$.
+Hence $\operatorname{Ann}(C)\cap C^2\subseteq C^3$, and $C^3$ is spanned by a product.
+This proves the lemma.
+\end{proof}
+
+We next exclude idempotents in a small counterexample.
+
+\begin{lemma}\label{lem:no-idempotent}
+A counterexample of dimension at most $7$ has no nonzero idempotent.
+\end{lemma}
+
+\begin{proof}
+Keep $t\in I\cap C^2$ with $\psi(t)\ne0$ from Lemma~\ref{lem:peirce-defect}.
+Since $C$ is nilpotent and $C^2\ne0$, we have $r=\dim_K C\in\{2,3,4\}$.
+Also $\dim_K Y+\dim_K X+\dim_K C=\dim_K A-\dim_K A_{11}\le6$.
+
+If $r=2$, then $C^2=Ka^2$.
+When $\dim_K I=1$, we have $I=C^2$ and $t=\tau(y,x)=\lambda a^2\ne0$.
+Apply (4.4) to $y\otimes x-\lambda a\otimes a\in\ker m_A$ to get $\psi(t)=B(y,x)=\lambda B(a,a)=0$.
+When $\dim_K I=2$, pick $u\in I\setminus C^2$.
+Then $au$ is a nonzero multiple of $a^2$, and $\psi(CI)=0$ gives $\psi(t)=0$.
+
+If $r=3$, then $\dim_K Y+\dim_K X\le3$ and both spaces are nonzero, so one of them has dimension $1$.
+By Lemma~\ref{lem:nilpotent-corners}, $t=cd$ is a single product in $C$.
+If $Y=Ky_0$, then $t=\tau(y_0,x)=y_0x$ for some $x\in X$.
+Apply (4.4) to $y_0\otimes x-c\otimes d\in\ker m_A$ to get $\psi(t)=B(y_0,x)=B(c,d)=0$.
+The case $\dim_K X=1$ is symmetric.
+
+If $r=4$, then $\dim_K Y=\dim_K X=1$.
+A nilpotent algebra acting on a one-dimensional vector space acts by zero, so $CY=YC=XC=CX=0$.
+Associativity gives $CI=IC=0$, hence $I\subseteq\operatorname{Ann}(C)$.
+Also $I$ is one-dimensional, so $I=Kt\subseteq C^2$.
+By Lemma~\ref{lem:nilpotent-corners}(iii), $t=cd$ is a single product in $C$.
+Comparing the simple tensor in $Y\otimes_K X$ with $c\otimes d$ through (4.4) gives $\psi(t)=0$.
+
+In every case $\psi(t)=0$, contradicting $\psi(t)\ne0$.
+This proves the lemma.
+\end{proof}
+
+We can now prove the general bound.
+
+\begin{theorem}\label{thm:general-bounds}
+Let $K$ be a field.
+Let $d_{\min}(K)$ be the minimal dimension of a finite-dimensional associative $K$-algebra $A$ such that $M_2(A)$ is not zpd.
+Then
+\[
+7\le d_{\min}(K)\le8.
+\tag{4.6}
+\]
+The upper bound is attained by the eight-dimensional algebra $A_3$ of Corollary~\ref{cor:min-eight}.
+The only possible value $7$ occurs for a nilpotent algebra $A$ with $\dim_K A=7$ and $\dim_K A^2=5$.
+\end{theorem}
+
+\begin{proof}
+The upper bound is Corollary~\ref{cor:min-eight}.
+Let $A$ be a counterexample of minimal dimension with $\dim_K A\le7$.
+Then $n_0(A)=3$ and $\dim_K A^2\ge5$.
+By Lemma~\ref{lem:no-idempotent}, $A$ has no nonzero idempotent.
+A finite-dimensional algebra with no nonzero idempotent is nilpotent.
+If $\dim_K A\le5$, then $A^2=A$ because $A$ is nilpotent, which contradicts $\dim_K A^2\ge5$ when $\dim_K A=5$? More precisely, a nilpotent algebra satisfies $A^2\subsetneq A$, so $\dim_K A^2\le\dim_K A-1$.
+Thus $\dim_K A\ge6$.
+If $\dim_K A=6$, then $\dim_K A^2\ge5$ and $\dim_K A^2\le5$, so $\dim_K A^2=5$ and $\operatorname{codim}_K A^2=1$.
+Choose $a\notin A^2$.
+Induction gives $A^j=Ka^j\oplus A^{j+1}$.
+Hence $A$ has basis $a,a^2,\dots,a^m$ with $a^{m+1}=0$.
+For any form $B$ satisfying (4.5), we get $B(a^i,a^j)=B(a,a^{i+j-1})$, and $B(a^i,a^j)=0$ when $i+j>m$.
+Hence $B$ factors through multiplication, a contradiction.
+Therefore $\dim_K A\ge7$.
+The last assertion follows from $\dim_K A^2=5$ when $\dim_K A=7$.
+This proves the theorem.
+\end{proof}
+
+We note that the finite field $\mathbb F_2$ admits exhaustive checks for small dimensions.
+We verified the following exact counts: all $256$ multiplication tables of dimension $2$ give $28$ associative tables and $9$ non-zpd tables, and all $9$ are unital.
+We also see that all $2^{27}$ multiplication tables of dimension $3$ give $1688$ associative tables, and none satisfies $R_2\subsetneq\ker m_A$.
+We also see that the matrices $M_3(\mathbb F_2)$ contain $5733$ four-dimensional subspaces $S$ with $\tau(S)\ge3$, all with defect one, and no such subspace of dimension $5$ or more.
+We check these finite counts with the exact checker described in Section~\ref{sec:checks}.
+
+\section{Exact verification}\label{sec:checks}
+
+This section lists the exact certificates and the reproduction command.
+The proofs of Sections~\ref{sec:filtration}, \ref{sec:bounds} and~\ref{sec:minimum} are algebraic and need no computation.
+We list the finite checks: the benchmark dimensions and the rank thresholds of the family $A_k$.
+We also check the matrix extension $M_2(A_3)$, the exhaustive tables in dimensions two and three over $\mathbb F_2$, the $M_3(\mathbb F_2)$ subspace scan, and the commutative $\mathbb F_2$ scan.
+
+We check these items with one standalone checker and exact integer and Boolean arithmetic.
+We build two small C programs for the exhaustive tables and the subspace scan.
+We check the benchmark invariants of $K$, $K[\varepsilon]/(\varepsilon^2)$, $tK[t]/(t^4)$, $(x,y)K[x,y]/(x,y)^3$ and $A_3$.
+We check the rank thresholds $n_0(A_k)$ for $k=2,3,4,5$.
+We check the dimensions of $\ker m_{M_2(A_3)}$, $\dim Z_2(M_2(A_3))$ and the matrix-unit defect $4$.
+We check the exact counts $28$, $9$, $1688$, $5733$ and $2825$ stated above.
+We use Python 3, the C compiler gcc, and standard integer arithmetic in the checker.
+We publish the checker, its two C sources, a certificate table, and a list of the files in one folder.
+We give one reproduction command that starts the checker from that folder.
+We note that it prints \texttt{ALL P7 CHECKS PASSED} and exits with code zero.
+
+\begin{remark}\label{rem:certificates}
+The finite computations above are checked by one standalone exact checker.
+The checker prints \texttt{ALL P7 CHECKS PASSED} and exits with code zero.
+Its inputs, its certificate table and its files are published with the paper in the programme repository.
+The algebraic proofs of the paper do not rely on this computation.
+\end{remark}
+
+We close with the scope of the result.
+We leave only the dimension-seven case open over a general field.
+We note that the equality case of the affine rank bound in dimension seven remains open.
+We have a complete result for the class $A^3=0$ over every field, with minimum eight.
+
+\section*{Acknowledgements}
+
+We carried out this work within the algebraic zero-product-determined programme.
+We thank the Open Math Model platform for supporting the exploration of the minimal examples.
+
+\begin{thebibliography}{99}
+
+\bibitem[Adrabi(2026)]{AdrabiNonunitalMatrix2026}
+A. Adrabi:
+Nonunital matrix algebras and ideal closure in zero product determined algebras.
+Programme paper v1 (2026). % ours: earlier paper of the programme series
+
+\bibitem[Bre\v{s}ar(2021)]{Bresar2021}
+M. Bre\v{s}ar:
+\emph{Zero Product Determined Algebras}.
+Frontiers in Mathematics, Birkh\"auser/Springer, Cham (2021).
+DOI 10.1007/978-3-030-80242-4.
+
+\bibitem[Rubei(2024)]{Rubei2024}
+E. Rubei:
+Affine subspaces of matrices with rank in a range.
+arXiv:2405.04694v3 (2024).
+
+\end{thebibliography}
+
+\end{document}
