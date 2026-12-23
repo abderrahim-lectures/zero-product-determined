@@ -123,7 +123,7 @@ The site shows the status of the 147 axiom-path nodes, the directions table, the
 
 ```bash
 python3 -I tools/make_site.py
-node /home/adrabi/dev/ri-worktrees/zpd-programme/tools/scripts/check-page-layout.mjs docs/index.html
+node /home/adrabi/dev/ri-worktrees/zpd-loop/tools/scripts/check-page-layout.mjs docs/index.html
 bash tools/update_site.sh
 ```
 
