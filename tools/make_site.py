@@ -162,10 +162,10 @@ REFERENCES = [
      "cite": "Exact certificate and standalone checker for <em>zpd-nullstellensatz-m2</em>.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-nullstellensatz-m2/README.md",
      "simple": "Evaluation templates, the exceptional plane, the degree-four minor, an F_2 check and the M_3 certificate, verified by Python 3 + SymPy checkers."},
-    {"key": "ZpdMinimalNonunital", "label": "zpd-minimal-nonunital v1 (PDF)",
-     "cite": "A. Adrabi, <em>Minimal Nonunital Matrix Counterexamples and the R_n-Filtration in Zero Product Determined Algebras</em>, programme paper v1 (2026).",
-     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/pdf/zpd-minimal-nonunital-v1.pdf",
-     "simple": "The programme paper computing the R_n-filtration and proving the minimal dimension bounds for nonunital matrix counterexamples."},
+    {"key": "ZpdMinimalNonunital", "label": "zpd-minimal-nonunital v2 (PDF)",
+     "cite": "A. Adrabi, <em>Minimal Nonunital Matrix Counterexamples and the R_n-Filtration in Zero Product Determined Algebras</em>, programme paper v2 (2026).",
+     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/pdf/zpd-minimal-nonunital-v2.pdf",
+     "simple": "The programme paper computing the R_n-filtration and proving the minimal dimension eight for nonunital matrix counterexamples."},
     {"key": "ZpdMinimalNonunitalSrc", "label": "zpd-minimal-nonunital source",
      "cite": "A. Adrabi, <em>Minimal Nonunital Matrix Counterexamples and the R_n-Filtration in Zero Product Determined Algebras</em>, LaTeX source.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/paper/zpd-minimal-nonunital/zpd-minimal-nonunital.tex",
@@ -273,6 +273,8 @@ TIMELINE = [
      "The characteristic-two statements of `zpd-char2-nonunital` (Lemma 2.1, Theorem 2.3 and Corollary 2.5) are proved in `lean/Research/Zpd/Foundation.lean` at Lean 4.36.0 and Mathlib v4.36.0, with 39 declarations, no `sorry` and no new axioms [[ZpdChar2]]."),
     ("2026-12-23", "zpd-nullstellensatz-m2 v2",
      "The fourth programme paper is extended in v2: the degree-three multilinear Nullstellensatz now holds for $M_d(F)$ over every field and every $d\\ge2$ (Theorem 5.2), with $\\operatorname{PI}_{d,3}=0$ and $N(d)\\ge4$ (Corollaries 5.4 and 5.6). In degree four it proves $\\operatorname{PI}_{3,4}=0$ and shows that the $M_2$ counterexample pair does not lift to $M_3(F)$. The v2 checker is published with the v1 checker [[ZpdNullstellensatz,ZpdNullstellensatzSrc,ZpdNullstellensatzCheck]]."),
+    ("2026-12-23", "zpd-minimal-nonunital v2",
+     "The fifth programme paper is extended in v2: it proves $R_d(A)=\\ker m_A$ for $d\\ge\\max\\{2,\\operatorname{gen}(A)\\}$, $n_0(A)\\le\\max\\{2,\\operatorname{gen}(A)\\}$, $\\operatorname{gen}(A)=\\dim(A/A^2)$ for nilpotent $A$, and $d_{\\min}(K)=8$ for every field $K$. The v2 checker checks the dimension-seven certificates with python3 and gcc [[ZpdMinimalNonunital,ZpdMinimalNonunitalSrc,ZpdMinimalNonunitalCheck]]."),
     ("2026-12-23", "zpd-minimal-nonunital v1",
      "The fifth programme paper computes the $R_n$-filtration for matrix algebras, proves the affine-rank bound $\\dim A^2\\ge\\binom{k+1}{2}-1$, the sharp minimum $(k^2+3k-2)/2$ in the class $A^3=0$, the minimal dimension $8$ there, and $7\\le d_{\\min}(K)\\le8$ for every field. It is merged with a Python 3 and gcc exact checker [[ZpdMinimalNonunital,ZpdMinimalNonunitalSrc,ZpdMinimalNonunitalCheck]]."),
 ]
@@ -330,7 +332,7 @@ MILESTONES = [
     "Third programme paper merged (`zpd-nonunital-matrix` v1) with its exact Lean checker; Gardella–Thiel Question 3.9 and ideal closure are answered negatively.",
     "Fourth programme paper merged (`zpd-nullstellensatz-m2` v2) with its exact Python/SymPy checkers; $N(2)=4$ and the degree-three multilinear Nullstellensatz for every $M_d(F)$ are settled.",
     "Three characteristic-two results of `zpd-char2-nonunital` are formalized in Lean with a clean axiom audit.",
-    "Fifth programme paper merged (`zpd-minimal-nonunital` v1) with its exact Python/gcc checker; the filtration formula, affine-rank bound and minimal dimension bounds are proved.",
+    "Fifth programme paper merged (`zpd-minimal-nonunital` v2) with its exact Python/gcc checkers; the filtration formula, affine-rank bound and the minimal dimension eight are proved for every field.",
 ]
 
 BIBTEX = """@misc{AdrabiZPDProgramme,

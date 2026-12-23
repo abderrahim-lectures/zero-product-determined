@@ -20,6 +20,7 @@ matrix
 minimality
 nilpotent
 nonassociative
+nonempty
 nonfactorization
 nonunital
 orthogonal

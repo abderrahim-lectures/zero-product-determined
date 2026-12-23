@@ -1,5 +1,5 @@
 \documentclass[]{interact}
-% Version: v1 (2026-12-23) — initial draft: minimal nonunital matrix counterexamples and the R_n-filtration
+% Version: v2 (2026-12-23) — settle d_min(K)=8 for every field with the generating-number bound
 % Search skipped: elicit (no Elicit MCP tool is connected in this session; the prior-art sweep is recorded in the programme search log)
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -30,7 +30,7 @@
 
 \allowdisplaybreaks
 \raggedbottom
-\newcommand{\paperversion}{1}
+\newcommand{\paperversion}{2}
 \newcommand{\releaseDate}{2026/12/23}
 
 \begin{document}
@@ -50,7 +50,9 @@ It proves that $R_r(M_n(A))=\pi^{-1}(M_n(R_{rn}(A)))$ for every $r\ge1$, and tha
 It proves that $M_n(A)$ is zero product determined if and only if $n\ge n_0(A)$, that a zero product determined algebra $A$ has $M_n(A)$ zero product determined, and that the converse fails.
 It proves that $n_0(A)\ge k$ forces $\dim A^2\ge\binom{k+1}{2}-1$, and that the maximum dimension of a matrix space $S\le M_w(K)$ not spanned by its matrices of rank at most $k-1$ is $w^2-\binom{k+1}{2}+1$.
 It proves that every algebra with $A^3=0$ and $n_0(A)\ge k$ has dimension at least $(k^2+3k-2)/2$, with equality attained, so the minimum in the class $A^3=0$ is eight.
-It proves $7\le d_{\min}(K)\le8$ for every field $K$.
+It proves that $R_d(A)=\ker m_A$ for every $d\ge\max\{2,\operatorname{gen}(A)\}$, and that $n_0(A)\le\max\{2,\operatorname{gen}(A)\}$.
+It proves that $\operatorname{gen}(A)=\dim(A/A^2)$ for a nilpotent algebra $A$, and that a two-generated algebra has $R_2(A)=\ker m_A$ and $M_2(A)$ zero product determined.
+It proves $d_{\min}(K)=8$ for every field $K$.
 It recalls the matrix-unit criterion and the affine rank bound from the literature with located citations.
 \end{abstract}
 
@@ -604,6 +606,119 @@ The last assertion follows from $\dim_K A^2=5$ when $\dim_K A=7$.
 This proves the theorem.
 \end{proof}
 
+We now prove the generating-number bound.
+
+Let $\operatorname{gen}(A)$ be the least $d$ such that the nonempty words in $d$ elements span $A$.
+
+\begin{theorem}\label{thm:gen-rank}
+Let $A\ne0$ be a finite-dimensional associative $K$-algebra.
+Then $R_d(A)=\ker m_A$ for every $d\ge\max\{2,\operatorname{gen}(A)\}$.
+\end{theorem}
+
+\begin{proof}
+Put $r=\operatorname{gen}(A)$ and choose nonunital generators $g_1,\dots,g_r$.
+For all $p,q,s\in A$, the tensor $(pq)\otimes s-p\otimes(qs)$ lies in $\ker m_A$ and has tensor rank at most $2$.
+Hence
+\[
+(pq)\otimes s\equiv p\otimes(qs)\pmod{R_2(A)}.
+\tag{4.7}
+\]
+Let $z\in\ker m_A$.
+Expand the first tensor factor in nonempty words and collect equal words:
+\[
+z=\sum_w w\otimes b_w,\qquad \sum_w w b_w=0.
+\tag{4.8}
+\]
+For a word $w=g_{i_1}\cdots g_{i_\ell}$, let $w'=g_{i_2}\cdots g_{i_\ell}$ and read $w'b=b$ when $w'$ is empty.
+Then $w\otimes b_w-g_{i_1}\otimes(w'b_w)\in R_2(A)$ by (4.7).
+Summing over all words and collecting the terms whose first letter is $g_i$ gives
+\[
+z-y\in R_2(A),\qquad y=\sum_{i=1}^r g_i\otimes u_i.
+\tag{4.9}
+\]
+Since $z\in\ker m_A$ and $R_2(A)\subseteq\ker m_A$, equation (4.9) gives $y\in\ker m_A$.
+The tensor $y$ is a sum of at most $r$ simple tensors, so $y\in R_r(A)$.
+If $r\ge2$, then $y\in R_2(A)$ and $z\in R_2(A)$.
+If $r=1$, then $y\in R_1(A)\subseteq R_2(A)$ and again $z\in R_2(A)$.
+Monotonicity of the filtration gives the claim.
+This proves the theorem.
+\end{proof}
+
+We record the equivalent bound on $n_0$.
+
+\begin{corollary}\label{cor:nzero-gen}
+Let $A\ne0$ be a finite-dimensional associative $K$-algebra.
+Then $n_0(A)\le\max\{2,\operatorname{gen}(A)\}$.
+\end{corollary}
+
+\begin{proof}
+This is the definition of $n_0(A)$ together with Theorem~\ref{thm:gen-rank}.
+\end{proof}
+
+We next compute $\operatorname{gen}(A)$ for a nilpotent algebra.
+
+\begin{lemma}\label{lem:nilpotent-gen}
+Let $A\ne0$ be a finite-dimensional nilpotent associative $K$-algebra.
+Then $\operatorname{gen}(A)=\dim_K(A/A^2)$.
+\end{lemma}
+
+\begin{proof}
+Every product of length at least two lies in $A^2$, so every nonunital generating set maps onto $A/A^2$.
+Hence $\operatorname{gen}(A)\ge\dim_K(A/A^2)$.
+Conversely let $x_1,\dots,x_s$ lift a basis of $A/A^2$, with $s=\dim_K(A/A^2)$, and let $C$ be the nonunital subalgebra they generate.
+Then $A=C+A^2$.
+We prove $A=C+A^k$ for all $k\ge2$ by induction.
+If $A=C+A^k$, then
+\[
+A^2=(C+A^k)^2\subseteq C^2+CA^k+A^kC+A^{2k}\subseteq C+A^{k+1}.
+\]
+Taking $k=m$ with $A^m=0$ gives $A\subseteq C$, so $A=C$.
+Thus $\operatorname{gen}(A)\le s$.
+This proves the lemma.
+\end{proof}
+
+We record the two-generator case.
+
+\begin{corollary}\label{cor:two-gen}
+Let $A$ be generated as a nonunital $K$-algebra by at most two elements.
+Then $R_2(A)=\ker m_A$ and $n_0(A)\le2$.
+\end{corollary}
+
+\begin{proof}
+Here $\operatorname{gen}(A)\le2$.
+Theorem~\ref{thm:gen-rank} gives $R_2(A)=\ker m_A$, and Corollary~\ref{cor:nzero-gen} gives $n_0(A)\le2$.
+This proves the corollary.
+\end{proof}
+
+We record the consequence for $M_2(A)$.
+
+\begin{corollary}\label{cor:two-gen-zpd}
+Let $A$ be generated as a nonunital $K$-algebra by at most two elements.
+Then $M_2(A)$ is zero product determined.
+\end{corollary}
+
+\begin{proof}
+Corollary~\ref{cor:two-gen} and Theorem~\ref{thm:recall-criterion} give the claim.
+This proves the corollary.
+\end{proof}
+
+We can now settle the minimal dimension.
+
+\begin{theorem}\label{thm:dmin-eight}
+For every field $K$ we have $d_{\min}(K)=8$.
+\end{theorem}
+
+\begin{proof}
+The upper bound is Corollary~\ref{cor:min-eight}.
+Let $A$ be a counterexample of dimension $7$.
+By Theorem~\ref{thm:general-bounds}, $A$ is nilpotent and $\dim_K A^2=5$.
+Then $\dim_K(A/A^2)=2$.
+Lemma~\ref{lem:nilpotent-gen} gives $\operatorname{gen}(A)=2$.
+Corollary~\ref{cor:two-gen-zpd} says that $M_2(A)$ is zero product determined, a contradiction.
+Hence no counterexample of dimension $7$ exists, and $d_{\min}(K)\ge8$.
+This proves the theorem.
+\end{proof}
+
 We note that the finite field $\mathbb F_2$ admits exhaustive checks for small dimensions.
 We verified the following exact counts: all $256$ multiplication tables of dimension $2$ give $28$ associative tables and $9$ non-zpd tables, and all $9$ are unital.
 We also see that all $2^{27}$ multiplication tables of dimension $3$ give $1688$ associative tables, and none satisfies $R_2\subsetneq\ker m_A$.
@@ -627,6 +742,8 @@ We use Python 3, the C compiler gcc, and standard integer arithmetic in the chec
 We publish the checker, its two C sources, a certificate table, and a list of the files in one folder.
 We give one reproduction command that starts the checker from that folder.
 We note that it prints \texttt{ALL P7 CHECKS PASSED} and exits with code zero.
+We also publish a second checker for the dimension-seven certificates; it checks the seven-dimensional two-generated algebra, the eight-dimensional algebra $A_3$, the $\mathbb F_2$ slice and the equality block.
+We run it with python3 and gcc; it prints \texttt{ALL P12 CHECKS PASSED} and exits with code zero.
 
 \begin{remark}\label{rem:certificates}
 The finite computations above are checked by one standalone exact checker.
@@ -636,8 +753,8 @@ The algebraic proofs of the paper do not rely on this computation.
 \end{remark}
 
 We close with the scope of the result.
-We leave only the dimension-seven case open over a general field.
-We note that the equality case of the affine rank bound in dimension seven remains open.
+We have settled the dimension-seven case over every field.
+The equality case of the affine rank bound in dimension seven is excluded by Corollary~\ref{cor:two-gen-zpd}.
 We have a complete result for the class $A^3=0$ over every field, with minimum eight.
 
 \section*{Acknowledgements}
