@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# One reproduction command for the paper Low-Degree f-Zero-Product-Determined
+# Forms on M_2(F). Run from this directory.
+set -euo pipefail
+cd "$(dirname "$0")"
+python3 p32_a12_fzpd_lowdeg_check.py
+python3 p34_a12_fzpd_deg4_check.py
+python3 verify_extras.py
+rm -rf .scratch
+echo "ALL ZPD-FZPD-M2 CHECKS PASSED"

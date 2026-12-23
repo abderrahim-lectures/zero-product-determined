@@ -1,0 +1,3633 @@
+[
+{
+"mask": "000003",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "000006",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "00000f",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "000017",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "00001e",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "0000c3",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "00079e",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "001806",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "002190",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "0030cf",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "005df7",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0059ff",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "005bef",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0071ff",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0073ef",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0073fe",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0067fe",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "006dfd",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0079fd",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "007bfc",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "00a28a",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "00a28f",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "00a2cb",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "00a2ce",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "00a38e",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "00a3cf",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "006ffc",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0077e7",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "00b2cf",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "00b38f",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "00b3ce",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "00be3f",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "00be77",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "00be9f",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "00f3fa",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "00bed7",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "00f9f9",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "00fbf8",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "014530",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0167be",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0159fd",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "016dbd",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "015df5",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "015bed",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "016fbc",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0179bd",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "015fe5",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "01889d",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "017bbc",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0188d9",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "01899c",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "01999d",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "019d3f",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "019d77",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "019d9f",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "01c735",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "01bc77",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "01bc9f",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "01c8dd",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "01d9dd",
+"f4_status": "negative",
+"dimU": 3,
+"target": 253,
+"rank": 252,
+"defect": 1
+},
+{
+"mask": "01e7ba",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "01dd2f",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "01dd67",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "01fc2f",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "01edb9",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "030c35",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "030c71",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "030d34",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "031d35",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "030efb",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "01efb8",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "031ef9",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "035d75",
+"f4_status": "negative",
+"dimU": 3,
+"target": 253,
+"rank": 250,
+"defect": 3
+},
+{
+"mask": "035e79",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "041f77",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "043e77",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "043e9f",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "043ed7",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "044335",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "0459fe",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "045f2f",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0466fe",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "045bee",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0472fe",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "046cfd",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0478fd",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "047e2f",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "047e67",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "047e8f",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "047ec7",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "046efc",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "047afc",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "048330",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "04a28e",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "04a2ca",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "04a38f",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "04a3cb",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "04b28f",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "04b2cb",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "04b38e",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "04b3ca",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "04c320",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "04e4fb",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "04e28a",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "04e2ce",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "04ecf9",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "04e38b",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "04e3cf",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "04e6fa",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "04f0fb",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "04eef8",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "04f28b",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "04f2cf",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "04f2fa",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "04f38a",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "04f3ce",
+"f4_status": "negative",
+"dimU": 3,
+"target": 253,
+"rank": 252,
+"defect": 1
+},
+{
+"mask": "04f8f9",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "04faf8",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "04f5d6",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "04f7c6",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "05179c",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "051d77",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "051d9f",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "052790",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "053c77",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "053c9f",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "055d2f",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0559fc",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "055d8f",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "055df4",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0566be",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "055bec",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0572be",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "057c67",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "057c8f",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "057cc7",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "056ebc",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "057abc",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "05889c",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "05899d",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0589d9",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "05989d",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0598d9",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "05999c",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0599d8",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "05c898",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "05c8dc",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "05c999",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "05c9dd",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "05d49c",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "05d899",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "05d8dd",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "05d998",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "05d9dc",
+"f4_status": "negative",
+"dimU": 3,
+"target": 253,
+"rank": 252,
+"defect": 1
+},
+{
+"mask": "05e4bb",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "05ddd4",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "05e30d",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "05e30e",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "05e310",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "05e6ba",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "05ecb9",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "05f2ba",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "05f8b9",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "05fab8",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "05eeb8",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0616fd",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "061ef9",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "061f3e",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "061f76",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "062626",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0626ef",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "062727",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "062763",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "062eeb",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "063627",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "063663",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "063e3e",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "063e76",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "063e9e",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "063ed6",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "063ee9",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0636ed",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "063726",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "063762",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "06597e",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "065b6e",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "065e79",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "065f2e",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "066622",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "065f66",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 250,
+"defect": 2
+},
+{
+"mask": "066666",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "06666f",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0666f6",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "066723",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "066cf5",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "06674f",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "066767",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0672f6",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "06736e",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "067576",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "066e6b",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "067623",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0678f5",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "066ef4",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "067667",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "067722",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "066f4b",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "067766",
+"f4_status": "negative",
+"dimU": 3,
+"target": 253,
+"rank": 252,
+"defect": 1
+},
+{
+"mask": "0680e9",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "0684a5",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "0684ed",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "067e2e",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "067e66",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "067e69",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "067af4",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "067e8e",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0692fd",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "069af9",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "06a2ef",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "06a3cf",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "06aaeb",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "06b2ed",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "06b3cd",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "06bae9",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "06da79",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "06ecf1",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "06e34f",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "06ea6b",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "06eb4b",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "06eef0",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "06e6f2",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "06f0f3",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "06f8f1",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "070d35",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "070d71",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "071c35",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "071c71",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "071d34",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "071d70",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "071d76",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "071d9e",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "073c76",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "073c9e",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "074c74",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "074d31",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "074d75",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "075c31",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "075c75",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "07597c",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "075d2e",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "075d30",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "075d66",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "075d74",
+"f4_status": "negative",
+"dimU": 3,
+"target": 253,
+"rank": 252,
+"defect": 1
+},
+{
+"mask": "075d8e",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0766b6",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "076cb5",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "076eb4",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "07ecb1",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0c3a17",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "0c3ac6",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0c3ac9",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0c3acf",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0c3ad7",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0c3ad8",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0c3ade",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0c3aeb",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0c3aed",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0c3afc",
+"f4_status": "negative",
+"dimU": 3,
+"target": 253,
+"rank": 250,
+"defect": 3
+},
+{
+"mask": "07e6b2",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0c7a8f",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0c927a",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "0ca2ce",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0ca38b",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cb2cf",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cb2d8",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cb2de",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cb2f3",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cb2f5",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cacf9",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cb3da",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "0cc3f3",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 250,
+"defect": 2
+},
+{
+"mask": "0cb8c3",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cb8c5",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cb8ca",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cb8cc",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cb8d2",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cb8d4",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cb8db",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cb8dd",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cb8e1",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cb8e7",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cb8e8",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cb8ee",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cb8f0",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cb8f9",
+"f4_status": "negative",
+"dimU": 3,
+"target": 253,
+"rank": 252,
+"defect": 1
+},
+{
+"mask": "0ce3b0",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cd9da",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cbacb",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cbacd",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cbad3",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cbad5",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cbada",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cbadc",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cbae6",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cbae9",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cbaf1",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0cbaf8",
+"f4_status": "negative",
+"dimU": 3,
+"target": 253,
+"rank": 252,
+"defect": 1
+},
+{
+"mask": "0d88dc",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0d9899",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0d98dd",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0d8999",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0d89dd",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0d9998",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0d99dc",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0dc89c",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0dd89d",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0dc8d8",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0dd8d9",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0dd99c",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0dd9d8",
+"f4_status": "negative",
+"dimU": 3,
+"target": 253,
+"rank": 252,
+"defect": 1
+},
+{
+"mask": "0dc99d",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0dc9d9",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0e1cf9",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0e1b76",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0e1b9e",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0e38c6",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0e38d1",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0e38d8",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0e38de",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0e38f5",
+"f4_status": "negative",
+"dimU": 3,
+"target": 253,
+"rank": 250,
+"defect": 3
+},
+{
+"mask": "0e3a76",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0e3a94",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0e3a9e",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0e3ace",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0e3ad6",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 250,
+"defect": 2
+},
+{
+"mask": "0e3ad9",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0e3ae3",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0e3ae5",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0e3aea",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0e3af4",
+"f4_status": "negative",
+"dimU": 3,
+"target": 253,
+"rank": 252,
+"defect": 1
+},
+{
+"mask": "0e597a",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0e4d5b",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0e5c79",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0e5b2e",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0e5b6a",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0e5b8e",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0e79f0",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "0e6c6b",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0e7a66",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0e7a8e",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0e7ac6",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0e6d4b",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0ebac3",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0ebac5",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0ebaca",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0ebad2",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0ebad4",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0ebaf0",
+"f4_status": "negative",
+"dimU": 3,
+"target": 253,
+"rank": 252,
+"defect": 1
+},
+{
+"mask": "0ebce1",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0edb4a",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0f2cb5",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0f1c75",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0f4d35",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0f4d71",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "0f1d74",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "146e6b",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "147e2b",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "14ab2c",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "14bae9",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1588dc",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "159899",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "158999",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1589dd",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "159998",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1599dc",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "15c89c",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "15c8d8",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "15d89d",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "15d8b9",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "15d8d9",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "15c99d",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "15d9d8",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "15dab8",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1758b5",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "175ab4",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "17a366",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "17a38e",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "189999",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1899f9",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "18ba9b",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "18bad3",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "18db2b",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "18db8b",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 250,
+"defect": 2
+},
+{
+"mask": "19899c",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1998d8",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "198db9",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1998f9",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "19999b",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 250,
+"defect": 2
+},
+{
+"mask": "19999d",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 250,
+"defect": 2
+},
+{
+"mask": "1999a1",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1999a7",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1999ae",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1999b6",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1999b9",
+"f4_status": "negative",
+"dimU": 3,
+"target": 253,
+"rank": 252,
+"defect": 1
+},
+{
+"mask": "199b8b",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "199b8d",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "199b95",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "199b9a",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "199b9c",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "199ba6",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "199bb8",
+"f4_status": "negative",
+"dimU": 3,
+"target": 253,
+"rank": 252,
+"defect": 1
+},
+{
+"mask": "19d879",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "19e862",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1a2726",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1a3662",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1a3727",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1a3763",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1a5b2b",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1a6623",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1a7723",
+"f4_status": "negative",
+"dimU": 3,
+"target": 253,
+"rank": 252,
+"defect": 1
+},
+{
+"mask": "1b1d35",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1b199e",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1b1d71",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1b19ab",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1b19b5",
+"f4_status": "negative",
+"dimU": 3,
+"target": 253,
+"rank": 252,
+"defect": 1
+},
+{
+"mask": "1b4c75",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1b1b87",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1b1b8e",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1b1b96",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1b1b99",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1b1baa",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1b4d74",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1b1bac",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1b1bb4",
+"f4_status": "negative",
+"dimU": 3,
+"target": 253,
+"rank": 252,
+"defect": 1
+},
+{
+"mask": "1b5d31",
+"f4_status": "negative",
+"dimU": 3,
+"target": 253,
+"rank": 250,
+"defect": 3
+},
+{
+"mask": "1b9371",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "1b9387",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1b938e",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1b9399",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1b9972",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1b93a3",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1b998b",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1b93b2",
+"f4_status": "negative",
+"dimU": 3,
+"target": 253,
+"rank": 252,
+"defect": 1
+},
+{
+"mask": "1b9995",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1b999a",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1b99a6",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1b99b1",
+"f4_status": "negative",
+"dimU": 3,
+"target": 253,
+"rank": 252,
+"defect": 1
+},
+{
+"mask": "1e5b2a",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "1f598a",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "29ec71",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "2b56b1",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "2b5c71",
+"f4_status": "negative",
+"dimU": 3,
+"target": 253,
+"rank": 251,
+"defect": 2
+},
+{
+"mask": "2cb2ce",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 250,
+"defect": 2
+},
+{
+"mask": "2cb2d9",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "2cb2e3",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "2cb2f4",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "2d98dc",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "2e32e6",
+"f4_status": "negative",
+"dimU": 3,
+"target": 253,
+"rank": 252,
+"defect": 1
+},
+{
+"mask": "2e3666",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "2e3723",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "2d9999",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "2dc99c",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "2f498e",
+"f4_status": "negative",
+"dimU": 3,
+"target": 253,
+"rank": 252,
+"defect": 1
+},
+{
+"mask": "2e6726",
+"f4_status": "negative",
+"dimU": 4,
+"target": 252,
+"rank": 251,
+"defect": 1
+},
+{
+"mask": "566a66",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "566aa5",
+"f4_status": "positive",
+"screen": "reached target by actual zero tensors"
+},
+{
+"mask": "666666",
+"f4_status": "negative",
+"dimU": 3,
+"target": 253,
+"rank": 250,
+"defect": 3
+}
+]

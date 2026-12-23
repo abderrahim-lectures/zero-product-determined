@@ -907,7 +907,7 @@
    "refs": [
     "BajukBresarFagundesIoppolo2024"
    ],
-   "task": "Characterize the multilinear polynomials f for which M_d(F) is f-zpd. Positive: x1x2, [x1,x2], x1∘x2, Lie and Jordan monomials, cyclic polynomials, the generalized commutator. Negative: the central-polynomial construction at degree m_2 + 1 = 5 for d = 2 (Proposition 2.3). Exact tests support positivity for most degree ≤ 4 polynomials; the sparse degree-3 candidates were rejected by exact zeros. Proving all degree ≤ 4 f are M_2-f-zpd remains open."
+   "task": "Characterize the multilinear polynomials f for which M_d(F) is f-zpd. Positive known cases: x1x2, [x1,x2], x1∘x2 and the listed Lie, Jordan, cyclic and commutator families. Paper zpd-fzpd-m2 (2026-12-23) treats degrees three and four on M_2(F): it proves the rank criterion E_f=U_f^perp, the degree-three image-rank formula, the characteristic-two Lie-plane classification, the complete F_2 classification (12 negative ternary forms in two orbits), the tables over F_3, F_4 and F_5, a squarefree-determinant criterion, the F_2 quartic census (178,216 orbits, 467 negative), the F_4 lift (432 of the former classes negative), explicit negative quartic forms, the scalar-blind strata over F_3 and F_4, and the support<=3 and support=4 strata over F_3. The exact classification of all quartic forms over F_3 and F_4 and the uniform ternary positive proof over arbitrary fields remain open; the enumeration has 981,225,500 and 488,696,076,899 projective orbits. The general question for all d and all m remains open."
   },
   {
    "id": "q_nullstellensatz_n",
@@ -2260,6 +2260,160 @@
    "depends_on": [
     "res_dim8_rank_identity",
     "res_dim8_two_sided"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_rank_criterion",
+   "kind": "lemma",
+   "name": "Tensor rank criterion for f-zpd",
+   "statement": "For a field F, A = M_2(F), m >= 1 and f in P_m(F), f is f-zpd if and only if E_f = U_f^perp, equivalently dim E_f = 4^m - r_f.",
+   "status": "proved",
+   "depends_on": [
+    "def_f_zpd"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_image_rank",
+   "kind": "lemma",
+   "name": "Degree-three image rank",
+   "statement": "For nonzero f in P_3(F), r_f = 3 when the two cyclic coefficient sums vanish and r_f = 4 otherwise.",
+   "status": "proved",
+   "depends_on": [
+    "res_fzpd_rank_criterion"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_orbit_counts",
+   "kind": "proposition",
+   "name": "Projective orbit counts for ternary and quartic forms",
+   "statement": "The numbers of projective G_3-orbits on P_3(F_q) for q = 2,3,4,5 are 12, 51, 145 and 388. The numbers of projective G_4-orbits on P_4(F_q)/F_q s_4 are 981,225,500 for q = 3 and 488,696,076,899 for q = 4.",
+   "status": "proved",
+   "depends_on": [
+    "res_fzpd_rank_criterion"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_char2_family",
+   "kind": "theorem",
+   "name": "Characteristic-two Lie-line family",
+   "statement": "Over a field of characteristic two and for t not in {0,1}, the ternary form alpha(t) = (1,t,1+t,t,1+t,1) is not f-zpd.",
+   "status": "proved",
+   "depends_on": [
+    "res_fzpd_image_rank"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_lie_plane",
+   "kind": "theorem",
+   "name": "Lie-plane classification in characteristic two",
+   "statement": "In the characteristic-two Lie plane spanned by alpha(a,b) = (a,b,a+b,b,a+b,a), the form is not f-zpd if and only if a, b and a+b are all nonzero. Over F_q there are q - 2 negative projective points.",
+   "status": "proved",
+   "depends_on": [
+    "res_fzpd_char2_family"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_f2_deg3",
+   "kind": "theorem",
+   "name": "Complete ternary classification over F_2",
+   "statement": "Over F_2 exactly 12 of the 63 nonzero ternary forms are negative, forming two G_3-orbits with representatives (1,1,0,0,0,0) and (0,1,1,0,1,1).",
+   "status": "proved",
+   "depends_on": [
+    "res_fzpd_image_rank"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_f2_deg3_extend",
+   "kind": "proposition",
+   "name": "The F_2 ternary exceptions die over every larger characteristic-two field",
+   "statement": "Over every field of characteristic two with more than two elements, the two F_2 exceptional ternary orbits are f-zpd.",
+   "status": "proved",
+   "depends_on": [
+    "res_fzpd_f2_deg3"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_small_fields_deg3",
+   "kind": "theorem",
+   "name": "Ternary classification over F_3, F_4 and F_5",
+   "statement": "The numbers of negative projective ternary forms over F_3, F_4 and F_5 are 0, 2 and 0.",
+   "status": "proved",
+   "depends_on": [
+    "res_fzpd_image_rank"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_squarefree",
+   "kind": "theorem",
+   "name": "Squarefree-determinant positive criterion",
+   "statement": "Over an infinite field, if the determinant of the slice map a -> f(a,b,c) is nonzero and squarefree and its rank-three locus is Zariski dense, then f is f-zpd.",
+   "status": "proved",
+   "depends_on": [
+    "res_fzpd_rank_criterion"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_f2_deg4",
+   "kind": "theorem",
+   "name": "Complete quartic classification over F_2",
+   "statement": "The set P_4(F_2) has 178,216 orbits under the group generated by relabelling, reversal and addition of s_4; exactly 467 orbits are negative.",
+   "status": "proved",
+   "depends_on": [
+    "res_fzpd_rank_criterion"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_f4_lift",
+   "kind": "theorem",
+   "name": "Lifting the F_2 quartic classes to F_4",
+   "statement": "The 178,216 quartic classes over F_2 remain distinct over F_4; over F_4 exactly 432 of them are negative and 35 of the former negative classes become positive.",
+   "status": "proved",
+   "depends_on": [
+    "res_fzpd_f2_deg4"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_explicit_quartic",
+   "kind": "proposition",
+   "name": "Explicit negative quartic forms over F_3 and F_4",
+   "statement": "Over F_3 the forms f_C, f_s3, f_s6 and f_dense are negative; over F_4 the forms f_S and f_S' are negative. The rank pairs are recorded in the paper.",
+   "status": "proved",
+   "depends_on": [
+    "res_fzpd_rank_criterion"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_v0",
+   "kind": "theorem",
+   "name": "Scalar-blind quartic classification over F_3 and F_4",
+   "statement": "The quotient V_0/F s_4 has 129 projective G_4-orbits over F_3 (13 negative) and 691 orbits over F_4 (230 negative).",
+   "status": "proved",
+   "depends_on": [
+    "res_fzpd_rank_criterion"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_support_f3",
+   "kind": "theorem",
+   "name": "Small-support quartic classification over F_3",
+   "statement": "Over F_3 exactly 24 of the 8,672 projective quartic forms of support at most 3 are negative, and exactly 6 of the 85,008 forms of support 4 are negative.",
+   "status": "proved",
+   "depends_on": [
+    "res_fzpd_orbit_counts"
    ],
    "refs": []
   }

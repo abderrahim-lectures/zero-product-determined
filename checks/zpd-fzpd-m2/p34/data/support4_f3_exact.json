@@ -1,0 +1,17 @@
+{
+ "total_projective_support4_forms_F3": 85008,
+ "positive_certified": 85002,
+ "negative": 6,
+ "negative_forms": {
+  "m7_rank251_forms": [
+   "4:0,1,6,7:221 dimU=4 rank=251 target=252 tested=4091 zeros=1172 UNK",
+   "4:2,3,12,13:221 dimU=4 rank=251 target=252 tested=4023 zeros=1127 UNK",
+   "4:4,5,18,19:221 dimU=4 rank=251 target=252 tested=3985 zeros=1136 UNK",
+   "4:8,9,14,15:221 dimU=4 rank=251 target=252 tested=4109 zeros=1156 UNK",
+   "4:10,11,20,21:221 dimU=4 rank=251 target=252 tested=4204 zeros=1119 UNK"
+  ],
+  "remaining_exact_negative_lines": [
+   "251 4 252 0 74000 0"
+  ]
+ }
+}

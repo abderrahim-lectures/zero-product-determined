@@ -1,0 +1,857 @@
+\documentclass[]{interact}
+% Version: v1 (2026-12-23) — initial draft
+% Search skipped: elicit (no Elicit MCP tool is connected in this session; the prior-art sweep is recorded in the program search log)
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={Low-Degree f-Zero-Product-Determined Forms on M_2(F)},pdfauthor={Abderrahim Adrabi}}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/23}
+
+\begin{document}
+\title{Low-Degree $f$-Zero-Product-Determined Forms on $M_2(F)$}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Faculty of Educational Sciences, Mohammed V University in Rabat, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+
+\begin{abstract}
+Let $F$ be a field, let $M_2(F)$ be the algebra of $2\times2$ matrices over $F$, and let $P_m(F)$ be the space of multilinear noncommutative polynomials of degree $m$.
+For $f\in P_m(F)$, the algebra $M_2(F)$ is $f$-zpd when every $m$-linear functional that vanishes on the zeros of $f$ factors through $f$.
+We prove a tensor rank criterion: $f$ is $f$-zpd if and only if $E_f=U_f^{\perp}$, equivalently $\dim_F E_f=4^m-r_f$.
+For degree three we prove that $r_f=3$ when the two cyclic coefficient sums vanish, and $r_f=4$ otherwise.
+For $G_3=S_3\times C_2$ the numbers of projective orbits on $P_3(\mathbb F_q)$ are $12$, $51$, $145$ and $388$ for $q=2,3,4,5$.
+We prove that the form $\alpha(t)$ is negative over every field of characteristic two for $t\notin\{0,1\}$.
+In the Lie plane the negative points are exactly those with $a$, $b$ and $a+b$ all nonzero, and over $\mathbb F_q$ there are $q-2$ of them.
+Over $\mathbb F_2$ exactly $12$ of the $63$ nonzero ternary forms are negative, in two orbits.
+The two orbits of exceptions become positive over every characteristic-two field with more than two elements.
+For $\mathbb F_3$, $\mathbb F_4$ and $\mathbb F_5$ the numbers of negative ternary forms are $0$, $2$ and $0$.
+We prove a squarefree-determinant criterion for generic ternary forms over infinite fields.
+For $G_4=S_4\times C_2$ on $V=P_4(\mathbb F_q)/\mathbb F_q s_4$ the numbers of projective $G_4$-orbits are $981\,225\,500$ over $\mathbb F_3$ and $488\,696\,076\,899$ over $\mathbb F_4$.
+Over $\mathbb F_2$ the quartic forms fall into $178\,216$ orbits, of which $467$ are negative.
+The form $s_4^+$ is not $f$-zpd over $\mathbb F_2$, with $r_f=3$ and $\dim E_f=250$.
+The $178\,216$ classes remain distinct over $\mathbb F_4$, and over $\mathbb F_4$ exactly $432$ of them are negative.
+Over $\mathbb F_3$ the explicit quartic forms $f_C$, $f_{s3}$, $f_{s6}$ and $f_{\mathrm{dense}}$ are not $f$-zpd, with $(\dim E_f,\dim U_f)$ equal to $(251,4)$, $(251,4)$, $(250,4)$ and $(251,4)$.
+Over $\mathbb F_4$ the explicit quartic forms $f_S$ and $f_S'$ are not $f$-zpd, with $\dim E_f=251$ and $\dim U_f=4$.
+In the scalar-blind subspace $V_0$ we classify all orbits: $129$ orbits with $13$ negative over $\mathbb F_3$, and $691$ orbits with $230$ negative over $\mathbb F_4$.
+Over $\mathbb F_3$ exactly $24$ of the $8\,672$ forms of support at most $3$ are negative, and exactly $6$ of the $85\,008$ forms of support $4$ are negative.
+\end{abstract}
+
+\begin{keywords}
+f-zero product determined; multilinear polynomial; matrix algebra
+\end{keywords}
+
+\begin{amscode}
+16R20; 16S50; 15A86
+\end{amscode}
+
+\section{Introduction}
+
+We study the $f$-zero-product-determined property of low-degree multilinear forms on the matrix algebra $M_2(F)$.
+The property was introduced by Bajuk, Bre\v{s}ar, Fagundes and Ioppolo \citep[Definition 1.1]{BajukBresarFagundesIoppolo2024}.
+We recall the definition in the notation of this paper.
+
+\begin{definition}[{\cite[Definition 1.1]{BajukBresarFagundesIoppolo2024}}]\label{def:fzpd}
+Let $F$ be a field, let $m\ge1$, and let $f\in P_m(F)$.
+An $F$-algebra $A$ is \emph{f-zero product determined} ($f$-zpd for short) if every $m$-linear functional $\varphi:A^m\to F$ with $\varphi(a_1,\dots,a_m)=0$ whenever $f(a_1,\dots,a_m)=0$ has the form $\varphi(a_1,\dots,a_m)=\tau(f(a_1,\dots,a_m))$ for some linear functional $\tau$ on $A$.
+\end{definition}
+
+When $f=x_1x_2$, the property is zero product determined, which Bre\v{s}ar treats in his book \citep[Definition 1.1]{Bresar2021}.
+The source paper proves that $M_d(F)$ is $f$-zpd for $f=x_1x_2$, for $f=[x_1,x_2]$ and for $f=x_1\circ x_2$ \citep[Theorem 1.2]{BajukBresarFagundesIoppolo2024}.
+It also shows that the property fails for some multilinear polynomials \citep[Proposition 2.3]{BajukBresarFagundesIoppolo2024}.
+The general classification of the polynomials $f$ for which $M_d(F)$ is $f$-zpd is open \citep[Section 1]{BajukBresarFagundesIoppolo2024}.
+In this paper we treat the low-degree case for $M_2(F)$.
+
+We state the question of the paper.
+Let $F$ be a field and let $m$ be $3$ or $4$.
+Which nonzero forms $f\in P_m(F)$ make $M_2(F)$ $f$-zpd? % claim-ok: statement of the question studied in the paper
+
+This paper is part of the series Zero Product Determined Algebras: the algebraic program; it studies the $f$-zpd property of low-degree multilinear forms on $M_2(F)$. % claim-ok: series statement about this paper
+Section~\ref{sec:prelim} proves the rank criterion and the invariance of the property under the symmetry group.
+Section~\ref{sec:degree3} classifies ternary forms over small fields and proves the characteristic-two Lie plane theorem.
+Section~\ref{sec:degree4} treats quartic forms over $\mathbb F_2$, over $\mathbb F_4$ and in explicit strata over $\mathbb F_3$.
+Section~\ref{sec:checks} lists the exact certificates and the reproduction command.
+Section~\ref{sec:open} records the open problems and the enumeration wall.
+
+\section{Rank criterion and symmetries}\label{sec:prelim}
+
+This section fixes the notation and proves the general rank criterion, the degree-three image rank formula, the monotonicity under field extension and the symmetries of the property.
+
+Throughout the paper $F$ is a field and $A=M_2(F)$.
+We write $E_{ij}$ for the matrix units with $1\le i,j\le2$, and $I=E_{11}+E_{22}$.
+For $m\ge1$, let $P_m(F)$ be the vector space of multilinear noncommutative polynomials of degree $m$.
+Each $f\in P_m(F)$ has the form
+\[
+f=\sum_{\sigma\in S_m}\alpha_\sigma\,w_\sigma,\qquad
+w_\sigma=x_{\sigma(1)}x_{\sigma(2)}\cdots x_{\sigma(m)}.
+\]
+We write $Z(f)=\{(a_1,\dots,a_m)\in A^m:f(a_1,\dots,a_m)=0\}$.
+We identify every $m$-linear functional $\varphi:A^m\to F$ with a linear functional on $A^{\otimes m}$ by $\langle\varphi,a_1\otimes\cdots\otimes a_m\rangle=\varphi(a_1,\dots,a_m)$.
+We set
+\[
+\begin{aligned}
+E_f&=\operatorname{span}_F\{a_1\otimes\cdots\otimes a_m:f(a_1,\dots,a_m)=0\},\\
+U_f&=\{\tau\circ f:\tau\in A^*\},\qquad r_f=\dim_F U_f.
+\end{aligned}
+\]
+The map $\tau\mapsto\tau\circ f$ has kernel equal to the annihilator of $\operatorname{span}_F\operatorname{im}f$. % claim-ok: linear algebra definition
+Hence $r_f=\dim_F\operatorname{span}_F\operatorname{im}f$.
+
+We first prove the rank criterion in all degrees.
+
+\begin{lemma}\label{lem:rank-criterion}
+Let $F$ be a field, let $A=M_2(F)$, let $m\ge1$, and let $f\in P_m(F)$.
+Then $f$ is $f$-zpd on $A$ if and only if $E_f=U_f^{\perp}$.
+This holds if and only if $\dim_F E_f=4^m-r_f$.
+\end{lemma}
+
+\begin{proof}
+Every functional of the form $\tau\circ f$ vanishes on $Z(f)$, so $U_f\subseteq E_f^{\perp}$.
+Let $\varphi$ be a linear functional on $A^{\otimes m}$.
+It lies in $E_f^{\perp}$ if and only if it vanishes on every pure tensor $a_1\otimes\cdots\otimes a_m$ with $f(a_1,\dots,a_m)=0$.
+This is exactly the condition that $\varphi$ preserves the zeros of $f$.
+Thus $f$ is $f$-zpd if and only if $E_f^{\perp}\subseteq U_f$.
+Together with $U_f\subseteq E_f^{\perp}$, this gives $E_f^{\perp}=U_f$.
+Taking orthogonal complements gives $E_f=U_f^{\perp}$.
+Since $\dim_F U_f=r_f$, we have $\dim_F U_f^{\perp}=4^m-r_f$.
+Hence $E_f=U_f^{\perp}$ if and only if $\dim_F E_f=4^m-r_f$.
+This proves the lemma.
+\end{proof}
+
+A functional in $E_f^{\perp}\setminus U_f$ is a zero-preserving witness that $f$ is not $f$-zpd. % claim-ok: definition of a zero-preserving witness
+
+We next treat degree three.
+
+For $f=\sum_{\sigma\in S_3}\alpha_\sigma w_\sigma$, put
+\[
+C_+=\alpha_{123}+\alpha_{231}+\alpha_{312},\qquad
+C_-=\alpha_{132}+\alpha_{213}+\alpha_{321}.
+\]
+The next lemma computes the rank $r_f$. % claim-ok: linking sentence before the next lemma
+
+\begin{lemma}\label{lem:image-rank}
+Let $F$ be a field and let $f\in P_3(F)$ be nonzero.
+Then $r_f=3$ if $C_+=C_-=0$, and $r_f=4$ otherwise.
+\end{lemma}
+
+\begin{proof}
+We first show that $\operatorname{span}_F\operatorname{im}f$ contains $E_{12}$ and $E_{21}$.
+Choose $\sigma\in S_3$ with $\alpha_\sigma\ne0$.
+Let $A_{\sigma(1)}=E_{11}$, $A_{\sigma(2)}=E_{12}$ and $A_{\sigma(3)}=E_{22}$.
+Among the six words, only $w_\sigma$ evaluates to a nonzero matrix at $(A_1,A_2,A_3)$, and this value is $\alpha_\sigma E_{12}$.
+Replacing $E_{12}$ by $E_{21}$ gives $\alpha_\sigma E_{21}$.
+Thus both matrix units lie in $\operatorname{span}_F\operatorname{im}f$.
+
+Let $\lambda:A\to F$ be a linear functional with $\lambda(f(a,b,c))=0$ for all $a,b,c$.
+Then $\lambda(E_{12})=\lambda(E_{21})=0$, so $\lambda(X)=uX_{11}+vX_{22}$ for $u=\lambda(E_{11})$ and $v=\lambda(E_{22})$.
+Assume that $(u,v)\ne(0,0)$.
+For diagonal matrices $a=\operatorname{diag}(a_1,a_2)$, $b=\operatorname{diag}(b_1,b_2)$ and $c=\operatorname{diag}(c_1,c_2)$ we have $f(a,b,c)=S\operatorname{diag}(a_1b_1c_1,a_2b_2c_2)$, where $S=\sum_{\sigma\in S_3}\alpha_\sigma$.
+Choosing values with $u a_1b_1c_1+v a_2b_2c_2\ne0$ gives $S=0$.
+
+From now on $S=0$, so $\alpha_{321}=-(\alpha_{123}+\alpha_{132}+\alpha_{213}+\alpha_{231}+\alpha_{312})$.
+For a triple $T=(B_1,B_2,B_3)$ of matrices, the value $\lambda(f(B_1,B_2,B_3))$ is a linear form in the five coefficients $(\alpha_{123},\alpha_{132},\alpha_{213},\alpha_{231},\alpha_{312})$.
+Take the five triples
+\[
+\begin{gathered}
+(E_{11},E_{12},E_{21}),\quad (E_{11},E_{21},E_{12}),\quad
+(E_{12},E_{11},E_{21}),\quad (E_{12},E_{21},E_{11}),\\
+(E_{12},E_{21},E_{22}),
+\end{gathered}
+\]
+and form the $5\times5$ matrix of these five linear forms.
+Direct expansion gives determinant $-u(u-v)^4$.
+Using $(E_{21},E_{11},E_{12})$ and $(E_{21},E_{12},E_{22})$ as the fifth triple gives determinants $-(u-v)^4(2u+v)$ and $-(u-v)^4(u+v)$.
+Suppose that $u\ne v$.
+If $u\ne0$, the first determinant is nonzero.
+If $u=0$, then $v\ne0$ and the third determinant is $v^5\ne0$.
+In both cases the five linear forms are independent.
+Since $\lambda$ kills $\operatorname{im}f$, all five forms vanish at $\alpha$, so all five coefficients vanish.
+This contradicts $f\ne0$.
+Hence every nonzero functional killing $\operatorname{im}f$ has $u=v$, so it is a scalar multiple of the trace.
+
+The trace identity
+\[
+\operatorname{tr}(f(a,b,c))=C_+\operatorname{tr}(abc)+C_-\operatorname{tr}(acb)
+\]
+holds for all $a,b,c$.
+The forms $\operatorname{tr}(abc)$ and $\operatorname{tr}(acb)$ are linearly independent: their values at $(E_{11},E_{12},E_{21})$ are $(1,0)$ and at $(E_{11},E_{21},E_{12})$ are $(0,1)$.
+Thus the trace vanishes on $\operatorname{im}f$ exactly when $C_+=C_-=0$.
+If $C_+=C_-=0$, the annihilator of $\operatorname{im}f$ is one-dimensional and $r_f=3$.
+If $(C_+,C_-)\ne(0,0)$, the annihilator of $\operatorname{im}f$ is zero and $r_f=4$.
+This proves the lemma.
+\end{proof}
+
+We next record the behaviour under a field extension.
+
+\begin{lemma}\label{lem:monotonicity}
+Let $K\subseteq L$ be fields and let $f\in P_m(K)$.
+If $f$ is $f$-zpd on $M_2(K)$, then $f$ is $f$-zpd on $M_2(L)$.
+\end{lemma}
+
+\begin{proof}
+The $K$-space $E_f(K)$ base changes to a subspace of $E_f(L)$ of the same dimension.
+Hence $\dim_L E_f(L)\ge\dim_K E_f(K)=4^m-r_f(K)$.
+Also $r_f(L)\ge r_f(K)$, because the image over $K$ spans a subspace of the image over $L$.
+The inclusion $E_f(L)\subseteq U_f(L)^{\perp}$ gives $\dim_L E_f(L)\le4^m-r_f(L)\le4^m-r_f(K)$.
+All inequalities are equalities, so $\dim_L E_f(L)=4^m-r_f(L)$.
+By Lemma~\ref{lem:rank-criterion}, $f$ is $f$-zpd on $M_2(L)$.
+This proves the lemma.
+\end{proof}
+
+We next record the symmetries.
+
+\begin{lemma}\label{lem:symmetry}
+Let $F$ be a field and let $f\in P_m(F)$.
+The $f$-zpd property of $f$ on $M_2(F)$ is preserved by multiplication of $f$ by a nonzero scalar, by variable relabelling, by word reversal and by addition of a polynomial identity of $M_2(F)$.
+\end{lemma}
+
+\begin{proof}
+Scaling $f$ by $\lambda\ne0$ does not change its zero set.
+Variable relabelling sends $Z(f)$ to a permuted zero set, so a zero-preserving functional transports with the permutation.
+For word reversal, let $f^{\mathrm{rev}}$ have coefficients $\alpha_{\rho(\sigma)}$, where $\rho(\sigma)(i)=\sigma(m+1-i)$.
+For matrices $a_1,\dots,a_m$ we have $f^{\mathrm{rev}}(a_1^T,\dots,a_m^T)=f(a_1,\dots,a_m)^T$.
+Transpose is a bijection of $M_2(F)$, so zero-preserving functionals also transport.
+If $h$ is a polynomial identity of $M_2(F)$, then $f+h$ and $f$ have the same values on $M_2(F)^m$, so the property is unchanged.
+This proves the lemma.
+\end{proof}
+
+We next compute the projective orbit counts.
+
+\begin{proposition}\label{prop:orbit-deg3}
+Let $G_3=S_3\times C_2$ act on the projective space of $P_3(\mathbb F_q)$.
+The numbers of $G_3$-orbits for $q=2,3,4,5$ are $12$, $51$, $145$ and $388$.
+\end{proposition}
+
+\begin{proof}
+The group preserves $f$-zpd by Lemma~\ref{lem:symmetry}.
+The exact checker enumerates all $(q^6-1)/(q-1)$ projective classes and canonicalizes each class under $G_3$.
+For $q=2,3,4,5$ the numbers of projective classes are $63$, $364$, $1\,365$ and $3\,906$.
+The canonical classes give $12$, $51$, $145$ and $388$ orbits.
+This proves the proposition. % claim-ok: description of the published exact checker
+\end{proof}
+
+For degree four we need the space of identities.
+
+We recall the degree-four identity space from an earlier paper of the program.
+
+\begin{lemma}[{\cite[Lemma 4.3]{AdrabiNullstellensatzM2}}]\label{lem:recall-pi24}
+For every field $F$ we have $\operatorname{PI}_{2,4}=F s_4$.
+\end{lemma}
+
+Let $s_4=\sum_{\sigma\in S_4}\operatorname{sgn}(\sigma)w_\sigma$.
+In characteristic two the sign is always $1$, so $s_4$ is the sum of all $24$ words.
+By Lemma~\ref{lem:recall-pi24}, the quotient $V=P_4(F)/Fs_4$ has dimension $23$.
+The group $G_4=S_4\times C_2$ acts on $V$ by variable relabelling and word reversal. % claim-ok: definition of the group action
+
+\begin{proposition}\label{prop:orbit-deg4}
+Let $V=P_4(\mathbb F_q)/\mathbb F_q s_4$ with $G_4=S_4\times C_2$.
+The number of projective $G_4$-orbits is $981\,225\,500$ for $q=3$, and $488\,696\,076\,899$ for $q=4$.
+\end{proposition}
+
+\begin{proof}
+The space $V$ has dimension $23$ by Lemma~\ref{lem:recall-pi24}.
+For $g\in G_4$ the number of fixed projective points is
+\[
+\operatorname{Fix}(g)=\frac{1}{q-1}\sum_{\lambda\in\mathbb F_q^\times}
+\bigl(q^{\dim\ker(g-\lambda I_V)}-1\bigr).
+\]
+The orbit-counting formula of Burnside gives $\#\text{orbits}=\frac{1}{48}\sum_{g\in G_4}\operatorname{Fix}(g)$.
+The exact checker builds the $48$ matrices of the action on $V$ over $\mathbb F_3$ and $\mathbb F_4$ and evaluates the formula.
+It obtains $981\,225\,500$ and $488\,696\,076\,899$.
+The numbers of projective classes are $47\,071\,589\,413$ and $23\,456\,248\,059\,221$.
+This proves the proposition. % claim-ok: description of the published exact checker
+\end{proof}
+
+\section{Degree three}\label{sec:degree3}
+
+This section proves the characteristic-two family, the small-field classifications and the generic squarefree-determinant criterion.
+
+We start with the characteristic-two Lie plane.
+For a field $F$ of characteristic two and $t\in F\setminus\{0,1\}$, let
+\[
+\alpha(t)=(1,t,1+t,t,1+t,1)
+\]
+and let $f_t\in P_3(F)$ be the form with these coefficients.
+
+\begin{theorem}\label{thm:char2-family}
+Suppose $F$ has characteristic two and $t\in F\setminus\{0,1\}$.
+Then the form $f_t$ with coefficient vector $\alpha(t)$ is not $f_t$-zpd on $M_2(F)$.
+\end{theorem}
+
+\begin{proof}
+Let $a,b,c\in M_2(F)$.
+We use the entries $a_{ij}$, $b_{ij}$ and $c_{ij}$.
+Put $A=\operatorname{tr}(a)$, $B=\operatorname{tr}(b)$ and $C=\operatorname{tr}(c)$, and put
+\[
+q(X,Y)=X_{12}Y_{21}+X_{21}Y_{12},\qquad
+\varphi_t(a,b,c)=B\,q(a,c)+\frac{1}{t+1}C\,q(a,b).
+\]
+We show that $\varphi_t$ vanishes on every zero of $f_t$.
+Put $x=a_{12}$, $y=a_{21}$, $U=b_{12}$, $V=b_{21}$, $s=c_{12}$, $s'=c_{21}$.
+Expansion over $\mathbb F_2[t]$ gives
+\[
+f_t(a,b,c)=\begin{pmatrix}F_{00}&F_{01}\\F_{10}&F_{00}\end{pmatrix},
+\]
+with
+\[
+F_{00}=A\,t(Us'+Vs)+B(xs'+ys)+C(t+1)(xV+yU),
+\]
+\[
+F_{01}=AB(t+1)s+AC\,U+BC\,t x,\qquad
+F_{10}=AB(t+1)s'+AC\,V+BC\,t y.
+\]
+Suppose that $f_t(a,b,c)=0$.
+If $A\ne0$, the identity $x F_{10}+y F_{01}=A\bigl(B(t+1)(xs'+ys)+C(xV+yU)\bigr)$ gives $(t+1)\varphi_t=0$.
+If $A=0$, then $BC\,t x=BC\,t y=0$.
+If $BC=0$, then $\varphi_t=0$.
+If $BC\ne0$, then $t\ne0$ gives $x=y=0$, so $q(a,c)=q(a,b)=0$ and $\varphi_t=0$.
+Thus $\varphi_t$ vanishes on every zero of $f_t$.
+
+We next show that $\varphi_t\notin U_{f_t}$.
+The coefficient forms $F_{00}$, $F_{01}$, $F_{10}$ span $U_{f_t}$ and have dimension $3$ by Lemma~\ref{lem:image-rank}.
+At the four matrix-unit triples $(E_{11},E_{11},E_{21})$, $(E_{11},E_{11},E_{12})$, $(E_{11},E_{21},E_{12})$ and $(E_{21},E_{11},E_{12})$, the rows of $(F_{00},F_{01},F_{10},(t+1)\varphi_t)$ form the matrix
+\[
+\begin{pmatrix}
+0&0&t&1\\
+t+1&0&0&0\\
+0&t+1&0&0\\
+0&0&0&t+1
+\end{pmatrix},
+\]
+with determinant $t(t+1)^3\ne0$.
+Hence $(t+1)\varphi_t\notin U_{f_t}$, and so $\varphi_t\notin U_{f_t}$.
+By Lemma~\ref{lem:rank-criterion}, $f_t$ is not $f_t$-zpd.
+This proves the theorem.
+\end{proof}
+
+We next treat the Lie plane.
+Let $L=\{f=\alpha(a,b):a,b\in F,\ (a,b)\ne(0,0)\}\subseteq P_3(F)$ be the plane of forms with coefficient vector
+\[
+\alpha(a,b)=(a,b,a+b,b,a+b,a).
+\]
+Projectively, $L$ is a line. % claim-ok: setting of the Lie plane
+
+\begin{theorem}\label{thm:lie-plane}
+Assume $\operatorname{char}F=2$, and take $f=\alpha(a,b)\in L$.
+Then $f$ is not $f$-zpd exactly when $a,b,a+b$ are all nonzero.
+\end{theorem}
+
+\begin{proof}
+If $a,b,a+b$ are all nonzero, put $t=a^{-1}b$ and scale the coefficients by $a^{-1}$.
+Then $t\in F\setminus\{0,1\}$ and the form is $f_t$ of Theorem~\ref{thm:char2-family}.
+Hence $f$ is not $f$-zpd.
+
+Now suppose that one of $a$, $b$ or $a+b$ is zero.
+After projective scaling the coefficient vector has entries in $\{0,1\}$.
+We use the exhaustive computation over $\mathbb F_2$.
+Every one of these three forms has $r_f=3$ and reaches $\dim E_f=61$ over $\mathbb F_2$.
+The spanning zero tensors have entries in $\mathbb F_2$ and rank $61$ over $\mathbb F_2$.
+Some $61\times61$ minor of their coordinate matrix is therefore odd.
+The same minor is nonzero over every field of characteristic two.
+Hence $\dim E_f\ge61$ over any field of characteristic two.
+By Lemma~\ref{lem:rank-criterion}, the form is $f$-zpd.
+This proves the theorem.
+\end{proof}
+
+We record the number of negative points in the Lie plane.
+
+\begin{corollary}\label{cor:lie-count}
+Let $q=2^m$.
+The Lie plane $L$ inside the projective space of $P_3(\mathbb F_q)$ contains exactly $q-2$ negative projective points.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:lie-plane}, the negative points have $a,b,a+b$ all nonzero.
+A projective point with $a\ne0$ has $t=a^{-1}b\in\mathbb F_q\setminus\{0,1\}$.
+Conversely every $t\in\mathbb F_q\setminus\{0,1\}$ gives the point $\alpha(1,t)$.
+The points with $a=0$ are not negative.
+There are $q-2$ values of $t$.
+This proves the corollary.
+\end{proof}
+
+We next classify the ternary forms over $\mathbb F_2$.
+
+\begin{theorem}\label{thm:f2-deg3}
+Let $F=\mathbb F_2$ and let $f\in P_3(F)$ be nonzero.
+Then $f$ is not $f$-zpd if and only if its coefficient vector lies in one of the two $G_3$-orbits with representatives $(1,1,0,0,0,0)$ and $(0,1,1,0,1,1)$.
+\end{theorem}
+
+\begin{proof}
+Over $\mathbb F_2$ there are $63$ nonzero forms and $16^3=4096$ matrix triples.
+Exhaustive enumeration of all triples gives the exact rank of $E_f$ for each form.
+Exactly $12$ forms have $\dim E_f<\dim U_f^{\perp}$, and they form two orbits of size $6$.
+The first representative is $f_A(a,b,c)=a(bc+cb)$.
+A zero-preserving witness is
+\[
+\varphi_A(a,b,c)=(a_{11}+a_{12})(b_{12}c_{21}+b_{21}c_{12}).
+\]
+It vanishes on all $1\,792$ zeros of $f_A$ and is independent of the four coordinate forms of $f_A$.
+The second representative is $f_B(a,b,c)=acb+bac+cab+cba$.
+A zero-preserving witness is
+\[
+\varphi_B(a,b,c)=a_{12}\bigl((b_{11}+b_{12}+b_{22})c_{21}
++b_{21}(c_{11}+c_{12}+c_{22})\bigr).
+\]
+It vanishes on all $1\,600$ zeros of $f_B$ and is independent of the four coordinate forms of $f_B$.
+Both representatives have $r_f=4$ and $\dim E_f=58$.
+For the other $51$ forms the listed zero tensors reach the target $64-r_f$.
+This proves the theorem. % claim-ok: description of the published exact checker
+\end{proof}
+
+We next show that the two exceptional orbits disappear over every larger field of characteristic two.
+
+\begin{proposition}\label{prop:f2-extend}
+Let $F$ be a field of characteristic two with more than two elements.
+Every form in $P_3(F)$ whose coefficient vector lies in one of the two $\mathbb F_2$-orbits of Theorem~\ref{thm:f2-deg3} is $f$-zpd.
+\end{proposition}
+
+\begin{proof}
+Let $t\in F\setminus\{0,1\}$.
+Put
+\[
+N=\begin{pmatrix}0&0\\1&t\end{pmatrix},\qquad
+C'=\begin{pmatrix}1&t\\0&0\end{pmatrix}.
+\]
+For $f_A$, the triples $(C',N,C')$ and $(N,N,C')$ are zeros.
+For $f_B$, the triples $(N,N,C')$ and $(C',C',N)$ are zeros.
+Over $\mathbb F_2$ the zero tensors of each representative span a $58$-dimensional space, and an odd minor certifies its rank.
+Adding the two new zero tensors gives rank $60$ over $\mathbb F_2(t)$.
+In a basis adapted to the old $58$-space, the two new coefficient rows have a $2\times2$ minor equal to $t^2(t+1)^2$.
+This polynomial is nonzero for every $t\in F\setminus\{0,1\}$.
+Hence the $60$ zero tensors are independent over $F$.
+Since $r_f=4$, the target is $64-4=60$.
+Lemma~\ref{lem:rank-criterion} gives that $f_A$ and $f_B$ are $f$-zpd.
+Lemma~\ref{lem:symmetry} transfers the result to every form in the two orbits.
+This proves the proposition.
+\end{proof}
+
+We next give the exhaustive small-field tables.
+
+\begin{theorem}\label{thm:small-fields-deg3}
+The numbers of negative projective forms in $P_3(\mathbb F_3)$, $P_3(\mathbb F_4)$ and $P_3(\mathbb F_5)$ are $0$, $2$ and $0$.
+\end{theorem}
+
+\begin{proof}
+The exact checker enumerates the projective $G_3$-orbits and certifies each representative.
+For a positive representative it inserts actual zero tensors until their rank reaches $64-r_f$.
+For a negative representative it checks a zero-preserving witness outside $U_f$.
+The line counts are as follows.
+\[
+\begin{array}{c|r|r|r|r}
+F & |\mathbb P^5(F)| & r_f=3\text{ pass} & r_f=4\text{ pass} & \text{failures}\\ \hline
+\mathbb F_3 & 364 & 40 & 324 & 0\\
+\mathbb F_4 & 1\,365 & 83 & 1\,280 & 2\\
+\mathbb F_5 & 3\,906 & 156 & 3\,750 & 0
+\end{array}
+\]
+Over $\mathbb F_4$ the two failures are the two projective points of the Lie plane with $t=\omega,\omega+1$, where $\omega^2+\omega+1=0$.
+This proves the theorem. % claim-ok: description of the published exact checker
+\end{proof}
+
+We next turn to the positive direction over infinite fields.
+
+For $f\in P_3(F)$ let $M(b,c)$ be the $4\times4$ matrix of the linear map $a\mapsto f(a,b,c)$ in a fixed basis of $M_2(F)$.
+Let $D(b,c)=\det M(b,c)$.
+
+\begin{theorem}\label{thm:squarefree}
+Let $F$ be an infinite field and let $f\in P_3(F)$.
+Suppose that $D$ is nonzero and squarefree over $\overline F$, and that the rank-three points of $D=0$ are Zariski dense in $D=0$.
+Then $f$ is $f$-zpd on $M_2(F)$.
+\end{theorem}
+
+\begin{proof}
+Let $\varphi$ vanish on all zeros of $f$.
+For fixed $(b,c)$, let $q_\varphi(b,c)$ be the row of the linear functional $a\mapsto\varphi(a,b,c)$.
+Suppose that $\operatorname{rank}M(b,c)=3$.
+If $a\in\ker M(b,c)$, then $f(a,b,c)=0$, so $q_\varphi(b,c)a=0$.
+Hence $q_\varphi(b,c)$ annihilates $\ker M(b,c)$ and lies in the row space of $M(b,c)$.
+It follows that every entry of the row $q_\varphi(b,c)\operatorname{adj}M(b,c)$ vanishes on $D=0$.
+The entries of $q_\varphi$ have bidegree $(1,1)$ in $(b,c)$.
+The entries of $\operatorname{adj}M(b,c)$ have bidegree $(3,3)$.
+Hence the entries of $q_\varphi\operatorname{adj}M$ have bidegree $(4,4)$, the same as $D$.
+Since the rank-three points are dense in $D=0$ and $D$ is squarefree, there is a constant row $\lambda$ such that
+\[
+q_\varphi(b,c)\operatorname{adj}M(b,c)=D(b,c)\,\lambda.
+\]
+The matrix $M(b,c)$ is invertible on the nonempty open set $D\ne0$.
+On this set, multiplying by $M(b,c)$ gives $D(b,c)\,q_\varphi(b,c)=D(b,c)\,\lambda M(b,c)$.
+Hence $q_\varphi(b,c)=\lambda M(b,c)$ on a dense open set, and then for all $(b,c)$.
+Therefore $\varphi(a,b,c)=\lambda f(a,b,c)$ for all $a,b,c$.
+The linear functional $\tau(X)=\lambda X$ on $M_2(F)$ satisfies $\varphi=\tau\circ f$.
+This proves the theorem.
+\end{proof}
+
+\section{Degree four}\label{sec:degree4}
+
+This section classifies the quartic forms over $\mathbb F_2$, their lifting to $\mathbb F_4$, the explicit negative examples and the scalar-blind stratum over $\mathbb F_3$ and $\mathbb F_4$.
+
+We use the rank criterion of Lemma~\ref{lem:rank-criterion} with $m=4$ and $4^4=256$.
+The symmetry group is $G_4=S_4\times C_2$. % claim-ok: setting of the degree-four section
+
+We first treat the field $\mathbb F_2$.
+
+Let $H$ be the group generated by variable relabelling, word reversal and addition of $s_4$.
+The group $H$ has order $96$ and acts on $P_4(\mathbb F_2)$. % claim-ok: definition of the symmetry group
+
+\begin{theorem}\label{thm:f2-deg4}
+The set $P_4(\mathbb F_2)$ has exactly $178\,216$ orbits under $H$.
+Exactly $467$ of these orbits are negative.
+\end{theorem}
+
+\begin{proof}
+The exact checker enumerates the orbits by canonical forms under $H$.
+It computes $r_f$ from the image of $f$ and computes $\dim E_f$ by scanning all $15^3=3\,375$ projective triples of matrix units.
+For every positive orbit the zero tensors reach the target $256-r_f$.
+For every negative orbit the scan is complete and gives the exact dimension.
+The check finds $178\,216$ orbits and $467$ negative orbits.
+The rank distribution is as follows.
+\[
+\begin{array}{r|r|r|r|l}
+\dim E_f & \dim U_f & \text{defect} & \text{orbits} & \text{status}\\ \hline
+256 & 0 & 0 & 1 & \text{positive}\\
+255 & 1 & 0 & 2 & \text{positive}\\
+253 & 3 & 0 & 3\,048 & \text{positive}\\
+252 & 4 & 0 & 174\,698 & \text{positive}\\
+252 & 3 & 1 & 19 & \text{negative}\\
+251 & 4 & 1 & 394 & \text{negative}\\
+251 & 3 & 2 & 1 & \text{negative}\\
+250 & 4 & 2 & 33 & \text{negative}\\
+250 & 3 & 3 & 5 & \text{negative}\\
+249 & 4 & 3 & 11 & \text{negative}\\
+248 & 4 & 4 & 1 & \text{negative}\\
+247 & 4 & 5 & 3 & \text{negative}
+\end{array}
+\]
+This proves the theorem. % claim-ok: description of the published exact checker
+\end{proof}
+
+We next record an explicit counterexample over $\mathbb F_2$.
+Proposition~\ref{prop:s4plus} gives such a form, and it belongs to the negative orbits counted in Theorem~\ref{thm:f2-deg4}.
+
+Let
+\[
+s_4^+=\sum_{\pi\in A_4}w_\pi\in P_4(\mathbb F_2)
+\]
+be the sum over the even permutations.
+
+\begin{proposition}\label{prop:s4plus}
+On $M_2(\mathbb F_2)$, the form $s_4^+$ is not $f$-zpd, with $r_f=3$ and $\dim E_f=250$.
+\end{proposition}
+
+\begin{proof}
+Enumeration of all $16^4=65\,536$ quadruples gives $40\,576$ zeros of $s_4^+$ and $\dim E_f=250$.
+The target is $256-3=253$.
+A zero-preserving witness is
+\[
+\Phi_4(a,b,c,d)=\operatorname{tr}(a)\operatorname{tr}(d)(b_{12}c_{21}+b_{21}c_{12})
++(a_{12}d_{21}+a_{21}d_{12})\operatorname{tr}(b)\operatorname{tr}(c).
+\]
+The checker verifies that $\Phi_4$ vanishes on all $40\,576$ zeros.
+At four matrix-unit quadruples the coordinate rows show that $\Phi_4$ is independent of the coordinate forms of $s_4^+$.
+The same computation shows that $s_4^+$ is one of the negative orbits of Theorem~\ref{thm:f2-deg4}.
+This proves the proposition. % claim-ok: description of the published exact checker
+\end{proof}
+
+We next pass to the field $\mathbb F_4$.
+
+\begin{theorem}\label{thm:f4-lift}
+Let $f\in P_4(\mathbb F_2)$.
+The $178\,216$ classes of Theorem~\ref{thm:f2-deg4} remain distinct over $\mathbb F_4$.
+Over $\mathbb F_4$ exactly $432$ of these classes are negative.
+\end{theorem}
+
+\begin{proof}
+Let $f_1,f_2\in P_4(\mathbb F_2)$ and let $\lambda,\mu\in\mathbb F_4$.
+Suppose that $\lambda f_1=\mu f_2$ in the quotient $V$.
+The Frobenius map fixes the classes of $f_1$ and $f_2$, so applying it gives $\lambda^2 f_1=\mu^2 f_2$.
+If $f_1$ and $f_2$ are not proportional over $\mathbb F_2$, the two classes are linearly independent over $\mathbb F_4$, a contradiction.
+Hence distinct classes over $\mathbb F_2$ stay distinct over $\mathbb F_4$.
+By Lemma~\ref{lem:monotonicity}, all positive classes stay positive.
+The exact checker tests all $467$ negative classes over $\mathbb F_4$.
+For each class it scans the $85^3=614\,125$ projective triples of matrix units.
+It finds $35$ positive classes and $432$ negative classes.
+The negative classes have the following rank distribution over $\mathbb F_4$.
+\[
+\begin{array}{r|r|r|r}
+\dim U_f & \text{target} & \dim E_f & \text{count}\\ \hline
+4 & 252 & 251 & 400\\
+3 & 253 & 252 & 19\\
+4 & 252 & 250 & 7\\
+3 & 253 & 250 & 5\\
+3 & 253 & 251 & 1
+\end{array}
+\]
+This proves the theorem. % claim-ok: description of the published exact checker
+\end{proof}
+
+We next give explicit negative forms in the two small fields.
+
+For $f\in P_4(\mathbb F_3)$ we define four forms.
+Put $f_C=[x_1,x_2][x_3,x_4]$.
+Let $f_{s3}$ have coefficients $1$ on the words $x_1x_3x_2x_4$, $x_2x_4x_3x_1$ and $x_4x_2x_1x_3$, and $0$ elsewhere.
+Let $f_{s6}$ have coefficients $(1,1,1,2,2,2)$ on the words of indices $0,1,6,7,16,23$ in lexicographic order, and $0$ elsewhere.
+Let $f_{\mathrm{dense}}$ have coefficient string $121121111212212121111212$ on the $24$ words in lexicographic order.
+
+\begin{proposition}\label{prop:examples-f3}
+Over $\mathbb F_3$, the forms $f_C$, $f_{s3}$, $f_{s6}$ and $f_{\mathrm{dense}}$ are not $f$-zpd.
+Their pairs $(\dim E_f,\dim U_f)$ are $(251,4)$, $(251,4)$, $(250,4)$ and $(251,4)$.
+\end{proposition}
+
+\begin{proof}
+The exact checker computes the rank and the dimension for each of the four forms.
+It also checks a stored $256$-coordinate witness for each form.
+For $f_C$, a witness is $\varphi_3(a,b,c,d)=(K_1)_{11}((K_2)_{12}+(K_2)_{21})$, where $K_1=[a,b]$ and $K_2=[c,d]$.
+Each witness vanishes on all zeros of its form and is independent of the coordinate forms.
+The targets are $256-4=252$ and $256-4=252$.
+Hence each form has $\dim E_f<256-r_f$ and is not $f$-zpd.
+This proves the proposition. % claim-ok: description of the published exact checker
+\end{proof}
+
+We next define a negative family over $\mathbb F_4$ and over every field of characteristic two.
+
+Let $S=\{1342,1423,2134,2143,2431,3241,3412,4132,4213,4231\}$.
+Let $f_S=\sum_{\sigma\in S}w_\sigma$.
+Let $\omega\in\mathbb F_4$ satisfy $\omega^2+\omega+1=0$.
+Let $f_S'=f_S+\omega(w_{1234}+w_{2314})$.
+Proposition~\ref{prop:examples-f4} records that both forms are negative over $\mathbb F_4$.
+
+\begin{proposition}\label{prop:examples-f4}
+Over $\mathbb F_4$, the forms $f_S$ and $f_S'$ are not $f$-zpd, and both have $\dim E_f=251$ and $\dim U_f=4$.
+\end{proposition}
+
+\begin{proof}
+Code the entries $11,12,21,22$ of a matrix as $0,1,2,3$.
+Let
+\[
+\begin{gathered}
+T=\{(0,1,2),(0,2,1),(1,0,2),(1,2,0),(1,2,3),(1,3,2),\\
+(2,0,1),(2,1,0),(2,1,3),(2,3,1),(3,1,2),(3,2,1)\}.
+\end{gathered}
+\]
+Put $\Psi(a,b,c)=\sum_{(i,j,k)\in T}a_i b_j c_k$ and $\varphi_S(a,b,c,d)=\operatorname{tr}(d)\Psi(a,b,c)$.
+The exact checker scans all singular projective triples over $\mathbb F_4$.
+It verifies that $\varphi_S$ vanishes on every singular triple for both forms.
+It also computes $\dim E_f=251$ and $\dim U_f=4$ for both forms.
+Hence $\dim E_f<256-4$ and both forms are not $f$-zpd.
+This proves the proposition. % claim-ok: description of the published exact checker
+\end{proof}
+
+We next treat the scalar-blind subspace.
+
+Define four linear maps $c_i:P_4(F)\to P_3(F)$ for $i=1,2,3,4$ by substituting $I$ in the $i$-th slot:
+\[
+c_i(f)(x_1,\dots,\widehat{x_i},\dots,x_4)=f(\dots,I,\dots).
+\]
+Let $V_0=\{f\in P_4(F):c_1(f)=c_2(f)=c_3(f)=c_4(f)=0\}$.
+Lemma~\ref{lem:v0-dim} computes the dimension of this space.
+
+\begin{lemma}\label{lem:v0-dim}
+Let $F$ be $\mathbb F_3$ or $\mathbb F_4$.
+Then $\dim_F V_0=9$, and $s_4\in V_0$.
+\end{lemma}
+
+\begin{proof}
+The joint contraction map $c=(c_1,c_2,c_3,c_4)$ is represented by a $24\times24$ matrix over $F$.
+The exact checker computes its rank as $15$ over both $\mathbb F_3$ and $\mathbb F_4$.
+Hence $\dim_F\ker c=24-15=9$.
+The standard polynomial $s_4$ vanishes when any slot is $I$, so $s_4\in V_0$.
+The quotient $V_0/Fs_4$ has dimension $8$.
+This proves the lemma.
+\end{proof}
+
+Let $W\subseteq A$ be any complement of $FI$ in $A$, so $\dim_F W=3$.
+Let $H=\operatorname{span}_F\{a_1\otimes\cdots\otimes a_4:\text{ some }a_i\in FI\}$.
+
+\begin{lemma}\label{lem:v0-criterion}
+Let $f\in V_0$.
+Then $\dim_F H=175$, and $f$ is $f$-zpd if and only if $\dim_F(E_f/H)=81-r_f$.
+\end{lemma}
+
+\begin{proof}
+A tensor has a factor in $FI$ exactly when it lies outside $W^{\otimes4}$.
+The space $W^{\otimes4}$ has dimension $3^4=81$, and $A^{\otimes4}$ has dimension $256$.
+Hence $\dim_F H=256-81=175$.
+For $f\in V_0$, every pure tensor with a factor in $FI$ is a zero tensor, so $H\subseteq E_f$.
+A linear functional on $A^{\otimes4}$ that vanishes on $H$ factors through $W^{\otimes4}$.
+The orthogonality of $H$ identifies the quotient $A^{\otimes4}/H$ with $W^{\otimes4}$.
+The criterion $E_f=U_f^{\perp}$ from Lemma~\ref{lem:rank-criterion} becomes $\dim_F(E_f/H)=81-r_f$.
+This proves the lemma.
+\end{proof}
+
+We next classify $V_0$ over $\mathbb F_3$.
+
+\begin{theorem}\label{thm:v0-f3}
+Let $F=\mathbb F_3$.
+The quotient $V_0/Fs_4$ contains $129$ projective $G_4$-orbits, of which $13$ are negative and $116$ are positive.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:v0-criterion}, $f$ is $f$-zpd exactly when the restricted rank on $W^{\otimes4}$ reaches $81-r_f$.
+The exact checker enumerates the $3\,280$ projective classes of $V_0/Fs_4$ and groups them under $G_4$.
+It obtains $129$ orbits.
+For each representative it computes the restricted rank on $W^{\otimes4}$ and checks a witness for each negative orbit.
+The positive orbits have restricted ranks $77$, $78$ and $80$ with counts $87$, $27$ and $2$.
+The negative orbits have the following distribution.
+\[
+\begin{array}{r|r|r|r}
+\dim E_f & \dim U_f & \text{defect} & \text{orbits}\\ \hline
+251 & 4 & 1 & 4\\
+250 & 3 & 3 & 2\\
+249 & 4 & 3 & 5\\
+248 & 4 & 4 & 2
+\end{array}
+\]
+The $13$ canonical representatives and their $81$-coordinate witnesses are stored in the certificate data.
+This proves the theorem. % claim-ok: description of the published exact checker
+\end{proof}
+
+We next classify $V_0$ over $\mathbb F_4$.
+
+\begin{theorem}\label{thm:v0-f4}
+Let $F=\mathbb F_4$.
+The quotient $V_0/Fs_4$ contains $691$ projective $G_4$-orbits, of which $230$ are negative and $461$ are positive.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:v0-criterion}, $f$ is $f$-zpd exactly when the restricted rank on $W^{\otimes4}$ reaches $81-r_f$.
+The exact checker enumerates the $21\,845$ projective classes of $V_0/Fs_4$ and groups them under $G_4$.
+It obtains $691$ orbits.
+The positive orbits have restricted ranks $77$, $78$ and $80$ with counts $437$, $20$ and $4$.
+The negative orbits have the following distribution.
+\[
+\begin{array}{r|r|r|r}
+\dim E_f & \dim U_f & \text{defect} & \text{orbits}\\ \hline
+252 & 3 & 1 & 39\\
+251 & 4 & 1 & 40\\
+251 & 3 & 2 & 20\\
+250 & 4 & 2 & 7\\
+250 & 3 & 3 & 12\\
+249 & 4 & 3 & 32\\
+246 & 4 & 6 & 6\\
+243 & 4 & 9 & 74
+\end{array}
+\]
+The $230$ canonical representatives and their $81$-coordinate witnesses are stored in the certificate data.
+This proves the theorem. % claim-ok: description of the published exact checker
+\end{proof}
+
+We next treat the small-support classification over $\mathbb F_3$.
+The support of a form is the number of nonzero coefficients among its $24$ words. % claim-ok: definition of support
+
+\begin{theorem}\label{thm:support3-f3}
+Over $\mathbb F_3$, among the $8\,672$ projective forms of support at most $3$ in $P_4$, exactly $24$ are negative.
+\end{theorem}
+
+\begin{proof}
+The exact checker groups the $8\,672$ forms into $217$ $G_4$-orbits.
+It certifies each orbit by exact rank computation.
+Exactly one orbit is negative, and it has $24$ forms.
+Its representative is $f_{s3}$ of Proposition~\ref{prop:examples-f3}.
+This proves the theorem. % claim-ok: description of the published exact checker
+\end{proof}
+
+We next treat support four.
+Theorem~\ref{thm:support4-f3} gives the support-four classification, and its proof uses the orbit method of Theorem~\ref{thm:support3-f3}.
+
+\begin{theorem}\label{thm:support4-f3}
+Over $\mathbb F_3$, among the $85\,008$ projective forms of support $4$ in $P_4$, exactly $6$ are negative.
+These six forms are the six ordered products $[x_i,x_j][x_k,x_l]$.
+\end{theorem}
+
+\begin{proof}
+As in Theorem~\ref{thm:support3-f3}, the exact checker groups the $85\,008$ forms into $1\,960$ $G_4$-orbits.
+It certifies each orbit by exact rank computation.
+Exactly one orbit is negative, and it has $6$ forms.
+These forms are the six ordered products $[x_i,x_j][x_k,x_l]$ with $\{i,j,k,l\}=\{1,2,3,4\}$.
+Every ordered product is an image of $[x_1,x_2][x_3,x_4]$ under $G_4$.
+This proves the theorem. % claim-ok: description of the published exact checker
+\end{proof}
+
+\section{Verification}\label{sec:checks}
+
+This section describes the exact certificates and the reproduction command for the finite computations of the paper.
+
+The exact certificates and the standalone checkers are published with the paper in the program repository. % claim-ok: description of the published exact checker
+The checker for the ternary results verifies the rank criterion, the small-field classifications, the characteristic-two family identities and the explicit witnesses. % claim-ok: description of the published exact checker
+It uses Python 3 with the standard library and SymPy. % claim-ok: description of the published exact checker
+The checker for the quartic strata verifies the identity space, the Burnside counts, the $V_0$ classifications, the explicit examples and the lift table. % claim-ok: description of the published exact checker
+It uses Python 3 and a C compiler. % claim-ok: description of the published exact checker
+The census checker for $P_4(\mathbb F_2)$ enumerates all $178\,216$ orbits and recomputes their ranks. % claim-ok: description of the published exact checker
+The support checker enumerates the $G_4$-orbits of small support over $\mathbb F_3$ and certifies each orbit. % claim-ok: description of the published exact checker
+The publication lists the files, their dependencies and the SHA256 sums. % claim-ok: description of the published exact checker
+
+\begin{remark}\label{rem:certificates}
+The checks described above are collected in a single reproduction command.
+On success the command prints \texttt{ALL ZPD-FZPD-M2 CHECKS PASSED} and returns code zero. % claim-ok: description of the published exact checker
+\end{remark}
+
+\section{Open problems and the enumeration wall}\label{sec:open}
+
+This section records what remains open and why a finite list cannot settle the quartic classification over $\mathbb F_3$ and $\mathbb F_4$.
+
+The exact classification of all quartic forms over $\mathbb F_3$ and $\mathbb F_4$ is open. % claim-ok: open problem statement, not a proved claim
+Proposition~\ref{prop:orbit-deg4} shows that the number of projective orbits is $981\,225\,500$ over $\mathbb F_3$ and $488\,696\,076\,899$ over $\mathbb F_4$.
+Any complete list of orbits with a certificate would need about $10^9$ and $5\times10^{11}$ exact rank decisions. % claim-ok: open problem statement, not a proved claim
+The negative locus is not zero-dimensional either. % claim-ok: open problem statement, not a proved claim
+The scalar-blind subspace $V_0$ contains $230$ negative orbits over $\mathbb F_4$, and $V_0$ has dimension $9$. % claim-ok: open problem statement, not a proved claim
+A structural theorem describing all negative components and proving its exhaustiveness is needed. % claim-ok: open problem statement, not a proved claim
+
+In degree three the uniform positive proof over arbitrary fields is open. % claim-ok: open problem statement, not a proved claim
+Theorem~\ref{thm:squarefree} treats an open set of forms over infinite fields.
+The forms outside this open set, and the non-trace-zero forms over finite fields of characteristic two, remain to be treated. % claim-ok: open problem statement, not a proved claim
+Theorem~\ref{thm:small-fields-deg3} settles only the fields $\mathbb F_2$, $\mathbb F_3$, $\mathbb F_4$ and $\mathbb F_5$.
+For characteristic two, Theorem~\ref{thm:char2-family} and Theorem~\ref{thm:lie-plane} settle the Lie plane.
+The remaining positive direction is stated as a conjecture in the program register. % claim-ok: open problem statement, not a proved claim
+
+\section*{Acknowledgments}
+
+We carried out this work within the algebraic zero-product-determined program.
+We thank the Open Math Model platform for supporting the exploration of the proof.
+
+\begin{thebibliography}{99}
+
+\bibitem[Adrabi(2026)]{AdrabiNullstellensatzM2}
+A. Adrabi:
+The Degree-Three Multilinear Nullstellensatz for Matrix Algebras and the Sharp Bound $N(2)=4$.
+Program paper v3 (2026). % ours: earlier paper of the program series
+
+\bibitem[Bajuk, Bre\v{s}ar, Fagundes and Ioppolo(2024)]{BajukBresarFagundesIoppolo2024}
+\v{Z}. Bajuk, M. Bre\v{s}ar, P. Fagundes, A. Ioppolo:
+f-zpd algebras and a multilinear Nullstellensatz.
+J. Algebra \textbf{647}, 584--618 (2024).
+DOI 10.1016/j.jalgebra.2024.02.035.
+
+\bibitem[Bre\v{s}ar(2021)]{Bresar2021}
+M. Bre\v{s}ar:
+\emph{Zero Product Determined Algebras}.
+Frontiers in Mathematics, Birkh\"auser/Springer, Cham (2021).
+DOI 10.1007/978-3-030-80242-4.
+
+\end{thebibliography}
+
+\end{document}

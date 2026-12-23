@@ -1,0 +1,42 @@
+f-zero product determined
+f-zpd
+multilinear polynomial
+matrix algebra
+polynomial identity
+standard polynomial
+annihilate
+annihilates
+annihilator
+annihilators
+bidegree
+canonicalizes
+certifies
+computes
+determinants
+enumerates
+enumeration
+equalities
+equivalently
+evaluates
+exhaustiveness
+functionals
+invariance
+lexicographic
+monotonicity
+nonempty
+orthogonal
+orthogonality
+permutation
+permuted
+projective
+quadruples
+quartic
+recomputes
+relabelling
+squarefree
+squarefree-determinant
+stratum
+symmetries
+ternary
+triples
+verifies

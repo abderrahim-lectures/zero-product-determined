@@ -47,7 +47,7 @@ METHODS = (
     r"path are kept in the ledger; the algebraic literature is searched across the local "
     r"library, papergraph and the literature services; finite statements are tested in Lean; "
     r"every paper treats one question and publishes its verification path. This page reports "
-    r"the known algebraic background, the nine program papers and the open register."
+    r"the known algebraic background, the ten program papers and the open register."
 )
 
 DEFS = [
@@ -222,6 +222,18 @@ REFERENCES = [
      "cite": "Exact certificate and standalone checker for <em>zpd-dim8-nonsplit</em>.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-dim8-nonsplit/README.md",
      "simple": "The 49 integer zero pairs for D_8 and the 48 polynomial zero pairs over F_2[c] for Q_D, verified by a Python 3 + SymPy checker."},
+    {"key": "ZpdFzpdM2", "label": "zpd-fzpd-m2 v1 (PDF)",
+     "cite": "A. Adrabi, <em>Low-Degree f-Zero-Product-Determined Forms on M_2(F)</em>, program paper v1 (2026).",
+     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/pdf/zpd-fzpd-m2-v1.pdf",
+     "simple": "The program paper classifying ternary and quartic f-zpd forms on M_2(F) over small fields and in explicit strata."},
+    {"key": "ZpdFzpdM2Src", "label": "zpd-fzpd-m2 source",
+     "cite": "A. Adrabi, <em>Low-Degree f-Zero-Product-Determined Forms on M_2(F)</em>, LaTeX source.",
+     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/paper/zpd-fzpd-m2/zpd-fzpd-m2.tex",
+     "simple": "The LaTeX source of the tenth program paper."},
+    {"key": "ZpdFzpdM2Check", "label": "check zpd-fzpd-m2",
+     "cite": "Exact certificate and standalone checker for <em>zpd-fzpd-m2</em>.",
+     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-fzpd-m2/README.md",
+     "simple": "Python 3 + SymPy + gcc checkers for the ternary and quartic strata, the F_2 quartic census, the F_4 lift and the small-support orbits."},
 ]
 
 SIMPLE_PROVED = [
@@ -257,6 +269,8 @@ SIMPLE_PROVED = [
     "**Exact affine rank avoidance for the decomposition class (zpd-affine-rank-dim7, Theorem 9.1).** Let $A$ be a seven-dimensional associative algebra with $\\dim A^2=5$ in the decomposition class. There are exactly $13$ isomorphism classes over every field: $8$ non-nilpotent classes ($R_2$, $R_{3a}$, $R_{3b}$, $R_{3c}$, $R_{3d}$, $R_{4i}$, $R_{4p}$, $R_6$) and $5$ nilpotent classes ($N_{\\mathrm{all}}$, $N_{mn}$, $N_{ml}$, $N_{nl}$, $N_{\\mathrm{dist}}$). Every kernel is left-right equivalent to one of $\\mathcal K_A$, $\\mathcal K_{A'}$, $\\mathcal K_{A''}$, $\\mathcal K_B$ or $\\mathcal K_C$. The exact values are $m(A)=41$ for the nine classes $R_2$, $R_{3b}$, $R_{3c}$, $R_{3d}$, $N_{\\mathrm{all}}$, $N_{mn}$, $N_{ml}$, $N_{nl}$, $N_{\\mathrm{dist}}$ and $m(A)=40$ for the four classes $R_{3a}$, $R_{4i}$, $R_{4p}$, $R_6$; none attains $42$ [[ZpdAffineRankDim7,ZpdAffineRankDim7Check]].",
     "**Degree-five identities and support inclusion for $M_3(F)$ (zpd-nullstellensatz-m3-d5, Theorem 3.1).** Over every field, $\\operatorname{PI}_{3,5}=0$, and $Z_{M_3(F)}(f)\\subseteq Z_{M_3(F)}(g)$ implies $\\operatorname{supp}(g)\\subseteq\\operatorname{supp}(f)$ for $f,g\\in P_5$. The isolating tuple $T=(E_{00},E_{01},E_{11},E_{12},E_{22})$ gives $f(T_\\pi)=f(\\pi)E_{02}$ for every relabelling. Also $Z(0)\\subseteq Z(g)$ implies $g=0$, and a polynomial supported in one word is a scalar multiple of any $g$ whose zero set contains its zero set. All $42$ declarations are formalized in `lean-omm/Research/Zpd/MultilinearNullstellensatzDeg5.lean` [[ZpdNullstellensatzM3D5,ZpdNullstellensatzM3D5Check]].",
     "**Eight-dimensional non-split semisimple classification (zpd-dim8-nonsplit, Theorem 3.3).** Let $F$ be a field and let $A$ be an eight-dimensional unital associative $F$-algebra whose semisimple quotient $A/J$ is not a product of copies of $F$. Then $A$ is zpd and not 2-zpd if and only if $A$ is isomorphic to $\\mathcal D_8=M_2(F[\\varepsilon]/(\\varepsilon^2))$ or to $Q_D=M_2(D)$ for a purely inseparable quadratic field extension $D/F$. The first class exists over every field with $\\operatorname{rank}T=14$, $\\dim\\ker T=50$, $\\dim W_0=49$ and defect $1$. The second exists exactly when $\\operatorname{char}F=2$ and $F\\ne F^2$, with $\\operatorname{rank}T=14$, $\\dim\\ker T=50$, $\\dim W_0=48$ and defect $2$. The eight-dimensional zpd algebras with $M_2(F)$ in the semisimple quotient form eight classes, seven of them 2-zpd. Also $M_2(L)$ is zpd for every quadratic $L/F$ and 2-zpd iff $L/F$ is separable, and the number of failures over $F$ is $1+N_F$, where $N_F$ is the number of purely inseparable quadratic extensions of $F$ [[ZpdDim8Nonsplit,ZpdDim8NonsplitCheck]].",
+    "**Ternary f-zpd forms on $M_2(F)$ (zpd-fzpd-m2, Lemma 2.1, Lemma 2.2, Theorems 3.1-3.4).** The tensor rank criterion is $E_f=U_f^{\\perp}$, equivalently $\\dim E_f=4^m-r_f$. In degree three $r_f=3$ exactly when the two cyclic sums vanish. Over a characteristic-two field the form $\\alpha(t)=(1,t,1+t,t,1+t,1)$ is negative for $t\\notin\\{0,1\\}$; the Lie plane has negative points exactly when $a,b,a+b$ are all nonzero, so $\\mathbb F_q$ has $q-2$ of them. Over $\\mathbb F_2$ exactly 12 of 63 forms are negative in two orbits, and both become positive over every larger characteristic-two field. The negative counts over $\\mathbb F_3$, $\\mathbb F_4$ and $\\mathbb F_5$ are 0, 2 and 0. A squarefree-determinant criterion gives positivity on an open set over infinite fields [[ZpdFzpdM2,ZpdFzpdM2Check]].",
+    "**Quartic f-zpd forms on $M_2(F)$ (zpd-fzpd-m2, Theorems 4.1, 4.3, 4.6, 4.7 and Propositions 4.2, 4.4, 4.5).** The projective orbit counts are 981,225,500 over $\\mathbb F_3$ and 488,696,076,899 over $\\mathbb F_4$. Over $\\mathbb F_2$ there are 178,216 orbits, of which 467 are negative; $s_4^+$ is one of them. The 178,216 classes stay distinct over $\\mathbb F_4$, where 432 are negative and 35 former negatives become positive. Explicit negative forms are given over $\\mathbb F_3$ and $\\mathbb F_4$. The scalar-blind space $V_0$ has 129 projective orbits with 13 negative over $\\mathbb F_3$, and 691 orbits with 230 negative over $\\mathbb F_4$. Over $\\mathbb F_3$ exactly 24 support-$\\le3$ forms and 6 support-4 forms are negative, the latter the ordered commutator products [[ZpdFzpdM2,ZpdFzpdM2Check]].",
 ]
 
 SIMPLE_REFUTED = [
@@ -278,7 +292,7 @@ SIMPLE_REFUTED = [
 ]
 
 SIMPLE_OPEN = [
-    "**Target ZPD-A01.** Is there an infinite-dimensional unital zpd algebra over a field that is not generated by idempotents? The book conjectures that one exists and calls it a major problem; the finite-dimensional case cannot provide one [[Bresar2021]]. The target node is `q_inf_zpd` on the axiom path, which now has 188 nodes: 111 proved, 57 cited, 18 open and 2 refuted. The 2026-12-23 papers and Lean formalizations do not depend on the target, so the distance to closing it is unchanged: the target still needs a candidate infinite-dimensional unital algebra that is zpd with no generating set of idempotents, or a proof that no such algebra exists.",
+    "**Target ZPD-A01.** Is there an infinite-dimensional unital zpd algebra over a field that is not generated by idempotents? The book conjectures that one exists and calls it a major problem; the finite-dimensional case cannot provide one [[Bresar2021]]. The target node is `q_inf_zpd` on the axiom path, which now has 202 nodes: 125 proved, 57 cited, 18 open and 2 refuted. The 2026-12-23 papers and Lean formalizations do not depend on the target, so the distance to closing it is unchanged: the target still needs a candidate infinite-dimensional unital algebra that is zpd with no generating set of idempotents, or a proof that no such algebra exists.",
     "**ZPD-A02.** Which Lie algebras are zero product determined? Finite-dimensional semisimple complex Lie algebras and all Lie algebras of dimension less than four are known cases; the general problem is largely open [[Bresar2021]]. The seven-dimensional nilpotent complex census (report p24) records 87 zpd and 32 non-zpd among 119 isolated classes, three zpd and three non-zpd one-parameter families, and 25 zpd and 6 non-zpd among 31 decomposable classes; this report is not verified locally because Singular is absent.",
     "**ZPD-A04.** For which algebras does zJpd equal zpd? The equivalence is open for infinite-dimensional unital algebras over a field of characteristic not two; it fails in characteristic two and in the nonunital class, as the program papers show [[JiaXiao2026,Bresar2021,ZpdChar2]].",
     "**ZPD-A05.** Is every unital zJpd algebra over a field of characteristic not 2 generated by idempotents? Finite dimension is settled by Jia–Xiao (2026); the infinite-dimensional case is open, and in characteristic two the question fails because every commutative algebra is zJpd [[JiaXiao2026,Bresar2021,ZpdChar2]].",
@@ -288,7 +302,7 @@ SIMPLE_OPEN = [
     "**ZPD-A09 follow-up.** The minimal dimension of an algebra $A$ with $M_2(A)$ not zpd is $8$ for every field [[ZpdMinimalNonunital]]. Report p17-a09-equality classifies the equality-case admissible 3-spaces in $M_3(K)$ over every field and proves that no associative 7-dimensional algebra with $\\dim A^2=5$ realizes the P12 equality-case kernel; the exact values $m(A_3),m(A_4),m(A_5)$, nilpotent realizability of six pairs and the nilpotent $(1,1)$ example remain open after P28.",
     "**ZPD-A10.** Is there a noncommutative ring $R$ with $ab\\otimes c=a\\otimes bc$ in $R\\otimes_{\\mathbb Z}R$ for all $a,b,c$? (Gardella–Thiel Question 6.4) [[GardellaThiel2023]].",
     "**ZPD-A11.** Is there a uniform bound $N$ such that every element of a unital zero-product balanced algebra generated by its commutators is a sum of $N$ products of pairs of orthogonally factorizable square-zero elements? (Question 8.4) [[GardellaThiel2023]].",
-    "**ZPD-A12.** For which multilinear polynomials $f$ is $M_d(F)$ f-zpd? The paper gives positive families and shows that the answer is negative in general [[BajukBresarFagundesIoppolo2024]].",
+    "**ZPD-A12.** For which multilinear polynomials $f$ is $M_d(F)$ f-zpd? The source paper gives positive families and shows that the answer is negative in general [[BajukBresarFagundesIoppolo2024]]. Paper `zpd-fzpd-m2` v1 settles degrees three and four on $M_2(F)$ in the stated strata: complete classification over $\\mathbb F_2$ in both degrees, exact tables over $\\mathbb F_3$, $\\mathbb F_4$ and $\\mathbb F_5$ in degree three, the scalar-blind and small-support strata in degree four, and explicit negative families. What is still needed to close the direction: a uniform algebraic proof of the positive ternary cases outside the small fields and the char-2 Lie plane, and a structural classification of the quartic negative locus over $\\mathbb F_3$ and $\\mathbb F_4$ (the enumeration has 981,225,500 and 488,696,076,899 projective orbits). The general question for all $d$ and all $m$ remains open [[ZpdFzpdM2]].",
     "**ZPD-A13.** What is the sharp bound $N(d)$ in the multilinear Nullstellensatz? The source paper proves the result for $m<2d-3$ and asks whether the bound is optimal [[BajukBresarFagundesIoppolo2024]]. The case $d=2$ is settled: $N(2)=4$, and for every $d\\ge2$ the degree-three theorem gives $\\operatorname{PI}_{d,3}=0$ and $N(d)\\ge4$ (zpd-nullstellensatz-m2 v3) [[ZpdNullstellensatz]]. Report p15-a13-m3-d4 proves the degree-4 multilinear Nullstellensatz for $M_3(F)$ over every field, so $N(3)\\ge5$ and $N(3)\\le10$ for $|F|>3$; the exact $N(3)$ and $N(d)$ for $d\\ge4$ remain open.",
     "**ZPD-A14.** Describe zero product preserving linear maps $T:A\\to B$ when $A$ is zpd and the range of $T$ need not contain an invertible element (Section 7.1) [[Bresar2021]].",
     "**ZPD-A15.** Describe zero Jordan product preserving linear maps without assuming $T(1)=1$ (Section 7.1) [[Bresar2021]].",
@@ -345,7 +359,9 @@ TIMELINE = [
     ("2026-12-23", "zpd-nullstellensatz-m3-d5 v1",
      "The eighth program paper proves $\\operatorname{PI}_{3,5}=0$ and support inclusion for degree-five multilinear polynomials on $M_3(F)$ over every field, with the isolating tuple and the exact checker. All results are formalized in Lean (42 declarations, clean axiom audit) [[ZpdNullstellensatzM3D5,ZpdNullstellensatzM3D5Src,ZpdNullstellensatzM3D5Check]]."),
     ("2026-12-23", "zpd-dim8-nonsplit v2",
-     "The ninth program paper proves that the eight-dimensional zpd-not-2-zpd algebras with non-split semisimple quotient are exactly $\\mathcal D_8=M_2(F[\\varepsilon]/(\\varepsilon^2))$ (defect 1) and $Q_D=M_2(D)$ for purely inseparable quadratic $D/F$ (defect 2). It classifies the eight $M_2(F)$-quotient classes, proves $M_2(L)$ is zpd for every quadratic $L/F$ and 2-zpd iff $L/F$ is separable, and counts the failures as $1+N_F$. It is merged with a Python 3 + SymPy exact checker [[ZpdDim8Nonsplit,ZpdDim8NonsplitSrc,ZpdDim8NonsplitCheck]]]."),
+     "The ninth program paper proves that the eight-dimensional zpd-not-2-zpd algebras with non-split semisimple quotient are exactly $\\mathcal D_8=M_2(F[\\varepsilon]/(\\varepsilon^2))$ (defect 1) and $Q_D=M_2(D)$ for purely inseparable quadratic $D/F$ (defect 2). It classifies the eight $M_2(F)$-quotient classes, proves $M_2(L)$ is zpd for every quadratic $L/F$ and 2-zpd iff $L/F$ is separable, and counts the failures as $1+N_F$. It is merged with a Python 3 + SymPy exact checker [[ZpdDim8Nonsplit,ZpdDim8NonsplitSrc,ZpdDim8NonsplitCheck]]."),
+    ("2026-12-23", "zpd-fzpd-m2 v1",
+     "The tenth program paper proves the tensor rank criterion for f-zpd on $M_2(F)$ and classifies ternary forms over $\\mathbb F_2$, $\\mathbb F_3$, $\\mathbb F_4$ and $\\mathbb F_5$, the characteristic-two Lie plane, and an open squarefree-determinant locus; in degree four it computes the $\\mathbb F_2$ quartic census (178,216 orbits, 467 negative), the $\\mathbb F_4$ lift (432 negative), explicit negative forms over $\\mathbb F_3$ and $\\mathbb F_4$, the scalar-blind strata and the support-$\\le4$ strata over $\\mathbb F_3$. It is merged with Python 3 + SymPy + gcc exact checkers [[ZpdFzpdM2,ZpdFzpdM2Src,ZpdFzpdM2Check]]."),
     ("2026-12-23", "Degree-two and degree-four results formalized in Lean",
      "The degree-two theorem, $\\operatorname{PI}_{2,4}=F s_4$, the degree-four witness pair, Proposition 4.5 and $N(2)=4$ of `zpd-nullstellensatz-m2` are formalized in `lean/Research/Zpd/MultilinearNullstellensatzM2Deg4.lean` (114 declarations, clean axiom audit) [[ZpdNullstellensatz]]."),
 ]
@@ -364,7 +380,7 @@ CONJECTURES = [
     ("Is every nonunital matrix algebra zero-product determined?",
      "Gardella–Thiel 2023, Question 3.9", "Refuted", "ZPD-A09; the paper shows that $M_n(A)$ is zero-product balanced and not zpd for every field and every $n\\ge2$ [[ZpdNonunitalMatrix]]."),
     ("For which multilinear polynomials $f$ is $M_d(F)$ f-zpd?",
-     "Bajuk–Bresar–Fagundes–Ioppolo 2024, §1", "Open", "ZPD-A12; positive for $x_1x_2$, $[x_1,x_2]$ and $x_1\\circ x_2$."),
+     "Bajuk–Bresar–Fagundes–Ioppolo 2024, §1", "Partly settled in low degree on $M_2(F)$", "ZPD-A12; positive for $x_1x_2$, $[x_1,x_2]$ and $x_1\\circ x_2$. Paper `zpd-fzpd-m2` v1 settles the ternary classification over $\\mathbb F_2$, $\\mathbb F_3$, $\\mathbb F_4$ and $\\mathbb F_5$, the characteristic-two Lie plane, the $\\mathbb F_2$ quartic classification and explicit quartic strata over $\\mathbb F_3$ and $\\mathbb F_4$; the general classification remains open [[ZpdFzpdM2]]."),
     ("What is the sharp bound $N(d)$ in the multilinear Nullstellensatz?",
      "Bajuk–Bresar–Fagundes–Ioppolo 2024, §4", "Partly settled: $N(2)=4$, open for $d\\ge3$", "ZPD-A13; the program settles $d=2$ with $N(2)=4$, and proves $\\operatorname{PI}_{d,3}=0$ and $N(d)\\ge4$ for every $d\\ge2$, with $\\operatorname{PI}_{d,4}=0$ for $d\\ge3$ [[ZpdNullstellensatz]]."),
 ]
@@ -377,13 +393,13 @@ PROGRESS_ROWS = [
     ("2-zpd", "Finite-dimensional simple separability criterion; triangular algebras in the 2024 lead; the truncated oriented cycle algebra $B_q$ is zpd and not 2-zpd for every $q\\ge2$; eight-dimensional non-split quotient settled by $\\mathcal D_8$ and $Q_D$", "ZPD-A07", "General finite-dimensional and nonunital classification"),
     ("Zero-product balanced", "More general than zpd; commutator theorem; commutative reduced theorem; every nonunital matrix algebra is balanced but not always zpd", "ZPD-A08–A11", "Answer Questions F, 6.4 and 8.4; classify balanced algebras"),
     ("Nonunital matrix algebras and ideals", "Not every $M_n(A)$ is zpd; ideal closure fails; $d_{\\min}(K)=8$; equality-case admissible 3-spaces classified and non-realizable; P28 gives the coordinate-kernel dichotomy and 32 annihilator pairs", "ZPD-A09", "Classify the 7-dimensional algebras with $\\dim A^2=5$ outside the equality-case block form and characterize when $M_n(A)$ is zpd"),
-    ("f-zpd", "Matrix algebras are f-zpd for three basic polynomials; Nullstellensatz for $m<2d-3$; $N(2)=4$; degree-three theorem for every $M_d(F)$, $\\operatorname{PI}_{d,3}=0$ and $N(d)\\ge4$ for every $d\\ge2$; $\\operatorname{PI}_{d,4}=0$ for $d\\ge3$", "ZPD-A12, ZPD-A13", "Characterize $f$ and find $N(d)$ for $d\\ge3$"),
+    ("f-zpd", "Matrix algebras are f-zpd for three basic polynomials; Nullstellensatz for $m<2d-3$; $N(2)=4$; degree-three theorem for every $M_d(F)$, $\\operatorname{PI}_{d,3}=0$ and $N(d)\\ge4$ for every $d\\ge2$; $\\operatorname{PI}_{d,4}=0$ for $d\\ge3$; zpd-fzpd-m2 settles ternary forms over $F_2,F_3,F_4,F_5$ and the char-2 Lie plane, the $F_2$ quartic census (178,216 orbits, 467 negative), the $F_4$ lift (432 negative), the $V_0$ strata and the support-$\\le4$ strata over $F_3$", "ZPD-A12, ZPD-A13", "Characterize $f$ over arbitrary fields and all degrees, and find $N(d)$ for $d\\ge3$"),
     ("Linear preserver maps", "Zero-product, commutativity and Jordan map theorems under normalization or surjectivity", "ZPD-A14–A17", "Remove invertibility and normalization hypotheses"),
     ("Matrix products and square-zero sums", "Classification on $M_n(F)$ for $n\\ge3$; commutators are sums of square-zero elements", "ZPD-A19, ZPD-A20", "Uniform bounds and extensions to general algebras"),
 ]
 
 RANGES = [
-    ("Axiom path", "188 nodes: 111 proved, 57 cited, 18 open and 2 refuted", "The map of definitions, results and questions"),
+    ("Axiom path", "202 nodes: 125 proved, 57 cited, 18 open and 2 refuted", "The map of definitions, results and questions"),
     ("Local library", "Book and 23 zpd-related texts searched; 13 registered sources", "Full-text basis for the register"),
     ("Papergraph", "Hybrid-master search returned 10 algebraic works; web MCP timed out", "Citation graph and local PDFs"),
     ("AlphaXiv", "11 recent works including the 2026 zJpd paper and Munn algebras lead", "Post-2021 leads"),
@@ -396,7 +412,7 @@ MILESTONES = [
     "Book located in the central library and registered in papergraph (id 544575).",
     "Algebraic scope fixed: Part I and the algebraic applications; Banach theory excluded.",
     "20 algebraic open questions entered in the register (`ZPD-A01`–`ZPD-A20`).",
-    "Axiom path built and extended: 188 nodes, 111 proved, 57 cited, 18 open and 2 refuted.",
+    "Axiom path built and extended: 202 nodes, 125 proved, 57 cited, 18 open and 2 refuted.",
     "Public repository and program site launched; the first paper directions are ordered easiest-first.",
     "Six candidate directions opened as issues #1710–#1715; OMM chats are running on the new directions.",
     "Two program papers merged (`zpd-char2-nonunital` v1 and `zpd-lie-h2` v1), each with an exact Lean certificate and checker in `checks/`.",
@@ -410,9 +426,11 @@ MILESTONES = [
     "Eighth program paper merged (`zpd-nullstellensatz-m3-d5` v1): PI_{3,5}=0, support inclusion and support zero/one statements for M_3(F), formalized in Lean (42 declarations).",
     "Degree-two and degree-four results of `zpd-nullstellensatz-m2` formalized in Lean (114 declarations, clean axiom audit).",
     "Ninth program paper merged (`zpd-dim8-nonsplit` v2): the eight-dimensional non-split quotient failures are D_8 and Q_D, with exact defects and the eight-class M_2(F) census.",
+    "Tenth program paper merged (`zpd-fzpd-m2` v1): ternary and quartic f-zpd forms on M_2(F), with exact F_2 quartic census (178,216 orbits, 467 negative), F_4 lift, V_0 and small-support strata.",
 ]
 
 RECENT_REPORTS = [
+    "**P34, ZPD-A12.** Degree-4 f-zpd over $\\mathbb F_3$ and $\\mathbb F_4$: exact $V_0$ strata (129 orbits, 13 negative over F_3; 691 orbits, 230 negative over F_4), the F_2-lift table over F_4 (432 negative, 35 positive), exact small-support F_3 counts (24 support $\\le3$ and 6 support-4 negative), explicit witnesses, and the orbit-count wall (981,225,500 over F_3 and 488,696,076,899 over F_4); recorded in paper `zpd-fzpd-m2`.",
     "**P33, ZPD-A07.** The nine-dimensional non-split quotient failures are exactly $\\mathcal D_8\\times F$ (defect 1) and $Q_D\\times F$ for purely inseparable quadratic $D/F$ (defect 2); no genuinely new classes occur, and the count is $1+N_F$.",
     "**P28, ZPD-A09.** Outside the decomposition class for seven-dimensional algebras with $\\dim A^2=5$: the pair $(4,3)$ realizes $m=40,41,42$ over every field, the coordinate-kernel dichotomy gives $m=40$ or $41$, the annihilator pairs form an explicit 32-element set, and the nilpotent $(2,4,1)$ stratum has $m=41$; several exact values remain open.",
     "**P30, ZPD-A13.** The degree-4 Nullstellensatz rigidity for $M_3(F)$ is formalized in an OMM Lean module of 2461 lines with 204 audited declarations at Lean 4.37.0; integration at the programme pin Lean 4.36.0 remains.",
@@ -686,7 +704,7 @@ def main():
     <a class="btn" href="https://github.com/abderrahim-lectures/zero-product-determined" target="_blank" rel="noopener">Source on GitHub</a>
   </div>
   <ul class="status-list">
-    <li><strong>The algebraic program is open.</strong> 20 algebraic questions are registered; nine program papers are published.</li>
+    <li><strong>The algebraic program is open.</strong> 20 algebraic questions are registered; ten program papers are published.</li>
     <li><strong>{n_papers}</strong> program papers.</li>
     <li><strong>{n_nodes}</strong> nodes in the axiom path.</li>
     <li><strong>{n_open}</strong> open nodes.</li>
