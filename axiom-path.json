@@ -2094,14 +2094,6 @@
    ]
   },
   {
-   "id": "res_dim7_a5",
-   "kind": "theorem",
-   "name": "Exact m(A_5)",
-   "statement": "For the seven-dimensional model algebra A_5 over every field, m(A_5)=40.",
-   "status": "proved",
-   "depends_on": []
-  },
-  {
    "id": "res_dim7_independence",
    "kind": "proposition",
    "name": "Independence of choices",
