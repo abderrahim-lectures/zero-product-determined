@@ -1,0 +1,7 @@
+label	statement	certificate
+lem:a5-structure	A_5 is associative, dim A_5^2=5, Ann_l=0, dim Ann_r=5	Matrices E00,E10,E20,E30,E40,E21,E31 in M_5(K)
+lem:a5-kernel	K_5 consists of the 7x2 matrices in (2.1) and dim K_5=9	Parameterization with 9 parameters and kernel equations
+thm:lower	V_{K_5} contains an affine 40-space of rank at least three	Minor with determinant 1 and rank of the four affine conditions
+thm:no-s2	K_5 is spanned by rank-one matrices over every field	9 rank-one parameter rows with determinant 1
+lem:Etau	dim E_tau<=8 and rank-one spanning in the equality case	Exact rank computation over F_2, F_3 and F_5
+thm:a5-main	For every field K, m(A_5)=40	Combines the lower space and the exclusion of s=0,1,2

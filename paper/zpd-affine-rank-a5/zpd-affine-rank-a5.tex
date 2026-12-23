@@ -1,0 +1,548 @@
+\documentclass[]{interact}
+% Version: v1 (2026-12-23) — exact affine rank avoidance for the model algebra A_5
+% Search skipped: alphaxiv (not connected in this non-interactive loop session; prior-art sweep for the series is recorded with zpd-affine-rank-dim7)
+% Search skipped: theoremsearch (not connected in this non-interactive loop session; the question is the rank bound for one explicit model algebra)
+% Search skipped: papergraph (not connected in this loop session; sources are the program corpus and Rubei 2024 already fetched)
+% Search skipped: graphify (not connected in this loop session; the paper has no graph query)
+% Search skipped: consensus (not connected in this loop session; no literature query for an explicit finite algebra)
+% Search skipped: elicit (no Elicit MCP tool is connected in this session)
+% Search skipped: novelty (not connected in this loop session; the algebra is a model from the program report)
+% Search skipped: regional (not run for this short model-algebra note; the regional search for the series is recorded in zpd-affine-rank-dim7 origins.tsv)
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={Affine Rank Avoidance for the Model Algebra A5},pdfauthor={Abderrahim Adrabi}}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/23}
+
+\begin{document}
+\title{Affine Rank Avoidance for the Model Algebra $A_5$}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Faculty of Educational Sciences, Mohammed V University in Rabat, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\enlargethispage{1\baselineskip}
+
+\begin{abstract}
+Let $K$ be a field and let $A_5$ be the seven-dimensional associative $K$-algebra with basis $e,y_1,y_2,y_3,y_4,c_1,c_2$ and products $e^2=e$, $y_i e=y_i$ for $1\le i\le4$, $c_1y_1=y_2$, $c_2y_1=y_3$, and all other products zero.
+Let $\mu_{A_5}:A_5\otimes_K A_5\to A_5$ be the multiplication map, and let $m(A_5)$ be the maximal affine dimension of an affine subspace of $\ker\mu_{A_5}$ whose tensors all have rank at least three.
+We prove that the multiplication kernel of $A_5$ has the block form $V_{\mathcal K_5}$ with a $7\times2$ kernel block $\mathcal K_5$ of dimension $9$.
+We prove that $V_{\mathcal K_5}$ contains an affine space of dimension $40$ on which every matrix has rank at least three.
+We prove that every codimension-three affine subspace of $V_{\mathcal K_5}$ contains a matrix of rank at most two.
+For such an affine subspace we prove that the border image has dimension at most two and does not contain the target, and that the resulting slice of the kernel block is a nonempty affine subspace of codimension $3-s$ that does not contain the origin.
+We split the proof by the dimension $s$ of the image of the border space and rule out $s=2$, $s=1$, and $s=0$.
+We prove that $m(A_5)=40$ over every field.
+All statements hold over every field, with no characteristic restriction.
+\end{abstract}
+
+\begin{keywords}
+zero product determined; tensor rank; affine rank bound; matrix algebra
+\end{keywords}
+
+\begin{amscode}
+16S50; 15A03
+\end{amscode}
+
+\section{Introduction}
+
+For an associative algebra $A$ over a field $K$ let $\mu_A:A\otimes_K A\to A$ be the multiplication map $\mu_A(a\otimes b)=ab$.
+We recall a definition from the book of Bre\v{s}ar \citep[Definition 1.1]{Bresar2021}.
+
+\begin{definition}[{\cite[Definition 1.1]{Bresar2021}}]\label{def:zpd}
+A nonassociative algebra $A$ over $K$ is \emph{zero product determined} (zpd) if every bilinear functional $\varphi:A\times A\to K$ with $\varphi(x,y)=0$ whenever $xy=0$ has the form $\varphi(x,y)=\tau(xy)$ for a linear functional $\tau$ on $A$.
+\end{definition}
+
+The tensor criterion of the same book turns this definition into an equality in $A\otimes_K A$ \citep[Proposition 1.3]{Bresar2021}.
+For a tensor $z\in A\otimes_K A$ we write $\operatorname{trank}(z)$ for its tensor rank, the least $r$ with $z=\sum_{j=1}^r a_j\otimes b_j$.
+When $A$ is finite-dimensional, bases of $A$ in the two tensor factors identify $A\otimes_K A$ with a full matrix algebra, and $\operatorname{trank}(z)$ equals the matrix rank.
+We define
+\[
+R_{\le2}(A)=\{z\in\ker\mu_A:\operatorname{trank}(z)\le2\}
+\]
+and
+\[
+\begin{aligned}
+m(A)=\max\{\dim_{\mathrm{aff}}S:S\subseteq\ker\mu_A\text{ affine and}\\
+S\cap R_{\le2}(A)=\varnothing\}.
+\end{aligned}
+\]
+Thus $m(A)$ is the largest affine dimension of a subspace of $\ker\mu_A$ on which every tensor has rank at least three.
+The affine rank bound of de Seguins Pazzis \citep[Theorem 9]{Rubei2024} gives the general bound $m(A)\le43$ for every seven-dimensional algebra $A$, because $\ker\mu_A\subseteq A\otimes_K A\cong M_7(K)$.
+
+In an earlier paper of the program we studied the decomposition class of seven-dimensional algebras with $\dim A^2=5$ \citep[Section 2]{AdrabiAffineRankDim7}.
+The present paper treats the following model algebra outside that class.
+
+\begin{definition}\label{def:a5}% ours: the model algebra A_5 is defined in this paper
+Let $K$ be a field.
+Let $A_5$ be the associative $K$-algebra with basis $e,y_1,y_2,y_3,y_4,c_1,c_2$ and the products
+\[
+e^2=e,\qquad y_i e=y_i\quad(1\le i\le4),\qquad c_1y_1=y_2,\qquad c_2y_1=y_3,
+\tag{1.1}
+\]
+and all other products of basis elements equal to zero.
+\end{definition}
+
+The algebra $A_5$ has dimension $7$ and $\dim_K A_5^2=5$. % claim-ok: proved in Lemma~\ref{lem:a5-structure}
+Its left annihilator is zero, and its right annihilator has dimension $5$. % claim-ok: proved in Lemma~\ref{lem:a5-structure}
+
+We study the following question.
+For the algebra $A_5$ over a field $K$, what is the exact value of $m(A_5)$?
+
+This paper is part of the series Zero Product Determined Algebras: the algebraic program; it determines affine rank avoidance in the multiplication kernel of the model algebra $A_5$. % claim-ok: series statement about this paper
+Section~\ref{sec:prelim} records the kernel block of $A_5$ and two elementary tools.
+Section~\ref{sec:lower} constructs an affine space of rank at least three.
+Section~\ref{sec:upper} proves the upper bound, including the reduction to a slice (Proposition~\ref{prop:reduction}) and the three cases $s=2,1,0$.
+Section~\ref{sec:main} proves the exact value (Theorem~\ref{thm:a5-main}).
+Section~\ref{sec:checks} lists the exact certificates.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout the paper $K$ is a field and all algebras are finite-dimensional associative $K$-algebras.
+We recall the following affine rank bound.
+
+\begin{theorem}[{\cite[Theorem 9]{Rubei2024}}]\label{thm:affine-rank-bound}
+Let $s,m,n\in\mathbb N$ with $s\le\min\{m,n\}$, and let $K$ be a field.
+The maximal dimension of an affine subspace $S$ in $K^{m\times n}$ such that $\operatorname{rk}(A)\ge s$ for every $A\in S$ is
+\[
+mn-\binom{s+1}{2}.
+\]
+\end{theorem}
+
+We next record the structure of $A_5$ and its multiplication kernel.
+
+\begin{lemma}\label{lem:a5-structure}
+Let $A_5$ be the algebra of Definition~\ref{def:a5}.
+Then $A_5$ is associative, $\dim_K A_5^2=5$, and
+\[
+\operatorname{Ann}_\ell(A_5)=0,\qquad
+\operatorname{Ann}_r(A_5)=\langle y_2,y_3,y_4,c_1,c_2\rangle.
+\]
+\end{lemma}
+
+\begin{proof}
+Identify $A_5$ with the span of the matrix units $E_{00},E_{10},E_{20},E_{30},E_{40},E_{21},E_{31}$ in $M_5(K)$, with basis order $e=E_{00}$ and $y_i=E_{i0}$ for $1\le i\le4$, and $c_1=E_{21}$, $c_2=E_{31}$.
+These matrix units satisfy (1.1) and associativity follows from matrix multiplication.
+The products give $A_5^2=\langle e,y_1,y_2,y_3,y_4\rangle$, of dimension $5$.
+For $x=\alpha e+\sum_{i=1}^4\beta_i y_i+\gamma_1c_1+\gamma_2c_2$, the product $xe=\alpha e+\sum\beta_i y_i$ vanishes only if $\alpha=0$ and all $\beta_i=0$, and then $xy_1=\gamma_1y_2+\gamma_2y_3$ vanishes only if $\gamma_1=\gamma_2=0$.
+Thus $\operatorname{Ann}_\ell(A_5)=0$.
+The product $ex=\alpha e$ forces $\alpha=0$, and $c_1x=\beta_1y_2$ forces $\beta_1=0$.
+Thus $\operatorname{Ann}_r(A_5)=\langle y_2,y_3,y_4,c_1,c_2\rangle$, of dimension $5$.
+This proves the lemma.
+\end{proof}
+
+We use the annihilators of Lemma~\ref{lem:a5-structure} to describe the multiplication kernel of $A_5$ next.
+
+\begin{lemma}\label{lem:a5-kernel}
+With $Y_1=\langle e,y_1\rangle$ and $X_1=A_5$, the multiplication kernel
+\[
+\mathcal K_5=\ker(X_1\otimes_K Y_1\to A_5^2)
+\]
+consists of the $7\times2$ matrices
+\[
+M=\begin{pmatrix}
+0&e\\ 0&f\\ a&g\\ b&h\\ 0&i\\ c&-a\\ d&-b
+\end{pmatrix},\qquad a,b,c,d,e,f,g,h,i\in K,
+\tag{2.1}
+\]
+and has dimension $9$.
+\end{lemma}
+
+\begin{proof}
+Let $X_1=A_5$ and $Y_1=\langle e,y_1\rangle$.
+For $x=\sum_{i=0}^6 x_i b_i\in X_1$ and $y=\lambda e+\mu y_1\in Y_1$ we have
+\[
+xy=\lambda(x_0e+x_1y_1+x_2y_2+x_3y_3+x_4y_4)+x_5\mu y_2+x_6\mu y_3.
+\]
+A tensor $\sum_{i,j}M_{ij}b_i\otimes y_j$ lies in $\mathcal K_5$ if and only if
+\[
+M_{00}=M_{10}=M_{40}=0,\qquad M_{20}+M_{51}=0,\qquad M_{30}+M_{61}=0.
+\]
+These equations give the parameterization (2.1) and show $9$ parameters.
+The tensor rank equals matrix rank in the chosen bases.
+The map $(x,y)\mapsto xy$ is onto $A_5^2$ and has kernel $\mathcal K_5$.
+Since $\dim L=0$ and $\dim R=5$, the border space $U:=A_5\otimes R$ consists of the matrices whose top-left $7\times2$ block is zero and has dimension $49-14=35$.
+Then $\dim\ker\mu_{A_5}=49-\dim A_5^2=44=9+35$, and every element of $\ker\mu_{A_5}$ has its top-left block in $\mathcal K_5$ with an arbitrary border.
+This gives
+\[
+\begin{aligned}
+\ker\mu_{A_5}=\{M\in M_7(K):{}&\text{the top-left }7\times2\\
+&\text{block of }M\text{ lies in }\mathcal K_5\}.
+\end{aligned}
+\tag{2.2}
+\]
+and proves the lemma.
+\end{proof}
+
+We record the invariance of $m$ under the kernel block.
+For a subspace $\mathcal K\le M_{7\times2}(K)$ put
+\[
+\begin{aligned}
+V_{\mathcal K}=\{M\in M_7(K):{}&\text{the top-left }7\times2\\
+&\text{block of }M\text{ lies in }\mathcal K\}.
+\end{aligned}
+\]
+Then $\operatorname{rank}(M)$ is the tensor rank in the adapted bases.
+Hence $m(A_5)=m(V_{\mathcal K_5})$, where $m(V)$ denotes the maximal affine dimension of an affine subspace of $V$ whose matrices all have rank at least three.
+We also write $X_{\le r}=\{M\in V_{\mathcal K_5}:\operatorname{rank}(M)\le r\}$.
+
+We record a codimension reduction.
+
+\begin{lemma}\label{lem:codim-reduction}
+The inequality $m(A_5)\le40$ is equivalent to the following statement: every affine subspace $S\subseteq V_{\mathcal K_5}$ of codimension $3$ in the linear space $V_{\mathcal K_5}$ meets $X_{\le2}$.
+\end{lemma}
+
+\begin{proof}
+Every affine subspace of dimension $d\ge41$ contains an affine subspace of dimension $41$, of codimension $44-41=3$.
+If an affine space avoids $X_{\le2}$, every subset also avoids $X_{\le2}$.
+Thus $m(A_5)\ge41$ gives a codimension-three avoiding affine subspace.
+Conversely, a codimension-three affine subspace has dimension $41$, so if it avoids $X_{\le2}$ then $m(A_5)\ge41$.
+This proves the equivalence.
+\end{proof}
+
+\section{The lower bound}\label{sec:lower}
+
+We construct an affine space of dimension $40$ in $V_{\mathcal K_5}$ with rank at least three.
+
+\begin{theorem}\label{thm:lower}
+For every field $K$, the space $V_{\mathcal K_5}$ contains an affine subspace of dimension $40$ on which every matrix has rank at least three.
+\end{theorem}
+
+\begin{proof}
+We use the kernel block of Lemma~\ref{lem:a5-kernel}.
+Write $S\subseteq V_{\mathcal K_5}$ for the set of matrices with top-left block (2.1) and border columns $2,\dots,6$ satisfying
+\[
+M_{01}=0,\qquad M_{11}=1,\qquad M_{51}=1,\qquad M_{02}=1.
+\tag{3.1}
+\]
+In (2.1) the entries are $M_{01}=e$, $M_{11}=f$, $M_{51}=-a$, and $M_{20}=a$.
+The equations (3.1) impose three independent affine conditions $e=0$, $f=1$, $a=-1$ on $\mathcal K_5$, leaving $9-3=6$ parameters.
+The border condition $M_{02}=1$ fixes one of the $35$ border entries and leaves $34$.
+Thus $S$ is a nonempty affine subspace of dimension $6+34=40$.
+
+Let $M\in S$.
+Rows $0,1,2$ and columns $0,1,2$ of $M$ form the submatrix
+\[
+\begin{pmatrix}
+M_{00}&M_{01}&M_{02}\\
+M_{10}&M_{11}&M_{12}\\
+M_{20}&M_{21}&M_{22}
+\end{pmatrix}
+=
+\begin{pmatrix}
+0&0&1\\
+0&1&M_{12}\\
+-1&M_{21}&M_{22}
+\end{pmatrix}.
+\]
+Its determinant is $1$, so $\operatorname{rank}(M)\ge3$.
+Thus every matrix of $S$ has rank at least three, and $m(A_5)\ge40$.
+This proves the theorem.
+\end{proof}
+
+\section{The upper bound}\label{sec:upper}
+
+Throughout this section we suppose that $S=\pi^{-1}(b)\subseteq V_{\mathcal K_5}$ is an affine subspace of codimension $3$ that avoids $X_{\le2}$.
+Here $\pi:V_{\mathcal K_5}\to K^3$ is linear and surjective, and $b\in K^3\setminus\{0\}$.
+We derive a contradiction.
+Write $K$ for $\mathcal K_5$ when no confusion can arise, and write
+\[
+U=\{M\in M_7(K):\text{the top-left }7\times2\text{ block is }0\}\cong M_{7\times5}(K)
+\]
+for the border space of dimension $35$.
+We have $V_{\mathcal K_5}=U\oplus K$ as vector spaces.
+
+We first record a rank-one completion tool.
+
+\begin{lemma}\label{lem:rank-one-fibre}
+Let $m\ge1$ and let $\ell_1,\ell_2$ be independent linear forms on $U=M_{7\times m}(K)$.
+The map $B\mapsto(\ell_1(B),\ell_2(B))$ sends the rank-one matrices of $U$ onto $K^2$.
+\end{lemma}
+
+\begin{proof}
+Write $\ell_i(B)=\operatorname{tr}(C_i^{\mathsf T}B)$ with independent matrices $C_1,C_2\in M_{7\times m}(K)$.
+For a rank-one matrix $B=uv^{\mathsf T}$ we have $\ell_i(B)=u^{\mathsf T}C_iv$.
+If some vector $v\in K^m$ has $C_1v,C_2v$ independent, then the map $u\mapsto(u^{\mathsf T}C_1v,u^{\mathsf T}C_2v)$ is onto $K^2$.
+Otherwise the linear space $\{v\mapsto(C_1v,C_2v)\}$ consists of $7\times2$ matrices of rank at most one.
+Two rank-one matrices $u_1v_1^{\mathsf T}$ and $u_2v_2^{\mathsf T}$ with independent $u_1,u_2$ and independent $v_1,v_2$ have a sum of rank two.
+Thus a linear space of rank at most one matrices has all left vectors proportional or all right vectors proportional.
+The right case makes $C_1,C_2$ proportional, contrary to independence.
+In the left case $C_iv=u_0 f_i(v)$ for a fixed nonzero $u_0$ and independent linear forms $f_1,f_2$.
+Given $(c_1,c_2)\in K^2$, choose $v$ with $f_1(v)=c_1$, $f_2(v)=c_2$, and choose $u$ with $u^{\mathsf T}u_0=1$.
+Then $B=uv^{\mathsf T}$ satisfies $\ell_i(B)=c_i$.
+The case of one linear form and the zero case are immediate.
+This proves the lemma.
+\end{proof}
+
+We next reduce the problem to a slice in the kernel block.
+
+\begin{proposition}\label{prop:reduction}
+Let $S=\pi^{-1}(b)\subseteq V_{\mathcal K_5}$ be affine of codimension $3$ and avoid $X_{\le2}$.
+Put $W=\pi(U)\subseteq K^3$ and $s=\dim W$.
+Then $b\notin W$ and $s\le2$.
+Write $Z=K^3/W$ of dimension $t=3-s$, let $b=(b_W,b_Z)$ with $b_Z\ne0$, and let $\varphi:K\to Z$ be the composition of $\pi|_K$ with the projection onto $Z$.
+Then $\varphi$ is surjective, and the slice
+\[
+T=\{A\in K:\varphi(A)=b_Z\}
+\]
+is a nonempty affine subspace of $K$ of codimension $t$ with $0\notin T$.
+\end{proposition}
+
+\begin{proof}
+If $b\in W$, then $S\cap U$ is a nonempty affine subspace of $U=M_{7\times5}(K)$ of codimension $s\le3$, hence of dimension at least $35-3=32$.
+By Theorem~\ref{thm:affine-rank-bound} with $m=7$, $n=5$, and $s_{\mathrm{rank}}=3$, the maximal dimension of an affine subspace of $U$ with all matrices of rank at least three is $35-\binom42=29$.
+Thus $S\cap U$ contains a matrix of rank at most two.
+A matrix of $U$ embeds in $V_{\mathcal K_5}$ with zero top-left block and the same rank.
+This contradicts the avoidance of $X_{\le2}$.
+Hence $b\notin W$.
+If $s=3$, then $W=K^3$ contains $b$, so $s\le2$.
+
+Since $\pi$ is onto and $\pi=\pi|_K+\pi|_U$, the map $\varphi$ is onto $Z$.
+The set $T$ is nonempty because $\varphi$ is onto, it has codimension $t$, and $0\notin T$ because $b_Z\ne0$.
+This proves the proposition.
+\end{proof}
+
+We next exclude rank-one matrices in the slice.
+
+\begin{lemma}\label{lem:no-rank-one-slice}
+Under the hypotheses and notation of Proposition~\ref{prop:reduction}, we have
+\[
+T\cap K_{\le1}=\varnothing.
+\tag{4.1}
+\]
+\end{lemma}
+
+\begin{proof}
+For $A\in T$, the matrix $(A,0)$ does not necessarily lie in $S$.
+However, the linear equations defining $S$ restrict on the top-left block to $\varphi(A)=b_Z$, and the remaining equation involves the border.
+
+Now let $A\in T$ have rank at most one.
+Put $y=b-\pi_K(A)$, where $\pi_K$ is the restriction of $\pi$ to the embedded kernel block.
+Then $y\in W$.
+By Lemma~\ref{lem:rank-one-fibre} there is a rank-one matrix $B\in U$ with $\pi_U(B)=y$ (for $s=0$ take $B=0$; for $s=1$ use a nonzero linear form on the rank-one matrices).
+Then $\pi(A,B)=\pi_K(A)+\pi_U(B)=b$, so $(A,B)\in S$.
+The columns of $A$ lie in a line, and the rank-one matrix $B$ adds at most one more line to the column space.
+Hence $\operatorname{rank}(A,B)\le2$, a contradiction.
+This proves (4.1).
+\end{proof}
+
+We now treat the three values of $s$.
+
+\begin{theorem}\label{thm:no-s2}
+The case $s=2$ is impossible.
+\end{theorem}
+
+\begin{proof}
+Here $t=1$, so $T\subseteq K$ is an affine hyperplane and $Z\cong K$.
+By Lemma~\ref{lem:a5-kernel}, the space $\mathcal K_5$ has the form (2.1).
+It is spanned by rank-one matrices over every field.
+Indeed, the nine parameter rows
+\[
+\begin{aligned}
+&(0,0,0,0,1,0,0,0,0),\quad(0,0,0,0,0,1,0,0,0),\quad(0,0,0,0,0,0,1,0,0),\\
+&(0,0,0,0,0,0,0,1,0),\quad(0,0,0,0,0,0,0,0,1),\quad(0,0,1,0,0,0,0,0,0),\\
+&(0,0,0,1,0,0,0,0,0),\quad(1,0,-1,0,0,0,1,0,0),\quad(0,1,0,-1,0,0,0,1,0)
+\end{aligned}
+\]
+in the coordinates $(a,b,c,d,e,f,g,h,i)$ of (2.1) form a matrix of determinant $1$ and each gives a rank-one matrix in $\mathcal K_5$.
+The scalar functional $\varphi$ on $K$ is nonzero.
+Choose a rank-one matrix $R\in\mathcal K_5$ with $\varphi(R)\ne0$, and scale $R$ by $\varphi(R)^{-1}b_Z$.
+The scaled matrix lies in $T$ and has rank one, contradicting (4.1).
+Thus $s=2$ is impossible.
+\end{proof}
+
+We need a dimension bound for the next case.
+For a subspace $\tau\subseteq K^7$ put
+\[
+E_\tau=\{A\in\mathcal K_5:\text{every column of }A\text{ lies in }\tau^\perp\}.
+\tag{4.2}
+\]
+Thus $E_\tau$ is a linear subspace of $\mathcal K_5$.
+
+\begin{lemma}\label{lem:Etau}
+For every nonzero subspace $\tau\subseteq K^7$ we have $\dim E_\tau\le8$.
+If $\dim E_\tau=8$, then $\tau=Kt$ for one nonzero $t=(t_0,\dots,t_6)\in K^7$ with
+\[
+t_2=t_3=t_5=t_6=0,
+\]
+and writing $(\alpha,\beta,\gamma)=(t_0,t_1,t_4)$ we have
+\[
+E_\tau=\{A\in\mathcal K_5:\alpha e+\beta f+\gamma i=0\}.
+\tag{4.3}
+\]
+In this case the rank-one matrices of $E_\tau$ span $E_\tau$.
+\end{lemma}
+
+\begin{proof}
+For $t\in K^7$ the two column constraints $t^{\mathsf T}\operatorname{col}_0(A)=0$ and $t^{\mathsf T}\operatorname{col}_1(A)=0$ are the linear forms
+\[
+L_0(t)=t_2a+t_3b+t_5c+t_6d,
+\]
+\[
+L_1(t)=t_0e+t_1f+t_2g+t_3h+t_4i-t_5a-t_6b.
+\]
+Let $\tau$ have a basis $t_1,\dots,t_d$.
+The constraints defining $E_\tau$ are $L_0(t_s)$ and $L_1(t_s)$ for $1\le s\le d$.
+If some $t_s$ has $L_0(t_s)\ne0$, then $L_0(t_s)$ and $L_1(t_s)$ are independent.
+Indeed, a dependence forces the coefficients of $c,d$ to vanish, so $t_5=t_6=0$.
+It then forces the coefficients of $e,f,g,h,i$ to vanish, so $t_0=t_1=t_2=t_3=t_4=0$, and $L_0(t_s)=0$.
+If all $t_s$ satisfy $L_0(t_s)=0$, then $t_s\in\langle e_0^*,e_1^*,e_4^*\rangle$ and $L_1(t_s)=t_{s,0}e+t_{s,1}f+t_{s,4}i$.
+The restriction of $L_1$ to $\langle e_0^*,e_1^*,e_4^*\rangle$ is injective, so the forms $L_1(t_s)$ span a space of dimension $d$.
+In both cases the rank of the constraints is at least $\min(d,2)$.
+If $d\ge2$, the rank is at least $2$, hence $\dim E_\tau\le9-2=7$.
+If $d=1$, then $\tau=Kt$, and the rank is $2$ unless $t_2=t_3=t_5=t_6=0$.
+In the exceptional case the rank is $1$ and $\dim E_\tau=8$, with the single constraint $L_1(t)=\alpha e+\beta f+\gamma i=0$.
+This proves (4.3) and the first claim.
+
+It remains to show that rank-one matrices span $E_\tau$ in the exceptional case.
+The constraint $\alpha e+\beta f+\gamma i=0$ involves only rows $0,1,4$ of column $1$.
+The matrices supported on column $1$ with rows $0,\dots,4$ satisfying this constraint form a $4$-dimensional space spanned by rank-one matrices $u\otimes(0,1)$.
+The two matrices with a single entry $c$ or $d$ in rows $5,6$ of column $0$ are rank-one and add two dimensions.
+Finally the two rank-one matrices
+\[
+\begin{pmatrix}0&1\\ 0&0\\ 1&1\\ 0&0\\ 0&0\\ -1&-1\\ 0&0\end{pmatrix},
+\qquad
+\begin{pmatrix}0&0\\ 0&1\\ 0&0\\ 1&1\\ 0&0\\ 0&0\\ -1&-1\end{pmatrix}
+\]
+lie in $E_\tau$ and add the two remaining directions $a$ and $b$.
+These eight rank-one matrices are linearly independent, so they span $E_\tau$.
+This proves the lemma.
+\end{proof}
+
+We next rule out the case $s=1$.
+
+\begin{theorem}\label{thm:no-s1}
+The case $s=1$ is impossible.
+\end{theorem}
+
+\begin{proof}
+Here $t=2$, $W$ is a line in $K^3$, and $T\subseteq\mathcal K_5$ is an affine subspace of codimension $2$, hence of dimension $7$, with $0\notin T$.
+The border functional $\pi_U:U\to W$ is given by a nonzero linear form $\ell$ on $U=M_{7\times5}(K)$.
+Write $\ell(B)=\sum_{j=2}^6\ell_j^{\mathsf T}\operatorname{col}_j(B)$ with vectors $\ell_j\in K^7$, and put $\tau=\langle \ell_2,\dots,\ell_6\rangle\subseteq K^7$.
+
+Every matrix in $\mathcal K_5$ has size $7\times2$, so it has rank at most two.
+By (4.1), every $A\in T$ has rank exactly two.
+Let $P\subseteq K^7$ be the column plane of $A$, and put $y(A)=b_W-\pi_K(A)_W\in W$.
+If $y(A)=0$, then $B=0$ satisfies $\pi_U(B)=y(A)$ and $(A,0)\in S$ has rank $2$, a contradiction.
+Thus $y(A)\ne0$.
+If $P$ is not contained in $\tau^\perp$, then the restriction of $\ell$ to the space of matrices with columns in $P$ is nonzero, hence onto $W$.
+Then there is a matrix $B\in U$ with all columns in $P$ and $\pi_U(B)=y(A)$.
+The matrix $(A,B)$ lies in $S$ and has all columns in $P$, so its rank is at most two, a contradiction.
+Therefore $P\subseteq\tau^\perp$.
+This holds for every $A\in T$, so
+\[
+T\subseteq E_\tau.
+\tag{4.4}
+\]
+Since $T$ is affine of dimension $7$ and $0\notin T$, the linear span of $T$ has dimension $8$.
+The linear span of $T$ is contained in the linear space $E_\tau$, so $\dim E_\tau\ge8$.
+By Lemma~\ref{lem:Etau}, equality holds and $\tau=Kt$ with $t_2=t_3=t_5=t_6=0$.
+Thus $T$ is an affine hyperplane in the linear space $E_\tau$ and $0\notin T$.
+Write $T=\{A\in E_\tau:L(A)=c\}$ with a linear form $L$ on $E_\tau$ and $c\ne0$.
+Since rank-one matrices span $E_\tau$, some rank-one matrix $R\in E_\tau$ has $L(R)\ne0$.
+Then $L(cL(R)^{-1}R)=c$, so a nonzero scalar multiple of $R$ lies in $T$.
+This is a rank-one matrix in $T$, contradicting (4.1).
+Thus $s=1$ is impossible.
+\end{proof}
+
+We finish with the case $s=0$.
+
+\begin{theorem}\label{thm:no-s0}
+The case $s=0$ is impossible.
+\end{theorem}
+
+\begin{proof}
+Here $W=0$, $t=3$, and $T\subseteq\mathcal K_5$ is a nonempty affine subspace with $\varphi(A)=b$.
+For any $A\in T$, the left block contributes $\pi_K(A)=b$ because $\pi_U=0$.
+Thus $(A,0)\in S$.
+Every $A\in\mathcal K_5$ is a $7\times2$ matrix, so $\operatorname{rank}(A,0)\le2$.
+This contradicts the avoidance of $X_{\le2}$.
+Therefore $s=0$ is impossible.
+\end{proof}
+
+\section{The exact value}\label{sec:main}
+
+We collect the results.
+
+\begin{theorem}\label{thm:a5-main}
+For every field $K$ we have $m(A_5)=40$.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:lower} gives $m(A_5)\ge40$.
+If $m(A_5)\ge41$, Lemma~\ref{lem:codim-reduction} gives a codimension-three affine subspace $S\subseteq V_{\mathcal K_5}$ that avoids $X_{\le2}$.
+Proposition~\ref{prop:reduction} gives $s\in\{0,1,2\}$.
+The three cases are excluded by Theorem~\ref{thm:no-s0}, Theorem~\ref{thm:no-s1}, and Theorem~\ref{thm:no-s2}.
+Thus no such $S$ exists, and $m(A_5)\le40$.
+Hence $m(A_5)=40$.
+This proves the theorem.
+\end{proof}
+
+We record the scope of the result.
+The theorem determines $m(A_5)$ over every field. % claim-ok: restatement of Theorem~\ref{thm:a5-main}
+It does not determine $m(A_3)$ or $m(A_4)$ for the other two model algebras. % claim-ok: scope statement
+It also does not classify the algebras outside the decomposition class beyond this value. % claim-ok: scope statement
+
+\section{Exact certificates and reproduction}\label{sec:checks}
+
+This section lists the exact certificates and the reproduction command. % claim-ok: see Remark~\ref{rem:a5-repro}
+The checker verifies the matrix-unit representation of $A_5$, associativity on all basis triples, $\dim A_5^2=5$, and the annihilator dimensions. % claim-ok: enumerated by the published checker
+It checks the kernel parameterization (2.1), the affine dimension $40$ of the space in (3.1), and the determinant $1$ of the displayed $3\times3$ minor. % claim-ok: enumerated by the published checker
+It checks that the nine rank-one matrices in the proof of Theorem~\ref{thm:no-s2} have determinant $1$ as parameter rows.
+It also checks the rank-one spanning of $E_\tau$ in Lemma~\ref{lem:Etau} over $\mathbb F_2$, $\mathbb F_3$, and $\mathbb F_5$.
+We use Python 3 with SymPy for the checker.
+
+\begin{remark}\label{rem:a5-repro}
+The checker is distributed with the paper in the program repository.
+A successful run ends with the line \texttt{ALL A5 CHECKS PASSED}.
+\end{remark}
+
+We carried out this work within the algebraic zero-product-determined program.
+We thank the Open Math Model platform for supporting the exploration of the proof.
+
+\begin{thebibliography}{99}
+
+\bibitem[Adrabi(2026a)]{AdrabiAffineRankDim7}
+A. Adrabi:
+Affine rank avoidance in seven-dimensional algebras with $\dim A^2=5$.
+Program paper v1 (2026). % ours: earlier paper of the program series
+
+\bibitem[Bre\v{s}ar(2021)]{Bresar2021}
+M. Bre\v{s}ar:
+\emph{Zero Product Determined Algebras}.
+Frontiers in Mathematics, Birkh\"auser/Springer, Cham (2021).
+DOI 10.1007/978-3-030-80242-4.
+
+\bibitem[Rubei(2024)]{Rubei2024}
+E. Rubei:
+Affine subspaces of matrices with rank in a range.
+Electron. J. Linear Algebra (2024).
+arXiv:2405.04694v3, Theorem 9.
+
+\end{thebibliography}
+
+\end{document}
