@@ -353,21 +353,21 @@ process.stdin.on('end', () => {
 
 
 def render_mixed(text, cache):
-    text = cite_tokens(text)
     out, last = [], 0
     for m in MATH_RE.finditer(text):
-        out.append(md_text(text[last:m.start()]))
+        out.append(cite_tokens(md_text(text[last:m.start()])))
         tex = m.group(1) if m.group(1) is not None else m.group(2)
         disp = m.group(1) is not None
         h = cache.get((tex, disp), esc(tex))
         out.append(('<div class="math-display">' + h + "</div>") if disp else h)
         last = m.end()
-    out.append(md_text(text[last:]))
+    out.append(cite_tokens(md_text(text[last:])))
     return "".join(out).strip()
 
 
 def md_text(seg):
     seg = esc(seg)
+    seg = seg.replace("&lt;em&gt;", "<em>").replace("&lt;/em&gt;", "</em>")
     seg = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", seg)
     seg = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", seg)
     seg = re.sub(r"`([^`]+)`", r"<code>\1</code>", seg)
@@ -380,7 +380,7 @@ def table(headers, rows, cls="tbl"):
     return f'<div class="table-wrap"><table class="{cls}"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
 
 
-def result_cards(items, cls, cache):
+def result_list(items, cls, cache):
     out = []
     for t in items:
         mm = re.match(r"^\*\*(.+?)\*\*:?\s*(.*)$", t, re.S)
@@ -388,10 +388,9 @@ def result_cards(items, cls, cache):
             lead, body = mm.group(1), mm.group(2)
         else:
             lead, body = "", t
-        out.append('<article class="res-card ' + cls + '">' +
-                   (f'<div class="res-lead">{render_mixed(lead, cache)}</div>' if lead else '') +
-                   f'<div class="res-body">{render_mixed(body, cache)}</div></article>')
-    return "".join(out)
+        lead_html = f'<strong class="res-lead">{render_mixed(lead, cache)}</strong> ' if lead else ""
+        out.append(f"<li>{lead_html}{render_mixed(body, cache)}</li>")
+    return f'<ul class="res-list {cls}">' + "".join(out) + "</ul>"
 
 
 CSS = r"""
@@ -412,17 +411,17 @@ section{padding:42px 0;border-top:1px solid var(--line)}h2{font-size:clamp(23px,
 .prose p,.prose li,.tl-text,.res-lead,.res-body,.conc-stmt,.conc-ours,.feature p,.box li,.ref-cite,.ref-simple,td,th{overflow-wrap:anywhere}
 .katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .katex{max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
-.res-lead .katex,.res-body .katex,.conc-stmt .katex,.conc-ours .katex,.tl-text .katex,.ref-cite .katex,.ref-simple .katex,.feature p .katex,.prose p .katex{display:inline-block}
-.res-card,.conc-card,.feature,.box,.tl-text{min-width:0;max-width:100%}
-.res-grid>*, .conc-grid>*, .grid2>*{min-width:0}
-.res-jump{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}.res-jump a{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:13px;font-weight:600}.res-board{margin:0 0 22px;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:16px;box-shadow:var(--shadow)}.res-board-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}.res-board-head h3{margin:0}.res-dot{width:9px;height:9px;border-radius:50%}.res-board.proved .res-dot{background:var(--ok)}.res-board.refuted .res-dot{background:var(--bad)}.res-board.open .res-dot{background:var(--open)}.res-count{margin-left:auto;font:600 12px var(--mono);color:var(--muted);background:#f1f5f9;border-radius:999px;padding:2px 9px}.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.res-card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}.res-card.proved{border-top:3px solid var(--ok)}.res-card.refuted{border-top:3px solid var(--bad)}.res-card.open{border-top:3px solid var(--open)}.res-lead{font-weight:650;margin-bottom:5px;font-size:14.5px}.res-body{font-size:14px;color:#334155}
-.conc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.conc-card{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--surface);box-shadow:var(--shadow)}.conc-top{display:flex;align-items:center;gap:8px;margin-bottom:9px;flex-wrap:wrap}.badge{font-size:12px;font-weight:650;padding:3px 9px;border-radius:999px;background:var(--open-bg);color:var(--open)}.badge.proved{background:var(--ok-bg);color:var(--ok)}.badge.refuted{background:var(--bad-bg);color:var(--bad)}.conc-who{color:var(--muted);font-size:12.5px}.conc-stmt{font-size:14.5px;margin-bottom:10px}.conc-ours{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:9px}.conc-label{display:block;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:3px}
-.statusbar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:#e2e8f0;margin:8px 0 6px}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:18px}.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.box{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--surface)}.box ul{margin:6px 0 0;padding-left:20px}.box li{margin-bottom:5px;font-size:14px}
-.features{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 20px}.feature{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--surface)}.feature p{margin:0;color:var(--muted);font-size:14px}
+.res-lead .katex,.res-body .katex,.res-list .katex,.conc-list .katex,.conc-stmt .katex,.conc-ours .katex,.tl-text .katex,.ref-cite .katex,.ref-simple .katex,.bullet-list .katex,.prose p .katex{display:inline-block}
+.res-list,.conc-list,.bullet-list,.box,.tl-text{min-width:0;max-width:100%}
+.grid2>*{min-width:0}
+.res-jump{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}.res-jump a{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:13px;font-weight:600}.res-board{margin:0 0 22px}.res-board-head{display:flex;align-items:center;gap:8px;margin-bottom:7px}.res-board-head h3{margin:0}.res-dot{width:9px;height:9px;border-radius:50%}.res-board.proved .res-dot{background:var(--ok)}.res-board.refuted .res-dot{background:var(--bad)}.res-board.open .res-dot{background:var(--open)}.res-count{margin-left:auto;font:600 12px var(--mono);color:var(--muted);background:#f1f5f9;border-radius:999px;padding:2px 9px}.res-list{list-style:disc;padding-left:22px;margin:0}.res-list li{margin:0 0 9px;font-size:14.5px;color:#1e293b}.res-list.proved li::marker{color:var(--ok)}.res-list.refuted li::marker{color:var(--bad)}.res-list.open li::marker{color:var(--open)}.res-lead{font-weight:650}.res-body{color:#334155}
+.conc-list{list-style:disc;padding-left:22px;margin:0}.conc-list li{margin:0 0 11px;font-size:14.5px}.badge{font-size:12px;font-weight:650;padding:2px 8px;border-radius:999px;background:var(--open-bg);color:var(--open)}.badge.proved{background:var(--ok-bg);color:var(--ok)}.badge.refuted{background:var(--bad-bg);color:var(--bad)}.conc-who{color:var(--muted);font-size:13px}.conc-stmt{font-weight:600}.conc-ours{color:var(--muted);font-size:13.5px}.conc-label{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-right:4px}
+.statusbar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:#e2e8f0;margin:8px 0 6px}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:18px}.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.milestones ul{margin:6px 0 0;padding-left:22px}.milestones li{margin-bottom:5px;font-size:14px}
+.bullet-list{list-style:disc;padding-left:22px;margin:0 0 20px}.bullet-list li{margin-bottom:8px;font-size:14.5px;color:#334155}.bullet-list strong{color:var(--ink)}
 .refs{list-style:none;margin:0;padding:0}.ref-item{border-bottom:1px solid var(--line);padding:11px 0}.ref-num{font:600 12px var(--mono);color:var(--muted);margin-right:4px}.ref-cite{font-size:14.5px}.ref-simple{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
 pre.bib{position:relative;background:#0f172a;color:#e2e8f0;border-radius:14px;padding:16px;overflow-x:auto;font:13px/1.55 var(--mono)}pre.bib code{white-space:pre}.copy{position:absolute;right:10px;top:10px;background:#334155;color:#e2e8f0;border:0;border-radius:8px;padding:4px 9px;font-size:12px;cursor:pointer}
 footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:13px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.omm b{color:var(--ink)}
-@media(max-width:900px){.status{grid-template-columns:1fr 1fr 1fr}.res-grid,.conc-grid,.grid2,.features{grid-template-columns:1fr}.hero{padding-top:38px}}
+@media(max-width:900px){.status{grid-template-columns:1fr 1fr 1fr}.grid2{grid-template-columns:1fr}.hero{padding-top:38px}}
 """
 
 
@@ -475,7 +474,7 @@ def main():
         [(render_mixed(a, cache), render_mixed(b, cache), render_mixed(c, cache)) for a, b, c in RANGES],
     )
 
-    conc_cards = []
+    conc_items = []
     for stmt, who, state, ours in CONJECTURES:
         cls = "open"
         sl = state.lower()
@@ -483,13 +482,14 @@ def main():
             cls = "proved"
         elif sl.startswith("refuted"):
             cls = "refuted"
-        conc_cards.append(
-            f'<article class="conc-card {cls}"><div class="conc-top"><span class="badge {cls}">{render_mixed(state, cache)}</span>'
-            f'<span class="conc-who">{render_mixed(who, cache)}</span></div>'
-            f'<div class="conc-stmt">{render_mixed(stmt, cache)}</div>'
-            f'<div class="conc-ours"><span class="conc-label">What this programme adds</span>{render_mixed(ours, cache)}</div></article>'
+        conc_items.append(
+            f'<li><span class="conc-stmt">{render_mixed(stmt, cache)}</span> '
+            f'<span class="badge {cls}">{render_mixed(state, cache)}</span> '
+            f'<span class="conc-who">({render_mixed(who, cache)})</span>. '
+            f'<span class="conc-ours"><span class="conc-label">Programme</span>'
+            f'{render_mixed(ours, cache)}</span></li>'
         )
-    conc_html = '<div class="conc-grid">' + "".join(conc_cards) + "</div>"
+    conc_html = '<ul class="conc-list">' + "".join(conc_items) + "</ul>"
 
     ref_items = []
     for i, r in enumerate(REFERENCES, 1):
@@ -574,20 +574,20 @@ def main():
 
 <section id="results"><div class="wrap">
   <h2>Results in simple terms</h2>
-  <p class="sec-sub">Known algebraic results the programme builds on, programme results, and the questions still open. Cards link to the reference or to the published checker.</p>
+  <p class="sec-sub">Known algebraic results the programme builds on, programme results, and the questions still open. Each entry links to the reference or to the published checker.</p>
   <div class="res-jump">
     <a href="#res-proved">Proved <b>{len(SIMPLE_PROVED)}</b></a>
     <a href="#res-refuted">Refuted or corrected <b>{len(SIMPLE_REFUTED)}</b></a>
     <a href="#res-open">Still open <b>{len(SIMPLE_OPEN)}</b></a>
   </div>
-  <div class="res-board proved" id="res-proved"><div class="res-board-head"><span class="res-dot"></span><h3>Proved</h3><span class="res-count">{len(SIMPLE_PROVED)}</span></div><div class="res-grid">{result_cards(SIMPLE_PROVED, "proved", cache)}</div></div>
-  <div class="res-board refuted" id="res-refuted"><div class="res-board-head"><span class="res-dot"></span><h3>Refuted or corrected</h3><span class="res-count">{len(SIMPLE_REFUTED)}</span></div><div class="res-grid">{result_cards(SIMPLE_REFUTED, "refuted", cache)}</div></div>
-  <div class="res-board open" id="res-open"><div class="res-board-head"><span class="res-dot"></span><h3>Still open</h3><span class="res-count">{len(SIMPLE_OPEN)}</span></div><div class="res-grid">{result_cards(SIMPLE_OPEN, "open", cache)}</div></div>
+  <div class="res-board proved" id="res-proved"><div class="res-board-head"><span class="res-dot"></span><h3>Proved</h3><span class="res-count">{len(SIMPLE_PROVED)}</span></div>{result_list(SIMPLE_PROVED, "proved", cache)}</div>
+  <div class="res-board refuted" id="res-refuted"><div class="res-board-head"><span class="res-dot"></span><h3>Refuted or corrected</h3><span class="res-count">{len(SIMPLE_REFUTED)}</span></div>{result_list(SIMPLE_REFUTED, "refuted", cache)}</div>
+  <div class="res-board open" id="res-open"><div class="res-board-head"><span class="res-dot"></span><h3>Still open</h3><span class="res-count">{len(SIMPLE_OPEN)}</span></div>{result_list(SIMPLE_OPEN, "open", cache)}</div>
 </div></section>
 
 <section id="conjectures"><div class="wrap">
   <h2>Conjectures of other authors and their state</h2>
-  <p class="sec-sub">Problems stated in the algebraic literature, one card each: the statement, its source, its present state, and the place of the question in this programme.</p>
+  <p class="sec-sub">Problems stated in the algebraic literature, one bullet each: the statement, its source, its present state, and the place of the question in this programme.</p>
   {conc_html}
 </div></section>
 
@@ -596,18 +596,18 @@ def main():
   <p class="sec-sub">Where the algebraic directions stand and what the literature search covered. The bar shows the status of the {n_nodes} axiom-path nodes.</p>
   {status_bar}
   <div class="grid2"><div><h3>Directions</h3>{progress_table}</div><div><h3>Search coverage</h3>{ranges_table}</div></div>
-  <div class="box" style="margin-top:6px"><h3>Milestones</h3><ul>{lis(MILESTONES)}</ul></div>
+  <div class="milestones" style="margin-top:6px"><h3>Milestones</h3><ul>{lis(MILESTONES)}</ul></div>
 </div></section>
 
 <section id="axiom-path"><div class="wrap">
   <h2>Interactive axiom path</h2>
   <p class="sec-sub">From Mathlib's base, through the definitions and known results, to the open questions: {n_nodes} nodes, {n_deps} dependency links and {n_cites} citation links, typeset with KaTeX.</p>
-  <div class="features">
-    <div class="feature"><h3>Search and filters</h3><p>Full-text search and filters by kind, status, Lean reference and literature reference, with result cards and graph navigation.</p></div>
-    <div class="feature"><h3>Graph and debugger</h3><p>Layered and force layouts, neighbour focus, dependency paths and a step debugger; every statement is typeset with KaTeX.</p></div>
-    <div class="feature"><h3>Open nodes</h3><p>The {len(SIMPLE_OPEN)} open algebraic questions are nodes of the path, each with what is needed to close it.</p></div>
-    <div class="feature"><h3>Lean links</h3><p>Known results point to the existing Lean declarations where they exist; the coverage table is in the ledger.</p></div>
-  </div>
+  <ul class="bullet-list">
+    <li><strong>Search and filters.</strong> Full-text search and filters by kind, status, Lean reference and literature reference, with result cards and graph navigation.</li>
+    <li><strong>Graph and debugger.</strong> Layered and force layouts, neighbour focus, dependency paths and a step debugger; every statement is typeset with KaTeX.</li>
+    <li><strong>Open nodes.</strong> The {len(SIMPLE_OPEN)} open algebraic questions are nodes of the path, each with what is needed to close it.</li>
+    <li><strong>Lean links.</strong> Known results point to the existing Lean declarations where they exist; the coverage table is in the ledger.</li>
+  </ul>
   <div style="display:flex;gap:10px;flex-wrap:wrap">
     <a class="btn primary" href="axiom-path.html">Open the axiom path</a>
     <a class="btn" href="axiom-path.html#status=open">See the {n_open} open nodes</a>
@@ -617,12 +617,12 @@ def main():
 <section id="lean"><div class="wrap">
   <h2>Lean checks</h2>
   <p class="sec-sub">The algebraic foundation is formalised over Mathlib, and the programme papers publish exact Lean certificates that run with the Lean toolchain alone.</p>
-  <div class="features">
-    <div class="feature"><h3>Foundation</h3><p><code>lean-omm/Research/Zpd/Foundation.lean</code> holds the zpd definitions and the kernel criterion over Mathlib, built with Lean 4.36.0, Mathlib v4.36.0 and TauCeti v4.36.0. The file <code>lean-omm/README.md</code> names the toolchain and the single build command.</p></div>
-    <div class="feature"><h3>Published checkers</h3><p><code>checks/zpd-char2-nonunital/</code> checks the multiplication tables, idempotents and kernel ranks of the first paper. <code>checks/zpd-lie-h2/</code> checks the bracket, cocycle and coboundary data of the second paper. Each directory carries <code>Check.lean</code>, <code>certificate.tsv</code>, <code>SHA256SUMS</code> and one reproduction command.</p></div>
-    <div class="feature"><h3>Archive files</h3><p>The two standalone certificate files are archives outside the Lean library; the Lean README marks them as such. The library itself stays complete and builds.</p></div>
-    <div class="feature"><h3>Coverage</h3><p>The axiom path currently has {n_lean} nodes with a Lean check and {n_open} open nodes. <code>ledger/projects/zero-product-determined/lean-coverage.md</code> lists the gaps.</p></div>
-  </div>
+  <ul class="bullet-list">
+    <li><strong>Foundation.</strong> <code>lean-omm/Research/Zpd/Foundation.lean</code> holds the zpd definitions and the kernel criterion over Mathlib, built with Lean 4.36.0, Mathlib v4.36.0 and TauCeti v4.36.0. The file <code>lean-omm/README.md</code> names the toolchain and the single build command.</li>
+    <li><strong>Published checkers.</strong> <code>checks/zpd-char2-nonunital/</code> checks the multiplication tables, idempotents and kernel ranks of the first paper. <code>checks/zpd-lie-h2/</code> checks the bracket, cocycle and coboundary data of the second paper. Each directory carries <code>Check.lean</code>, <code>certificate.tsv</code>, <code>SHA256SUMS</code> and one reproduction command.</li>
+    <li><strong>Archive files.</strong> The two standalone certificate files are archives outside the Lean library; the Lean README marks them as such. The library itself stays complete and builds.</li>
+    <li><strong>Coverage.</strong> The axiom path currently has {n_lean} nodes with a Lean check and {n_open} open nodes. <code>ledger/projects/zero-product-determined/lean-coverage.md</code> lists the gaps.</li>
+  </ul>
   <a class="btn" href="https://github.com/abderrahim-lectures/zero-product-determined/tree/main/checks" target="_blank" rel="noopener">Browse the published checks</a>
 </div></section>
 
