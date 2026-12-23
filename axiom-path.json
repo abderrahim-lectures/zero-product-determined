@@ -903,7 +903,7 @@
    "id": "q_nullstellensatz_n",
    "kind": "conjecture",
    "name": "ZPD-A13: sharp bound N(d) in the multilinear Nullstellensatz",
-   "statement": "What is the maximal N(d) such that m < N(d) forces a multilinear polynomial g vanishing on the zeros of a multilinear f in M_d(F)^m to be a linear combination of f and a polynomial identity? For d = 2 the value is N(2) = 4: the bound holds for m <= 3 and fails at m = 4. For d >= 3 the value remains open.",
+   "statement": "What is the maximal N(d) such that m < N(d) forces a multilinear polynomial g vanishing on the zeros of a multilinear f in M_d(F)^m to be a linear combination of f and a polynomial identity? For d = 2 the value is N(2) = 4: the bound holds for m <= 3 and fails at m = 4. For every d >= 2 the degree-three case of the bound holds and N(d) >= 4. For d >= 3 the exact value remains open.",
    "status": "open",
    "depends_on": [
     "def_f_zpd",
@@ -912,7 +912,7 @@
    "refs": [
     "BajukBresarFagundesIoppolo2024"
    ],
-   "task": "N(2)=4 settled by paper zpd-nullstellensatz-m2 (2026-12-23): the degree-three theorem gives the bound for m <= 3 and the degree-four pair gives the failure at m = 4. Remaining: determine N(d) for d >= 3; known bounds are 2d-3 (possibly 2d-2) below and m_d+1 above, where m_d is the minimal degree of a central polynomial."
+   "task": "N(2)=4 settled by zpd-nullstellensatz-m2 (2026-12-23). The degree-three multilinear Nullstellensatz holds and PI_{d,3}=0 for every d >= 2, and PI_{d,4}=0 for d >= 3, giving N(d) >= 4 for every d >= 2 (Theorem 5.3 and Corollaries 5.4 and 5.5). Remaining: determine N(d) for d >= 3; p15-a13-m3-d4 proves N(3) >= 5 and N(3) <= 10 for |F| > 3, and the exact N(3) and N(d) for d >= 4 remain open."
   },
   {
    "id": "q_zero_prod_maps",
@@ -1316,7 +1316,8 @@
    "status": "proved",
    "depends_on": [
     "res_nd_pi23_support"
-   ]
+   ],
+   "lean": "lean/Research/Zpd/MultilinearNullstellensatz.lean:PI23_eq_bot"
   },
   {
    "id": "res_nd_adjacent",
@@ -1359,7 +1360,8 @@
     "res_nd_adjacent",
     "res_nd_bridge",
     "res_nd_opposite"
-   ]
+   ],
+   "lean": "lean/Research/Zpd/MultilinearNullstellensatz.lean:P3_nullstellensatz"
   },
   {
    "id": "res_nd_bilinear",
@@ -1444,6 +1446,87 @@
     "res_nd_degree_two",
     "res_nd_pi24"
    ]
+  },
+  {
+   "id": "res_nd_embedding",
+   "kind": "lemma",
+   "name": "Block embedding of M_2(F) in M_d(F) (Lemma 5.1)",
+   "statement": "Let F be a field and d >= 2. The map iota: M_2(F) -> M_d(F), iota(B) = diag(B, 0), is an injective F-linear multiplicative map. It is not unital for d >= 3. For every multilinear h in P_m and all b_1,...,b_m in M_2(F), h(iota(b_1),...,iota(b_m)) = iota(h(b_1,...,b_m)).",
+   "status": "proved",
+   "depends_on": [
+    "def_f_zpd"
+   ],
+   "lean": "lean/Research/Zpd/MultilinearNullstellensatzAllD.lean:blockEmbed_injective"
+  },
+  {
+   "id": "res_nd_embedding_zero",
+   "kind": "corollary",
+   "name": "Zero-set preservation under the block embedding (Corollary 5.2)",
+   "statement": "Let F be a field, d >= 2, and f,g in P_m. If Z_{M_d(F)}(f) is contained in Z_{M_d(F)}(g), then Z_{M_2(F)}(f) is contained in Z_{M_2(F)}(g).",
+   "status": "proved",
+   "depends_on": [
+    "res_nd_embedding"
+   ],
+   "lean": "lean/Research/Zpd/MultilinearNullstellensatzAllD.lean:ZP3d_subset_ZP3_subset"
+  },
+  {
+   "id": "res_nd_all_d_m3",
+   "kind": "theorem",
+   "name": "Degree-three multilinear Nullstellensatz for every M_d(F) (Theorem 5.3)",
+   "statement": "Let F be a field, d >= 2 and f,g in P_3. If Z_{M_d(F)}(f) is contained in Z_{M_d(F)}(g), then g is in Ff.",
+   "status": "proved",
+   "depends_on": [
+    "res_nd_embedding_zero",
+    "res_nd_m3"
+   ],
+   "lean": "lean/Research/Zpd/MultilinearNullstellensatzAllD.lean:P3d_nullstellensatz_ZP3d"
+  },
+  {
+   "id": "res_nd_all_d_pi",
+   "kind": "corollary",
+   "name": "Degree-three identities of M_d(F) vanish (Corollary 5.4)",
+   "statement": "For every field F and every d >= 2, PI_{d,3} = 0.",
+   "status": "proved",
+   "depends_on": [
+    "res_nd_embedding",
+    "res_nd_pi23_zero"
+   ],
+   "lean": "lean/Research/Zpd/MultilinearNullstellensatzAllD.lean:PI3d_eq_bot"
+  },
+  {
+   "id": "res_nd_all_d_n4",
+   "kind": "corollary",
+   "name": "Lower bound N(d) >= 4 (Corollary 5.5)",
+   "statement": "For every field F and every d >= 2, N(d) >= 4.",
+   "status": "proved",
+   "depends_on": [
+    "res_nd_embedding_zero",
+    "res_nd_degree_two",
+    "res_nd_all_d_m3"
+   ]
+  },
+  {
+   "id": "res_nd_pi34_zero",
+   "kind": "lemma",
+   "name": "Degree-four identities of M_3(F) vanish (Lemma 6.1)",
+   "statement": "For every field F, PI_{3,4} = 0. More generally, PI_{d,4} = 0 for every d >= 3.",
+   "status": "proved",
+   "depends_on": [
+    "res_nd_embedding_zero",
+    "res_nd_pi24"
+   ],
+   "lean": "lean/Research/Zpd/MultilinearNullstellensatzAllD.lean:PI4d_three_eq_bot"
+  },
+  {
+   "id": "res_nd_no_lift",
+   "kind": "proposition",
+   "name": "The M_2 degree-four pair does not lift to M_3(F) (Proposition 6.2)",
+   "statement": "Let f_4=[x_1,x_2][x_3,x_4] and g_4=[x_3,x_4][x_1,x_2]. Over every field F, Z_{M_3(F)}(f_4) is not contained in Z_{M_3(F)}(g_4), and neither zero set contains the other.",
+   "status": "proved",
+   "depends_on": [
+    "def_f_zpd"
+   ],
+   "lean": "lean/Research/Zpd/MultilinearNullstellensatzAllD.lean:zeroSet_not_subset_M3"
   },
   {
    "id": "res_min_filtration",

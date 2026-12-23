@@ -1,6 +1,6 @@
 \documentclass[]{interact}
-% Version: v2 (2026-12-23) — extend the degree-three theorem to M_d(F) for every d, add PI_{3,4}=0 and the degree-four wall
-% Search skipped: elicit (no Elicit MCP tool is connected in this session; the prior-art sweep is recorded in the programme search log)
+% Version: v3 (2026-12-23) — correct the block-embedding lemma (non-unital for d >= 3) and record the all-size Lean formalization
+% Search skipped: elicit (no Elicit MCP tool is connected in this session; the prior-art sweep is recorded in the program search log)
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage{mathtools}
@@ -30,7 +30,7 @@
 
 \allowdisplaybreaks
 \raggedbottom
-\newcommand{\paperversion}{2}
+\newcommand{\paperversion}{3}
 \newcommand{\releaseDate}{2026/12/23}
 
 \begin{document}
@@ -54,6 +54,7 @@ The paper proves that the sharp bound $N(2)$ equals $4$.
 It proves that the standard polynomial $s_4$ spans the space of degree-four multilinear identities on $M_2(F)$.
 The polynomials $[x_1,x_2][x_3,x_4]$ and $[x_3,x_4][x_1,x_2]$ have the same zero set and are not linearly dependent modulo identities.
 For the block embedding of $M_2(F)$ into $M_d(F)$, the inclusion $Z_{M_d(F)}(f)\subseteq Z_{M_d(F)}(g)$ implies $Z_{M_2(F)}(f)\subseteq Z_{M_2(F)}(g)$.
+The block embedding is an injective $F$-linear multiplicative map, and it is not unital for $d\ge3$.
 The paper proves that $Z_{M_d(F)}(f)\subseteq Z_{M_d(F)}(g)$ implies $g\in Ff$ for all $f,g\in P_3$ and all $d\ge2$.
 The paper proves $\operatorname{PI}_{d,3}=0$ and $N(d)\ge4$ for every $d\ge2$.
 For $M_3(F)$ it proves $\operatorname{PI}_{3,4}=0$ and that the $M_2$ degree-four pair does not lift.
@@ -128,7 +129,7 @@ Z(f)\subseteq Z(g)\quad\Longrightarrow\quad g=\lambda f+h
 for some $\lambda\in F$ and some $h\in\operatorname{PI}_{d,m}$.
 \end{definition}
 
-This paper belongs to the series Zero Product Determined Algebras: the algebraic programme. % claim-ok: series statement about this paper
+This paper belongs to the series Zero Product Determined Algebras: the algebraic program. % claim-ok: series statement about this paper
 We settle the degree-three case for $M_2(F)$, the value $N(2)=4$, and the degree-three case for $M_d(F)$ over every $d\ge2$.
 We state the contributions in the order of the sections.
 Section~\ref{sec:m3} proves that $Z(f)\subseteq Z(g)$ implies $g\in Ff$ for all $f,g\in P_3$ over every field (Theorem~\ref{thm:m3}), and it proves $\operatorname{PI}_{2,3}=0$ (Corollary~\ref{cor:pi23}).
@@ -691,7 +692,8 @@ Let $F$ be a field, let $d\ge2$, and define $\iota:M_2(F)\to M_d(F)$ by
 \[
 \iota(B)=\begin{pmatrix}B&0\\0&0_{d-2}\end{pmatrix}.
 \]
-Then $\iota$ is an injective $F$-algebra homomorphism.
+Then $\iota$ is an injective $F$-linear multiplicative map.
+It is not unital when $d\ge3$: the entry $(3,3)$ of $\iota(1)$ is $0$ and that of $1$ is $1$.
 For every multilinear $h\in P_m$ and all $b_1,\dots,b_m\in M_2(F)$,
 \[
 h\bigl(\iota(b_1),\dots,\iota(b_m)\bigr)=\iota\bigl(h(b_1,\dots,b_m)\bigr).
@@ -700,11 +702,9 @@ h\bigl(\iota(b_1),\dots,\iota(b_m)\bigr)=\iota\bigl(h(b_1,\dots,b_m)\bigr).
 \end{lemma}
 
 \begin{proof}
-The map $\iota$ is an injective ring map that fixes $F$, so $\iota(BC)=\iota(B)\iota(C)$ for all $B,C\in M_2(F)$.
-Expanding $h$ in the six words gives (5.1).
-Let $(b_1,\dots,b_m)\in Z_{M_2(F)}(f)$.
-Then $f(\iota(b))=\iota(0)=0$, so $\iota(b)\in Z_{M_d(F)}(f)\subseteq Z_{M_d(F)}(g)$.
-Hence $\iota(g(b))=0$, and injectivity gives $g(b)=0$.
+The top-left $2\times2$ block of $\iota(B)$ is $B$, so $\iota$ is injective.
+The map $\iota$ is $F$-linear, and $\iota(BC)=\iota(B)\iota(C)$ for all $B,C\in M_2(F)$.
+Expanding $h$ as a linear combination of the words $x_{\sigma(1)}\cdots x_{\sigma(m)}$ gives (5.1).
 This proves the lemma.
 \end{proof}
 
@@ -856,13 +856,13 @@ The question whether $W_{M_3(F)}(f)=Ff$ for every $f\in P_4$ remains open.
 \begin{remark}\label{rem:certificates}
 The finite computations above are checked by one standalone exact checker.
 The checker prints \texttt{ALL CERTIFICATES VERIFIED} and exits with code zero.
-Its inputs, its selected minor data and its files are published with the paper in the programme repository.
+Its inputs, its selected minor data and its files are published with the paper in the program repository.
 The symbolic proofs of Sections~\ref{sec:m3} and~\ref{sec:bilinear} do not rely on this computation.
 \end{remark}
 
-\section*{Acknowledgements}
+\section*{Acknowledgments}
 
-We carried out this work within the algebraic zero-product-determined programme.
+We carried out this work within the algebraic zero-product-determined program.
 We thank the Open Math Model platform for supporting the exploration of the proof.
 
 \begin{thebibliography}{99}

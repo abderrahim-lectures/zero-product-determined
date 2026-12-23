@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rebuild the zero-product-determined programme site and axiom path.
+# Rebuild the zero-product-determined program site and axiom path.
 # Usage: bash tools/update_site.sh [--push]
 set -euo pipefail
 
@@ -44,7 +44,7 @@ if [ "${1:-}" = "--push" ]; then
     if ! git diff --cached --quiet; then
       git -c user.name="Abderrahim Adrabi" \
           -c user.email="184391033+abderrahim-lectures@users.noreply.github.com" \
-          commit -m "site: rebuild programme page and axiom path"
+          commit -m "site: rebuild program page and axiom path"
       git push origin main
     fi
   fi

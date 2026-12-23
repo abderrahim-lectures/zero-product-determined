@@ -1,6 +1,6 @@
 \documentclass[]{interact}
 % Version: v1 (2026-12-23) — truncated oriented cycle algebra is zpd and not 2-zpd for every q
-% Search skipped: elicit (no Elicit MCP tool is connected in this session; the prior-art sweep is recorded in the programme search log)
+% Search skipped: elicit (no Elicit MCP tool is connected in this session; the prior-art sweep is recorded in the program search log)
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage{mathtools}
@@ -91,11 +91,11 @@ The two-sided condition is stronger, so we need an explicit zero-pair functional
 
 We study a family of finite-dimensional algebras $B_q$ for integers $q\ge2$.
 We define $B_q$ in Section~\ref{sec:bq} with basis elements $p_{i,r}$ indexed by a start and a length.
-For $q=2$ it is the six-dimensional algebra $A_6$ of the programme.
+For $q=2$ it is the six-dimensional algebra $A_6$ of the program.
 We answer the following question in this paper.
 For every $q\ge2$ and every field $F$, is $B_q$ zpd, and is $B_q$ 2-zpd?
 
-This paper belongs to the series Zero Product Determined Algebras: the algebraic programme; it studies the truncated oriented cycle algebra and the two-sided zero product condition. % claim-ok: series statement about this paper
+This paper belongs to the series Zero Product Determined Algebras: the algebraic program; it studies the truncated oriented cycle algebra and the two-sided zero product condition. % claim-ok: series statement about this paper
 Section~\ref{sec:prelim} recalls the definitions and proves two linear lemmas.
 Section~\ref{sec:bq} defines $B_q$ and proves that $B_q$ is zpd.
 Section~\ref{sec:phi} constructs the functional $\Phi_q$ and proves that it vanishes on every two-sided zero pair (Theorem~\ref{thm:phi-vanishes}).
@@ -744,7 +744,7 @@ Over every field the algebra $B_q$ is zpd, so $\dim_F W_{\mathrm{left}}(B_q)=n^2
 
 This section lists the exact certificates for the finite computations and the reproduction command.
 We use Python 3 with SymPy and NumPy, and the C compiler gcc.
-We publish the scripts and a certificate table in the programme repository.
+We publish the scripts and a certificate table in the program repository.
 
 We list the checks in Remark~\ref{rem:certificates}.
 A core checker of Remark~\ref{rem:certificates} checks $T_{B_q}(t_q)=0$ and $\Phi_q(t_q)=1$ for $q=2,\dots,8$ in exact integer arithmetic.
@@ -758,12 +758,12 @@ We give one reproduction command that runs all four checks from the published di
 \begin{remark}\label{rem:certificates}
 The finite computations of Theorem~\ref{thm:exact-ranks} are checked by one standalone exact checker.
 The checker prints \texttt{ALL P13 B\_q CHECKS PASSED} and exits with code zero.
-Its inputs, its certificate table and its files are published with the paper in the programme repository.
+Its inputs, its certificate table and its files are published with the paper in the program repository.
 \end{remark}
 
-\section*{Acknowledgements}
+\section*{Acknowledgments}
 
-We carried out this work within the algebraic zero-product-determined programme.
+We carried out this work within the algebraic zero-product-determined program.
 We thank the Open Math Model platform for supporting the exploration of the examples.
 
 \begin{thebibliography}{99}

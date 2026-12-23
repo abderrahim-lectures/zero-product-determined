@@ -1,7 +1,14 @@
 # Lean formalization of zpd-nullstellensatz-m2
 
-The degree-three theorem and the vanishing of PI_{2,3} are formalized in `lean/Research/Zpd/MultilinearNullstellensatz.lean` (namespace `Research.Zpd`) in the research repository. The file builds with Lean 4.36.0 and Mathlib v4.36.0 (`lake build Research.Zpd.MultilinearNullstellensatz`, exit 0, no `sorry`, standard axioms).
+The degree-three theorem for M_2(F) and the vanishing of PI_{2,3} are formalized in `lean/Research/Zpd/MultilinearNullstellensatz.lean` (namespace `Research.Zpd`) in the research repository. The file builds with Lean 4.36.0 and Mathlib v4.36.0 (`lake build Research.Zpd.MultilinearNullstellensatz`, exit 0, no `sorry`, standard axioms). Its main declarations are `P3_nullstellensatz`, `P3_nullstellensatz_ZP3`, `PI23_eq_bot` and the degree-four witness `f4_zero_iff_g4_zero`.
 
-The main declarations are `P3_nullstellensatz`, `P3_nullstellensatz_ZP3` and `PI23_eq_bot`; the degree-four witness is `f4_zero_iff_g4_zero`. The remaining results and their gaps are recorded in `ledger/projects/zpd-nullstellensatz-m2/formalization-debt.md`.
+The all-size degree-three results, the degree-four vanishing and the M_3 non-lifting witness are formalized in `lean/Research/Zpd/MultilinearNullstellensatzAllD.lean` (namespace `Research.Zpd`, 85 declarations), which imports the first file. It proves:
+- the block embedding `blockEmbed` of M_2(F) in M_d(F) with `blockEmbed_mul`, `blockEmbed_injective` and `blockEmbed_one_ne_one` (the embedding is not unital for d >= 3);
+- the evaluation compatibility `evalP3d_blockEmbed` and zero-set preservation `ZP3d_subset_ZP3_subset` for degree 3;
+- the all-size degree-three theorem `P3d_nullstellensatz` and `P3d_nullstellensatz_ZP3d`, and `PI3d_eq_bot` (PI_{d,3} = 0) for every d >= 2;
+- the degree-four vanishing `PI4d_eq_bot` (PI_{d,4} = 0 for every d >= 3) and `PI4d_three_eq_bot` (PI_{3,4} = 0), by matrix-unit chain isolation;
+- the non-lifting witness `f4M3`, `g4M3`, `zeroSet_not_subset_M3` and `zeroSet_not_subset_M3_reverse`.
 
-The exact certificates and the standalone checker are published in the mirror repository under `checks/zpd-nullstellensatz-m2/`. The checker uses Python 3 and SymPy; it is an archive outside the Lean library.
+The module builds with `lake build Research.Zpd.MultilinearNullstellensatzAllD` at Lean 4.36.0 and Mathlib v4.36.0 (exit 0). All 85 declarations are audited with `#print axioms`; every axiom set lies inside `{propext, Classical.choice, Quot.sound}`, and `sorryAx` does not occur.
+
+The remaining results and their gaps are recorded in `ledger/projects/zpd-nullstellensatz-m2/formalization-debt.md`. The exact certificates and the standalone checkers are published in the mirror repository under `checks/zpd-nullstellensatz-m2/`. The checkers use Python 3 and SymPy; they are archives outside the Lean library.
