@@ -1,0 +1,922 @@
+\documentclass[]{interact}
+% Version: v1 (2026-12-23) — initial draft
+% Search skipped: elicit (no Elicit MCP tool is connected in this session; the prior-art sweep for the series is recorded with zpd-affine-rank-dim7)
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={Affine Rank Avoidance for the Model Algebras A3 and A4},pdfauthor={Abderrahim Adrabi}}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/23}
+
+\begin{document}
+\title{Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Faculty of Educational Sciences, Mohammed V University in Rabat, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+
+\begin{abstract}
+Let $K$ be a field and let $A_3$ and $A_4$ be the seven-dimensional associative $K$-algebras with basis $e,v,w,u,x,y,z$ and $e,y_1,y_2,y_3,y_4,c_1,c_2$ from the programme on seven-dimensional algebras with $\dim A^2=5$.
+For an algebra $A$ let $m(A)$ be the maximal affine dimension of an affine subspace of the multiplication kernel $\ker\mu_A$ whose tensors all have rank at least three in the adapted matrix model.
+We prove a rank-one pair dichotomy for the two kernel blocks $K_3$ and $K_4$: an affine codimension-two subspace avoiding rank at most one contains a rank-two matrix whose column plane is not contained in any fixed hyperplane, unless it contains a rank-one matrix.
+We use this dichotomy to repair the elimination of the slice dimension one for both kernels over every field.
+We also prove that every affine codimension-three subspace of the kernel block of $A_4$ meets rank at most two over every field.
+It follows that $m(A_4)=40$ over every field.
+For $A_3$ we prove the bounds $40\le m(A_3)\le 41$ over every field, and we prove by an exact conjugation certificate that the codimension-three statement holds over $\mathbb F_2$.
+The all-field case $m(A_3)=40$ versus $41$ remains open.
+\end{abstract}
+
+\begin{keywords}
+zero product determined; tensor rank; affine rank bound; matrix algebra
+\end{keywords}
+
+\begin{amscode}
+16S50; 15A03
+\end{amscode}
+
+\section{Introduction}
+
+For an associative algebra $A$ over a field $K$ let $\mu_A:A\otimes_K A\to A$ be the multiplication map $\mu_A(a\otimes b)=ab$.
+We recall the definition of a zero product determined algebra from the book of Bre\v{s}ar \citep[Definition 1.1]{Bresar2021}.
+
+\begin{definition}[{\cite[Definition 1.1]{Bresar2021}}]\label{def:zpd}
+A nonassociative algebra $A$ over $K$ is \emph{zero product determined} (zpd) if every bilinear functional $\varphi:A\times A\to K$ with $\varphi(x,y)=0$ whenever $xy=0$ has the form $\varphi(x,y)=\tau(xy)$ for a linear functional $\tau$ on $A$.
+\end{definition}
+
+The tensor criterion of the same book turns this definition into an equality in $A\otimes_K A$ \citep[Proposition 1.3]{Bresar2021}.
+For a tensor $z\in A\otimes_K A$ we write $\operatorname{trank}(z)$ for its tensor rank.
+When $A$ is finite-dimensional, bases of $A$ identify $A\otimes_K A$ with a matrix algebra, and $\operatorname{trank}(z)$ equals the matrix rank.
+The earlier paper of the program defined the affine rank avoidance value \citep[Section 1]{AdrabiAffineRankDim7}.
+
+\begin{definition}[{\cite[Section 1]{AdrabiAffineRankDim7}}]\label{def:m}
+Let $A$ be a seven-dimensional associative $K$-algebra with $\dim_K A^2=5$.
+Let $R_{\le2}(A)=\{z\in\ker\mu_A:\operatorname{trank}(z)\le2\}$.
+Then $m(A)=\max\{\dim_{\mathrm{aff}}S:S\subseteq\ker\mu_A\text{ affine and }S\cap R_{\le2}(A)=\varnothing\}$.
+\end{definition}
+
+Thus $m(A)$ is the largest affine dimension of a subspace of $\ker\mu_A$ on which every tensor has rank at least three.
+The affine rank bound of de Seguins Pazzis \citep[Theorem 9]{Rubei2024} gives the general bound $m(A)\le43$ for every seven-dimensional algebra $A$.
+
+The earlier paper of the program classified the decomposition class \citep[Section 3]{AdrabiAffineRankDim7} and a companion paper treated the model algebra $A_5$ \citep[Section 1]{AdrabiAffineRankA5}.
+The present paper treats the two model algebras $A_3$ and $A_4$ outside the decomposition class.
+We define them now.
+
+\begin{definition}\label{def:a3a4}% ours: the model algebras A_3 and A_4 are defined in this paper
+Let $K$ be a field.
+Let $A_3$ be the associative $K$-algebra with basis $e,v,w,u,x,y,z$ and products
+\[
+e^2=e,\quad ve=v,\quad we=w,\quad ue=u,\quad xw=u,\quad yv=w,\quad zv=u,\quad xy=z,
+\tag{1.1}
+\]
+and all other products of basis elements equal to zero.
+Let $A_4$ be the associative $K$-algebra with basis $e,y_1,y_2,y_3,y_4,c_1,c_2$ and products
+\[
+e^2=e,\qquad y_ie=y_i\quad(1\le i\le4),\qquad c_1y_1=c_2y_2=y_4,
+\tag{1.2}
+\]
+and all other products of basis elements equal to zero.
+\end{definition}
+
+Both algebras of Definition~\ref{def:a3a4} have dimension $7$ and $\dim_K A^2=5$.
+Direct computation from Definition~\ref{def:a3a4} gives that the left annihilator of each is zero, and the right annihilators have dimensions $3$ and $4$.
+The next definition gives the kernel blocks used throughout the paper.
+
+\begin{definition}\label{def:kernels}% ours: the two kernel blocks are defined in this paper
+Let $Y_1=\langle e,v,w,y\rangle$ for $A_3$ and $Y_1=\langle e,y_1,y_2\rangle$ for $A_4$.
+In adapted bases the multiplication kernel block of $A_3$ is the space $K_3\subset M_{7\times4}(K)$ cut out by
+\[
+M_{00}=M_{10}=M_{43}=0,\qquad M_{20}+M_{51}=0,\qquad M_{30}+M_{42}+M_{61}=0.
+\tag{1.3}
+\]
+The multiplication kernel block of $A_4$ is the space $K_4\subset M_{7\times3}(K)$ cut out by
+\[
+M_{00}=M_{10}=M_{20}=M_{30}=0,\qquad M_{40}+M_{51}+M_{62}=0.
+\tag{1.4}
+\]
+\end{definition}
+
+In parameters the two blocks are
+\[
+K_3=\left\{\begin{pmatrix}
+0&q_0&q_1&q_2\\0&q_3&q_4&q_5\\q_6&q_7&q_8&q_9\\
+q_{10}&q_{11}&q_{12}&q_{13}\\q_{14}&q_{15}&q_{16}&0\\
+q_{17}&-q_6&q_{18}&q_{19}\\q_{20}&-q_{10}-q_{16}&q_{21}&q_{22}
+\end{pmatrix}\right\},
+\]
+\[
+K_4=\left\{\begin{pmatrix}
+0&p_3&p_{10}\\0&p_4&p_{11}\\0&p_5&p_{12}\\0&p_6&p_{13}\\
+p_0&p_7&p_{14}\\p_1&p_8&p_{15}\\p_2&p_9&-p_0-p_8
+\end{pmatrix}\right\}.
+\]
+The dimensions of Definition~\ref{def:kernels} are $\dim K_3=23$ and $\dim K_4=16$.
+In the full kernel space $V_{K_i}=K_i\oplus U$ of Definition~\ref{def:kernels}, the border space $U=M_{7\times(7-q)}$ has dimension $21$ for $K_3$ with $q=4$, and $28$ for $K_4$ with $q=3$.
+
+We study the following question.
+For the model algebras $A_3$ and $A_4$ over a field $K$, what are the exact values of $m(A_3)$ and $m(A_4)$?
+
+This paper is part of the series Zero Product Determined Algebras: the algebraic program; it determines affine rank avoidance in the multiplication kernels of the model algebras $A_3$ and $A_4$. % claim-ok: series statement about this paper
+Section~\ref{sec:prelim} records the affine fibre criterion, the kernel models and the lower bounds.
+Section~\ref{sec:bases} gives the rank-one bases and states the pair dichotomy.
+Section~\ref{sec:proofA} proves the pair dichotomy.
+Section~\ref{sec:slices} eliminates the slice dimensions two and one.
+Section~\ref{sec:s0} proves the codimension-three statement for $A_4$.
+Section~\ref{sec:main} proves the exact values.
+Section~\ref{sec:checks} lists the exact certificates.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout the paper $K$ is a field and all algebras are finite-dimensional associative $K$-algebras.
+We recall the affine fibre criterion from the earlier paper of the program.
+
+\begin{lemma}[{\cite[Lemma 2.2]{AdrabiAffineRankDim7}}]\label{lem:affine-fibre}
+Let $A$ be a seven-dimensional associative $K$-algebra with $\dim A^2=5$, let $V=\ker\mu_A$ and let $X=R_{\le2}(A)$.
+Let $\pi:V\to K^c$ be an onto linear map and let $b\in K^c$.
+Set $S=\{v\in V:\pi(v)=b\}$.
+Then $S\cap X=\varnothing$ if and only if $b\ne0$ and $b\notin\pi(X)$.
+\end{lemma}
+
+We shall also use the affine rank bound in small matrix spaces.
+
+\begin{theorem}[{\cite[Theorem 9]{Rubei2024}}]\label{thm:affine-rank-bound}
+Let $s,m,n\in\mathbb N$ with $s\le\min\{m,n\}$, and let $K$ be a field.
+The maximal dimension of an affine subspace $S\subseteq K^{m\times n}$ with $\operatorname{rk}(A)\ge s$ for every $A\in S$ is
+\[
+mn-\binom{s+1}{2}.
+\]
+\end{theorem}
+
+In particular, the maximal affine dimension of rank-$3$ matrices in $M_3(K)$ is $9-\binom42=3$.
+
+Let $K$ be a field and let $A$ be $A_3$ or $A_4$.
+The kernel $\ker\mu_A\subseteq A\otimes_K A$ is identified with $V_{K_i}=K_i\oplus U$.
+We write a matrix of $V_{K_i}$ in block form with a top-left $7\times q$ block.
+We first record the lower bound $m(A_i)\ge40$.
+
+\begin{lemma}\label{lem:lower}
+Over every field $K$, the spaces $V_{K_3}$ and $V_{K_4}$ contain affine subspaces of dimension $40$ on which every matrix has rank at least three.
+\end{lemma}
+
+\begin{proof}
+For $K_3$, impose the four independent affine conditions $M_{01}=0$, $M_{02}=1$, $M_{11}=1$ and $M_{51}=1$ on $K_3$.
+Then $M_{20}=-1$ by (1.3), and all $21$ border entries are free.
+The four conditions cut out affine dimension $23-4=19$, so the full dimension is $19+21=40$.
+The $3\times3$ block on rows $0,1,2$ and columns $0,1,2$ is
+\[
+\begin{pmatrix}0&0&1\\0&1&*\\-1&*&*\end{pmatrix},
+\]
+with determinant $1$.
+Hence every matrix in this affine space has rank at least three.
+
+For $K_4$, impose the four independent affine conditions $M_{01}=0$, $M_{02}=1$, $M_{11}=1$ and $M_{50}=1$ on $K_4$.
+Then all $28$ border entries are free.
+The four conditions cut out affine dimension $16-4=12$, so the full dimension is $12+28=40$.
+The $3\times3$ block on rows $0,1,5$ and columns $0,1,2$ is
+\[
+\begin{pmatrix}0&0&1\\0&1&*\\1&*&*\end{pmatrix},
+\]
+with determinant $-1$.
+Hence every matrix in this affine space has rank at least three.
+This proves the lemma.
+\end{proof}
+
+The two affine spaces of Lemma~\ref{lem:lower} are defined by equations and constant minors.
+We call them the universal $40$-flats when no other condition is needed.
+We next recall the rank-one fibre lemma.
+
+\begin{lemma}\label{lem:rank-one-fibre}
+Let $m\ge1$ and let $\ell_1,\ell_2$ be independent linear forms on $U=M_{7\times m}(K)$.
+Then $(\ell_1,\ell_2)$ maps the rank-one matrices of $U$ onto $K^2$.
+\end{lemma}
+
+\begin{proof}
+Write $\ell_i(B)=\operatorname{tr}(C_i^{\mathsf T}B)$ with independent $C_1,C_2\in M_{7\times m}$.
+Suppose first that some $v\in K^m$ makes $C_1v$ and $C_2v$ independent.
+Then $u\mapsto(u^{\mathsf T}C_1v,u^{\mathsf T}C_2v)$ is onto $K^2$.
+Every $u v^{\mathsf T}$ is rank one, and its two images are the two values.
+Now suppose that $C_1v$ and $C_2v$ are dependent for every $v$.
+Then the space $\{v\mapsto(C_1v,C_2v)\}$ lies in the rank at most one locus of $M_{7\times2}$.
+A linear space of rank at most one matrices has one of three elementary types: a fixed zero column, a graph, or a common image line.
+Independence of $C_1$ and $C_2$ forces the common image line type.
+Thus $C_iv=f_i(v)v_0$ for independent linear forms $f_1,f_2$ and a nonzero vector $v_0$.
+Choose $v$ with $(f_1(v),f_2(v))$ proportional to the target pair.
+Choose $u$ with $u^{\mathsf T}v_0\ne0$.
+Then $B=uv^{\mathsf T}$ is rank one and has the required two images.
+This proves the lemma.
+\end{proof}
+
+
+\section{Rank-one bases and the pair dichotomy}\label{sec:bases}
+
+This section records the rank-one bases of the two kernel blocks and states the pair dichotomy.
+We first give the bases.
+
+\begin{lemma}\label{lem:rank-one-bases}
+Let $i$ be $3$ or $4$.
+Over every field $K$, the space $K_i$ is spanned by rank-one matrices.
+The coordinate determinant of the basis is $-1$ for $K_3$ and $1$ for $K_4$.
+\end{lemma}
+
+\begin{proof}
+For $K_3$ take the $20$ pure coordinate units at
+\[
+\begin{gathered}
+(0,1),(0,2),(0,3),(1,1),(1,2),(1,3),(2,1),(2,2),(2,3),\\
+(3,1),(3,2),(3,3),(4,0),(4,1),(5,0),(5,2),(5,3),(6,0),(6,2),(6,3),
+\end{gathered}
+\]
+together with the three rank-one matrices
+\[
+(e_2-e_5)(e_0+e_1)^{\mathsf T},\qquad
+(e_3-e_6)(e_0+e_1)^{\mathsf T},\qquad
+(e_4-e_6)(e_1+e_2)^{\mathsf T}.
+\]
+The coordinate determinant is $-1$.
+Here $e_0,\dots,e_6$ is the standard basis of $K^7$.
+The right-factor lines are
+$\mathbb P\{e_0,e_1,e_2,e_3,(1,1,0,0),(0,1,1,0)\}$.
+
+For $K_4$ take the $14$ pure coordinate units at
+\[
+(0,1),(0,2),(1,1),(1,2),(2,1),(2,2),(3,1),(3,2),(4,1),(4,2),(5,0),(5,2),(6,0),(6,1),
+\]
+together with the two rank-one matrices
+\[
+(e_4-e_6)(e_0+e_2)^{\mathsf T},\qquad
+(e_5-e_6)(e_1+e_2)^{\mathsf T}.
+\]
+The coordinate determinant is $1$.
+The right-factor lines are $\mathbb P\{e_0,e_1,e_2,(1,0,1),(0,1,1)\}$.
+
+Every listed matrix has rank one and lies in the space by (1.3) or (1.4).
+The listed matrices are independent in the coordinates of Definition~\ref{def:kernels}.
+Both determinants are units in every field.
+Hence the listed rank-one matrices form a basis over every field.
+This proves the lemma. % claim-ok: description of the published exact checker
+\end{proof}
+
+We can now state the pair dichotomy.
+
+\begin{theorem}\label{thm:pair-dichotomy}% ours: proved in this paper
+Let $i$ be $3$ or $4$, let $T\subseteq K_i$ be an affine subspace of codimension $2$ with $0\notin T$, and let $0\ne\tau\le K^7$.
+Then $T$ contains a matrix of rank at most one, or a matrix of rank two whose column plane is not contained in $\tau^\perp$.
+\end{theorem}
+
+We prove Theorem~\ref{thm:pair-dichotomy} in the next section.
+
+\section{Proof of the pair dichotomy}\label{sec:proofA}
+
+This section proves Theorem~\ref{thm:pair-dichotomy}.
+\begin{proof}[Proof of Theorem~\ref{thm:pair-dichotomy}]
+Let $V=K_i$ and let $Z$ be the set of nonzero rank-one matrices in $V$.
+By Lemma~\ref{lem:rank-one-bases} we have $\operatorname{span}_K Z=V$.
+Write $T=\pi^{-1}(b)$ for a surjective linear map $\pi:V\twoheadrightarrow K^2$ and a nonzero $b\in K^2$.
+Assume for a contradiction that
+\[
+T\cap Z=\varnothing
+\]
+and that there is a nonzero $w\in(K^7)^*$ with $w^{\mathsf T}A=0$ for every rank-two $A\in T$.
+
+We first show that two rank-one matrices have independent images.
+
+We first show that two rank-one matrices have independent images.
+Since $\pi(V)=K^2$ and $V=\operatorname{span}_K Z$, we have $K^2=\pi(V)=\operatorname{span}_K\pi(Z)$.
+If $\pi(Z)$ were contained in a line, then $\pi(V)$ would be contained in that line.
+Hence there are $R,S\in Z$ with $\pi(R)$ and $\pi(S)$ linearly independent.
+
+Take such $R,S$.
+Write $b=\lambda\pi(R)+\mu\pi(S)$ with $\lambda,\mu\in K$.
+If $\lambda=0$, then $\mu S\in T\cap Z$ because $b\ne0$ gives $\mu\ne0$.
+Similarly $\mu\ne0$ fails.
+Thus $\lambda\mu\ne0$.
+The matrix $A=\lambda R+\mu S$ has rank at most two and lies in $T$.
+It cannot have rank one because $T\cap Z=\varnothing$.
+Hence $A$ has rank two.
+By our assumption on $w$ we get
+\[
+0=w^{\mathsf T}A=\lambda\,w^{\mathsf T}R+\mu\,w^{\mathsf T}S,\qquad \lambda\mu\ne0.
+\tag{3.1}
+\]
+Thus the two row vectors $w^{\mathsf T}R$ and $w^{\mathsf T}S$ are linearly dependent.
+There are two cases.
+
+In Case A we have $w^{\mathsf T}R=w^{\mathsf T}S=0$.
+For any $U\in Z$ with $\pi(U)\ne0$, at least one of $R,S$ has image independent of $\pi(U)$.
+If $\pi(U)$ is parallel to $\pi(R)$, take $S$. If it is parallel to $\pi(S)$, take $R$. Otherwise take either.
+Pairing $U$ with that matrix in (3.1) gives $w^{\mathsf T}U=0$.
+Hence every $U\in Z$ with $w^{\mathsf T}U\ne0$ satisfies $\pi(U)=0$.
+Put $Z_{\mathrm{bad}}(w)=\{U\in Z:w^{\mathsf T}U\ne0\}$ and $S_w=\operatorname{span}_K Z_{\mathrm{bad}}(w)$.
+Then $S_w\subseteq\ker\pi$, so $\dim S_w\le\dim V-2$.
+
+In Case B we have $w^{\mathsf T}R\ne0$.
+By (3.1), $w^{\mathsf T}S$ is then a nonzero multiple of $w^{\mathsf T}R$.
+For every $U\in Z$ with $\pi(U)\ne0$, the same pairing shows that $w^{\mathsf T}U$ is a nonzero multiple of $w^{\mathsf T}R$.
+Write $U=uv^{\mathsf T}$ and $R=u_0v_0^{\mathsf T}$.
+Then $w^{\mathsf T}U=(w\cdot u)v^{\mathsf T}$ lies in $K\,w^{\mathsf T}R=K\,v_0^{\mathsf T}$.
+Since $w^{\mathsf T}U\ne0$, we get $w\cdot u\ne0$ and $v\in Kv_0$.
+Hence every rank-one $U\in Z$ whose right factor is not proportional to $v_0$ satisfies $\pi(U)=0$.
+Thus
+\[
+\operatorname{span}_K\{U\in Z:\text{right factor of }U\notin Kv_0\}\subseteq\ker\pi.
+\tag{3.2}
+\]
+Its dimension is at most $\dim V-2$.
+
+We now show that neither case is possible.
+We first exclude Case B.
+
+\begin{lemma}\label{lem:outside-line}
+Let $i$ be $3$ or $4$ and let $Kv_0\subset K^q$ be a line.
+The span of the rank-one matrices in $K_i$ whose right factor is not proportional to $v_0$ has dimension at least $\dim K_i-1$.
+\end{lemma}
+
+\begin{proof}
+If $Kv_0$ is not one of the right-factor lines in Lemma~\ref{lem:rank-one-bases}, all basis matrices are allowed.
+They span $K_i$ over every field because the determinant is a unit.
+Suppose $Kv_0=Kt$ is one of these lines.
+For each such line the verifier stores $47$ rank-one matrices for $K_3$ and $40$ for $K_4$.
+For every listed right factor $v$ we have $\gcd\{v_it_j-v_jt_i\}_{i<j}=1$.
+Hence $v$ and $t$ are linearly independent over every field.
+The integer matrix of these columns has Smith normal form with at least $22$ unit entries for $K_3$ and at least $15$ for $K_4$.
+Thus its rank over every field is at least $22=\dim K_3-1$ or $15=\dim K_4-1$.
+This proves the lemma. % claim-ok: description of the published exact checker
+\end{proof}
+
+Case B requires the dimension in (3.2) to be at most $\dim K_i-2$.
+Lemma~\ref{lem:outside-line} contradicts this.
+Hence Case B cannot occur.
+
+We next exclude Case A for $K_4$.
+Recall
+\[
+K_4=\left\{\begin{pmatrix}0_{4\times1}&X\\ Y\end{pmatrix}:X\in M_{4\times2},\ Y\in\mathfrak{sl}_3\right\}=P\oplus B,
+\]
+with $\dim P=8$ and $\dim B=8$.
+
+Suppose first that $w_4=w_5=w_6=0$, so $w$ is supported on rows $0,\dots,3$.
+For a rank-one matrix $A=uv^{\mathsf T}\in K_4$, the first column of $A$ vanishes in rows $0,\dots,3$.
+If $w^{\mathsf T}A\ne0$, then $\sum_{r=0}^3w_ru_r\ne0$, so some $u_r$ with $r\le3$ is nonzero.
+Then $v_0=0$ and the first column of the bottom block is zero.
+Conversely, for each $v=(0,v_1,v_2)\ne0$, the slice $L_v=\{uv^{\mathsf T}:u_6v_2+u_4v_0+u_5v_1=0\}$ has $u_0,u_1,u_2,u_3,u_4$ free.
+Since $(w_0,w_1,w_2,w_3)\ne0$, $w$ is nonzero on $L_v$.
+The affine hyperplane $\{u:w\cdot u=1\}$ spans the space of $u$ and lies in $Z_{\mathrm{bad}}(w)$.
+Hence $S_w$ contains all these slices, which span the $13$-dimensional space $V_0=\{A\in K_4:p_0=p_1=p_2=0\}$.
+Thus $S_w=V_0$.
+
+If $S_w\subseteq\ker\pi$, then $\pi$ factors through $Q=K_4/V_0\cong K^3$.
+The map $\pi_Q:Q\to K^2$ is onto, so $T_Q=\{q\in Q:\pi_Q(q)=b\}$ is an affine line not containing $0$.
+The first columns of rank-one matrices in $K_4$ are exactly the vectors
+\[
+q=(u_4v_0,u_5v_0,u_6v_0),\quad u_0v_0=\dots=u_3v_0=0,\quad u_6v_2+u_4v_0+u_5v_1=0.
+\]
+Every nonzero $q\in Q$ outside the axis $\{(a,0,0):a\ne0\}$ is realized by taking $v_0=1$ and solving the last equation in $v$ and $u$.
+An affine line $L\subset K^3$ with $0\notin L$ cannot lie in the axis.
+So $L$ contains a nonzero point outside the axis.
+A rank-one $R\in K_4$ with first column in $L$ lies in $T\cap Z$, a contradiction.
+Thus the first subcase cannot occur.
+
+Suppose next that $w_{\mathrm{bot}}=(w_4,w_5,w_6)\ne0$.
+We use the following slice fact.
+If $U\subseteq K^7$ is a linear space and $w|_U\ne0$, then the matrices $uv^{\mathsf T}$ with $u\in U$ and $w\cdot u\ne0$ span $\{uv^{\mathsf T}:u\in U\}$.
+Indeed, the affine hyperplane $\{u:w\cdot u=1\}$ is nonempty and spans $U$.
+Hence
+\[
+\dim S_w\ge16 \quad\text{or}\quad \dim S_w\ge15.
+\tag{3.3}
+\]
+To see this, take $v_0=0$ and $v=(0,v_1,v_2)\ne0$.
+Then $U_v=\{u:u_5v_1+u_6v_2=0\}$, and $u_0,\dots,u_4$ are free.
+If $(w_0,\dots,w_4)\ne0$, then $w|_{U_v}\ne0$ for every such $v$, so $S_w$ contains the $13$-dimensional space $V_0$.
+For $v_0\ne0$ we normalize $v_0=1$.
+Then $U_v=\{u_0=\dots=u_3=0,\ u_6v_2+u_4+u_5v_1=0\}$.
+The form $w|_{U_v}$ vanishes identically exactly when $w_{\mathrm{bot}}$ is proportional to $(1,v_1,v_2)$.
+Since $w_{\mathrm{bot}}\ne0$, at most one projective point $v$ is bad.
+So there are at least two nonproportional good $v$.
+The map $U_v\to Q=K_4/V_0$ sends $U_v$ to $v^\perp\subset K^3$.
+Two nonproportional such planes span $Q$.
+Hence the image of $S_w$ in $Q$ has dimension at least $3$.
+If $(w_0,\dots,w_4)\ne0$, then $V_0\subseteq S_w$ and $S_w$ maps onto $Q$, so $\dim S_w\ge13+3=16$.
+If $(w_0,\dots,w_4)=0$, then $w$ is supported on rows $5,6$ with $(w_5,w_6)\ne0$.
+For $v_0=0$, $w|_{U_v}$ vanishes only when $(v_1,v_2)$ is proportional to $(w_5,w_6)$.
+So at least two distinct good $v$ exist, and their slices meet only at zero.
+Then $S_w$ contains a $12$-dimensional subspace of $V_0$.
+For $v_0=1$, $w_{\mathrm{bot}}=(0,w_5,w_6)$ cannot be proportional to $(1,v_1,v_2)$.
+Thus all these slices are good, and their images span $Q$.
+This gives $\dim S_w\ge12+3=15$.
+Both bounds in (3.3) contradict $\dim S_w\le\dim V-2=14$.
+This finishes Case A for $K_4$.
+
+We next exclude Case A for $K_3$.
+For each line $v\in\mathbb P^3(K)$ put
+\[
+U_v=\{u\in K^7:uv^{\mathsf T}\in K_3\},\qquad L_v=\{uv^{\mathsf T}:u\in U_v\}.
+\]
+The defining equations (1.3) give the linear system
+\[
+u_0v_0=0,\quad u_1v_0=0,\quad u_4v_3=0,\quad u_2v_0+u_5v_1=0,\quad
+u_3v_0+u_4v_2+u_6v_1=0.
+\tag{3.4}
+\]
+If $w|_{U_v}\ne0$, then $L_v\subseteq S_w$ by the slice fact.
+
+Let $\mathcal V$ be the $40$ projective lines of $\mathbb P^3$ with a nonzero representative in $\{-1,0,1\}^4$.
+For $w\in(K^7)^*$ put $\mathcal Z(w)=\{v\in\mathcal V:w|_{U_v}=0\}$ and
+$Y(w)=\operatorname{span}_K\{U_v:v\in\mathcal Z(w)\}$.
+Then
+\[
+\operatorname{span}_K\Bigl(\bigcup_{v\notin\mathcal Z(w)}L_v\Bigr)\subseteq S_w.
+\tag{3.5}
+\]
+The span-closure of the $40$ spaces $U_v$ has $25$ distinct subspaces.
+For each subspace $Y$ the verifier stacks the integer bases of all $L_v$ with $U_v\not\subseteq Y$ and computes the Smith normal form.
+The result is:
+\[
+\begin{array}{c|c|c}
+\dim Y & \text{number} & \text{unit invariant factors}\\ \hline
+0 & 1 & 23\\
+2 & 3 & 23\\
+3 & 9 & 23\\
+4 & 5 & 23,23,23,22,23\\
+5 & 4 & 23,23,23,18\\
+6 & 2 & 17\text{ or }21\\
+7 & 1 & \text{none}
+\end{array}
+\]
+In all rows except the three special ones with $\dim Y=5,6$ the bound (3.5) gives $\dim S_w\ge22>\dim\ker\pi=21$.
+The three special annihilator spaces are
+\[
+\begin{gathered}
+Y_1=\operatorname{span}\{e_2,\dots,e_6\},\qquad
+Y_2=\operatorname{span}\{e_0,e_1,e_2,e_3,e_5,e_6\},\\
+Y_3=\operatorname{span}\{e_0,e_1,e_2,e_3,e_4,e_6\}.
+\end{gathered}
+\]
+We handle them directly.
+
+First let $w$ be supported on rows $0,1$.
+If $w^{\mathsf T}A\ne0$ for a rank-one $A=uv^{\mathsf T}\in K_3$, then $(u_0,u_1)\ne0$.
+Equation (3.4) gives $v_0=0$, so column $0$ of $A$ is zero.
+The certificate gives an $18$-dimensional subspace of $S_w$ inside the $18$-dimensional coordinate space $\{M_{i0}=0\}$.
+Hence $S_w=\{\operatorname{col}_0=0\}$ has dimension $18$.
+If $S_w\subseteq\ker\pi$, then $\pi$ factors through $Q=K_3/S_w\cong K^5$ with coordinates the entries of column $0$.
+The space $T_Q$ is an affine codimension-two subspace of $Q$ with $0\notin T_Q$.
+Pick $q=(a,b,c,d,e)\in T_Q$ and choose $\alpha,\beta$ with $w_0\alpha+w_1\beta\ne0$.
+Then
+\[
+A=\begin{pmatrix}
+0&\alpha&0&0\\0&\beta&0&0\\ a&0&0&0\\ b&0&0&0\\ c&0&0&0\\ d&-a&0&0\\ e&-b&0&0
+\end{pmatrix}
+\]
+lies in $K_3$ by (1.3), has column $0$ equal to $q$, has rank at most two, and has $w^{\mathsf T}A\ne0$.
+This contradicts our assumption.
+Hence the first special case cannot occur.
+
+Next let $w=\lambda e_4^*$ with $\lambda\ne0$.
+For a rank-one $A=uv^{\mathsf T}\in K_3$ with $w^{\mathsf T}A\ne0$ we have $u_4\ne0$.
+Equation (3.4) gives $u_4v_3=0$, so $v_3=0$ and column $3$ of $A$ is zero.
+The certificate gives a $17$-dimensional subspace of $S_w$ inside the $17$-dimensional coordinate space $\{M_{i3}=0\}$.
+Hence $S_w=\{\operatorname{col}_3=0\}$ has dimension $17$.
+Then $Q=K_3/S_w\cong K^6$ has coordinates the entries of column $3$.
+Pick $q=(u_0,u_1,u_2,u_3,u_5,u_6)\in T_Q$.
+Then
+\[
+A=\begin{pmatrix}
+0&0&0&u_0\\0&0&0&u_1\\0&0&0&u_2\\0&0&0&u_3\\0&1&0&0\\0&0&0&u_5\\0&0&0&u_6
+\end{pmatrix}
+\]
+lies in $K_3$, has column $3$ equal to $q$, has rank at most two, and has row $4$ equal to $(0,1,0,0)$.
+This contradicts our assumption.
+Hence the second special case cannot occur.
+
+Finally let $w=\lambda e_5^*$ with $\lambda\ne0$.
+Every rank-one $A=uv^{\mathsf T}\in K_3$ with $u_5\ne0$ satisfies the following.
+If $v_0=0$, then (3.4) gives $v_1=0$, and the entries $M_{01},M_{11},M_{20},M_{21}$ vanish.
+If $v_0\ne0$, then (3.4) gives $u_0=u_1=0$, and again $M_{01}=M_{11}=0$.
+Hence $Z_{\mathrm{bad}}(w)$ lies in $\{M_{01}=M_{11}=0\}$.
+Let $V'=\{q_0=q_3=0\}\subset K_3$ in a coordinate system where these are the two coordinates.
+Then $\dim V'=21$ and $S_w\subseteq V'$.
+The certificate gives a subset of $S_w$ with $20$ Smith unit factors.
+Its rank is $21$ over characteristic not two and at least $20$ over all fields.
+If $\operatorname{char}K\ne2$, then $S_w=V'$.
+If $\operatorname{char}K=2$ and $|K|>2$, choose $a\in K\setminus\{0,1\}$ and take
+$u=(0,0,1,0,0,a,0)$ and $v=(1,a^{-1},0,0)$.
+Then (3.4) holds, $u_5=a\ne0$, and $q_6+q_7=1+a^{-1}\ne0$.
+So $S_w=V'$ again.
+Over $\mathbb F_2$, every rank-one matrix with $u_5=1$ has $v_1=u_2v_0$ and $q_6+q_7=u_2v_0(1+u_2)=0$.
+Then $S_w\subseteq\{q_0=q_3=q_6+q_7=0\}$, and the $20$ unit factors give equality.
+
+Assume $S_w\subseteq\ker\pi$.
+In characteristic not two or in characteristic two with $|K|>2$, the quotient $Q=K_3/S_w$ has dimension $2$ with coordinates $(y_1,y_2)=(q_0,q_3)$.
+Over $\mathbb F_2$, $Q$ has dimension $3$ with coordinates $(y_1,y_2,y_3)=(q_0,q_3,q_6+q_7)$.
+In both cases $T_Q$ is a nonempty affine subspace of $Q$ not containing $0$.
+Choose a point with coordinates $(y_1,y_2,y_3)$, where we put $y_3=0$ in dimension two.
+Then
+\[
+A=\begin{pmatrix}
+0&y_1&0&0\\0&y_2&0&0\\ y_3&0&0&0\\0&0&0&0\\0&0&0&0\\1&-y_3&0&0\\0&0&0&0
+\end{pmatrix}
+\]
+lies in $K_3$, has the chosen quotient coordinates, has rank at most two, and has row $5$ equal to $(1,-y_3,0,0)\ne0$.
+This contradicts our assumption.
+Hence the third special case cannot occur.
+
+All cases are impossible.
+Therefore the assumption fails, and Theorem~\ref{thm:pair-dichotomy} holds.
+\end{proof}
+
+\section{The slice eliminations}\label{sec:slices}
+
+This section reduces a codimension-three avoiding affine subspace to a slice of the kernel block and excludes the slice dimensions two and one.
+
+We first record the reduction to a slice.
+
+\begin{lemma}\label{lem:slice-reduction}
+Let $i$ be $3$ or $4$ and let $S=\pi^{-1}(b)\subseteq V_{K_i}$ be an affine subspace of codimension $3$.
+Suppose that $S$ avoids rank at most two.
+Put $W=\pi(U)$ and $s=\dim W$.
+Then $b\notin W$, $s\le2$, and for $t=3-s$ the set
+\[
+T=\{A\in K_i:\varphi(A)=b\bmod W\}
+\]
+is an affine subspace of $K_i$ of codimension $t$ with $0\notin T$.
+\end{lemma}
+
+\begin{proof}
+If $b\in W$, then $S\cap U$ is a nonempty affine subspace of $U=M_{7\times m}$ of codimension at most $s\le3$.
+Every matrix of $S\cap U$ has rank at least three because $S$ avoids rank at most two.
+By Theorem~\ref{thm:affine-rank-bound} with $m=7$ and $s=3$, the maximal affine dimension of rank-at-least-three matrices in $U$ is $7m-\binom42=7m-6$.
+Hence any affine subspace of $U$ of rank at least three has codimension at least $6$, contradicting $s\le3$.
+Thus $b\notin W$.
+If $s=3$, then $W=\pi(U)=K^3$, so $b\in W$, a contradiction.
+Thus $s\le2$.
+The quotient map $\varphi:K_i\to K^3/W$ is onto of codimension $t=3-s$.
+The fibre $T$ is affine of codimension $t$ in $K_i$.
+If $0\in T$, then a border vector in $U$ with image $b\bmod W$ gives a point of $S$ with kernel block zero, hence of rank at most two.
+Lemma~\ref{lem:affine-fibre} describes the same avoidance condition.
+So $0\notin T$.
+This proves the lemma.
+\end{proof}
+
+We next exclude $s=2$.
+
+\begin{proposition}\label{prop:no-s2}
+Let $i$ be $3$ or $4$.
+There is no codimension-three affine subspace $S\subseteq V_{K_i}$ that avoids rank at most two with $s=2$.
+\end{proposition}
+
+\begin{proof}
+Here $t=1$, so $T$ is an affine hyperplane in $K_i$ with $0\notin T$.
+By Lemma~\ref{lem:rank-one-bases}, $K_i$ is spanned by rank-one matrices over every field.
+Hence some rank-one matrix $A\in K_i$ satisfies $A\in T$.
+The border map $\pi_U$ has one-dimensional image.
+A nonzero linear form on $U$ takes a prescribed value on a rank-one matrix of $U$.
+By Lemma~\ref{lem:rank-one-fibre}, we complete $A$ to a rank-one matrix $B\in U$ with the required border value.
+Then $A+B\in S$ and $\operatorname{rank}(A+B)\le\operatorname{rank}A+\operatorname{rank}B\le2$.
+This contradicts the avoidance.
+This proves the proposition.
+\end{proof}
+
+We next exclude $s=1$ using the pair dichotomy.
+
+\begin{theorem}\label{thm:no-s1}
+Let $i$ be $3$ or $4$.
+There is no codimension-three affine subspace $S\subseteq V_{K_i}$ that avoids rank at most two with $s=1$.
+\end{theorem}
+
+\begin{proof}
+Here $t=2$, so $T\subseteq K_i$ is affine of codimension $2$ with $0\notin T$.
+The scalar border functional is $\mu(B)=\operatorname{tr}(L^{\mathsf T}B)$ for a nonzero $L\in M_{7\times m}$.
+Let $\tau\subseteq K^7$ be the span of the columns of $L$.
+Then $\tau$ is nonzero.
+
+Suppose that $A\in T$ has rank one.
+The form $\mu$ is nonzero on $U$, so some rank-one $B\in U$ has $\mu(B)$ equal to the prescribed border value.
+Then $A+B$ has rank at most two and lies in $S$, a contradiction.
+Hence $T$ contains no rank-one matrix.
+
+Suppose that $A\in T$ has rank two with column plane $P$.
+A border completion $A+B$ has rank at most two exactly when all columns of $B$ lie in $P$.
+Put $U(P)=\{pv^{\mathsf T}:p\in P,\ v\in K^m\}$.
+On $U(P)$ we have $\mu(pv^{\mathsf T})=(\sum_jv_j\ell_j)^{\mathsf T}p$, where $\ell_j$ are the columns of $L$.
+As $v$ varies, $\sum_jv_j\ell_j$ runs over $\tau$.
+Hence $\mu|_{U(P)}$ is nonzero and takes every value in $K$ exactly when $P\not\subseteq\tau^\perp$.
+In that case we get a rank-at-most-two point of $S$, a contradiction.
+Thus every rank-two $A\in T$ has its column plane contained in $\tau^\perp$.
+
+Apply Theorem~\ref{thm:pair-dichotomy} to $T$ and $\tau$.
+The theorem gives either a rank-at-most-one matrix in $T$ or a rank-two matrix in $T$ with column plane not contained in $\tau^\perp$.
+Both alternatives contradict the two preceding paragraphs.
+This proves the theorem.
+\end{proof}
+
+\section{The case $s=0$ for $A_4$}\label{sec:s0}
+
+This section proves that every affine codimension-three subspace of $K_4$ meets rank at most two.
+We use the following two rank-one lemmas.
+
+\begin{lemma}\label{lem:rank-one-plane}
+Let $C\subseteq M_3(\overline K)$ be a three-dimensional linear space containing $I_3$.
+The right factors of the rank-at-most-one matrices in $C$ lie in the union of at most one projective line of $\mathbb P^2(\overline K)$ and at most four points.
+\end{lemma}
+
+\begin{proof}
+In $\mathbb P(C)\cong\mathbb P^2$ the rank-at-most-one locus $Z$ is cut out by the restricted $2\times2$ minors, which are quadrics.
+Suppose that $Z$ has a positive-dimensional component $\Gamma$.
+Then $\Gamma$ is a line or a conic.
+Under the Segre embedding a conic in the rank-one locus has bidegree $(d_1,d_2)$ with $d_1+d_2=2$.
+The case $(2,0)$ or $(0,2)$ forces all matrices of $C$ to share a left or right factor, contradicting $I_3\in C$.
+The case $(1,1)$ forces $C\subseteq U\otimes W$ with $\dim U=\dim W=2$, so every matrix of $C$ has rank at most two, again contradicting $I_3\in C$.
+Thus a positive-dimensional component is a line.
+The nonzero matrices on a rank-one line in $C$ have a fixed left factor or a fixed right factor.
+There is at most one such line in $C$, because two such lines span a space of matrices of rank at most two.
+If no line lies in $Z$, two restricted minors with no common component cut $Z$ in at most four points by Bézout.
+If a unique line $L$ lies in $Z$, a nonzero restricted minor factors as $L\cdot L'$, and a second minor cuts $L'$ in at most two points.
+This gives at most one line and four points.
+This proves the lemma.
+\end{proof}
+
+We next record the analogous statement for a two-dimensional space.
+
+\begin{lemma}\label{lem:rank-one-two-space}
+Let $K$ be a field with more than one element and let $U\le M_{4\times2}(K)$ be a two-dimensional space.
+Suppose that $U\cap P_u\ne0$ for every line $[u]\in\mathbb P^1(K)$, where $P_u=\{a u^{\mathsf T}:a\in K^4\}$.
+Then $U=\{a_0u^{\mathsf T}:u\in K^2\}$ for some nonzero $a_0\in K^4$.
+\end{lemma}
+
+\begin{proof}
+The rank-at-most-one matrices in $\mathbb P(U)$ are the common zeros of the six restricted $2\times2$ minors.
+If some minor is not identically zero, it has at most two zeros over the algebraic closure.
+Then $U$ hits $P_u$ for at most two points of $\mathbb P^1(K)$.
+Since $|\mathbb P^1(K)|=|K|+1\ge3$, this contradicts the hypothesis.
+Thus every minor vanishes and every matrix of $U$ has rank at most one.
+A linear space of rank-at-most-one matrices has all left factors proportional or all right factors proportional.
+The second option would give only one $[u]$.
+Hence all matrices have a common left factor $a_0$, and since $\dim U=2$ we get $U=\{a_0u^{\mathsf T}:u\in K^2\}$.
+This proves the lemma.
+\end{proof}
+
+We now prove the all-field codimension-three statement for $K_4$.
+
+\begin{theorem}\label{thm:a4-s0}
+Let $K$ be a field.
+Every affine codimension-three subspace of $K_4$ contains a matrix of rank at most two.
+\end{theorem}
+
+\begin{proof}
+Write $K_4=P\oplus B$ with $P=M_{4\times2}$ and $B=\mathfrak{sl}_3$.
+For $0\ne\lambda=(\lambda_0,\lambda_1,\lambda_2)\in K^3$ put $u=(\lambda_1,\lambda_2)$ and
+\[
+K_\lambda=\{(X,Y)\in K_4:Xu=0,\ Y\lambda=0\},\qquad
+K_\lambda^\perp=P_u\oplus R_\lambda.
+\]
+Here $P_u=\{a u^{\mathsf T}\}$ and $R_\lambda=\{\overline{w\lambda^{\mathsf T}}\}\subset B^*$.
+Both spaces have the stated dimensions, and every member of $K_\lambda$ has rank at most two.
+Suppose that $T\subseteq K_4$ is affine of codimension $3$ avoiding rank at most two.
+Put $W=\operatorname{im}\pi^*\subseteq K_4^*$, so $\dim W=3$.
+For $w\in W$ the value $w(A)$ is constant on $T$; call it $c(w)$.
+If a linear subspace $U\subseteq K_4$ is disjoint from $T$, separation gives a nonzero $w\in W\cap U^\perp$ with $c(w)\ne0$.
+
+Take $C_0=K_{e_0}=\{Ye_0=0\}$.
+Every member of $C_0$ has rank at most two and $C_0^\perp=R_{e_0}$.
+Hence there is a nonzero $p\in W\cap R_{e_0}$ with $c(p)=c_0\ne0$.
+Write $p=\overline{\ell e_0^{\mathsf T}}$ with $0\ne\ell\in K^3$.
+Put $m=\dim(W\cap B^*)$.
+
+We first treat $m=3$.
+Then $W\subseteq B^*$, so $\pi$ vanishes on $P$ and $T=P\times T_B$.
+The space $T_B$ is affine of dimension $8-3=5$ in $B\subseteq M_3(K)$.
+By Theorem~\ref{thm:affine-rank-bound} with $s=3$, an affine subspace of $M_3(K)$ with all members of rank $3$ has dimension at most $9-\binom42=3$.
+Hence $T_B$ contains a matrix of rank at most two, and $(0,Y)\in T$ has rank at most two, a contradiction.
+Thus $m\ne3$.
+
+We now assume $|K|\ge3$ and treat $m=2$ and $m=1$.
+Call $\lambda\in\mathbb P^2(K)$ good if the two restrictions of a basis of $W\cap B^*$ to $B_\lambda$ are independent and if $r_P\notin P_u$, where $r$ is a basis vector of $W$ outside $B^*$ with $P$-component $r_P$.
+For a good $\lambda$, the equations of $T$ on $B_\lambda$ have a nonempty affine solution set of dimension $3$.
+The equation $Xu=0$ cuts out a $4$-dimensional linear subspace of $P$.
+Their product $S_\lambda$ is affine of dimension $7$ inside the first two equations of $T$.
+Its annihilator contains $P_u\oplus(\operatorname{span}\{q_1,q_2\}+R_\lambda)$, and $r$ does not vanish on its direction.
+Thus the third equation takes the required value on $S_\lambda$, and we get a point of $T\cap K_\lambda$, a contradiction.
+Hence every $\lambda$ is bad.
+
+For $m=2$, bad $\lambda$ fall into two kinds.
+In the first kind, a nonzero combination of $q_1,q_2$ lies in $R_\lambda$, so $\lambda$ is the right factor of a rank-one matrix in the three-space $\operatorname{span}\{I_3,Q_1,Q_2\}$.
+By Lemma~\ref{lem:rank-one-plane}, this set has at most one line and four points.
+In the second kind, $r_P\in P_u$.
+Since $r_P\ne0$, this holds for no $u$ or for one line $[u]$.
+Over $\mathbb F_q$ with $q\ge3$ the bad set has size at most $(q+1+4)+(q+1)=2q+6<q^2+q+1$.
+Over an infinite field a finite union of two lines and four points cannot cover $\mathbb P^2(K)$.
+Hence a good $\lambda$ exists, a contradiction.
+Thus $m\ne2$.
+
+For $m=1$, we have $W\cap B^*=Kp$.
+Put $U=\pi_P(W)$, so $\dim U=2$.
+For $\lambda\notin Ke_0$ we have $p\notin R_\lambda$.
+If $W$ meets $K_\lambda^\perp$ nontrivially, its $P$-component gives a nonzero member of $U\cap P_u$.
+Hence $U\cap P_u\ne0$ for every $[u]\in\mathbb P^1(K)$.
+By Lemma~\ref{lem:rank-one-two-space}, $U=\{a_0u^{\mathsf T}:u\in K^2\}$ for a nonzero $a_0\in K^4$.
+
+Choose a linear section $u\mapsto\beta(u)\in B^*$ of the projection $W\to U$.
+Then $c$ on this section is $u^{\mathsf T}\mathbf c$, and $\beta(u)(Y)=u^{\mathsf T}h(Y)$ for a linear map $h:B\to K^2$.
+The equations of $T$ are
+\[
+p(Y)=c_0,\qquad X^{\mathsf T}a_0+h(Y)=\mathbf c.
+\]
+For fixed $\lambda=(\lambda_0,u)$ with $u\ne0$, put $A_\lambda=\{Y\in B_\lambda:p(Y)=c_0\}$.
+This is affine of dimension $4$.
+If $Y\in A_\lambda$ satisfies the scalar equation $u^{\mathsf T}(\mathbf c-h(Y))=0$, then the two linear column conditions on $X$ are solvable.
+This gives a point of $T\cap K_\lambda$, a contradiction.
+Hence the function $u^{\mathsf T}(\mathbf c-h(Y))$ is a nonzero constant on $A_\lambda$.
+In particular $h_u=u^{\mathsf T}h$ lies in $\operatorname{span}\{p\}+R_\lambda$ for every $\lambda$ with the given $u$.
+If $h_u\in Kp$ for all $u$, then $u^{\mathsf T}(\mathbf c-h(Y))$ is independent of $\lambda_0$ and vanishes for some $\lambda_0$, a contradiction.
+Otherwise there is a good $[u]$ with $h_u\notin Kp$.
+For this $[u]$ the three right factors $\lambda_0e_0+(0,u)$ as $\lambda_0$ varies lie in a plane $R_u=\operatorname{span}\{e_0,(0,u)\}$.
+They give rank-one matrices in $\operatorname{span}\{I_3,\ell e_0^{\mathsf T},H_u\}$ with right factors in $R_u$.
+An elementary rank argument shows that $\ell(0,u)^{\mathsf T}$ lies in this three-space.
+Hence $h_u\in\operatorname{span}\{p,m_u\}$ with $m_u=\overline{\ell(0,u)^{\mathsf T}}$ for every good $[u]$.
+Writing $h_u=u_1h_1+u_2h_2$ and $m_u=u_1m_1+u_2m_2$, the classes modulo $Kp$ of $m_1,m_2$ are independent.
+The wedge $\bar h_u\wedge\bar m_u$ is a homogeneous quadratic in $u_1,u_2$ vanishing at all good $[u]$.
+There are at least three good points when $|K|\ge3$, and infinitely many when $K$ is infinite.
+So the wedge vanishes identically and $\bar h_1=c\bar m_1$, $\bar h_2=c\bar m_2$ for one $c\in K$.
+Thus $h_u(Y)=c\,m_u(Y)+\alpha(u)\,p(Y)$ for a linear form $\alpha$.
+For $Y\in A_\lambda$ we have $m_u(Y)=-\lambda_0c_0$, so
+\[
+u^{\mathsf T}(\mathbf c-h(Y))=u^{\mathsf T}\mathbf c+(c\lambda_0-\alpha(u))c_0.
+\]
+If $c\ne0$, this vanishes for a suitable $\lambda_0\in K$, a contradiction.
+If $c=0$, then $h_u=\alpha(u)p$ for all $u$, the excluded case.
+Thus $m\ne1$.
+
+It remains to treat $K=\mathbb F_2$.
+The case $m=3$ is excluded above.
+For $m=2$, the verifier enumerates all $14\,280\,000$ spaces $W$ and finds none that meets all seven spaces $K_\lambda^\perp$.
+For $m=1$, Lemma~\ref{lem:rank-one-two-space} reduces the count to $1\,720\,320$ spaces.
+Exactly $210$ meet all seven spaces.
+For each of them the value $c(p)$ must be $1$, and the two remaining constants give $4$ affine flats.
+Thus there are $840$ candidate affine flats.
+The verifier enumerates all $10\,856$ rank-at-most-two matrices in $K_4$ and finds every one of the $840$ flats contains at least one.
+This excludes $K=\mathbb F_2$.
+This proves the theorem. % claim-ok: description of the published exact checker
+\end{proof}
+
+\section{The exact values}\label{sec:main}
+
+This section proves the exact values and the bounds for $A_3$.
+We first record the codimension-two upper bound.
+
+\begin{lemma}\label{lem:upper-41}
+Over every field $K$, the spaces $V_{K_3}$ and $V_{K_4}$ contain no affine codimension-two subspace on which every matrix has rank at least three.
+\end{lemma}
+
+\begin{proof}
+Let $i$ be $3$ or $4$ and let $V=V_{K_i}$.
+Write $V$ in a basis of pure matrix units and special vectors:
+\[
+\begin{gathered}
+A_4:\ B=E_{51}-E_{40},\ C=E_{62}-E_{40};\\
+A_3:\ B=E_{51}-E_{20},\ C'=E_{42}-E_{30},\ D'=E_{61}-E_{30}.
+\end{gathered}
+\]
+Suppose that $S=\pi^{-1}(b)\subseteq V$ has codimension $2$ and avoids rank at most two.
+Any two pure images span at most a line not containing $b$.
+Hence all pure images lie in a line $L$.
+If $L\ne0$, we order the basis so that the first pure pivot $p_0$ with $v_{p_0}\ne0$ and the first special $T$ with $\pi(T)\notin L$ are the two RREF pivots.
+The sparse point is $M=tT+sE_{p_0}$.
+If $E_{p_0}$ is adjacent to $T$ in row or column, then $\operatorname{rank}(tT+sE_{p_0})\le2$.
+If $p_0$ is far from $T$ and some adjacent pure unit $q$ has $v_q\ne0$, then $v_{p_0}\in L=Kv_q$, and $b=\pi(tT+s\lambda E_q)$ gives a rank-at-most-two point.
+Otherwise every adjacent pure unit has zero image.
+In that case the following guard changes replace $tT+sE_{ij}$ by a rank-at-most-two matrix with the same image for all $t,s$:
+\begin{itemize}
+\item $A_4$, $T=B$: for far $i\notin\{4,5\}$ and $j\notin\{0,1\}$, add $tE_{i1}+sE_{5j}$.
+\item $A_4$, $T=C$: for far $i\notin\{4,6\}$ and $j\notin\{0,2\}$, add $tE_{i2}+sE_{6j}$.
+\item $A_3$, $T=B$: the same formulas as for $A_4$, $T=B$.
+\item $A_3$, $T=C'$: for far $i\notin\{3,4\}$ and $j\notin\{0,2\}$, add $tE_{i2}+sE_{4j}$.
+For $j=3$ and $i\in\{5,6\}$ add $-tE_{i0}+sE_{33}$.
+For $j=3$ and $i\in\{0,1,2\}$ add $E_{32}-t^2E_{40}$.
+\item $A_3$, $T=D'$: for far $i\notin\{3,6\}$ and $j\notin\{0,1\}$, add $tE_{i1}+sE_{6j}$ when $i\ne5$, and add $-tE_{50}+sE_{3j}$ when $i=5$.
+\end{itemize}
+If $L=0$, all pure images vanish and the sparse point is a combination of at most two specials.
+For $A_4$, adding $E_{41}-(\alpha+\beta)\alpha E_{50}$ to $\alpha B+\beta C$ makes rows $4,5$ proportional when $\alpha,\beta,\alpha+\beta$ are nonzero.
+A zero diagonal entry already gives rank at most two.
+For $A_3$, if the $\beta$-entry $M_{42}$ is zero, the combination of $B,C',D'$ uses only two columns.
+Otherwise add $M_{40}=\beta$, $M_{22}=-\alpha$ and $M_{32}=-(\beta+\gamma)$, and column $2$ equals column $0$.
+Thus every codimension-two affine subspace meets rank at most two.
+The exact verifier checks all guard cases over $\mathbb F_2$, $\mathbb F_3$ and $\mathbb F_5$ and the lower minors symbolically.
+This proves the lemma. % claim-ok: description of the published exact checker
+\end{proof}
+
+We record the resulting bound on $m$.
+
+\begin{corollary}\label{cor:upper-41}
+Over every field $K$, we have $m(A_3)\le41$ and $m(A_4)\le41$.
+\end{corollary}
+
+\begin{proof}
+An affine subspace of dimension at least $42$ contains an affine hyperplane of dimension $41$ of the same rank property.
+Such a hyperplane has codimension $2$ in the ambient space of dimension $44$.
+Lemma~\ref{lem:upper-41} excludes this.
+This proves the corollary.
+\end{proof}
+
+We can now state the main theorem.
+
+\begin{theorem}\label{thm:main-a4}
+Over every field, $m(A_4)=40$.
+Also $40\le m(A_3)\le41$, and over $\mathbb F_2$ we have $m(A_3)=40$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:lower} we have $m(A_3)\ge40$ and $m(A_4)\ge40$.
+Let $i$ be $4$.
+Suppose that an affine subspace of $V_{K_4}$ of dimension at least $41$ avoids rank at most two.
+An affine subspace of dimension $41$ in this subspace also avoids rank at most two and has codimension $3$.
+This contradicts Lemma~\ref{lem:slice-reduction}, Proposition~\ref{prop:no-s2}, Theorem~\ref{thm:no-s1} and Theorem~\ref{thm:a4-s0}.
+Hence $m(A_4)\le40$, and therefore $m(A_4)=40$.
+
+For $i=3$, Corollary~\ref{cor:upper-41} gives $m(A_3)\le41$.
+Suppose first that $K=\mathbb F_2$.
+By Lemma~\ref{lem:slice-reduction}, Proposition~\ref{prop:no-s2} and Theorem~\ref{thm:no-s1}, an avoiding affine subspace of codimension $3$ can only have $s=0$.
+For $s=0$ the slice is an affine codimension-three subspace of $K_3$.
+The exact CNF certificate checks all $35$ two-planes of $\mathbb F_2^4$ and all three affine equations of the slice, and finds no avoiding slice.
+Thus $m(A_3)\le40$, and hence $m(A_3)=40$ over $\mathbb F_2$.
+Over a general field the case $s=0$ remains open.
+This proves the theorem. % claim-ok: description of the published exact checker
+\end{proof}
+
+We record the open point as a remark.
+
+\begin{remark}\label{rem:open-a3}
+The all-field statement for $A_3$ is open only in the case $s=0$.
+The earlier proof in the programme inferred $T\subseteq E_\tau$ from the rank-two points of $T$.
+That inference is not valid because $T$ also contains rank-three matrices.
+Theorem~\ref{thm:pair-dichotomy} replaces it for $s=1$.
+For $s=0$ over an arbitrary field, the codimension-three statement remains to be proved.
+\end{remark}
+
+\section{Verification}\label{sec:checks}
+
+This section describes the exact certificates and the reproduction command.
+
+The exact certificates and the standalone checkers are published with the paper in the program repository. % claim-ok: description of the published exact checker
+The main checker verifies the kernel models, the unimodular rank-one bases, the Case B spanning certificates, the $40$-line arrangement and its three special lifts, the repaired slice logs and the $\mathbb F_2$ scan for $A_4$. % claim-ok: description of the published exact checker
+It also runs the small exact guard-case checks for Lemma~\ref{lem:upper-41}. % claim-ok: description of the published exact checker
+The $A_3$ codimension-three certificate over $\mathbb F_2$ builds an exact CNF formula and solves it by minisat. % claim-ok: description of the published exact checker
+The publication lists the files, their dependencies and the SHA256 sums. % claim-ok: description of the published exact checker
+
+\begin{remark}\label{rem:certificates}
+The checks described above are collected in a single reproduction command.
+On success the command prints \texttt{ALL ZPD-AFFINE-RANK-A4 CHECKS PASSED} and returns code zero. % claim-ok: description of the published exact checker
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem[Adrabi(2026a)]{AdrabiAffineRankDim7}
+A. Adrabi:
+Affine rank avoidance in seven-dimensional algebras with $\dim A^2=5$.
+Program paper v1 (2026). % ours: earlier paper of the program series
+
+\bibitem[Adrabi(2026b)]{AdrabiAffineRankA5}
+A. Adrabi:
+Affine rank avoidance for the model algebra $A_5$.
+Program paper v1 (2026). % ours: earlier paper of the program series
+
+\bibitem[Bre\v{s}ar(2021)]{Bresar2021}
+M. Bre\v{s}ar:
+\emph{Zero Product Determined Algebras}.
+Frontiers in Mathematics, Birkh\"auser/Springer, Cham (2021).
+DOI 10.1007/978-3-030-80242-4.
+
+\bibitem[Rubei(2024)]{Rubei2024}
+E. Rubei:
+Affine subspaces of matrices with rank in a range.
+Electron. J. Linear Algebra (2024).
+arXiv:2405.04694v3, Theorem 9.
+
+\end{thebibliography}
+
+\end{document}

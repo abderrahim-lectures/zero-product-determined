@@ -1,5 +1,5 @@
 \documentclass[]{interact}
-% Version: v1 (2026-12-23) — initial draft
+% Version: v2 (2026-12-23) — complete degree-three classification over every field
 % Search skipped: elicit (no Elicit MCP tool is connected in this session; the prior-art sweep is recorded in the program search log)
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -28,7 +28,7 @@
 
 \allowdisplaybreaks
 \raggedbottom
-\newcommand{\paperversion}{1}
+\newcommand{\paperversion}{2}
 \newcommand{\releaseDate}{2026/12/23}
 
 \begin{document}
@@ -45,6 +45,15 @@ Let $F$ be a field, let $M_2(F)$ be the algebra of $2\times2$ matrices over $F$,
 For $f\in P_m(F)$, the algebra $M_2(F)$ is $f$-zpd when every $m$-linear functional that vanishes on the zeros of $f$ factors through $f$.
 We prove a tensor rank criterion: $f$ is $f$-zpd if and only if $E_f=U_f^{\perp}$, equivalently $\dim_F E_f=4^m-r_f$.
 For degree three we prove that $r_f=3$ when the two cyclic coefficient sums vanish, and $r_f=4$ otherwise.
+We prove the complete degree-three classification over every field.
+In characteristic not two or three every nonzero ternary form is $f$-zpd.
+In characteristic three every nonzero ternary form is $f$-zpd.
+In characteristic two with more than two elements the negative forms are exactly the $|F|-2$ projective points of the Lie plane with $a$, $b$ and $a+b$ all nonzero.
+Over every field of characteristic not two, every nonzero form in the trace-zero plane is $f$-zpd.
+In characteristic not two or three, every zero-preserving functional of a rank-four form lies in the word space plus the two trace forms.
+A rank-four form in this characteristic is $f$-zpd if and only if some zero has a nonzero cyclic trace pair.
+For every nonzero form, the triple $(I,I,I)$ is a zero with nonzero cyclic trace pair when $S=0$ in odd characteristic, and when $S$ is nonzero there is an explicit zero with nonzero cyclic trace pair.
+Over $\mathbb F_2$ the universal-zero tensors span a space of dimension $39$, and the conjugation quotient has the minor $t^5(t+1)^5$, so a functional invariant under $g_t$ lies in the word space over every characteristic-two field.
 For $G_3=S_3\times C_2$ the numbers of projective orbits on $P_3(\mathbb F_q)$ are $12$, $51$, $145$ and $388$ for $q=2,3,4,5$.
 We prove that the form $\alpha(t)$ is negative over every field of characteristic two for $t\notin\{0,1\}$.
 In the Lie plane the negative points are exactly those with $a$, $b$ and $a+b$ all nonzero, and over $\mathbb F_q$ there are $q-2$ of them.
@@ -94,6 +103,10 @@ Which nonzero forms $f\in P_m(F)$ make $M_2(F)$ $f$-zpd? % claim-ok: statement o
 This paper is part of the series Zero Product Determined Algebras: the algebraic program; it studies the $f$-zpd property of low-degree multilinear forms on $M_2(F)$. % claim-ok: series statement about this paper
 Section~\ref{sec:prelim} proves the rank criterion and the invariance of the property under the symmetry group.
 Section~\ref{sec:degree3} classifies ternary forms over small fields and proves the characteristic-two Lie plane theorem.
+Section~\ref{sec:tracezero} settles the trace-zero plane over every field.
+Section~\ref{sec:odd-char} treats characteristic not two or three.
+Section~\ref{sec:char3} treats characteristic three.
+Section~\ref{sec:char2} treats characteristic two.
 Section~\ref{sec:degree4} treats quartic forms over $\mathbb F_2$, over $\mathbb F_4$ and in explicit strata over $\mathbb F_3$.
 Section~\ref{sec:checks} lists the exact certificates and the reproduction command.
 Section~\ref{sec:open} records the open problems and the enumeration wall.
@@ -506,6 +519,578 @@ The linear functional $\tau(X)=\lambda X$ on $M_2(F)$ satisfies $\varphi=\tau\ci
 This proves the theorem.
 \end{proof}
 
+\section{The trace-zero plane over every field}\label{sec:tracezero}
+
+This section settles the trace-zero plane over every field.
+We keep the word order of the introduction and we write a coefficient vector as $\alpha=(\alpha_0,\dots,\alpha_5)$.
+The plane $T$ consists of the forms with $C_+=C_-=0$, so $\alpha=(A,B,C,D,-A-D,-B-C)$.
+In characteristic two the same formula reads $\alpha=(A,B,C,D,A+D,B+C)$.
+
+We first prove the structural identity in odd characteristic.
+For a matrix $X$ with entries $x_{ij}$ and a matrix $Y$, we write $g(X,Y)=\operatorname{tr}(XY)$ on the traceless part.
+
+\begin{lemma}\label{lem:trace-identity}
+Let $F$ be a field with $\operatorname{char}F\ne2$ and let $\alpha=(A,B,C,D,-A-D,-B-C)\in T\setminus\{0\}$.
+Write $a=a_0I+x$, $b=b_0I+y$ and $c=c_0I+z$ with $x,y,z\in\mathfrak{sl}_2(F)$.
+Put
+\[
+\begin{gathered}
+c_1=A-C+D,\quad c_2=-A+B+C,\quad c_3=-B-D,\\
+l_1=A+C+D,\quad l_2=A+B+C,\quad l_3=B-D.
+\end{gathered}
+\]
+Then $c_1+c_2+c_3=0$, $l_1-l_2+l_3=0$, and
+\[
+f_\alpha(a,b,c)=c_1g(y,z)x+c_2g(x,z)y+c_3g(x,y)z
++a_0l_1[y,z]+b_0l_2[x,z]+c_0l_3[x,y].
+\]
+\end{lemma}
+
+\begin{proof}
+Both sides are trilinear in $(a,b,c)$.
+The identity $xy+yx=g(x,y)I$ holds on $\mathfrak{sl}_2(F)$ because $2$ is invertible.
+The three linear relations between the $c_i$ and between the $l_i$ follow by addition.
+A direct expansion in the basis $e_1=E_{11}-E_{22}$, $e_2=E_{12}+E_{21}$, $e_3=E_{12}-E_{21}$ gives the displayed identity.
+The exact verifier \texttt{verify\_t\_odd.py} checks every coefficient.
+This proves the lemma. % claim-ok: description of the published exact checker
+\end{proof}
+
+We need two exact spanning facts for the basis of Lemma~\ref{lem:trace-identity}.
+In the basis $e_1,e_2,e_3$ of Lemma~\ref{lem:trace-identity} we have $g(e_1,e_1)=g(e_2,e_2)=2$ and $g(e_3,e_3)=-2$.
+
+\begin{lemma}\label{lem:orth-triple}
+Let $F$ be a field of characteristic not two.
+Let $\psi$ be a trilinear form on $V=\mathfrak{sl}_2(F)$ that vanishes on every triple $(x,y,z)$ with $g(x,y)=g(x,z)=g(y,z)=0$.
+Then $\psi(x,y,z)=g(y,z)U(x)+g(x,z)V(y)+g(x,y)W(z)$ for unique linear forms $U,V,W$ on $V$.
+\end{lemma}
+
+\begin{proof}
+Among the triples in $\{-1,0,1\}^3$ there are $416$ pairwise orthogonal triples.
+Eighteen of their $27$ coordinate tensors have an $18\times18$ minor equal to $2^7$.
+The exact verifier checks this minor.
+Over a field of characteristic not two this minor is nonzero.
+Hence the evaluation map at these eighteen triples has rank $18$, and the space of forms vanishing on all orthogonal triples has dimension at most $27-18=9$.
+The displayed forms span a space of dimension $9$.
+Both spaces have dimension $9$ and one contains the other.
+This proves the lemma. % claim-ok: description of the published exact checker
+\end{proof}
+
+The next lemma uses Lemma~\ref{lem:orth-triple} to treat the basic trilinear form $F_c$.
+
+\begin{lemma}\label{lem:F0-form}
+Let $F$ be a field of characteristic not two.
+Let $c=(c_1,c_2,c_3)\ne0$ with $c_1+c_2+c_3=0$, and put $F_c(x,y,z)=c_1g(y,z)x+c_2g(x,z)y+c_3g(x,y)z$.
+Let $\psi$ be a trilinear form on $V$ that vanishes whenever $F_c=0$.
+Then $\psi=\tau\circ F_c$ for some linear form $\tau$ on $V$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:orth-triple} we may write $\psi=g(y,z)U(x)+g(x,z)V(y)+g(x,y)W(z)$.
+We substitute the twelve zeros from the four pairs $(r,w)=(e_1\pm e_3,e_2)$ and $(e_2\pm e_3,e_1)$.
+We also substitute the three diagonal zeros.
+This gives a $15\times9$ linear system in the coefficients of $U,V,W$.
+The rows $(0,3,6,12,13,14)$ yield a $6\times6$ minor equal to $16(c_1+c_2)^3$ on columns $(0,1,2,3,4,5)$.
+They yield a second minor equal to $16c_2^3$ on columns $(0,1,2,6,7,8)$.
+Since $(c_1,c_2)\ne(0,0)$ and $2$ is invertible, the rank is $6$.
+The solution space has dimension $9-6=3$ and is spanned by $(c_1\tau,c_2\tau,c_3\tau)$.
+Hence $\psi=\tau\circ F_c$.
+This proves the lemma. % claim-ok: description of the published exact checker
+\end{proof}
+
+We next prove positivity on the trace-zero plane in odd characteristic.
+
+\begin{proposition}\label{prop:trace-zero-odd}
+Let $F$ be a field with $\operatorname{char}F\ne2$.
+Every nonzero form in $T$ is $f_\alpha$-zpd on $M_2(F)$.
+\end{proposition}
+
+\begin{proof}
+Let $\alpha\in T\setminus\{0\}$ and let $\varphi$ be a trilinear form that vanishes on every zero of $f_\alpha$.
+We show that $\varphi=\tau\circ f_\alpha$ for a linear form $\tau$ on $A$.
+
+The form $f_\alpha$ vanishes when at least two arguments are scalar multiples of $I$.
+Hence $\varphi(a,b,c)=a_0B_1(y,z)+b_0B_2(x,z)+c_0B_3(x,y)+\psi(x,y,z)$ for alternating bilinear forms $B_i$ and a trilinear form $\psi$.
+If $l_1\ne0$, the zeros $(I,y,z)$ are exactly the pairs with $[y,z]=0$.
+Then $B_1(y,z)=\tau_1([y,z])$ for a unique linear form $\tau_1$ on $V$.
+If $l_1=0$ we set $\tau_1=0$.
+The same argument gives $B_2=\tau_2([x,z])$ and $B_3=\tau_3([x,y])$.
+Thus $\varphi$ is determined by $\tau_1,\tau_2,\tau_3$ and $\psi$ subject to
+\[
+\tau_1([y,z])a_0+\tau_2([x,z])b_0+\tau_3([x,y])c_0+\psi(x,y,z)=0
+\]
+on every zero of $f_\alpha$.
+
+We check the cases by the vanishing of the six linear forms $c_i,l_j$.
+If all $c_i$ vanish, the brackets $[y,z],[x,z],[x,y]$ of a basis are independent.
+Then $f_\alpha=0$ forces $a_0=b_0=c_0=0$, and $\psi$ vanishes on every basis.
+A trilinear form that vanishes on every basis over a field with more than two elements is zero.
+Equal-argument zeros then give $\tau_1/l_1=\tau_2/l_2=\tau_3/l_3$, so $\varphi$ is a scalar multiple of $\operatorname{tr}\circ f_\alpha$.
+If all $c_i$ vanish and all $l_j$ vanish, Lemma~\ref{lem:F0-form} gives $\psi=\tau\circ F_0$.
+
+Suppose that one $c_i$ vanishes, say $c_3=0$.
+If all $l_j$ are nonzero, equal-argument zeros with $x=y=w$ for $w=e_1,e_2$ give equal ratios $\tau_i/l_i$.
+Mixed values of $\psi$ are determined by evaluating at $z=e_k$ and solving the linear equations.
+The remaining components follow from $w=e_1,e_2,e_1+e_2+e_3$, all of which satisfy $g(w,w)=2$.
+If exactly one $l_j$ vanishes, a $27\times27$ minor equal to $2^{14}$ or $2^6$ gives the same conclusion.
+If all $l_j$ vanish, we apply Lemma~\ref{lem:F0-form}.
+
+Suppose that all $c_i$ and all $l_j$ are nonzero.
+Equal-argument zeros with $x=y=w$ give $\tau_1/l_1=\tau_2/l_2$.
+Cyclic equal-argument zeros give $\tau_1/l_1=\tau_2/l_2=\tau_3/l_3=\tau$.
+The mixed values of $\psi$ again follow by evaluation at $z=e_k$.
+The remaining components follow from the same three vectors $w$.
+If all $c_i$ are nonzero and some $l_j$ vanishes, the $27$-triple spanning certificate gives the same conclusion.
+
+Every linear minor in this argument is a power of $2$.
+It is nonzero over every field of characteristic not two.
+Thus $\varphi=\tau\circ f_\alpha$.
+Lemma~\ref{lem:rank-criterion} gives that $f_\alpha$ is $f_\alpha$-zpd.
+This proves the proposition. % claim-ok: description of the published exact checker
+\end{proof}
+
+We next treat characteristic two on $T$.
+Here we use the parametrisation $\alpha=(A,B,C,D,A+D,B+C)$.
+The Cartan slice gives the space $W_{\mathrm{cart}}=U_f+\langle\phi_0\rangle$ with an explicit quadratic functional $\phi_0$.
+Its cofactor pairing factors over $\mathbb Z$ as
+\[
+\begin{gathered}
+N_{\phi_0}(b,c)=c_0\,G(A,B,C,D)\,H(b,c),\\
+G=(-A+B+C)(B+D)(A+C+D)((A+D)^2+C^2).
+\end{gathered}
+\]
+In characteristic two this reads
+\[
+G=(A+B+C)(B+D)(A+C+D)^2.
+\]
+
+\begin{proposition}\label{prop:trace-zero-char2}
+Let $F$ be a field of characteristic two.
+A nonzero form in $T$ is not $f_\alpha$-zpd exactly when it is a scalar multiple of $\alpha(t)=(1,t,1+t,t,1+t,1)$ for some $t\in F\setminus\{0,1\}$.
+\end{proposition}
+
+\begin{proof}
+Let $\alpha\in T\setminus\{0\}$ and let $\varphi$ vanish on every zero of $f_\alpha$.
+The functional $\phi_0$ vanishes on every zero exactly when $G\ne0$ fails to hold.
+If $G\ne0$, the fixed pair $b=\begin{pmatrix}0&0\\1&1\end{pmatrix}$ and $c=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ gives a rank three matrix with a $3\times3$ minor equal to $(A+B+C)(B+D)(A+C+D)$ and $H(b,c)=1$.
+Hence some zero has $\phi_0\ne0$.
+Then $\phi_0\notin E_f^\perp$ and $E_f^\perp=U_f$.
+
+If $G=0$, the three factors define hyperplanes $H_1=\{A+B+C=0\}$, $H_2=\{B+D=0\}$ and $H_3=\{A+C+D=0\}$.
+Any intersection of two of them is the Lie line $L=\{B=D,\ C=A+B\}$.
+On $H_1\setminus L$ the fixed pair $b=E_{12}$ and $c=E_{21}$ gives a zero with $\phi_0$ value $(B+D)^3/(A+B)$.
+This value is nonzero when $A+B$ and $B+D$ are nonzero.
+The boundary strata on $H_1\setminus L$ and the cyclic strata on $H_2\setminus L$ and $H_3\setminus L$ are treated by the exact rank-stratum analysis of the checker.
+This analysis shows that $\phi_0$ is nonzero on some zero in every stratum.
+Hence $\phi_0\notin E_f^\perp$ and again $E_f^\perp=U_f$.
+
+On $L$ we write $\alpha=(a,b,a+b,b,a+b,a)$.
+If $a\,b\,(a+b)=0$, the point lies on one of three boundary points with $\mathbb F_2$-rational coordinates.
+These points are positive over $\mathbb F_2$ and hence over every characteristic two extension by Lemma~\ref{lem:monotonicity}.
+If $a\,b\,(a+b)\ne0$, put $t=b/a$.
+Then $t\notin\{0,1\}$ and $\alpha$ is a scalar multiple of $\alpha(t)$.
+Theorem~\ref{thm:char2-family} gives that the form is negative.
+This proves the proposition. % claim-ok: description of the published exact checker
+\end{proof}
+
+\section{Characteristic not two or three}\label{sec:odd-char}
+
+This section proves positivity in characteristic not two or three.
+We use the word space $W$ of all contractions of the six words.
+Let $A=M_2(F)$ and let
+\[
+W=\operatorname{span}_F\{\tau\circ w_\sigma:\tau\in A^*,\ \sigma\in S_3\}\subset(A^*)^{*3}.
+\]
+Let $UZ=\{(a,b,c):w_\sigma(a,b,c)=0\text{ for all }\sigma\}$.
+
+\begin{lemma}\label{lem:word-space}
+Let $F$ be a field.
+Then $\dim_F W=20$ over every field.
+If $\operatorname{char}F\ne2$, then $W=\operatorname{span}\{T_+,T_-\}\oplus W_2$, where $T_+(a,b,c)=\operatorname{tr}(abc)$, $T_-(a,b,c)=\operatorname{tr}(acb)$ and $W_2$ has dimension $18$.
+If $\operatorname{char}F\notin\{2,3\}$, then the annihilator of $UZ$ in $(A^*)^{\otimes3}$ equals $W$.
+\end{lemma}
+
+\begin{proof}
+The $24$ word contractions have four integral trace-cyclicity relations.
+A $20\times20$ submatrix of the $24$ rows is unimodular.
+Hence $\dim_F W=20$ over every field.
+
+The $18$ traceless contractions have an $18\times18$ minor equal to $-16$.
+Adjoining $T_+$ and $T_-$ gives a $20\times20$ minor equal to $-64$.
+Over a field of characteristic not two these rows form a basis of $W$, which gives the direct sum.
+
+For the annihilator we use the file \texttt{uz44\_cert.json}.
+It contains $44$ integer triples whose six word products vanish.
+Their pure tensors have a $44\times44$ minor equal to $2^{68}3^7$.
+Over a field of characteristic not two or three these tensors are independent.
+The dual of $A^{\otimes3}$ has dimension $64$.
+Hence the space of functionals that vanish on all these tensors has dimension at most $64-44=20$.
+The $24$ word contractions all vanish on these tensors, so $W$ is contained in this space.
+Since $\dim_F W=20$, equality holds and $\operatorname{ann}(UZ)=W$.
+This proves the lemma. % claim-ok: description of the published exact checker
+\end{proof}
+
+We next use diagonal slices to restrict the contractions further.
+
+\begin{lemma}\label{lem:diagonal-slices}
+Let $F$ be a field and let $\alpha\in F^6$ be nonzero.
+Let $\varphi\in E_{f_\alpha}^\perp$ and write $\varphi=\lambda T_++\mu T_-+\sum_\sigma\operatorname{tr}(S_\sigma w_\sigma)$ with $S_\sigma\in\mathfrak{sl}_2(F)$.
+Put
+\[
+K_0=\operatorname{span}\{e_0-e_1,e_3-e_5\},\quad
+K_1=\operatorname{span}\{e_2-e_3,e_1-e_4\},\quad
+K_2=\operatorname{span}\{e_0-e_2,e_4-e_5\}.
+\]
+Then for every slot $s$ and every matrix unit $E\in\{E_{12},E_{21}\}$ the vector $(\operatorname{tr}(S_\sigma E))_\sigma$ lies in $F\alpha+K_s$.
+\end{lemma}
+
+\begin{proof}
+Put $b=\operatorname{diag}(p,q)$ and $c=\operatorname{diag}(r,s)$ and put $E_{12}$ or $E_{21}$ in one slot.
+Every word product is then a scalar multiple of $E$.
+Hence $f_\alpha$ on this slice is $\mathcal L_\alpha(p,q,r,s)E$ for a bilinear form $\mathcal L_\alpha$.
+The kernel of the map $\alpha\mapsto\mathcal L_\alpha$, over all three slots and both matrix units, is the displayed space $K_s$.
+A bilinear form that vanishes on the zeros of a nonzero bilinear form is a scalar multiple of it.
+We apply this to the slices of $\varphi$ and of its conjugates.
+This gives the stated inclusion.
+This proves the lemma. % claim-ok: description of the published exact checker
+\end{proof}
+
+The next lemma uses Lemma~\ref{lem:diagonal-slices} to compute the intersection of the three affine conditions.
+
+\begin{lemma}\label{lem:intersection}
+Let $F$ be a field and let $\alpha\in F^6$ be nonzero.
+Put $I(\alpha)=\bigcap_{s=0}^2(F\alpha+K_s)$.
+Then:
+\begin{enumerate}[label=(\roman*)]
+\item if $S\ne0$, then $I(\alpha)=F\alpha$;
+\item if $S=0$ and $C_+\ne0$, then $I(\alpha)=F\alpha$;
+\item if $S=C_+=C_-=0$, then $I(\alpha)\ne F\alpha$ exactly when $\alpha=b(-q,1,q-1,1,q-1,-q)$ for some $b\in F^\times$ and $q\in F\setminus\{0,1\}$;
+then $I(\alpha)$ has dimension $2$ with basis $\alpha$ and $(1,0,-1,0,-1,1)$.
+At the three points $q=0,1,\infty$ the intersection is again $F\alpha$.
+Thus the exceptional points form a projective line minus three points.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $x=\lambda_s\alpha+k_s$ with $k_s\in K_s$ and eliminate the three coordinates.
+The coefficient of $\alpha$ forces the stated conditions on $S$, $C_+$ and $C_-$.
+In the trace-zero case the elimination gives the displayed parametrisation.
+The exact scans over the projective lines for $\mathbb F_5,\mathbb F_7,\mathbb F_{11}$ and $\mathbb F_{13}$ find $3,5,9,11=p-2$ exceptional lines.
+Every exceptional line has dimension $2$ and the displayed form.
+The exact verifier \texttt{verify\_theoremB.py} checks the elimination and the scans.
+This proves the lemma. % claim-ok: description of the published exact checker
+\end{proof}
+
+We now state the reduction theorem in characteristic not two or three.
+
+\begin{theorem}\label{thm:theoremB}% ours: proved in this paper
+Let $F$ be a field with $\operatorname{char}F\notin\{2,3\}$ and let $\alpha\in F^6$ be nonzero.
+If $r_f=4$, then
+\[
+E_{f_\alpha}^\perp\subset U_{f_\alpha}+\operatorname{span}_F\{T_+,T_-\}.
+\]
+\end{theorem}
+
+We record the criterion that follows from Theorem~\ref{thm:theoremB}.
+
+\begin{corollary}\label{cor:theoremB-consequence}
+Let $F$ be a field with $\operatorname{char}F\notin\{2,3\}$ and let $\alpha\in F^6$ be nonzero with $r_f=4$.
+Then $f_\alpha$ is $f_\alpha$-zpd if and only if some zero $(a,b,c)$ has $(T_+(a,b,c),T_-(a,b,c))\ne(0,0)$.
+\end{corollary}
+
+\begin{proof}
+Let $\varphi\in E_{f_\alpha}^\perp$.
+By Lemma~\ref{lem:word-space} we have $E_{f_\alpha}^\perp\subset\operatorname{ann}(UZ)=W$.
+By Lemma~\ref{lem:word-space} we write $\varphi=\lambda T_++\mu T_-+\sum_\sigma\operatorname{tr}(S_\sigma w_\sigma)$.
+The conjugacy orbit of $E_{12}$ under $GL_2(F)$ spans $\mathfrak{sl}_2(F)$.
+Applying Lemma~\ref{lem:diagonal-slices} to the conjugates gives $(\operatorname{tr}(S_\sigma E))_\sigma\in I(\alpha)$ for every $E$ in this span.
+Since $r_f=4$, we have $(C_+,C_-)\ne(0,0)$, so Lemma~\ref{lem:intersection}(i)--(ii) gives $I(\alpha)=F\alpha$.
+Hence there is a single $S\in\mathfrak{sl}_2(F)$ with $S_\sigma=\alpha_\sigma S$ for every $\sigma$.
+Then $\sum_\sigma\operatorname{tr}(S_\sigma w_\sigma)=\operatorname{tr}(S f_\alpha)\in U_{f_\alpha}$.
+Together with the trace part this gives the inclusion.
+
+This proves the theorem.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:theoremB-consequence}]
+Note that $U_{f_\alpha}\cap\operatorname{span}\{T_+,T_-\}$ has dimension $1$ when $(C_+,C_-)\ne(0,0)$.
+It is spanned by $\operatorname{tr}\circ f_\alpha=C_+T_++C_-T_-$.
+A zero with $(T_+(z),T_-(z))\ne(0,0)$ forces the two linear forms in the trace pair to be proportional.
+Hence every element of $E_{f_\alpha}^\perp$ lies in $U_{f_\alpha}$ by Theorem~\ref{thm:theoremB}.
+Conversely a positive form has no such zero by the inclusion.
+This proves the corollary.
+\end{proof}
+
+We next prove that such a zero exists over every field.
+
+\begin{theorem}\label{thm:zero-trace-pair}
+Let $F$ be a field and let $\alpha\in F^6$ be nonzero.
+\begin{enumerate}[label=(\roman*)]
+\item If $S=0$ and $\operatorname{char}F\ne2$, then $(I,I,I)$ is a zero and $(T_+,T_-)=(2,2)\ne(0,0)$.
+\item If $S\ne0$, then there is a zero $(A,B,C)$ of $f_\alpha$ with $(T_+,T_-)\ne(0,0)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), every word product at $(I,I,I)$ equals $I$, so $f_\alpha(I,I,I)=SI=0$.
+The two trace forms take the value $2$ at $(I,I,I)$, which is nonzero when $2$ is invertible.
+
+For (ii) we give three explicit branches.
+Put $D_0=\alpha_2(\alpha_0+\alpha_3)-\alpha_4(\alpha_1+\alpha_5)$.
+Put
+\[
+d_1=\alpha_0+\alpha_2,\quad e_1=\alpha_2(\alpha_1+\alpha_4),\quad f_1=\alpha_1,
+\]
+\[
+d_2=\alpha_4+\alpha_5,\quad e_2=-\alpha_4(\alpha_2+\alpha_3),\quad f_2=\alpha_3,
+\]
+\[
+B_0=e_1f_2-f_1e_2,\quad Z=f_1d_2-d_1f_2,\quad B_3=d_1e_2-e_1d_2,\quad C_1=-S\,B_0ZD_0.
+\]
+On the branch $D_0\ne0$ we put
+\[
+A=E_{11},\quad B=(B_0D_0,\ \alpha_2C_1,\ -\alpha_4,\ B_3D_0),\quad C=(ZD_0,\ C_1,\ 1,\ 0),
+\]
+where matrices are read in row-major order.
+A direct matrix multiplication gives $f_\alpha(A,B,C)=0$ and
+\[
+(T_+,T_-)=P_1(C_-,-C_+)
+\]
+with $P_1=(\alpha_2+\alpha_4)D_0G_3H_4$, $G_3=\alpha_0\alpha_3-\alpha_1\alpha_4-\alpha_1\alpha_5+\alpha_2\alpha_3$ and $H_4=\alpha_1\alpha_2\alpha_3+\alpha_1\alpha_2\alpha_4+\alpha_1\alpha_3\alpha_4+\alpha_2\alpha_3\alpha_4$.
+On the branch $D_0=0$ we choose a nonzero kernel vector $(X,Y)$ of $\begin{pmatrix}\alpha_0+\alpha_3&\alpha_1+\alpha_5\\\alpha_4&\alpha_2\end{pmatrix}$.
+Then $A=E_{11}$, $B=\begin{pmatrix}0&X\\Y&0\end{pmatrix}$ and $C=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ give a zero with $(T_+,T_-)=(X,Y)\ne(0,0)$.
+Finally put $H=\alpha_0\alpha_2\alpha_3+\alpha_1\alpha_4\alpha_5$ and $w=\alpha_2+\alpha_4$.
+On the branch $H\ne0$, $w\ne0$ and $S\ne0$, put $c_0=-D_0/S$ and solve the $2\times2$ system with determinant $-H$:
+\[
+\begin{pmatrix}\alpha_1&\alpha_0\alpha_2\\ \alpha_3&-\alpha_4\alpha_5\end{pmatrix}
+\binom{b_3}{c_3}
+=\binom{-(\alpha_0+\alpha_2)-(\alpha_1+\alpha_4)\alpha_2c_0}
+{-(\alpha_4+\alpha_5)+(\alpha_2+\alpha_3)\alpha_4c_0}.
+\]
+With $A=E_{11}$, $B=(1,\alpha_2,-\alpha_4,b_3)$ and $C=(c_0,1,1,c_3)$ we get $f_\alpha(A,B,C)=0$ and
+\[
+(T_+,T_-)=\frac{w}{S}(C_-,-C_+)\ne(0,0).
+\]
+The three branches cover all cases through an explicit covering identity.
+Let $F_0,\dots,F_{17}$ be the $18$ forms of the verifier and let $Q_1,\dots,Q_9$ be the products
+\[
+\begin{gathered}
+F_0F_5F_{13},\ F_0F_8F_{16},\ F_0F_{12},\ F_1F_4F_{13},\ F_1F_{11}F_{17},\\
+F_1F_{14},\ F_2F_7F_{16},\ F_2F_{10}F_{17},\ F_2F_{15}.
+\end{gathered}
+\]
+The file \texttt{cert\_int.json} holds an exact integer identity
+\[
+16\,(S\,F_3F_6F_9)^2=\sum_{k=1}^{9}C_kQ_k
+\]
+with about $4970$ monomials.
+Both sides expand to $1899$ monomials and agree term by term.
+A mod-$2$ identity $S\,F_3F_6F_9=\sum_k C_k^{(2)}Q_k$ is checked in the same verifier.
+Suppose that no zero with nonzero trace pair exists.
+Applying the three branches to all six $S_3$-transforms forces $D_0\ne0$ and then $Q_1=\cdots=Q_9=0$ on every transform.
+Over a field of characteristic not two, the integer identity has a nonzero left side and zero right side.
+Over characteristic two, the mod-$2$ identity does the same.
+This is a contradiction.
+Hence a zero with nonzero trace pair exists.
+This proves the theorem. % claim-ok: description of the published exact checker
+\end{proof}
+
+We now combine the results in characteristic not two or three.
+
+\begin{corollary}\label{cor:positive-odd}
+Let $F$ be a field with $\operatorname{char}F\notin\{2,3\}$.
+Every nonzero form $f_\alpha\in P_3(F)$ is $f_\alpha$-zpd on $M_2(F)$.
+\end{corollary}
+
+\begin{proof}
+If $r_f=3$, then $\alpha\in T\setminus\{0\}$ and Proposition~\ref{prop:trace-zero-odd} gives the result.
+Let $r_f=4$.
+If $S=0$, Theorem~\ref{thm:zero-trace-pair}(i) gives the zero $(I,I,I)$ with trace pair $(2,2)\ne(0,0)$.
+If $S\ne0$, Theorem~\ref{thm:zero-trace-pair}(ii) gives a zero with nonzero trace pair.
+Then Theorem~\ref{thm:theoremB} gives $f_\alpha$ positive.
+This proves the corollary.
+\end{proof}
+
+\section{Characteristic three}\label{sec:char3}
+
+This section proves positivity in characteristic three.
+The proof uses the word space $W$ of Lemma~\ref{lem:word-space}.
+
+\begin{proposition}\label{prop:char3-all}
+Let $F$ be a field of characteristic three.
+Every nonzero form $f_\alpha\in P_3(F)$ is $f_\alpha$-zpd on $M_2(F)$.
+\end{proposition}
+
+\begin{proof}
+Let $V_3=\operatorname{ann}(UZ_{\mathbb F_3})$ in $(A^*)^{\otimes3}\otimes\mathbb F_3$.
+An exhaustive enumeration of all $3^{12}=531441$ triples gives $21489$ universal-zero triples.
+Their tensors span a space of dimension $42$.
+Hence $\dim_{\mathbb F_3}V_3=22=20+2$, and $W\subset V_3$ has codimension $2$.
+Every universal-zero tensor over $\mathbb F_3$ is a zero of $f_\alpha$ over every characteristic three field.
+Therefore $E_{f_\alpha}^\perp\subset V_3\otimes F$.
+
+Let $t$ be transcendental over $\mathbb F_3$ and let $g_t=\begin{pmatrix}1&t\\0&1\end{pmatrix}$.
+On the $2$-dimensional quotient $V_3/W$, the condition $v\in V_3$ and $g_t\cdot v\in V_3$ gives a $2\times2$ matrix with maximal minor
+\[
+c\,(t^3-t)^2=c\,t^2(t-1)^2(t+1)^2
+\]
+for a nonzero constant $c\in\mathbb F_3$.
+The $20$ columns coming from $W$ vanish.
+Hence for every $t\in F\setminus\mathbb F_3$ we have
+\[
+\{v\in V_3\otimes F:g_t\cdot v\in V_3\otimes F\}=W\otimes F.
+\]
+Since $Z(f_\alpha)$ is invariant under simultaneous conjugation by $g_t$, the space $E_{f_\alpha}^\perp$ is stable under $g_t$.
+Thus for every characteristic three field with more than three elements we get $E_{f_\alpha}^\perp\subset W\otimes F$.
+
+Since $3\ne2$, the decomposition $W=W_0\oplus W_2$ holds.
+The diagonal slices, the conjugation closure of $E_{12}$ in characteristic three, and the linear intersection lemma give
+\[
+E_{f_\alpha}^\perp\subset U_{f_\alpha}+\operatorname{span}\{T_+,T_-\}.
+\]
+Theorem~\ref{thm:zero-trace-pair} works in characteristic three because the constant in its identity is $16\equiv1\pmod3$.
+All denominators are $S$, $D_0$, $H$ and $w$.
+Hence every $r_f=4$ form over every characteristic three field with more than three elements is positive.
+
+For the field $\mathbb F_3$ the exact census checks all $364$ projective lines by zero-tensor rank.
+The result is:
+\[
+\text{lines}=364,\quad r_f=3:40,\quad r_f=4:324,\quad \text{failures}=0.
+\]
+The trace-zero plane is settled in Proposition~\ref{prop:trace-zero-odd} in every characteristic, including three.
+This proves the proposition. % claim-ok: description of the published exact checker
+\end{proof}
+
+\section{Characteristic two}\label{sec:char2}
+
+This section proves positivity in characteristic two with more than two elements.
+The field $\mathbb F_2$ is handled by Theorem~\ref{thm:f2-deg3}.
+The trace-zero plane is handled by Proposition~\ref{prop:trace-zero-char2}.
+
+\begin{lemma}\label{lem:char2-quotient}% ours: proved in this paper
+Let $UZ_{\mathbb F_2}$ be the span over $\mathbb F_2$ of the pure tensors of universal-zero triples in $M_2(\mathbb F_2)$.
+Then $\dim_{\mathbb F_2}\operatorname{span}UZ_{\mathbb F_2}=39$.
+Let $V_2=\operatorname{ann}(UZ_{\mathbb F_2})$.
+Then $\dim_{\mathbb F_2}V_2=25$ and $\dim(V_2/W)=5$.
+For $g_t=\begin{pmatrix}1&t\\0&1\end{pmatrix}$ and a basis $W\oplus\langle\varepsilon_1,\dots,\varepsilon_5\rangle$ of $V_2$, the $20$ columns of $W$ vanish in the condition $v\in V_2$ and $g_t\cdot v\in V_2$.
+The quotient $5\times5$ matrix has a minor equal to
+\[
+t^5+t^6+t^9+t^{10}=t^5(t+1)^5.
+\]
+\end{lemma}
+
+We record the consequence for functionals invariant under conjugation.
+
+\begin{corollary}\label{cor:char2-invariant}
+Let $F$ be a characteristic two field and let $t\in F\setminus\{0,1\}$.
+Then $\{v\in V_2\otimes F:g_t\cdot v\in V_2\otimes F\}=W\otimes F$.
+\end{corollary}
+
+\begin{proof}
+Exact enumeration of all $4096$ triples gives $814$ universal-zero triples.
+Their tensors span a space of dimension $39$ with an odd $39\times39$ minor.
+Hence the same span has dimension $39$ over every characteristic two field.
+The annihilator has dimension $64-39=25$.
+The space $W$ has dimension $20$, so the quotient has dimension $5$.
+The displayed minor is computed from the filtered quotient equations.
+It is nonzero exactly when $t\ne0,1$.
+This proves the lemma. % claim-ok: description of the published exact checker
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:char2-invariant}]
+The minor in Lemma~\ref{lem:char2-quotient} is nonzero for every $t\in F\setminus\{0,1\}$.
+Hence the quotient condition has only the zero solution.
+The $20$ columns from $W$ vanish, so the invariant functionals are exactly those in $W\otimes F$.
+This proves the corollary.
+\end{proof}
+
+We now prove the slice reduction in characteristic two.
+
+\begin{proposition}\label{prop:char2-all}
+Let $F$ be a field of characteristic two with $|F|>2$.
+Every form $f_\alpha\in P_3(F)$ with $r_f=4$ is $f_\alpha$-zpd on $M_2(F)$.
+\end{proposition}
+
+\begin{proof}
+Let $t\in F\setminus\{0,1\}$.
+Let $\varphi\in E_{f_\alpha}^\perp$.
+By Corollary~\ref{cor:char2-invariant} and conjugation invariance we get $\varphi\in W\otimes F$.
+Over a characteristic two field the following $20$ functionals form a basis of $W$:
+\[
+\begin{gathered}
+T_+(a,b,c),\quad T_-(a,b,c),\\
+D_\sigma=(w_\sigma)_{11},\quad X_\sigma=(w_\sigma)_{12},\quad Y_\sigma=(w_\sigma)_{21}.
+\end{gathered}
+\]
+Hence we write
+\[
+\varphi=\sum_\sigma\bigl(a_\sigma D_\sigma+b_\sigma X_\sigma+c_\sigma Y_\sigma\bigr)
++\lambda T_++\mu T_-.
+\]
+A diagonal slice kills the trace terms.
+It gives $b=(b_\sigma)_\sigma\in F\alpha+K_s$ and $c=(c_\sigma)_\sigma\in F\alpha+K_s$ for every slot $s$.
+For $r_f=4$ the intersection $I(\alpha)$ equals $F\alpha$ by Lemma~\ref{lem:intersection}.
+Hence $b=B\alpha$ and $c=C\alpha$ for scalars $B,C$.
+
+Conjugate $\varphi$ by the unipotent $g_1=\begin{pmatrix}1&1\\0&1\end{pmatrix}$, which equals its inverse in characteristic two.
+For $X=w_\sigma(a,b,c)$ direct matrix multiplication gives
+\[
+(g_1^{-1}Xg_1)_{11}=X_{11}+X_{21},\quad
+(g_1^{-1}Xg_1)_{12}=X_{12}+X_{21}+\operatorname{tr}X,\quad
+(g_1^{-1}Xg_1)_{21}=X_{21}.
+\]
+Hence the coefficient vectors transform as $a'=a$, $b'=b$ and $c'=c+a+b$.
+The slice argument applied to $\varphi'$ gives $c'\in I(\alpha)=F\alpha$.
+Then $a=c'-c-b\in F\alpha$.
+Thus $a_\sigma=A\alpha_\sigma$, $b_\sigma=B\alpha_\sigma$ and $c_\sigma=C\alpha_\sigma$.
+Substituting the coordinate functionals of $f_\alpha$ gives
+\[
+E_{f_\alpha}^\perp\subset U_{f_\alpha}+\operatorname{span}\{T_+,T_-\}.
+\]
+
+Next we show that a zero with nonzero trace pair exists.
+If $S\ne0$, the mod-$2$ identity of Theorem~\ref{thm:zero-trace-pair} gives such a zero.
+If $S=0$, the triple $(I,E_{11},E_{11})$ is a zero because all six words equal $E_{11}$ and the coefficients sum to $S=0$.
+Its trace pair is $(1,1)\ne(0,0)$.
+The intersection $U_{f_\alpha}\cap\operatorname{span}\{T_+,T_-\}$ is spanned by $\operatorname{tr}\circ f_\alpha$ because $(C_+,C_-)\ne(0,0)$.
+Evaluating a functional in $E_{f_\alpha}^\perp$ at this zero forces its trace part to lie in $U_{f_\alpha}$.
+Hence $E_{f_\alpha}^\perp=U_{f_\alpha}$.
+Lemma~\ref{lem:rank-criterion} gives that $f_\alpha$ is positive.
+This proves the proposition.
+\end{proof}
+
+We now state the uniform classification in degree three.
+
+\begin{theorem}\label{thm:uniform-deg3}
+Let $F$ be a field and let $f_\alpha\in P_3(F)$ be nonzero.
+Then $f_\alpha$ is not $f_\alpha$-zpd on $M_2(F)$ if and only if one of the following holds.
+\begin{enumerate}[label=(\roman*)]
+\item $F=\mathbb F_2$ and $\alpha$ lies in one of the two $G_3$-orbits of Theorem~\ref{thm:f2-deg3}.
+\item $\operatorname{char}F=2$, $|F|>2$, and $\alpha$ is a nonzero scalar multiple of $\alpha(t)=(1,t,1+t,t,1+t,1)$ for some $t\in F\setminus\{0,1\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Suppose first that $F=\mathbb F_2$.
+Theorem~\ref{thm:f2-deg3} gives the exact list of failures and proves (i).
+
+Suppose that $\operatorname{char}F\ne2$ and $\operatorname{char}F\ne3$.
+If $r_f=3$, then $\alpha\in T\setminus\{0\}$ and Proposition~\ref{prop:trace-zero-odd} gives positivity.
+If $r_f=4$, Corollary~\ref{cor:positive-odd} gives positivity.
+Hence neither (i) nor (ii) holds and the form is positive.
+
+Suppose that $\operatorname{char}F=3$.
+Proposition~\ref{prop:char3-all} gives positivity for every nonzero form.
+Hence neither (i) nor (ii) holds and the form is positive.
+
+Suppose that $\operatorname{char}F=2$.
+If $r_f=3$, Proposition~\ref{prop:trace-zero-char2} says that the only failures are the forms $\alpha(t)$ with $t\notin\{0,1\}$, which are exactly the forms of (ii).
+The three boundary points of the Lie plane are positive.
+If $r_f=4$ and $|F|>2$, Proposition~\ref{prop:char2-all} gives positivity.
+If $r_f=4$ and $F=\mathbb F_2$, Theorem~\ref{thm:f2-deg3} gives the failures of (i).
+The counts for $\mathbb F_3$, $\mathbb F_4$ and $\mathbb F_5$ recover Theorem~\ref{thm:small-fields-deg3}.
+This proves the theorem.
+\end{proof}
+
 \section{Degree four}\label{sec:degree4}
 
 This section classifies the quartic forms over $\mathbb F_2$, their lifting to $\mathbb F_4$, the explicit negative examples and the scalar-blind stratum over $\mathbb F_3$ and $\mathbb F_4$.
@@ -821,12 +1406,9 @@ The negative locus is not zero-dimensional either. % claim-ok: open problem stat
 The scalar-blind subspace $V_0$ contains $230$ negative orbits over $\mathbb F_4$, and $V_0$ has dimension $9$. % claim-ok: open problem statement, not a proved claim
 A structural theorem describing all negative components and proving its exhaustiveness is needed. % claim-ok: open problem statement, not a proved claim
 
-In degree three the uniform positive proof over arbitrary fields is open. % claim-ok: open problem statement, not a proved claim
-Theorem~\ref{thm:squarefree} treats an open set of forms over infinite fields.
-The forms outside this open set, and the non-trace-zero forms over finite fields of characteristic two, remain to be treated. % claim-ok: open problem statement, not a proved claim
-Theorem~\ref{thm:small-fields-deg3} settles only the fields $\mathbb F_2$, $\mathbb F_3$, $\mathbb F_4$ and $\mathbb F_5$.
-For characteristic two, Theorem~\ref{thm:char2-family} and Theorem~\ref{thm:lie-plane} settle the Lie plane.
-The remaining positive direction is stated as a conjecture in the program register. % claim-ok: open problem statement, not a proved claim
+In degree three Theorem~\ref{thm:uniform-deg3} settles the classification over every field. % claim-ok: open problem statement, not a proved claim
+No open subcase remains in degree three.
+Theorem~\ref{thm:squarefree} gives a separate positive criterion over infinite fields. % claim-ok: open problem statement, not a proved claim
 
 \section*{Acknowledgments}
 

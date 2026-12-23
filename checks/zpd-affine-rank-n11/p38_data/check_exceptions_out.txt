@@ -1,0 +1,21 @@
+loaded rank2 129750 rank1 385
+N dim 3 masks 80000 40000 2000000
+case mu=4 nu=2 d=23 bad2=44576 good1=58518 good2=49238 dimtot=31 nullity=0 outsideN=0 inN=0 ex=0
+case mu=4 nu=8 d=25 bad2=55600 good1=40294 good2=49238 dimtot=31 nullity=0 outsideN=0 inN=0 ex=0
+case mu=4 nu=10 d=25 bad2=55600 good1=40294 good2=49238 dimtot=31 nullity=0 outsideN=0 inN=0 ex=0
+case mu=4 nu=16 d=26 bad2=60480 good1=32310 good2=49238 dimtot=31 nullity=0 outsideN=0 inN=0 ex=0
+case mu=4 nu=18 d=26 bad2=60480 good1=32310 good2=49238 dimtot=31 nullity=0 outsideN=0 inN=0 ex=0
+case mu=4 nu=24 d=26 bad2=60480 good1=32310 good2=49238 dimtot=31 nullity=0 outsideN=0 inN=0 ex=0
+case mu=4 nu=26 d=26 bad2=60480 good1=32310 good2=49238 dimtot=31 nullity=0 outsideN=0 inN=0 ex=0
+case mu=8 nu=1 d=26 bad2=60480 good1=49238 good2=32310 dimtot=31 nullity=0 outsideN=0 inN=0 ex=0
+case mu=16 nu=1 d=25 bad2=55600 good1=49238 good2=40294 dimtot=31 nullity=0 outsideN=0 inN=0 ex=0
+case mu=16 nu=2 d=27 bad2=47872 good1=58518 good2=40294 dimtot=31 nullity=0 outsideN=0 inN=0 ex=0
+case mu=24 nu=1 d=26 bad2=60480 good1=49238 good2=32310 dimtot=31 nullity=0 outsideN=0 inN=0 ex=0
+case mu=32 nu=1 d=23 bad2=44576 good1=49238 good2=58518 dimtot=31 nullity=0 outsideN=0 inN=0 ex=0
+case mu=32 nu=2 d=25 bad2=38400 good1=58518 good2=58518 dimtot=31 nullity=0 outsideN=0 inN=0 ex=0
+case mu=32 nu=8 d=27 bad2=47872 good1=40294 good2=58518 dimtot=31 nullity=0 outsideN=0 inN=0 ex=0
+case mu=32 nu=10 d=27 bad2=47872 good1=40294 good2=58518 dimtot=31 nullity=0 outsideN=0 inN=0 ex=0
+case mu=40 nu=1 d=26 bad2=60480 good1=49238 good2=32310 dimtot=31 nullity=0 outsideN=0 inN=0 ex=0
+case mu=48 nu=1 d=25 bad2=55600 good1=49238 good2=40294 dimtot=31 nullity=0 outsideN=0 inN=0 ex=0
+case mu=48 nu=2 d=27 bad2=47872 good1=58518 good2=40294 dimtot=31 nullity=0 outsideN=0 inN=0 ex=0
+case mu=56 nu=1 d=26 bad2=60480 good1=49238 good2=32310 dimtot=31 nullity=0 outsideN=0 inN=0 ex=0

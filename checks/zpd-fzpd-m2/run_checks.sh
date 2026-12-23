@@ -4,6 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 python3 p32_a12_fzpd_lowdeg_check.py
+python3 p37_a12_fzpd_deg3_uniform_check.py
 python3 p34_a12_fzpd_deg4_check.py
 python3 verify_extras.py
 rm -rf .scratch

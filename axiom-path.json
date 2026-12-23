@@ -907,7 +907,7 @@
    "refs": [
     "BajukBresarFagundesIoppolo2024"
    ],
-   "task": "Characterize the multilinear polynomials f for which M_d(F) is f-zpd. Positive known cases: x1x2, [x1,x2], x1∘x2 and the listed Lie, Jordan, cyclic and commutator families. Paper zpd-fzpd-m2 (2026-12-23) treats degrees three and four on M_2(F): it proves the rank criterion E_f=U_f^perp, the degree-three image-rank formula, the characteristic-two Lie-plane classification, the complete F_2 classification (12 negative ternary forms in two orbits), the tables over F_3, F_4 and F_5, a squarefree-determinant criterion, the F_2 quartic census (178,216 orbits, 467 negative), the F_4 lift (432 of the former classes negative), explicit negative quartic forms, the scalar-blind strata over F_3 and F_4, and the support<=3 and support=4 strata over F_3. The exact classification of all quartic forms over F_3 and F_4 and the uniform ternary positive proof over arbitrary fields remain open; the enumeration has 981,225,500 and 488,696,076,899 projective orbits. The general question for all d and all m remains open."
+   "task": "Characterize the multilinear polynomials f for which M_d(F) is f-zpd. Positive known cases: x1x2, [x1,x2], x1 o x2 and the listed Lie, Jordan, cyclic and commutator families. Paper zpd-fzpd-m2 v2 (2026-12-23) proves the complete degree-three classification over every field: all nonzero ternary forms are positive in characteristic not two (including three), and in characteristic two the negative forms are exactly the |F|-2 Lie-plane points with all three parameters nonzero when |F|>2, plus 12 forms in two orbits over F_2. The exact classification of all quartic forms over F_3 and F_4 remains open (981,225,500 and 488,696,076,899 projective orbits), as does the general question for all d and all m."
   },
   {
    "id": "q_nullstellensatz_n",
@@ -2422,6 +2422,269 @@
    "status": "proved",
    "depends_on": [
     "res_fzpd_orbit_counts"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_trace_zero_odd",
+   "kind": "proposition",
+   "name": "Trace-zero plane in odd characteristic",
+   "statement": "Over every field of characteristic not two, every nonzero form in the trace-zero plane T is f-zpd on M_2(F).",
+   "status": "proved",
+   "depends_on": [
+    "res_fzpd_rank_criterion",
+    "res_fzpd_image_rank"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_trace_zero_char2",
+   "kind": "proposition",
+   "name": "Trace-zero plane in characteristic two",
+   "statement": "Over every characteristic-two field, a nonzero form in T is negative exactly when it is a scalar multiple of alpha(t) for some t not in {0,1}.",
+   "status": "proved",
+   "depends_on": [
+    "res_fzpd_char2_family",
+    "res_fzpd_rank_criterion"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_word_space",
+   "kind": "lemma",
+   "name": "Word space and diagonal slices",
+   "statement": "The word contraction space W has dimension 20 over every field; in characteristic not two or three ann(UZ)=W, and diagonal slices restrict the traceless coefficients to F alpha + K_s.",
+   "status": "proved",
+   "depends_on": [
+    "res_fzpd_image_rank"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_intersection",
+   "kind": "lemma",
+   "name": "Linear intersection lemma",
+   "statement": "The intersection I(alpha) of the three spaces F alpha + K_s equals F alpha except on an explicit projective line in T minus three points.",
+   "status": "proved",
+   "depends_on": [
+    "res_fzpd_word_space"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_theoremB",
+   "kind": "theorem",
+   "name": "Reduction in characteristic not two or three",
+   "statement": "In characteristic not two or three and for r_f=4, E_f^perp lies in U_f + span{T+,T-}; hence f is positive iff some zero has nonzero trace pair.",
+   "status": "proved",
+   "depends_on": [
+    "res_fzpd_word_space",
+    "res_fzpd_intersection"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_zero_trace_pair",
+   "kind": "theorem",
+   "name": "Zero with nonzero cyclic trace pair",
+   "statement": "For every nonzero form over every field, if S=0 in odd characteristic then (I,I,I) is a zero with trace pair (2,2), and if S is nonzero there is a zero with nonzero trace pair.",
+   "status": "proved",
+   "depends_on": [
+    "res_fzpd_image_rank"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_char3_all",
+   "kind": "proposition",
+   "name": "All ternary forms positive in characteristic three",
+   "statement": "Over every field of characteristic three, every nonzero ternary form is f-zpd on M_2(F).",
+   "status": "proved",
+   "depends_on": [
+    "res_fzpd_zero_trace_pair",
+    "res_fzpd_trace_zero_odd"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_char2_all",
+   "kind": "proposition",
+   "name": "Rank-four ternary forms positive in characteristic two",
+   "statement": "Over every characteristic-two field with more than two elements, every rank-four ternary form is f-zpd on M_2(F).",
+   "status": "proved",
+   "depends_on": [
+    "res_fzpd_word_space",
+    "res_fzpd_intersection",
+    "res_fzpd_zero_trace_pair"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_uniform_deg3",
+   "kind": "theorem",
+   "name": "Complete degree-three classification over every field",
+   "statement": "A nonzero ternary form is negative over a field F exactly over F_2 in the two exceptional orbits, or in characteristic two with |F|>2 in the Lie plane with all three parameters nonzero.",
+   "status": "proved",
+   "depends_on": [
+    "res_fzpd_f2_deg3",
+    "res_fzpd_trace_zero_odd",
+    "res_fzpd_trace_zero_char2",
+    "res_fzpd_theoremB",
+    "res_fzpd_zero_trace_pair",
+    "res_fzpd_char3_all",
+    "res_fzpd_char2_all"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_a4_rank_one_bases",
+   "kind": "lemma",
+   "name": "Rank-one bases of K_3 and K_4",
+   "statement": "Over every field K, K_3 and K_4 are spanned by rank-one matrices with coordinate determinants -1 and 1.",
+   "status": "proved",
+   "depends_on": [],
+   "refs": []
+  },
+  {
+   "id": "res_a4_pair_dichotomy",
+   "kind": "theorem",
+   "name": "Rank-one pair dichotomy",
+   "statement": "An affine codimension-two T in K_i avoiding rank at most one contains a rank-two matrix whose column plane is not contained in tau perp, for every nonzero tau.",
+   "status": "proved",
+   "depends_on": [
+    "res_a4_rank_one_bases"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_a4_slice_reduction",
+   "kind": "lemma",
+   "name": "Slice reduction",
+   "statement": "A codimension-three avoiding affine subspace has b not in W, s <= 2, and cuts out an affine slice T of K_i of codimension 3-s not containing 0.",
+   "status": "proved",
+   "depends_on": [
+    "res_min_affine_rank"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_a4_no_s2",
+   "kind": "proposition",
+   "name": "No slice dimension two",
+   "statement": "There is no codimension-three avoiding affine subspace with s=2.",
+   "status": "proved",
+   "depends_on": [
+    "res_a4_slice_reduction",
+    "res_a4_rank_one_bases"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_a4_no_s1",
+   "kind": "theorem",
+   "name": "No slice dimension one",
+   "statement": "There is no codimension-three avoiding affine subspace with s=1.",
+   "status": "proved",
+   "depends_on": [
+    "res_a4_slice_reduction",
+    "res_a4_pair_dichotomy"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_a4_s0",
+   "kind": "theorem",
+   "name": "Codimension-three statement for A_4",
+   "statement": "Every affine codimension-three subspace of K_4 contains a matrix of rank at most two over every field.",
+   "status": "proved",
+   "depends_on": [],
+   "refs": []
+  },
+  {
+   "id": "res_a4_upper_41",
+   "kind": "corollary",
+   "name": "Upper bound 41 for A_3 and A_4",
+   "statement": "Over every field, m(A_3) <= 41 and m(A_4) <= 41.",
+   "status": "proved",
+   "depends_on": [
+    "res_dim7_affine_fibre"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_a4_main",
+   "kind": "theorem",
+   "name": "Exact m(A_4) and bounds for A_3",
+   "statement": "Over every field m(A_4)=40; also 40 <= m(A_3) <= 41, and m(A_3)=40 over F_2.",
+   "status": "proved",
+   "depends_on": [
+    "res_a4_no_s2",
+    "res_a4_no_s1",
+    "res_a4_s0",
+    "res_a4_upper_41"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_n11_kernel",
+   "kind": "lemma",
+   "name": "Kernel normal form of N_11",
+   "statement": "The kernel block of N_11 has dimension 31 and normal form K_nf of 6x6 matrices with trace zero and four linear equations, with a 13-dimensional border.",
+   "status": "proved",
+   "depends_on": [],
+   "refs": []
+  },
+  {
+   "id": "res_n11_lower",
+   "kind": "lemma",
+   "name": "Lower 40-flat for N_11",
+   "statement": "Over F_2 the space V_{K_nf} contains an affine subspace of dimension 40 on which every matrix has rank at least three and whose constant minor is -1.",
+   "status": "proved",
+   "depends_on": [
+    "res_n11_kernel"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_n11_no_s0",
+   "kind": "corollary",
+   "name": "No codimension-three subspace of K_nf",
+   "statement": "No affine codimension-three subspace of K_nf over F_2 avoids rank at most two.",
+   "status": "proved",
+   "depends_on": [],
+   "refs": []
+  },
+  {
+   "id": "res_n11_no_s1",
+   "kind": "proposition",
+   "name": "No slice dimension one for N_11",
+   "statement": "No affine codimension-three subspace of V_{K_nf} avoids rank at most two with s=1.",
+   "status": "proved",
+   "depends_on": [
+    "res_n11_no_s0"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_n11_no_s2",
+   "kind": "proposition",
+   "name": "No slice dimension two for N_11",
+   "statement": "No affine codimension-three subspace of V_{K_nf} avoids rank at most two with s=2.",
+   "status": "proved",
+   "depends_on": [],
+   "refs": []
+  },
+  {
+   "id": "res_n11_main",
+   "kind": "theorem",
+   "name": "Exact value m_{F_2}(N_11)",
+   "statement": "For the nilpotent (1,1) algebra N_11 over F_2, m_{F_2}(N_11)=40.",
+   "status": "proved",
+   "depends_on": [
+    "res_n11_lower",
+    "res_n11_no_s0",
+    "res_n11_no_s1",
+    "res_n11_no_s2"
    ],
    "refs": []
   }

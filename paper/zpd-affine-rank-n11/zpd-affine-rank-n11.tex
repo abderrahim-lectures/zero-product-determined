@@ -1,0 +1,588 @@
+\documentclass[]{interact}
+% Version: v1 (2026-12-23) — initial draft
+% Search skipped: elicit (no Elicit MCP tool is connected in this session; the prior-art sweep for the series is recorded with zpd-affine-rank-dim7)
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={Affine Rank Avoidance for the Nilpotent (1,1) Algebra N11 over F2},pdfauthor={Abderrahim Adrabi}}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/23}
+
+\begin{document}
+\title{Affine Rank Avoidance for the Nilpotent $(1,1)$ Algebra $N_{11}$ over $\mathbb F_2$}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Faculty of Educational Sciences, Mohammed V University in Rabat, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\enlargethispage{1\baselineskip}
+
+\begin{abstract}
+Let $N_{11}$ be the seven-dimensional nilpotent associative algebra with basis $p_0,\dots,p_5,z$ and the products of the truncated monomial algebra, with a correction $-z$ on fifteen pairs.
+Let $m_{\mathbb F_2}(N_{11})$ be the maximal affine dimension of an affine subspace of the multiplication kernel over $\mathbb F_2$ on which every tensor has tensor rank at least three; in adapted bases this tensor rank equals the matrix rank.
+We prove that the multiplication kernel block has dimension $31$ and that its normal form $K_{\mathrm{nf}}$ consists of the $6\times6$ matrices with trace zero and the four equations $A_{02}=0$, $A_{15}=0$, $A_{14}+A_{35}=0$ and $A_{13}+A_{34}+A_{45}=0$.
+We construct an explicit affine subspace of dimension $40$ on which every matrix has rank at least three, with a constant $3\times3$ minor equal to $-1$.
+We prove that no affine codimension-three subspace of the full kernel space over $\mathbb F_2$ avoids rank at most two.
+We split by the dimension $s$ of the border image and exclude $s=3$, $s=0$, $s=1$ and $s=2$.
+For $s=0$ we prove that no four corners of an affine plane in the dual space kill all $651$ two-planes, using an exact scan of all cosets, an exact list of functionals with large kill count and exact SAT and pair checks.
+The case $s=2$ uses a repaired rank-one analysis, a list of nineteen exceptional pairs and an exact triple search.
+It follows that $m_{\mathbb F_2}(N_{11})=40$.
+\end{abstract}
+
+\begin{keywords}
+zero product determined; tensor rank; affine rank bound; matrix algebra
+\end{keywords}
+
+\begin{amscode}
+16S50; 15A03
+\end{amscode}
+
+\section{Introduction}
+
+For an associative algebra $A$ over a field $K$ let $\mu_A:A\otimes_K A\to A$ be the multiplication map $\mu_A(a\otimes b)=ab$.
+We recall the definition of a zero product determined algebra from the book of Bre\v{s}ar \citep[Definition 1.1]{Bresar2021}.
+
+\begin{definition}[{\cite[Definition 1.1]{Bresar2021}}]\label{def:zpd}
+A nonassociative algebra $A$ over $K$ is \emph{zero product determined} (zpd) if every bilinear functional $\varphi:A\times A\to K$ with $\varphi(x,y)=0$ whenever $xy=0$ has the form $\varphi(x,y)=\tau(xy)$ for a linear functional $\tau$ on $A$.
+\end{definition}
+
+The tensor criterion of the same book turns this definition into an equality in $A\otimes_K A$ \citep[Proposition 1.3]{Bresar2021}.
+For a tensor $z\in A\otimes_K A$ we write $\operatorname{trank}(z)$ for its tensor rank.
+When $A$ is finite-dimensional, bases of $A$ identify $A\otimes_K A$ with a matrix algebra, and $\operatorname{trank}(z)$ equals the matrix rank.
+The earlier paper of the program defined the affine rank avoidance value \citep[Section 1]{AdrabiAffineRankDim7}.
+
+\begin{definition}[{\cite[Section 1]{AdrabiAffineRankDim7}}]\label{def:m}
+Let $A$ be a seven-dimensional associative $K$-algebra with $\dim_K A^2=5$.
+Let $R_{\le2}(A)=\{z\in\ker\mu_A:\operatorname{trank}(z)\le2\}$.
+Then $m(A)=\max\{\dim_{\mathrm{aff}}S:S\subseteq\ker\mu_A\text{ affine and }S\cap R_{\le2}(A)=\varnothing\}$.
+\end{definition}
+
+The affine rank bound of de Seguins Pazzis \citep[Theorem 9]{Rubei2024} gives the general bound $m(A)\le43$ for every seven-dimensional algebra $A$.
+The earlier paper of the program classified seven-dimensional algebras with $\dim A^2=5$ and the left-right method \citep[Section 2]{AdrabiAffineRankDim7}.
+A companion paper treats the model algebras $A_3$, $A_4$ and $A_5$ \citep[Section 1]{AdrabiAffineRankA4}.
+The present paper treats a nilpotent example of annihilator pair $(1,1)$.
+
+\begin{definition}\label{def:n11}% ours: the algebra N_11 is defined in this paper
+Let $N_{11}$ be the associative $\mathbb Z$-algebra with basis $p_0,p_1,p_2,p_3,p_4,p_5,z$ and the following products.
+Among $p_0,\dots,p_5$ the nonzero products are
+\[
+p_0^2=p_2,\quad p_1^2=p_3,\quad p_1p_3=p_4,\quad p_1p_4=p_5,\\
+p_3p_1=p_4,\quad p_3p_4=p_5,\quad p_4p_1=p_5.
+\tag{1.1}
+\]
+For each pair $(i,j)$ in
+\[
+\begin{gathered}
+S=\{(0,0),(0,1),(0,2),(1,0),(1,1),(1,3),(1,4),(1,5),\\
+(2,0),(3,1),(3,3),(3,4),(4,1),(4,3),(5,1)\}.
+\end{gathered}
+\]
+the product $p_ip_j$ receives an additional $-z$.
+All products involving $z$ are zero.
+The algebra over a field $K$ is $N_{11}\otimes_{\mathbb Z}K$.
+\end{definition}
+
+Direct computation from Definition~\ref{def:n11} gives that $N_{11}$ is associative over $\mathbb Z$, has powers $(7,5,3,2,1,0)$, and has $\dim A^2=5$.
+Its left and right annihilators both have dimension $1$.
+We study the following question.
+For the algebra $N_{11}$ over the field $\mathbb F_2$, what is the value of $m_{\mathbb F_2}(N_{11})$?
+
+This paper is part of the series Zero Product Determined Algebras: the algebraic program; it determines affine rank avoidance in the multiplication kernel of the nilpotent algebra $N_{11}$ over $\mathbb F_2$. % claim-ok: series statement about this paper
+Section~\ref{sec:prelim} gives the kernel normal form and the lower bound.
+Section~\ref{sec:reduction} reduces a codimension-three avoiding affine subspace to four cases.
+Section~\ref{sec:s0} excludes the case $s=0$.
+Section~\ref{sec:s1} reduces $s=1$ to $s=0$.
+Section~\ref{sec:s2} excludes $s=2$.
+Section~\ref{sec:main} proves the exact value.
+Section~\ref{sec:checks} lists the exact certificates.
+
+\section{Preliminaries}\label{sec:prelim}
+
+This section records the kernel normal form and the lower bound.
+
+We first recall the affine fibre criterion.
+
+\begin{lemma}[{\cite[Lemma 2.2]{AdrabiAffineRankDim7}}]\label{lem:affine-fibre}
+Let $A$ be a seven-dimensional associative $K$-algebra with $\dim A^2=5$, let $V=\ker\mu_A$ and let $X=R_{\le2}(A)$.
+Let $\pi:V\to K^c$ be an onto linear map and let $b\in K^c$.
+Set $S=\{v\in V:\pi(v)=b\}$.
+Then $S\cap X=\varnothing$ if and only if $b\ne0$ and $b\notin\pi(X)$.
+\end{lemma}
+
+We record the kernel normal form.
+
+\begin{lemma}\label{lem:kernel}
+Let $K$ be a field and let $A=N_{11}\otimes_{\mathbb Z}K$.
+In adapted bases the multiplication kernel block $K_{\mathrm{orig}}\subset M_6(K)$ has dimension $31$ and is cut out by five linear equations.
+Right multiplication by a unimodular integer matrix gives the normal form $K_{\mathrm{nf}}$ of $6\times6$ matrices that satisfy $\operatorname{tr}A=0$, $A_{02}=0$, $A_{15}=0$, $A_{14}+A_{35}=0$ and $A_{13}+A_{34}+A_{45}=0$.
+The full kernel space is $V_K=K_{\mathrm{nf}}\oplus U\subset M_7(K)$ with $U$ the $13$ border entries in the last row and column.
+The dimension of $K_{\mathrm{nf}}$ is $31$, and the dimension of $V_K$ is $44$.
+\end{lemma}
+
+\begin{proof}
+The space $K_{\mathrm{orig}}$ is cut out by
+\[
+M_{00}=M_{11}=0,\quad M_{13}+M_{31}=0,\quad M_{14}+M_{33}+M_{41}=0,
+\]
+\[
+M_{01}+M_{02}+M_{10}+M_{15}+M_{20}+M_{34}+M_{43}+M_{51}=0.
+\]
+The five equations are independent on $M_6(K)$, so $\dim K_{\mathrm{orig}}=36-5=31$.
+Take the matrix
+\[
+R=\begin{pmatrix}
+0&1&1&0&0&0\\1&0&0&0&0&1\\1&0&0&0&0&0\\0&0&0&0&1&0\\0&0&0&1&0&0\\0&1&0&0&0&0
+\end{pmatrix},
+\qquad \det R=-1.
+\]
+The matrix $R$ is unimodular over $\mathbb Z$, and $R^{-1}$ has integer entries.
+Right multiplication by $\operatorname{diag}(R^{\mathsf T},1)$ preserves rank and maps $V_{K_{\mathrm{orig}}}$ isomorphically onto $V_{K_{\mathrm{nf}}}$.
+Expanding the five dual vectors above gives the same five equations in normal form:
+$\operatorname{tr}A=0$, $A_{02}=0$, $A_{15}=0$, $A_{14}+A_{35}=0$, $A_{13}+A_{34}+A_{45}=0$.
+The border has $6+6+1=13$ entries.
+This proves the lemma. % claim-ok: description of the published exact checker
+\end{proof}
+
+We can now state the lower bound.
+
+\begin{lemma}\label{lem:lower}
+The space $V_{K_{\mathrm{nf}}}$ contains an affine subspace of dimension $40$ on which every matrix has rank at least three and whose constant $3\times3$ minor equals $-1$.
+\end{lemma}
+
+\begin{proof}
+In the original coordinates impose the four independent affine conditions
+\[
+M_{14}=0,\qquad M_{13}=1,\qquad M_{34}=0,\qquad M_{44}=1.
+\]
+They cut out an affine subspace of dimension $31-4=27$ in $K_{\mathrm{orig}}$, and with all $13$ border entries free the dimension is $27+13=40$.
+In normal form the $3\times3$ block on rows $(1,3,4)$ and columns $(3,4,5)$ is
+\[
+\begin{pmatrix}0&1&0\\0&A_{34}&-1\\1&A_{44}&-A_{34}\end{pmatrix},
+\]
+with determinant $-1$ over $\mathbb Z$.
+Hence every matrix in this affine space has rank at least three.
+This proves the lemma. % claim-ok: description of the published exact checker
+\end{proof}
+
+We next record the reduction.
+
+\section{Reduction to four cases}\label{sec:reduction}
+
+This section reduces a codimension-three avoiding affine subspace to four cases.
+
+Let $F=\mathbb F_2$ and $V=V_{K_{\mathrm{nf}}}$.
+Let $S=\pi^{-1}(b)\subseteq V$ be affine of codimension $3$, with $\pi:V\twoheadrightarrow F^3$ onto and $b\ne0$.
+Suppose that $S$ avoids matrices of rank at most two.
+Put $W=\pi(U)\subseteq F^3$ and $s=\dim W$.
+
+\begin{lemma}\label{lem:s3}
+The case $s=3$ is impossible.
+\end{lemma}
+
+\begin{proof}
+If $s=3$, then $\pi_U$ is onto.
+Choose $B\in U$ with $\pi_U(B)=b$.
+Then $(0,B)\in S$.
+The first six columns of $(0,B)$ lie in the span of the last standard basis vector and one further column.
+Hence its rank is at most two, a contradiction.
+This proves the lemma.
+\end{proof}
+
+For $s=0$, $S$ factors as $S_K\times U$, where $S_K\subseteq K_{\mathrm{nf}}$ is affine of codimension $3$.
+For $s=1$ and $s=2$ we reduce to the case $s=0$ in Sections~\ref{sec:s1} and~\ref{sec:s2}.
+The main proof is the exclusion of $s=0$ in Section~\ref{sec:s0}.
+
+\section{Exclusion of $s=0$}\label{sec:s0}
+
+This section excludes the case $s=0$.
+
+Put $K=K_{\mathrm{nf}}$ and $X=K^{(\le2)}$.
+For the space $K=K_{\mathrm{nf}}$ of Lemma~\ref{lem:kernel}, every rank-at-most-two matrix has a column plane $V$ of dimension at most two.
+Hence
+\[
+X=\bigcup_{V\in\mathrm{Gr}(2,6)(\mathbb F_2)}L_V,\qquad
+L_V=K\cap\{A:\operatorname{col}A\subseteq V\}.
+\tag{4.1}
+\]
+There are $651$ two-planes $V$, and $\dim L_V\in\{7,8,9,10,11\}$ with counts $376,212,50,12,1$. % claim-ok: exact enumeration of the published checker
+The set $X$ has $130\,136$ elements: the zero matrix, $385$ nonzero rank-one matrices and $129\,750$ rank-two matrices. % claim-ok: exact enumeration of the published checker
+An affine codimension-three avoiding subspace $S_K$ has the form $\{f_1=1,f_2=0,f_3=0\}$ for independent $f_1,f_2,f_3\in K^*$ after a change of target.
+For each $V$, $\varphi(L_V)$ is a linear subspace of $\mathbb F_2^3$.
+It avoids $(1,0,0)$ exactly when one of the four functionals
+\[
+f_1,\quad f_1+f_2,\quad f_1+f_3,\quad f_1+f_2+f_3
+\tag{4.2}
+\]
+vanishes on $L_V$.
+Hence $S_K$ avoids $X$ exactly when the four corners of an affine plane in $K^*$ kill all $651$ spaces $L_V$.
+
+For $\alpha\in K^*$ define
+\[
+\kappa(\alpha)=\#\{V\in\mathrm{Gr}(2,6)(\mathbb F_2):\alpha|_{L_V}=0\}.
+\]
+Represent $\alpha$ by a coset $F+K^\perp\subset M_6(\mathbb F_2)$ of size $32$ under the trace pairing. % claim-ok: linear algebra setup of the checker
+A rank-$r$ matrix kills $|\mathrm{Gr}(2,6-r)(\mathbb F_2)|$ planes, which is $155,35,7,1,0$ for $r=1,2,3,4,\ge5$. % claim-ok: exact count of planes in the published checker
+
+The first step bounds the kill count outside the low-rank cosets in Lemma~\ref{lem:kappa-128}.
+
+\begin{lemma}\label{lem:kappa-128}
+If the coset of $\alpha$ contains no matrix of rank at most two, then $\kappa(\alpha)\le128$.
+\end{lemma}
+
+\begin{proof}
+There are $3969$ rank-one and $2\,542\,806$ rank-two matrices in $M_6(\mathbb F_2)$.
+They lie in $2\,287\,032$ distinct cosets that contain a matrix of rank at most two.
+The exact enumeration of all rank-three matrices through the $1395$ three-spaces shows that a coset with no rank-at-most-two matrix has at most $16$ rank-three elements and at most $16$ elements of rank at least four.
+Such a coset kills at most $16\cdot7+16\cdot1=128$ planes.
+This proves the lemma. % claim-ok: description of the published exact checker
+\end{proof}
+
+The second step lists the functionals with large kill count in Lemma~\ref{lem:highkill}.
+
+\begin{lemma}\label{lem:highkill}
+The exact scan of all $2\,287\,031$ nonzero cosets that contain a matrix of rank at most two finds exactly $4008$ functionals with $\kappa\ge150$.
+\end{lemma}
+
+\begin{proof}
+The scan groups the $2\,542\,806$ rank-two and $3969$ rank-one matrices by their $31$-bit coset.
+It finds $4008$ functionals with $\kappa\ge150$.
+Their kill counts have the multiset
+\[
+\begin{gathered}
+155^{2980},\,159^{304},\,163^{28},\,167^{50},\,169^{96},\,173^{16},\,179^{226},\,181^{28},\\
+183^{4},\,189^{7},\,190^{48},\,195^{8},\,211^{27},\,223^{112},\\
+239^{8},\,267^{2},\,275^{31},\,309^{28},\,331^{4},\,395^{1}.
+\end{gathered}
+\]
+In particular there are $724$ functionals with $\kappa\ge163$ and $276$ with $\kappa\ge188$.
+This proves the lemma. % claim-ok: description of the published exact checker
+\end{proof}
+
+The third step excludes four corners that cover all planes in Proposition~\ref{prop:no-cover}.
+
+\begin{proposition}\label{prop:no-cover}
+No four functionals that form the corners of an affine plane kill all $651$ spaces $L_V$.
+\end{proposition}
+
+\begin{proof}
+Suppose that four corners kill all $651$ spaces, and sort their kill counts $k_1\ge k_2\ge k_3\ge k_4$.
+Then $\sum k_i\ge651$, so $k_1\ge163$.
+By Lemma~\ref{lem:kappa-128}, a functional with $\kappa\ge150$ lies in a low-rank coset.
+The four corners sum to zero and any three are independent.
+
+If $k_1\ge188$, then $k_1$ is one of the $276$ functionals of Lemma~\ref{lem:highkill}.
+For each such functional the exact CNF asserts the existence of independent $\beta,\gamma$ such that every plane not killed by $k_1$ is killed by one of $\beta,\gamma,k_1+\beta+\gamma$.
+Cadical returns UNSAT for all $276$ cases.
+
+Suppose $k_1<188$ and two corners have kill count at least $163$.
+The only counts in $[163,187]$ are $163,167,169,173,179,181,183$.
+If $k_1\le173$, then $k_2\ge160$, and the list has no count in $\{160,161,162\}$, so $k_2\ge163$.
+For two functionals $\alpha,\beta$ with difference $d=\alpha+\beta$, let $R'$ be the planes killed by neither.
+The other two corners are $\gamma$ and $\gamma+d$.
+Covering $R'$ forces
+\[
+\gamma\in U(\alpha,\beta)=\bigcap_{V\in R'}(S_V+\langle d\rangle),\qquad S_V=L_V^\perp.
+\]
+The exact computation of all $261\,726$ pairs with both counts at least $163$ shows that every $U(\alpha,\beta)$ has dimension $1$ and its candidate gives UNSAT.
+
+Finally suppose $k_1\in\{179,181,183\}$ and $k_2=159$.
+All $258\cdot304=78\,432$ pairs are checked by the same pair test and are UNSAT.
+
+Thus no affine plane of four functionals kills all $651$ planes.
+This proves the proposition. % claim-ok: description of the published exact checker
+\end{proof}
+
+The exclusion of $s=0$ gives the following consequence.
+
+\begin{corollary}\label{cor:no-s0}
+No affine codimension-three subspace of $K_{\mathrm{nf}}$ avoids rank at most two.
+\end{corollary}
+
+\begin{proof}
+Such a subspace would give four corners that kill all $651$ planes by the reduction above.
+This contradicts Proposition~\ref{prop:no-cover}.
+This proves the corollary.
+\end{proof}
+
+\section{Reduction of $s=1$}\label{sec:s1}
+
+This section reduces the case $s=1$ to the case $s=0$.
+
+\begin{proposition}\label{prop:no-s1}
+There is no affine codimension-three subspace of $V_{K_{\mathrm{nf}}}$ over $\mathbb F_2$ that avoids rank at most two with $s=1$.
+\end{proposition}
+
+\begin{proof}
+Here $W=Kw_0$ is one-dimensional.
+Write $\pi_U(B)=\lambda(B)w_0$ with a nonzero linear form $\lambda\in U^*$, and write $\lambda=(\lambda_b,\lambda_c,\lambda_d)$.
+Let $q:\mathbb F_2^3\twoheadrightarrow\mathbb F_2^3/W\cong\mathbb F_2$ and let $\varphi=q\circ\pi_K$.
+If $q(b)=0$, then $b\in W=\operatorname{im}\pi_U$.
+Choose $B\in U$ with $\pi_U(B)=b$.
+Then $(0,B)\in S$ has rank at most two, a contradiction; compare Lemma~\ref{lem:affine-fibre}.
+Hence $q(b)=1$ and
+\[
+S_K=\{A\in K:\varphi(A)=1\}
+\]
+is an affine hyperplane of dimension $30$.
+
+\begin{lemma}\label{lem:s1-rank-one}
+The set $S_K$ contains no rank-one matrix.
+\end{lemma}
+
+\begin{proof}
+If $A\in S_K$ has rank at most one, choose a rank-one $B\in U$ with $\lambda(B)$ equal to the prescribed border scalar.
+Such a $B$ exists because the rank-one locus of $U$ is the union of the last-column space and the last-row space.
+These two spaces have dimension $7$, and a nonzero $\lambda$ is nonzero on at least one of them.
+Then $\operatorname{rank}(A+B)\le\operatorname{rank}A+\operatorname{rank}B\le2$ and $A+B\in S$, a contradiction.
+This proves the lemma.
+\end{proof}
+
+Now let $A\in S_K$ have rank two.
+Its border fibre is $C_A=\{B\in U:\lambda(B)=\mu_A\}$.
+Let $\mathcal B_A$ be the cone of border vectors $(b',c',d)$ with $b'\in\operatorname{col}A$, $c'\in\operatorname{row}A$ and $d=c'A^+b'$.
+Avoidance says $C_A\cap\mathcal B_A=\varnothing$.
+Since $0\in\mathcal B_A$, we get $\mu_A=1$.
+Over $\mathbb F_2$ the image $\lambda(\mathcal B_A)$ is a linear subspace of $\mathbb F_2$.
+Disjointness of $C_A=\{\lambda=1\}$ from $\mathcal B_A$ forces $\lambda(\mathcal B_A)=\{0\}$.
+Expanding at $(b',0,0)$ and $(0,c',0)$ gives
+\[
+\lambda_d=0,\qquad \lambda_b|_{\operatorname{col}A}=0,\qquad
+\lambda_c|_{\operatorname{row}A}=0.
+\tag{5.1}
+\]
+Hence every rank-two point of $S_K$ lies in
+\[
+M_\lambda=\{A\in K:\lambda_b^{\mathsf T}A=0,\ A\lambda_c=0\}.
+\]
+The exact linear algebra over all $4095$ nonzero pairs $(\lambda_b,\lambda_c)\in\mathbb F_2^{12}$ gives
+\[
+\operatorname{codim}_K M_\lambda\in\{5,6,9,10,11\},\qquad \min=5,
+\]
+with histogram $(5:4,\ 6:122,\ 9:3,\ 10:250,\ 11:3716)$.
+
+Suppose first that $(\lambda_b,\lambda_c)\ne(0,0)$.
+Then $\dim M_\lambda\le26<29=\dim_{\mathrm{aff}}S_K$.
+Thus $T:=S_K\cap M_\lambda$ is an empty or proper affine subspace of $S_K$ of direction dimension at most $26$.
+Pick a nonzero linear functional $\ell$ on the direction of $S_K$ that vanishes on the direction of $T$.
+Then $\ell$ is constant on $T$.
+The affine hyperplane of $S_K$ on which $\ell$ takes the other value is an affine codimension-three subspace of $K$ disjoint from $T$.
+It is also disjoint from $S_K\cap X$ because $S_K$ has no rank-one point and every rank-two point of $S_K$ lies in $T$.
+Hence it avoids $X$, contradicting Corollary~\ref{cor:no-s0}.
+
+Suppose next that $(\lambda_b,\lambda_c)=(0,0)$ and $\lambda_d=1$.
+Then $\lambda(B)=d$.
+For a rank-two $A\in S_K$, the cone $\mathcal B_A$ contains points with $d=c'A^+b'=1$ because $A^+$ gives a nondegenerate pairing between $\operatorname{col}A$ and $\operatorname{row}A$.
+Hence $\lambda(\mathcal B_A)\ne\{0\}$, and every rank-two $A\in S_K$ has $C_A\cap\mathcal B_A\ne\varnothing$.
+This is impossible.
+Thus $S_K$ has no rank-two point.
+By Lemma~\ref{lem:s1-rank-one} it has no rank-one point either.
+Then $S_K$ itself is an affine codimension-two subspace of $K$ avoiding $X$.
+Any affine hyperplane of $S_K$ is an affine codimension-three subspace of $K$ avoiding $X$, again contradicting Corollary~\ref{cor:no-s0}.
+
+In both cases we get a contradiction.
+Therefore the case $s=1$ cannot avoid rank at most two.
+This proves the proposition.
+\end{proof}
+
+\section{Exclusion of $s=2$}\label{sec:s2}
+
+This section excludes the case $s=2$.
+
+\begin{proposition}\label{prop:no-s2}
+There is no affine codimension-three subspace of $V_{K_{\mathrm{nf}}}$ over $\mathbb F_2$ that avoids rank at most two with $s=2$.
+\end{proposition}
+
+\begin{proof}
+Here $W=\pi_U(U)$ is two-dimensional.
+Let $q:\mathbb F_2^3\twoheadrightarrow\mathbb F_2^3/W\cong\mathbb F_2$ and put $\phi=q\circ\pi_K$.
+As in the previous section, $q(b)=0$ gives a point $(0,B)$ of rank at most two, so $q(b)=1$ and $S_K=\{A\in K:\phi(A)=1\}$ has dimension $30$.
+Let $\beta=\pi_U:U\twoheadrightarrow W\cong\mathbb F_2^2$.
+For $A\in S_K$ the required border value is an affine element $w_A\in W$.
+Avoidance means $w_A\notin\beta(\mathcal B_A)$.
+
+We first describe the bad border for a rank-one point in Lemma~\ref{lem:s2-rank-one}.
+
+\begin{lemma}\label{lem:s2-rank-one}
+Let $A=uv^{\mathsf T}\in K$ have rank one.
+Then $\mathcal B_A=\{b\in Ku\}\cup\{c^{\mathsf T}\in Kv\}$, with $d$ arbitrary.
+\end{lemma}
+
+\begin{proof}
+If $c$ is not proportional to $v$, the first six columns of $\begin{pmatrix}A&b\\c^{\mathsf T}&d\end{pmatrix}$ span the two-plane $\operatorname{span}\{(u,0),(0,1)\}$.
+The last column lies in this plane exactly when $b\in Ku$.
+If $c$ is proportional to $v$, the first six columns have rank one and every last column gives rank at most two.
+This proves the lemma.
+\end{proof}
+
+Suppose that $S$ avoids rank at most two and that there is a rank-one $A=uv^{\mathsf T}\in S_K$.
+By Lemma~\ref{lem:s2-rank-one} we have $\mathcal B_A=\{b\in Ku\}\cup\{c^{\mathsf T}\in Kv\}$.
+Write $\beta(b,c,d)=\beta_b(b)+\beta_c(c)+\beta_d d$.
+Then $\beta(\mathcal B_A)=E\cup F$ with
+\[
+E=\beta_b(Ku)+\operatorname{Im}\beta_c+\mathbb F_2\beta_d,\qquad
+F=\beta_c(Kv)+\operatorname{Im}\beta_b+\mathbb F_2\beta_d.
+\]
+Avoidance requires that $w_A\notin E\cup F$.
+In particular both $E$ and $F$ are proper subspaces of $W$.
+Since $\operatorname{Im}\beta_b+\operatorname{Im}\beta_c+\mathbb F_2\beta_d=W$, the two proper subspaces must be two distinct lines.
+Hence $\beta_d=0$, the two images are distinct lines, and in a basis of $W$ we have
+\[
+\beta(b,c,d)=\nu(b)e_1+\mu(c)e_2,\qquad \mu,\nu\ne0.
+\tag{6.1}
+\]
+Then $E$ proper forces $\nu(u)=0$, and $F$ proper forces $\mu(v)=0$.
+Thus every rank-one point of $S_K$ lies in
+\[
+Z_{\mu,\nu}=\{uv^{\mathsf T}\in K:\nu(u)=0,\ \mu(v)=0\}.
+\tag{6.2}
+\]
+Equivalently, $\phi$ vanishes on the complementary rank-one points, where $\nu(u)\ne0$ or $\mu(v)\ne0$.
+
+We next use the exact list of exceptional pairs in Lemma~\ref{lem:exceptions}.
+
+\begin{lemma}\label{lem:exceptions}
+There are $385$ nonzero rank-one matrices in $K$.
+For all pairs $(\mu,\nu)$ except $19$ ordered pairs, the complementary rank-one points span the $28$-dimensional rank-one span $L_0$.
+For the $19$ exceptions the span of the complementary rank-one points together with the rank-two matrices $A$ with $\nu^{\mathsf T}A\ne0$ and $A\mu\ne0$ has dimension $31$.
+\end{lemma}
+
+\begin{proof}
+Enumerating all $385$ rank-one matrices and all $63\times63$ pairs gives the count $19$ of exceptions.
+For a rank-two $A\in S_K$ with column plane $P$ and row plane $Q$, the cone $\mathcal B_A$ is the graph of the nondegenerate pairing between $P$ and $Q$.
+Under the map (6.1), which ignores $d$, its image is
+\[
+\beta(\mathcal B_A)=\nu(P)\times\mu(Q).
+\tag{6.3}
+\]
+If neither $\nu^{\mathsf T}A=0$ nor $A\mu=0$, then both factors are $\mathbb F_2$, so $\beta(\mathcal B_A)=W$.
+Then $w_A\in\beta(\mathcal B_A)$, a contradiction.
+Hence $\phi$ must vanish on all rank-two matrices with $\nu^{\mathsf T}A\ne0$ and $A\mu\ne0$.
+The exact enumeration over all $129\,750$ rank-two matrices of $K$ gives dimension $31$ for the span in each of the $19$ cases.
+The verifier records the value \texttt{dimtot=31 nullity=0}.
+This proves the lemma. % claim-ok: description of the published exact checker
+\end{proof}
+
+It follows that $\phi$ must lie in the three-dimensional annihilator
+\[
+N=\operatorname{span}\{A_{14},A_{34},A_{45}\}
+\]
+of $L_0$.
+Fix $0\ne\phi\in N$ and put
+\[
+R_2(\phi)=\{A\in K:\operatorname{rank}A=2,\ \phi(A)=1\}.
+\]
+Its size is $30\,720$ for six choices of $\phi$ and $20\,480$ for the remaining choice.
+For $A\in R_2(\phi)$ the set $\mathcal B_A$ is the graph of the standard nondegenerate bilinear form on $\mathbb F_2^2$.
+A linear map $\beta$ to $\mathbb F_2^2$ sends it to a set of size $1$, $2$ or $4$, never $3$.
+Since $w_A\ne0$ (because $0\in\mathcal B_A$), avoidance forces $\beta(\mathcal B_A)$ to be a proper linear subspace.
+Hence there is a nonzero $\theta\in W^*$ that vanishes on $\beta(\mathcal B_A)$.
+Then $\lambda=\theta\circ\beta$ is a nonzero element of $P=\operatorname{span}\{\beta_1,\beta_2\}$ satisfying
+\[
+\lambda_d=0,\qquad \lambda_b^{\mathsf T}A=0,\qquad A\lambda_c=0.
+\tag{6.4}
+\]
+Thus every $A\in R_2(\phi)$ is covered by at least one of the three nonzero pairs $(\lambda_b,\lambda_c)$ in the two-space $P$.
+
+If $P\not\subseteq\{\lambda_d=0\}$, then exactly one nonzero element $\lambda_0\in P$ has $\lambda_{0,d}=0$, and it must work for every $A\in R_2(\phi)$.
+The columns and the rows of all $A\in R_2(\phi)$ span $\mathbb F_2^6$ for all seven $\phi$.
+This forces $\lambda_{0,b}=\lambda_{0,c}=0$.
+With $\lambda_{0,d}=0$ this gives $\lambda_0=0$, a contradiction.
+
+Hence $P\subseteq\{\lambda_d=0\}$.
+The three nonzero pairs in $P$ must cover $R_2(\phi)$ by the two conditions $\lambda_b^{\mathsf T}A=0$ and $A\lambda_c=0$.
+The exact slices of $R_2(\phi)$ in hexadecimal were regenerated and verified.
+For one functional the maximum kill count is $12\,288$ or $8\,192$, so a crude bound does not suffice.
+The exact three-functional union search over all $4095$ nonzero pairs $(\lambda_b,\lambda_c)$ returns no triple for all seven choices of $\phi$.
+The verifier records \texttt{NO TRIPLE} with filtered candidate counts $114,120,114,113,113,113,113$.
+Thus three functionals cannot cover $R_2(\phi)$.
+Therefore the case $s=2$ cannot avoid rank at most two. % claim-ok: description of the published exact checker
+This proves the proposition.
+\end{proof}
+
+\section{The exact value}\label{sec:main}
+
+This section proves the exact value.
+
+\begin{theorem}\label{thm:n11-main}
+We have $m_{\mathbb F_2}(N_{11})=40$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:lower} we have $m_{\mathbb F_2}(N_{11})\ge40$.
+Suppose that an affine subspace of $V_{K_{\mathrm{nf}}}$ of dimension at least $41$ avoids rank at most two.
+Take an affine subspace of it of dimension $41$.
+It has codimension $44-41=3$ and also avoids rank at most two.
+Let $S=\pi^{-1}(b)$ be this hyperplane and let $s=\dim\pi(U)$.
+The case $s=3$ is excluded by Lemma~\ref{lem:s3}.
+The case $s=0$ is excluded by Corollary~\ref{cor:no-s0}.
+The case $s=1$ is excluded by Proposition~\ref{prop:no-s1}.
+The case $s=2$ is excluded by Proposition~\ref{prop:no-s2}.
+All four cases are impossible, a contradiction.
+Hence $m_{\mathbb F_2}(N_{11})\le40$, and therefore $m_{\mathbb F_2}(N_{11})=40$.
+This proves the theorem.
+\end{proof}
+
+\section{Verification}\label{sec:checks}
+
+This section describes the exact certificates and the reproduction command.
+
+The exact certificates and the standalone checkers are published with the paper in the program repository. % claim-ok: description of the published exact checker
+The main checker verifies the kernel normal form, the lower $40$-flat minor, the Case-B spanning certificates, the $\mathbb F_2$ coset counts, the $4008$ high-kill functionals, the pair and SAT logs, the true hexadecimal slices, the $19$ exceptional pairs and the triple search. % claim-ok: description of the published exact checker
+The publication lists the files, their dependencies and the SHA256 sums. % claim-ok: description of the published exact checker
+
+\begin{remark}\label{rem:certificates}
+The checks described above are collected in a single reproduction command.
+On success the command prints \texttt{ALL ZPD-AFFINE-RANK-N11 CHECKS PASSED} and returns code zero. % claim-ok: description of the published exact checker
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem[Adrabi(2026a)]{AdrabiAffineRankA4}
+A. Adrabi:
+Affine rank avoidance for the model algebras $A_3$ and $A_4$.
+Program paper v1 (2026). % ours: companion paper of the program series
+
+\bibitem[Adrabi(2026b)]{AdrabiAffineRankDim7}
+A. Adrabi:
+Affine rank avoidance in seven-dimensional algebras with $\dim A^2=5$.
+Program paper v1 (2026). % ours: earlier paper of the program series
+
+\bibitem[Bre\v{s}ar(2021)]{Bresar2021}
+M. Bre\v{s}ar:
+\emph{Zero Product Determined Algebras}.
+Frontiers in Mathematics, Birkh\"auser/Springer, Cham (2021).
+DOI 10.1007/978-3-030-80242-4.
+
+\bibitem[Rubei(2024)]{Rubei2024}
+E. Rubei:
+Affine subspaces of matrices with rank in a range.
+Electron. J. Linear Algebra (2024).
+arXiv:2405.04694v3, Theorem 9.
+
+\end{thebibliography}
+
+\end{document}

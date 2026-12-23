@@ -109,164 +109,198 @@ REFERENCES = [
      "cite": "H. Ghahramani, D. Hosseini, <em>Two-sided zero product determined triangular algebras</em>, J. Algebra Appl. (2026).",
      "url": "https://doi.org/10.1142/S0219498826500064",
      "simple": "Proves that a triangular algebra is two-sided zpd if and only if both diagonal algebras are, and studies block triangular and commutativity preserving cases."},
-    {"key": "ZpdChar2", "label": "zpd-char2-nonunital v1 (PDF)",
+    {"key": "ZpdChar2", "label": "Zero Jordan Product Determined Algebras in Characteristic Two and Outside the Unital Class",
      "cite": "A. Adrabi, <em>Zero Jordan Product Determined Algebras in Characteristic Two and Outside the Unital Class</em>, program paper v1 (2026).",
-     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/pdf/zpd-char2-nonunital-v1.pdf",
+     "url": "https://www.alphaxiv.org/abs/2612.zero-jordan-product-determined-algebras",
      "simple": "The program paper on zJpd versus zpd in characteristic two and outside the unital class."},
-    {"key": "ZpdChar2Src", "label": "zpd-char2-nonunital source",
+    {"key": "ZpdChar2Src", "label": "Source: Zero Jordan Product Determined Algebras in Characteristic Two and Outside the Unital Class",
      "cite": "A. Adrabi, <em>Zero Jordan Product Determined Algebras in Characteristic Two and Outside the Unital Class</em>, LaTeX source.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/paper/zpd-char2-nonunital/zpd-char2-nonunital.tex",
      "simple": "The LaTeX source of the first program paper."},
-    {"key": "ZpdChar2Check", "label": "check zpd-char2-nonunital",
+    {"key": "ZpdChar2Check", "label": "Check: zpd-char2-nonunital",
      "cite": "Exact certificate and Lean checker for <em>zpd-char2-nonunital</em>.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-char2-nonunital/README.md",
      "simple": "Multiplication tables, kernel ranks and idempotent identities, verified by a standalone Lean 4 checker."},
-    {"key": "ZpdLieH2", "label": "zpd-lie-h2 v1 (PDF)",
+    {"key": "ZpdLieH2", "label": "Zero Product Determined Lie Algebras and Vanishing Second Cohomology",
      "cite": "A. Adrabi, <em>Zero Product Determined Lie Algebras and Vanishing Second Cohomology</em>, program paper v1 (2026).",
-     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/pdf/zpd-lie-h2-v1.pdf",
+     "url": "https://www.alphaxiv.org/abs/2612.zero-product-determined-lie-algebras-cohomology",
      "simple": "The program paper showing that neither implication between zpd and vanishing second cohomology holds for Lie algebras."},
-    {"key": "ZpdLieH2Src", "label": "zpd-lie-h2 source",
+    {"key": "ZpdLieH2Src", "label": "Source: Zero Product Determined Lie Algebras and Vanishing Second Cohomology",
      "cite": "A. Adrabi, <em>Zero Product Determined Lie Algebras and Vanishing Second Cohomology</em>, LaTeX source.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/paper/zpd-lie-h2/zpd-lie-h2.tex",
      "simple": "The LaTeX source of the second program paper."},
-    {"key": "ZpdLieH2Check", "label": "check zpd-lie-h2",
+    {"key": "ZpdLieH2Check", "label": "Check: zpd-lie-h2",
      "cite": "Exact certificate and Lean checker for <em>zpd-lie-h2</em>.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-lie-h2/README.md",
      "simple": "Bracket table, cocycle and coboundary data, verified by a standalone Lean 4 checker."},
-    {"key": "ZpdNonunitalMatrix", "label": "zpd-nonunital-matrix v1 (PDF)",
+    {"key": "ZpdNonunitalMatrix", "label": "Nonunital Matrix Algebras and Ideal Closure in Zero Product Determined Algebras",
      "cite": "A. Adrabi, <em>Nonunital Matrix Algebras and Ideal Closure in Zero Product Determined Algebras</em>, program paper v1 (2026).",
-     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/pdf/zpd-nonunital-matrix-v1.pdf",
+     "url": "https://www.alphaxiv.org/abs/2612.nonunital-matrix-algebras-ideal-closure",
      "simple": "The program paper showing that not every nonunital matrix algebra is zpd and that ideal closure fails."},
-    {"key": "ZpdNonunitalMatrixSrc", "label": "zpd-nonunital-matrix source",
+    {"key": "ZpdNonunitalMatrixSrc", "label": "Source: Nonunital Matrix Algebras and Ideal Closure in Zero Product Determined Algebras",
      "cite": "A. Adrabi, <em>Nonunital Matrix Algebras and Ideal Closure in Zero Product Determined Algebras</em>, LaTeX source.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/paper/zpd-nonunital-matrix/zpd-nonunital-matrix.tex",
      "simple": "The LaTeX source of the third program paper."},
-    {"key": "ZpdNonunitalMatrixCheck", "label": "check zpd-nonunital-matrix",
+    {"key": "ZpdNonunitalMatrixCheck", "label": "Check: zpd-nonunital-matrix",
      "cite": "Exact certificate and Lean checker for <em>zpd-nonunital-matrix</em>.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-nonunital-matrix/README.md",
      "simple": "Multiplication table, matrix counterexample and rank lemma, verified by a standalone Lean 4 checker."},
-    {"key": "ZpdNullstellensatz", "label": "zpd-nullstellensatz-m2 v3 (PDF)",
+    {"key": "ZpdNullstellensatz", "label": "The Degree-Three Multilinear Nullstellensatz for Matrix Algebras and the Sharp Bound N(2)=4",
      "cite": "A. Adrabi, <em>The Degree-Three Multilinear Nullstellensatz for Matrix Algebras and the Sharp Bound N(2)=4</em>, program paper v2 (2026).",
-     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/pdf/zpd-nullstellensatz-m2-v2.pdf",
+     "url": "https://www.alphaxiv.org/abs/2612.degree-three-multilinear-nullstellensatz-matrix-algebras",
      "simple": "The program paper proving the degree-three multilinear Nullstellensatz for M_2(F) and every M_d(F), and N(2)=4."},
-    {"key": "ZpdNullstellensatzSrc", "label": "zpd-nullstellensatz-m2 source",
+    {"key": "ZpdNullstellensatzSrc", "label": "Source: The Degree-Three Multilinear Nullstellensatz for Matrix Algebras and the Sharp Bound N(2)=4",
      "cite": "A. Adrabi, <em>The Degree-Three Multilinear Nullstellensatz for Matrix Algebras and the Sharp Bound N(2)=4</em>, LaTeX source.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/paper/zpd-nullstellensatz-m2/zpd-nullstellensatz-m2.tex",
      "simple": "The LaTeX source of the fourth program paper."},
-    {"key": "ZpdNullstellensatzCheck", "label": "check zpd-nullstellensatz-m2",
+    {"key": "ZpdNullstellensatzCheck", "label": "Check: zpd-nullstellensatz-m2",
      "cite": "Exact certificate and standalone checker for <em>zpd-nullstellensatz-m2</em>.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-nullstellensatz-m2/README.md",
      "simple": "Evaluation templates, the exceptional plane, the degree-four minor, an F_2 check and the M_3 certificate, verified by Python 3 + SymPy checkers."},
-    {"key": "ZpdMinimalNonunital", "label": "zpd-minimal-nonunital v2 (PDF)",
+    {"key": "ZpdMinimalNonunital", "label": "Minimal Nonunital Matrix Counterexamples and the R_n-Filtration in Zero Product Determined Algebras",
      "cite": "A. Adrabi, <em>Minimal Nonunital Matrix Counterexamples and the R_n-Filtration in Zero Product Determined Algebras</em>, program paper v2 (2026).",
-     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/pdf/zpd-minimal-nonunital-v2.pdf",
+     "url": "https://www.alphaxiv.org/abs/2612.nonunital-matrix-zero-product-algebras",
      "simple": "The program paper computing the R_n-filtration and proving the minimal dimension eight for nonunital matrix counterexamples."},
-    {"key": "ZpdMinimalNonunitalSrc", "label": "zpd-minimal-nonunital source",
+    {"key": "ZpdMinimalNonunitalSrc", "label": "Source: Minimal Nonunital Matrix Counterexamples and the R_n-Filtration in Zero Product Determined Algebras",
      "cite": "A. Adrabi, <em>Minimal Nonunital Matrix Counterexamples and the R_n-Filtration in Zero Product Determined Algebras</em>, LaTeX source.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/paper/zpd-minimal-nonunital/zpd-minimal-nonunital.tex",
      "simple": "The LaTeX source of the fifth program paper."},
-    {"key": "ZpdMinimalNonunitalCheck", "label": "check zpd-minimal-nonunital",
+    {"key": "ZpdMinimalNonunitalCheck", "label": "Check: zpd-minimal-nonunital",
      "cite": "Exact certificate and standalone checker for <em>zpd-minimal-nonunital</em>.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-minimal-nonunital/README.md",
      "simple": "F_2 benchmark data, family thresholds, exhaustive tables and subspace scans, verified by a Python 3 and gcc checker."},
-    {"key": "ZpdTruncatedCycle", "label": "zpd-truncated-cycle v1 (PDF)",
+    {"key": "ZpdTruncatedCycle", "label": "The Truncated Oriented Cycle Algebra is Zero Product Determined and Not Two-Sided Zero Product Determined",
      "cite": "A. Adrabi, <em>The Truncated Oriented Cycle Algebra is Zero Product Determined and Not Two-Sided Zero Product Determined</em>, program paper v1 (2026).",
-     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/pdf/zpd-truncated-cycle-v1.pdf",
+     "url": "https://www.alphaxiv.org/abs/2612.truncated-oriented-cycle-algebra",
      "simple": "The program paper proving that the truncated oriented q-cycle algebra is zpd and not 2-zpd for every q and every field, with exact ranks over F_2, F_3 and Q."},
-    {"key": "ZpdTruncatedCycleSrc", "label": "zpd-truncated-cycle source",
+    {"key": "ZpdTruncatedCycleSrc", "label": "Source: The Truncated Oriented Cycle Algebra is Zero Product Determined and Not Two-Sided Zero Product Determined",
      "cite": "A. Adrabi, <em>The Truncated Oriented Cycle Algebra is Zero Product Determined and Not Two-Sided Zero Product Determined</em>, LaTeX source.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/paper/zpd-truncated-cycle/zpd-truncated-cycle.tex",
      "simple": "The LaTeX source of the sixth program paper."},
-    {"key": "ZpdTruncatedCycleCheck", "label": "check zpd-truncated-cycle",
+    {"key": "ZpdTruncatedCycleCheck", "label": "Check: zpd-truncated-cycle",
      "cite": "Exact certificate and standalone checker for <em>zpd-truncated-cycle</em>.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-truncated-cycle/README.md",
      "simple": "Witness, block-matrix identities, exact ranks and zero-pair span dimensions over F_2, F_3 and Q, verified by Python 3 + SymPy + NumPy and gcc checkers."},
-    {"key": "ZpdAffineRankDim7", "label": "zpd-affine-rank-dim7 v1 (PDF)",
+    {"key": "ZpdAffineRankDim7", "label": "Affine Rank Avoidance in Seven-Dimensional Algebras with Dim A^2 = 5",
      "cite": "A. Adrabi, <em>Affine Rank Avoidance in Seven-Dimensional Algebras with Dim A^2 = 5</em>, program paper v1 (2026).",
-     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/pdf/zpd-affine-rank-dim7-v1.pdf",
+     "url": "https://www.alphaxiv.org/abs/2612.affine-rank-seven-dimensional-algebras",
      "simple": "The program paper classifying the 13 decomposition classes of seven-dimensional algebras with dim A^2 = 5 and computing m(A) for each class."},
-    {"key": "ZpdAffineRankDim7Src", "label": "zpd-affine-rank-dim7 source",
+    {"key": "ZpdAffineRankDim7Src", "label": "Source: Affine Rank Avoidance in Seven-Dimensional Algebras with Dim A^2 = 5",
      "cite": "A. Adrabi, <em>Affine Rank Avoidance in Seven-Dimensional Algebras with Dim A^2 = 5</em>, LaTeX source.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/paper/zpd-affine-rank-dim7/zpd-affine-rank-dim7.tex",
      "simple": "The LaTeX source of the seventh program paper."},
-    {"key": "ZpdAffineRankDim7Check", "label": "check zpd-affine-rank-dim7",
+    {"key": "ZpdAffineRankDim7Check", "label": "Check: zpd-affine-rank-dim7",
      "cite": "Exact certificate and standalone checkers for <em>zpd-affine-rank-dim7</em>.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-affine-rank-dim7/README.md",
      "simple": "The 13-class census, kernel rank profiles, symbolic minor identities and combinatorial certificates, verified by Python 3 + SymPy checkers."},
-    {"key": "ZpdAffineRankA5", "label": "zpd-affine-rank-a5 v1 (PDF)",
+    {"key": "ZpdAffineRankA5", "label": "Affine Rank Avoidance for the Model Algebra A_5",
      "cite": "A. Adrabi, <em>Affine Rank Avoidance for the Model Algebra A_5</em>, program paper v1 (2026).",
-     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/pdf/zpd-affine-rank-a5-v1.pdf",
+     "url": "https://www.alphaxiv.org/abs/2612.affine-rank-avoidance-model-algebra",
      "simple": "The program paper proving that the seven-dimensional model algebra A_5 has m(A_5)=40 over every field."},
-    {"key": "ZpdAffineRankA5Src", "label": "zpd-affine-rank-a5 source",
+    {"key": "ZpdAffineRankA5Src", "label": "Source: Affine Rank Avoidance for the Model Algebra A_5",
      "cite": "A. Adrabi, <em>Affine Rank Avoidance for the Model Algebra A_5</em>, LaTeX source.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/paper/zpd-affine-rank-a5/zpd-affine-rank-a5.tex",
      "simple": "The LaTeX source of the eleventh program paper."},
-    {"key": "ZpdAffineRankA5Check", "label": "check zpd-affine-rank-a5",
+    {"key": "ZpdAffineRankA5Check", "label": "Check: zpd-affine-rank-a5",
      "cite": "Exact certificate and standalone checker for <em>zpd-affine-rank-a5</em>.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-affine-rank-a5/README.md",
      "simple": "The A_5 matrix-unit model, kernel block, lower 40-space minor and E_tau rank-one spanning over F_2, F_3 and F_5, verified by a Python 3 + SymPy checker."},
-    {"key": "ZpdNullstellensatzM3D5", "label": "zpd-nullstellensatz-m3-d5 v1 (PDF)",
+    {"key": "ZpdNullstellensatzM3D5", "label": "Degree-Five Multilinear Polynomials on M_3(F): Identities and Support Inclusion",
      "cite": "A. Adrabi, <em>Degree-Five Multilinear Polynomials on M_3(F): Identities and Support Inclusion</em>, program paper v1 (2026).",
-     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/pdf/zpd-nullstellensatz-m3-d5-v1.pdf",
+     "url": "https://www.alphaxiv.org/abs/2612.degree-five-multilinear-polynomials-support-inclusion",
      "simple": "The program paper proving PI_{3,5}=0 and support inclusion for degree-five multilinear polynomials on M_3(F) over every field."},
-    {"key": "ZpdNullstellensatzM3D5Src", "label": "zpd-nullstellensatz-m3-d5 source",
+    {"key": "ZpdNullstellensatzM3D5Src", "label": "Source: Degree-Five Multilinear Polynomials on M_3(F): Identities and Support Inclusion",
      "cite": "A. Adrabi, <em>Degree-Five Multilinear Polynomials on M_3(F): Identities and Support Inclusion</em>, LaTeX source.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/paper/zpd-nullstellensatz-m3-d5/zpd-nullstellensatz-m3-d5.tex",
      "simple": "The LaTeX source of the eighth program paper."},
-    {"key": "ZpdNullstellensatzM3D5Check", "label": "check zpd-nullstellensatz-m3-d5",
+    {"key": "ZpdNullstellensatzM3D5Check", "label": "Check: zpd-nullstellensatz-m3-d5",
      "cite": "Exact certificate and standalone checker for <em>zpd-nullstellensatz-m3-d5</em>.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-nullstellensatz-m3-d5/README.md",
      "simple": "The isolating tuple, chain equations and relabelled tuples checked on all 120 words, with Python 3 standard library only."},
-    {"key": "ZpdDim8Nonsplit", "label": "zpd-dim8-nonsplit v2 (PDF)",
+    {"key": "ZpdDim8Nonsplit", "label": "Eight-Dimensional Zero Product Determined Algebras with Non-Split Semisimple Quotient",
      "cite": "A. Adrabi, <em>Eight-Dimensional Zero Product Determined Algebras with Non-Split Semisimple Quotient</em>, program paper v2 (2026).",
-     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/pdf/zpd-dim8-nonsplit-v2.pdf",
+     "url": "https://www.alphaxiv.org/abs/2612.zero-product-determined-algebras",
      "simple": "The program paper classifying the eight-dimensional zpd-not-2-zpd algebras whose semisimple quotient is not a product of copies of F: D_8 and Q_D, with exact defects."},
-    {"key": "ZpdDim8NonsplitSrc", "label": "zpd-dim8-nonsplit source",
+    {"key": "ZpdDim8NonsplitSrc", "label": "Source: Eight-Dimensional Zero Product Determined Algebras with Non-Split Semisimple Quotient",
      "cite": "A. Adrabi, <em>Eight-Dimensional Zero Product Determined Algebras with Non-Split Semisimple Quotient</em>, LaTeX source.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/paper/zpd-dim8-nonsplit/zpd-dim8-nonsplit.tex",
      "simple": "The LaTeX source of the ninth program paper."},
-    {"key": "ZpdDim8NonsplitCheck", "label": "check zpd-dim8-nonsplit",
+    {"key": "ZpdDim8NonsplitCheck", "label": "Check: zpd-dim8-nonsplit",
      "cite": "Exact certificate and standalone checker for <em>zpd-dim8-nonsplit</em>.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-dim8-nonsplit/README.md",
      "simple": "The 49 integer zero pairs for D_8 and the 48 polynomial zero pairs over F_2[c] for Q_D, verified by a Python 3 + SymPy checker."},
-    {"key": "ZpdFzpdM2", "label": "zpd-fzpd-m2 v1 (PDF)",
-     "cite": "A. Adrabi, <em>Low-Degree f-Zero-Product-Determined Forms on M_2(F)</em>, program paper v1 (2026).",
-     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/pdf/zpd-fzpd-m2-v1.pdf",
-     "simple": "The program paper classifying ternary and quartic f-zpd forms on M_2(F) over small fields and in explicit strata."},
-    {"key": "ZpdFzpdM2Src", "label": "zpd-fzpd-m2 source",
+    {"key": "ZpdFzpdM2", "label": "Low-Degree f-Zero-Product-Determined Forms on M_2(F)",
+     "cite": "A. Adrabi, <em>Low-Degree f-Zero-Product-Determined Forms on M_2(F)</em>, program paper v2 (2026).",
+     "url": "https://www.alphaxiv.org/abs/2612.low-degree-fzpd-matrix-forms",
+     "simple": "The program paper classifying ternary forms over every field and quartic f-zpd forms on M_2(F) over small fields and in explicit strata."},
+    {"key": "ZpdFzpdM2Src", "label": "Source: Low-Degree f-Zero-Product-Determined Forms on M_2(F)",
      "cite": "A. Adrabi, <em>Low-Degree f-Zero-Product-Determined Forms on M_2(F)</em>, LaTeX source.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/paper/zpd-fzpd-m2/zpd-fzpd-m2.tex",
      "simple": "The LaTeX source of the tenth program paper."},
-    {"key": "ZpdFzpdM2Check", "label": "check zpd-fzpd-m2",
+    {"key": "ZpdFzpdM2Check", "label": "Check: zpd-fzpd-m2",
      "cite": "Exact certificate and standalone checker for <em>zpd-fzpd-m2</em>.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-fzpd-m2/README.md",
-     "simple": "Python 3 + SymPy + gcc checkers for the ternary and quartic strata, the F_2 quartic census, the F_4 lift and the small-support orbits."},
+     "simple": "Python 3 + SymPy + gcc + g++ checkers for the uniform degree-three classification, the quartic strata, the F_2 quartic census, the F_4 lift and the small-support orbits."},
+    {"key": "ZpdAffineRankA4", "label": "ZpdAffineRankA4",
+     "cite": "A. Adrabi, <em>Affine Rank Avoidance for the Model Algebras A_3 and A_4</em>, program paper v1 (2026).",
+     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/pdf/zpd-affine-rank-a4-v1.pdf",
+     "simple": "The program paper proving m(A_4)=40 over every field, the rank-one pair dichotomy for K_3 and K_4, and the bounds 40<=m(A_3)<=41."},
+    {"key": "ZpdAffineRankA4Src", "label": "Source: Affine Rank Avoidance for the Model Algebras A_3 and A_4",
+     "cite": "A. Adrabi, <em>Affine Rank Avoidance for the Model Algebras A_3 and A_4</em>, LaTeX source.",
+     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/paper/zpd-affine-rank-a4/zpd-affine-rank-a4.tex",
+     "simple": "The LaTeX source of the twelfth program paper."},
+    {"key": "ZpdAffineRankA4Check", "label": "Check: zpd-affine-rank-a4",
+     "cite": "Exact certificate and standalone checker for <em>zpd-affine-rank-a4</em>.",
+     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-affine-rank-a4/README.md",
+     "simple": "Kernel models, rank-one bases, Case B spanning certificates, the A_4 rank-one-plane certificates and the A_3 F_2 SAT certificate, verified by Python 3, SymPy and minisat."},
+    {"key": "ZpdAffineRankN11", "label": "ZpdAffineRankN11",
+     "cite": "A. Adrabi, <em>Affine Rank Avoidance for the Nilpotent (1,1) Algebra N_{11} over F_2</em>, program paper v1 (2026).",
+     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/pdf/zpd-affine-rank-n11-v1.pdf",
+     "simple": "The program paper proving m_{F_2}(N_{11})=40 by four border-image cases, exact coset scans, SAT and pair checks, and a repaired s=2 analysis."},
+    {"key": "ZpdAffineRankN11Src", "label": "Source: Affine Rank Avoidance for the Nilpotent (1,1) Algebra N_{11} over F_2",
+     "cite": "A. Adrabi, <em>Affine Rank Avoidance for the Nilpotent (1,1) Algebra N_{11} over F_2</em>, LaTeX source.",
+     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/paper/zpd-affine-rank-n11/zpd-affine-rank-n11.tex",
+     "simple": "The LaTeX source of the thirteenth program paper."},
+    {"key": "ZpdAffineRankN11Check", "label": "Check: zpd-affine-rank-n11",
+     "cite": "Exact certificate and standalone checker for <em>zpd-affine-rank-n11</em>.",
+     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-affine-rank-n11/README.md",
+     "simple": "Kernel normal form, lower 40-flat, coset and high-kill scans, pair and SAT logs, true slices, exceptional pairs and triple search, verified by Python 3 and SymPy."},
 ]
 
 SIMPLE_PROVED = [
     "**Idempotent generation and the finite-dimensional criterion (Theorems 2.15 and 2.27).** A unital algebra generated by idempotents is zpd; a finite-dimensional unital algebra is zpd if and only if it is generated by idempotents [[Bresar2021,Bresar2016]].",
     "**Matrix algebras (Corollary 2.17).** $M_n(B)$ is zpd for every unital algebra $B$ and every $n\\ge2$ [[Bresar2021,BresarGrasicOrtega2009]].",
-    "**Characteristic two and the nonunital class (`zpd-char2-nonunital`).** In characteristic two the Jordan product equals the commutator, every commutative algebra is zJpd, the dual numbers are zJpd and not zpd, and $M_n(B_{n^2+1})$ is zpd and not zJpd; over characteristic not two the two-dimensional nonunital algebra with $e^2=ef=0$, $fe=e$, $ff=f$ is zpd and not zJpd, and any two of three unital statements imply the third [[ZpdChar2,ZpdChar2Check]].",
-    "**Lie algebras and second cohomology (`zpd-lie-h2`).** Neither implication between zpd and $H^2(L,F)=0$ holds: the two-dimensional abelian Lie algebra is zpd with $H^2\\ne0$, and the four-dimensional Lie algebra $L_4$ has $H^2(L_4,F)=0$ and is not zpd [[ZpdLieH2,ZpdLieH2Check]].",
-    "**Nonunital matrix algebras and ideals (`zpd-nonunital-matrix`).** A matrix-unit criterion gives the kernel quotient dimension; for every field and $n\\ge2$ an algebra $A$ with $A^3=0$ has $M_n(A)$ zero-product balanced and not zpd; $M_n(A)$ is an ideal of the unital zpd algebra $M_n(A^{\\#})$, so ideal closure fails [[ZpdNonunitalMatrix,ZpdNonunitalMatrixCheck]].",
-    "**Minimal nonunital counterexamples (`zpd-minimal-nonunital`).** The $R_n$-filtration, the affine-rank bound $\\dim A^2\\ge\\binom{k+1}{2}-1$, the sharp minimum $(k^2+3k-2)/2$ in the class $A^3=0$, and $d_{\\min}(K)=8$ for every field [[ZpdMinimalNonunital,ZpdMinimalNonunitalCheck]].",
-    "**Truncated oriented cycles (`zpd-truncated-cycle`).** For every $q\\ge2$ and every field $F$, the algebra $B_q$ is zpd and not 2-zpd, with printed ranks and exact data over $\\mathbb F_2$, $\\mathbb F_3$ and $\\mathbb Q$ [[ZpdTruncatedCycle,ZpdTruncatedCycleCheck]].",
-    "**Multilinear Nullstellensatz (`zpd-nullstellensatz-m2`).** The degree-three theorem for $M_2(F)$ and every $M_d(F)$; $N(2)=4$; $\\operatorname{PI}_{2,4}=F s_4$ with a $23\\times23$ integer minor of determinant $-1$; $\\operatorname{PI}_{3,4}=0$ and $\\operatorname{PI}_{d,4}=0$ for $d\\ge3$ [[ZpdNullstellensatz,ZpdNullstellensatzCheck]].",
-    "**Exact affine rank avoidance (`zpd-affine-rank-dim7`).** In the decomposition class of seven-dimensional algebras with $\\dim A^2=5$ there are 13 classes, with $m(A)=41$ for nine and $m(A)=40$ for four; none attains 42 [[ZpdAffineRankDim7,ZpdAffineRankDim7Check]].",
-    "**Degree-five results on $M_3(F)$ (`zpd-nullstellensatz-m3-d5`).** Over every field, $\\operatorname{PI}_{3,5}=0$, and support inclusion holds for degree-five multilinear polynomials [[ZpdNullstellensatzM3D5,ZpdNullstellensatzM3D5Check]].",
-    "**Eight-dimensional non-split algebras (`zpd-dim8-nonsplit`).** The eight-dimensional zpd-not-2-zpd algebras whose semisimple quotient is not a product of copies of $F$ are exactly $\\mathcal D_8$ and $Q_D$ [[ZpdDim8Nonsplit,ZpdDim8NonsplitCheck]].",
-    "**Low-degree $f$-zpd forms (`zpd-fzpd-m2`).** The tensor-rank criterion and the ternary and quartic $f$-zpd strata on $M_2(F)$ over the stated fields [[ZpdFzpdM2,ZpdFzpdM2Check]].",
-    "**Model algebra $A_5$ (`zpd-affine-rank-a5`).** The seven-dimensional model algebra $A_5$ satisfies $m(A_5)=40$ over every field [[ZpdAffineRankA5,ZpdAffineRankA5Check]].",
+    "**Characteristic two and the nonunital class (*Characteristic Two and the Nonunital Class*).** In characteristic two the Jordan product equals the commutator, every commutative algebra is zJpd, the dual numbers are zJpd and not zpd, and $M_n(B_{n^2+1})$ is zpd and not zJpd; over characteristic not two the two-dimensional nonunital algebra with $e^2=ef=0$, $fe=e$, $ff=f$ is zpd and not zJpd, and any two of three unital statements imply the third [[ZpdChar2,ZpdChar2Check]].",
+    "**Lie algebras and second cohomology (*Zero Product Determined Lie Algebras and Vanishing Second Cohomology*).** Neither implication between zpd and $H^2(L,F)=0$ holds: the two-dimensional abelian Lie algebra is zpd with $H^2\\ne0$, and the four-dimensional Lie algebra $L_4$ has $H^2(L_4,F)=0$ and is not zpd [[ZpdLieH2,ZpdLieH2Check]].",
+    "**Nonunital matrix algebras and ideals (*Nonunital Matrix Algebras and Ideal Closure*).** A matrix-unit criterion gives the kernel quotient dimension; for every field and $n\\ge2$ an algebra $A$ with $A^3=0$ has $M_n(A)$ zero-product balanced and not zpd; $M_n(A)$ is an ideal of the unital zpd algebra $M_n(A^{\\#})$, so ideal closure fails [[ZpdNonunitalMatrix,ZpdNonunitalMatrixCheck]].",
+    "**Minimal nonunital counterexamples (*Minimal Nonunital Matrix Counterexamples*).** The $R_n$-filtration, the affine-rank bound $\\dim A^2\\ge\\binom{k+1}{2}-1$, the sharp minimum $(k^2+3k-2)/2$ in the class $A^3=0$, and $d_{\\min}(K)=8$ for every field [[ZpdMinimalNonunital,ZpdMinimalNonunitalCheck]].",
+    "**Truncated oriented cycles (*The Truncated Oriented Cycle Algebra*).** For every $q\\ge2$ and every field $F$, the algebra $B_q$ is zpd and not 2-zpd, with printed ranks and exact data over $\\mathbb F_2$, $\\mathbb F_3$ and $\\mathbb Q$ [[ZpdTruncatedCycle,ZpdTruncatedCycleCheck]].",
+    "**Multilinear Nullstellensatz (*The Degree-Three Multilinear Nullstellensatz for Matrix Algebras*).** The degree-three theorem for $M_2(F)$ and every $M_d(F)$; $N(2)=4$; $\\operatorname{PI}_{2,4}=F s_4$ with a $23\\times23$ integer minor of determinant $-1$; $\\operatorname{PI}_{3,4}=0$ and $\\operatorname{PI}_{d,4}=0$ for $d\\ge3$ [[ZpdNullstellensatz,ZpdNullstellensatzCheck]].",
+    "**Exact affine rank avoidance (*Affine Rank Avoidance in Seven-Dimensional Algebras*).** In the decomposition class of seven-dimensional algebras with $\\dim A^2=5$ there are 13 classes, with $m(A)=41$ for nine and $m(A)=40$ for four; none attains 42 [[ZpdAffineRankDim7,ZpdAffineRankDim7Check]].",
+    "**Degree-five results on $M_3(F)$ (*Degree-Five Multilinear Polynomials on M_3(F)*).** Over every field, $\\operatorname{PI}_{3,5}=0$, and support inclusion holds for degree-five multilinear polynomials [[ZpdNullstellensatzM3D5,ZpdNullstellensatzM3D5Check]].",
+    "**Eight-dimensional non-split algebras (*Eight-Dimensional Zero Product Determined Algebras*).** The eight-dimensional zpd-not-2-zpd algebras whose semisimple quotient is not a product of copies of $F$ are exactly $\\mathcal D_8$ and $Q_D$ [[ZpdDim8Nonsplit,ZpdDim8NonsplitCheck]].",
+    "**Low-degree $f$-zpd forms (*Low-Degree f-Zero-Product-Determined Forms on M_2(F)* v2).** The tensor-rank criterion; the complete degree-three classification over every field; the ternary and quartic $f$-zpd strata on $M_2(F)$ over the stated fields [[ZpdFzpdM2,ZpdFzpdM2Check]].",
+    "**Model algebra $A_5$ (*Affine Rank Avoidance for the Model Algebra A_5*).** The seven-dimensional model algebra $A_5$ satisfies $m(A_5)=40$ over every field [[ZpdAffineRankA5,ZpdAffineRankA5Check]].",
+    "**Model algebras $A_3$ and $A_4$ (*Affine Rank Avoidance for the Model Algebras A_3 and A_4*).** Over every field $m(A_4)=40$, the rank-one pair dichotomy repairs the $s=1$ slice elimination for $K_3$ and $K_4$, and $40\le m(A_3)\le41$, with $m(A_3)=40$ over $\mathbb F_2$ [[ZpdAffineRankA4,ZpdAffineRankA4Check]].",
+    "**Nilpotent $(1,1)$ algebra $N_{11}$ (*Affine Rank Avoidance for the Nilpotent (1,1) Algebra $N_{11}$ over $\mathbb F_2$*).** The exact value $m_{\mathbb F_2}(N_{11})=40$, with the kernel normal form, the lower $40$-flat and the four border-image exclusions [[ZpdAffineRankN11,ZpdAffineRankN11Check]].",
     "**Lean formalizations.** Characteristic-two results in `Foundation.lean` (39 declarations); all-size degree-three and degree-four results in `MultilinearNullstellensatzAllD.lean` (85); degree-two/four $M_2$ results in `MultilinearNullstellensatzM2Deg4.lean` (114); degree-five $M_3$ results in `MultilinearNullstellensatzDeg5.lean` (42) [[ZpdChar2,ZpdNullstellensatz,ZpdNullstellensatzM3D5]].",
 ]
 
 SIMPLE_REFUTED = [
-    "**zJpd and zpd differ in characteristic two (`zpd-char2-nonunital`).** The dual numbers are zJpd and not zpd, while $M_n(B_{n^2+1})$ is zpd and not zJpd [[ZpdChar2,ZpdChar2Check]].",
-    "**zpd and zJpd differ outside the unital class (`zpd-char2-nonunital`).** The two-dimensional algebra with $e^2=ef=0$, $fe=e$, $ff=f$ is zpd and not zJpd, and its upper-row ideal is generated by idempotents and is not zJpd [[ZpdChar2,ZpdChar2Check]].",
-    "**zpd and $H^2=0$ are independent for Lie algebras (`zpd-lie-h2`).** The two-dimensional abelian Lie algebra is zpd with $H^2\\ne0$; $L_4$ has $H^2=0$ and is not zpd [[ZpdLieH2,ZpdLieH2Check]].",
-    "**Not every nonunital matrix algebra is zpd (`zpd-nonunital-matrix`).** This answers Gardella–Thiel Question 3.9 negatively, and an ideal of a unital zpd algebra need not be zpd [[ZpdNonunitalMatrix,ZpdNonunitalMatrixCheck]].",
-    "**A published direction is corrected (`zpd-nullstellensatz-m2`).** Theorem 4.5 of Bajuk–Brešar–Fagundes–Ioppolo 2024 is printed as $f=\\lambda g$; the proof gives $g=\\lambda f$ [[ZpdNullstellensatz]].",
-    "**The block embedding is not unital for $d\\ge3$ (`zpd-nullstellensatz-m2` v3).** The map $\\iota(B)=\\operatorname{diag}(B,0)$ is injective and multiplicative but not a unital algebra homomorphism [[ZpdNullstellensatz]].",
+    "**zJpd and zpd differ in characteristic two (*Characteristic Two and the Nonunital Class*).** The dual numbers are zJpd and not zpd, while $M_n(B_{n^2+1})$ is zpd and not zJpd [[ZpdChar2,ZpdChar2Check]].",
+    "**zpd and zJpd differ outside the unital class (*Characteristic Two and the Nonunital Class*).** The two-dimensional algebra with $e^2=ef=0$, $fe=e$, $ff=f$ is zpd and not zJpd, and its upper-row ideal is generated by idempotents and is not zJpd [[ZpdChar2,ZpdChar2Check]].",
+    "**zpd and $H^2=0$ are independent for Lie algebras (*Zero Product Determined Lie Algebras and Vanishing Second Cohomology*).** The two-dimensional abelian Lie algebra is zpd with $H^2\\ne0$; $L_4$ has $H^2=0$ and is not zpd [[ZpdLieH2,ZpdLieH2Check]].",
+    "**Not every nonunital matrix algebra is zpd (*Nonunital Matrix Algebras and Ideal Closure*).** This answers Gardella–Thiel Question 3.9 negatively, and an ideal of a unital zpd algebra need not be zpd [[ZpdNonunitalMatrix,ZpdNonunitalMatrixCheck]].",
+    "**A published direction is corrected (*The Degree-Three Multilinear Nullstellensatz for Matrix Algebras*).** Theorem 4.5 of Bajuk–Brešar–Fagundes–Ioppolo 2024 is printed as $f=\\lambda g$; the proof gives $g=\\lambda f$ [[ZpdNullstellensatz]].",
+    "**The block embedding is not unital for $d\\ge3$ (*The Degree-Three Multilinear Nullstellensatz for Matrix Algebras* v3).** The map $\\iota(B)=\\operatorname{diag}(B,0)$ is injective and multiplicative but not a unital algebra homomorphism [[ZpdNullstellensatz]].",
+]
+
+SIMPLE_OPEN = [
+    "**Target ZPD-A01 (infinite-dimensional unital zpd algebra).** What is needed: a unital zpd algebra with no nontrivial idempotents, or a proof that none exists. The 226-node axiom path has 18 open nodes, 2 refuted, 149 proved and 57 cited; the new papers do not depend on the target, so its distance is unchanged.",
+    "**ZPD-A12 (f-zpd classification).** Degree three is now settled over every field. What is needed: a structural classification of the quartic negative locus over $\mathbb F_3$ and $\mathbb F_4$ (981,225,500 and 488,696,076,899 projective orbits), and the general classification for all $d$ and $m$.",
+    "**ZPD-A09 follow-up (seven-dimensional model algebras).** $m(A_4)=40$ and $m(A_5)=40$ are settled over every field, and $m_{\\mathbb F_2}(N_{11})=m_{\\mathbb F_2}(A_3)=40$. What is needed: the all-field $s=0$ case for $A_3$ to decide $m(A_3)=40$ versus $41$, and the characteristic-two value of $m(K[t]/(t^5)\oplus N_2)$.",
+    "**ZPD-A07 (two-sided zpd classification).** The split-basic, non-split and nine-dimensional strata are classified in the reports. What is needed: an all-field structural classification of 2-zpd algebras in arbitrary finite dimension.",
+    "**ZPD-A02, ZPD-A13 and the other open nodes.** Lie zpd classification, the exact $N(d)$ for $d\\ge3$, the degree-five implication Q, and the remaining questions ZPD-A04 to ZPD-A20 stay open; the register records each known partial result.",
 ]
 
 TIMELINE = [
@@ -299,7 +333,7 @@ TIMELINE = [
     ("2026-12-23", "zpd-nullstellensatz-m2 v1",
      "The fourth program paper proves the degree-three multilinear Nullstellensatz for $M_2(F)$ over every field, proves $\\operatorname{PI}_{2,3}=0$ and $\\operatorname{PI}_{2,4}=F s_4$, and obtains $N(2)=4$. It gives a second proof through three bilinear forms and one exceptional plane, and corrects the printed direction of Theorem 4.5 of Bajuk–Brešar–Fagundes–Ioppolo 2024. It is merged with a Python 3 + SymPy exact checker [[ZpdNullstellensatz,ZpdNullstellensatzSrc,ZpdNullstellensatzCheck]]."),
     ("2026-12-23", "Characteristic-two results formalized in Lean",
-     "The characteristic-two statements of `zpd-char2-nonunital` (Lemma 2.1, Theorem 2.3 and Corollary 2.5) are proved in `lean/Research/Zpd/Foundation.lean` at Lean 4.36.0 and Mathlib v4.36.0, with 39 declarations, no `sorry` and no new axioms [[ZpdChar2]]."),
+     "The characteristic-two statements of *Characteristic Two and the Nonunital Class* (Lemma 2.1, Theorem 2.3 and Corollary 2.5) are proved in `lean/Research/Zpd/Foundation.lean` at Lean 4.36.0 and Mathlib v4.36.0, with 39 declarations, no `sorry` and no new axioms [[ZpdChar2]]."),
     ("2026-12-23", "zpd-nullstellensatz-m2 v2",
      "The fourth program paper is extended in v2: the degree-three multilinear Nullstellensatz now holds for $M_d(F)$ over every field and every $d\\ge2$ (Theorem 5.3), with $\\operatorname{PI}_{d,3}=0$ and $N(d)\\ge4$ (Corollaries 5.4 and 5.5). In degree four it proves $\\operatorname{PI}_{d,4}=0$ for every $d\\ge3$ and shows that the $M_2$ counterexample pair does not lift to $M_3(F)$ (Lemma 6.1 and Proposition 6.2). The v2 checker is published with the v1 checker [[ZpdNullstellensatz,ZpdNullstellensatzSrc,ZpdNullstellensatzCheck]]."),
     ("2026-12-23", "zpd-nullstellensatz-m2 v3",
@@ -320,8 +354,12 @@ TIMELINE = [
      "The ninth program paper proves that the eight-dimensional zpd-not-2-zpd algebras with non-split semisimple quotient are exactly $\\mathcal D_8=M_2(F[\\varepsilon]/(\\varepsilon^2))$ (defect 1) and $Q_D=M_2(D)$ for purely inseparable quadratic $D/F$ (defect 2). It classifies the eight $M_2(F)$-quotient classes, proves $M_2(L)$ is zpd for every quadratic $L/F$ and 2-zpd iff $L/F$ is separable, and counts the failures as $1+N_F$. It is merged with a Python 3 + SymPy exact checker [[ZpdDim8Nonsplit,ZpdDim8NonsplitSrc,ZpdDim8NonsplitCheck]]."),
     ("2026-12-23", "zpd-fzpd-m2 v1",
      "The tenth program paper proves the tensor rank criterion for f-zpd on $M_2(F)$ and classifies ternary forms over $\\mathbb F_2$, $\\mathbb F_3$, $\\mathbb F_4$ and $\\mathbb F_5$, the characteristic-two Lie plane, and an open squarefree-determinant locus; in degree four it computes the $\\mathbb F_2$ quartic census (178,216 orbits, 467 negative), the $\\mathbb F_4$ lift (432 negative), explicit negative forms over $\\mathbb F_3$ and $\\mathbb F_4$, the scalar-blind strata and the support-$\\le4$ strata over $\\mathbb F_3$. It is merged with Python 3 + SymPy + gcc exact checkers [[ZpdFzpdM2,ZpdFzpdM2Src,ZpdFzpdM2Check]]."),
+    ("2026-12-23", "zpd-affine-rank-a4 v1 and zpd-affine-rank-n11 v1",
+     "Twelfth and thirteenth program papers: the rank-one pair dichotomy repairs the $s=1$ slice elimination for the model algebras $A_3$ and $A_4$; every affine codimension-three subspace of $K_4$ meets rank at most two, so $m(A_4)=40$ over every field; for $A_3$, $40\\le m(A_3)\\le41$ and $m_{\\mathbb F_2}(A_3)=40$; for the nilpotent $(1,1)$ algebra $N_{11}$, $m_{\\mathbb F_2}(N_{11})=40$ [[ZpdAffineRankA4,ZpdAffineRankA4Check,ZpdAffineRankN11,ZpdAffineRankN11Check]]."),
+    ("2026-12-23", "zpd-fzpd-m2 v2",
+     "The tenth program paper is extended to v2: the complete degree-three classification over every field. Every nonzero ternary form is positive in characteristic not two (including three); in characteristic two with more than two elements the negative forms are exactly the $|F|-2$ Lie-plane points $\\alpha(t)$; over $\\mathbb F_2$ exactly 12 of 63 forms are negative. The published checker adds the p37 suite [[ZpdFzpdM2,ZpdFzpdM2Check]]."),
     ("2026-12-23", "Degree-two and degree-four results formalized in Lean",
-     "The degree-two theorem, $\\operatorname{PI}_{2,4}=F s_4$, the degree-four witness pair, Proposition 4.5 and $N(2)=4$ of `zpd-nullstellensatz-m2` are formalized in `lean/Research/Zpd/MultilinearNullstellensatzM2Deg4.lean` (114 declarations, clean axiom audit) [[ZpdNullstellensatz]]."),
+     "The degree-two theorem, $\\operatorname{PI}_{2,4}=F s_4$, the degree-four witness pair, Proposition 4.5 and $N(2)=4$ of *The Degree-Three Multilinear Nullstellensatz for Matrix Algebras* are formalized in `lean/Research/Zpd/MultilinearNullstellensatzM2Deg4.lean` (114 declarations, clean axiom audit) [[ZpdNullstellensatz]]."),
 ]
 TIMELINE.sort(key=lambda item: item[0])
 
@@ -339,25 +377,25 @@ CONJECTURES = [
     ("Is every nonunital matrix algebra zero-product determined?",
      "Gardella–Thiel 2023, Question 3.9", "Refuted", "ZPD-A09; the paper shows that $M_n(A)$ is zero-product balanced and not zpd for every field and every $n\\ge2$ [[ZpdNonunitalMatrix]]."),
     ("For which multilinear polynomials $f$ is $M_d(F)$ f-zpd?",
-     "Bajuk–Bresar–Fagundes–Ioppolo 2024, §1", "Partly settled in low degree on $M_2(F)$", "ZPD-A12; positive for $x_1x_2$, $[x_1,x_2]$ and $x_1\\circ x_2$. Paper `zpd-fzpd-m2` v1 settles the ternary classification over $\\mathbb F_2$, $\\mathbb F_3$, $\\mathbb F_4$ and $\\mathbb F_5$, the characteristic-two Lie plane, the $\\mathbb F_2$ quartic classification and explicit quartic strata over $\\mathbb F_3$ and $\\mathbb F_4$; the general classification remains open [[ZpdFzpdM2]]."),
+     "Bajuk–Bresar–Fagundes–Ioppolo 2024, §1", "Partly settled: degree three over every field; quartic strata on $M_2(F)$", "ZPD-A12; positive for $x_1x_2$, $[x_1,x_2]$ and $x_1\\circ x_2$. Paper *Low-Degree f-Zero-Product-Determined Forms on M_2(F)* v2 proves the complete degree-three classification over every field and settles the $\\mathbb F_2$ quartic classification and explicit quartic strata over $\\mathbb F_3$ and $\\mathbb F_4$; the quartic classification over $\\mathbb F_3$ and $\\mathbb F_4$ and the general classification remain open [[ZpdFzpdM2]]."),
     ("What is the sharp bound $N(d)$ in the multilinear Nullstellensatz?",
      "Bajuk–Bresar–Fagundes–Ioppolo 2024, §4", "Partly settled: $N(2)=4$, open for $d\\ge3$", "ZPD-A13; the program settles $d=2$ with $N(2)=4$, and proves $\\operatorname{PI}_{d,3}=0$ and $N(d)\\ge4$ for every $d\\ge2$, with $\\operatorname{PI}_{d,4}=0$ for $d\\ge3$ [[ZpdNullstellensatz]]."),
 ]
 
 TRIAL_LOG = [
-    "**P2, ZPD-A13.** $N(2)=4$ and the degree-two/four results; paper `zpd-nullstellensatz-m2`.",
-    "**P4, ZPD-A09.** Nonunital matrix counterexample and ideal-closure failure; paper `zpd-nonunital-matrix`.",
+    "**P2, ZPD-A13.** $N(2)=4$ and the degree-two/four results; paper *The Degree-Three Multilinear Nullstellensatz for Matrix Algebras*.",
+    "**P4, ZPD-A09.** Nonunital matrix counterexample and ideal-closure failure; paper *Nonunital Matrix Algebras and Ideal Closure*.",
     "**P5a, ZPD-A07.** Finite-dimensional 2-zpd classification partial; recorded.",
-    "**P5b, ZPD-A02/A03.** Four-dimensional Lie census; paper `zpd-lie-h2`.",
+    "**P5b, ZPD-A02/A03.** Four-dimensional Lie census; paper *Zero Product Determined Lie Algebras and Vanishing Second Cohomology*.",
     "**P6, ZPD-A01.** Infinite-dimensional zpd candidate; open.",
     "**P6 Lean, ZPD-A04.** Characteristic-two results formalized in `Foundation.lean` (39 declarations).",
-    "**P7, ZPD-A09.** Minimal nonunital matrix counterexample; paper `zpd-minimal-nonunital`.",
+    "**P7, ZPD-A09.** Minimal nonunital matrix counterexample; paper *Minimal Nonunital Matrix Counterexamples*.",
     "**P8, ZPD-A07.** 2-zpd classification above dimension 5 partial; recorded.",
     "**P9, ZPD-A02.** Five-dimensional Lie census; recorded.",
-    "**P10, ZPD-A13.** $M_3(F)$ degree-three results; paper `zpd-nullstellensatz-m2` v2.",
+    "**P10, ZPD-A13.** $M_3(F)$ degree-three results; paper *The Degree-Three Multilinear Nullstellensatz for Matrix Algebras* v2.",
     "**P11, ZPD-A13.** Degree-three $M_2(F)$ Lean formalization; integrated.",
     "**P12, ZPD-A09.** Dimension-seven equality case partial; superseded by P17.",
-    "**P13, ZPD-A07.** Truncated oriented cycle algebra; paper `zpd-truncated-cycle`.",
+    "**P13, ZPD-A07.** Truncated oriented cycle algebra; paper *The Truncated Oriented Cycle Algebra*.",
     "**P14, ZPD-A02.** Six-dimensional nilpotent Lie census partial; superseded by P19.",
     "**P15, ZPD-A13.** $M_3(F)$ degree-four Nullstellensatz; recorded with $N(3)$ bounds.",
     "**P16, ZPD-A13.** All-size degree-three/four Lean formalization (`MultilinearNullstellensatzAllD.lean`).",
@@ -365,24 +403,24 @@ TRIAL_LOG = [
     "**P18, ZPD-A07.** Seven-dimensional 2-zpd census; recorded.",
     "**P19, ZPD-A02.** Full six-dimensional Lie census partial (13/15 checks; Singular absent).",
     "**P20, ZPD-A13.** Degree-five $M_3(F)$ wall recorded; replaced by P26.",
-    "**P21, ZPD-A09.** Seven-dimensional decomposition classes; paper `zpd-affine-rank-dim7`.",
-    "**P22, ZPD-A07.** Eight-dimensional zpd-not-2-zpd classification; paper `zpd-dim8-nonsplit`.",
+    "**P21, ZPD-A09.** Seven-dimensional decomposition classes; paper *Affine Rank Avoidance in Seven-Dimensional Algebras*.",
+    "**P22, ZPD-A07.** Eight-dimensional zpd-not-2-zpd classification; paper *Eight-Dimensional Zero Product Determined Algebras*.",
     "**P23, ZPD-A13.** Lean formalization of degree-two/four $M_2(F)$ results and $N(2)=4$; report.",
     "**P24, ZPD-A02/A03.** Seven-dimensional nilpotent Lie census report; not locally verified.",
-    "**P25, ZPD-A09.** Exact $m(A)$ for the 13 decomposition classes; paper `zpd-affine-rank-dim7`.",
-    "**P26, ZPD-A13.** Lean formalization of $\\operatorname{PI}_{3,5}=0$ and support inclusion; paper `zpd-nullstellensatz-m3-d5`.",
+    "**P25, ZPD-A09.** Exact $m(A)$ for the 13 decomposition classes; paper *Affine Rank Avoidance in Seven-Dimensional Algebras*.",
+    "**P26, ZPD-A13.** Lean formalization of $\\operatorname{PI}_{3,5}=0$ and support inclusion; paper *Degree-Five Multilinear Polynomials on M_3(F)*.",
     "**P27, ZPD-A07.** Split-basic eight-dimensional zpd-not-2-zpd census; verified report.",
     "**P28, ZPD-A09.** $m(A)$ outside the decomposition class; partial report.",
-    "**P29, ZPD-A07.** Eight-dimensional non-split classification; paper `zpd-dim8-nonsplit`.",
+    "**P29, ZPD-A07.** Eight-dimensional non-split classification; paper *Eight-Dimensional Zero Product Determined Algebras*.",
     "**P30, ZPD-A13.** Lean formalization of $M_3(F)$ degree-four rigidity (204 declarations); integration pending.",
     "**P31, ZPD-A02/A03.** Full seven-dimensional complex Lie census; report candidate.",
-    "**P32, ZPD-A12.** Low-degree $f$-zpd forms on $M_2(F)$; paper `zpd-fzpd-m2`.",
+    "**P32, ZPD-A12.** Low-degree $f$-zpd forms on $M_2(F)$; paper *Low-Degree f-Zero-Product-Determined Forms on M_2(F)*.",
     "**P33, ZPD-A07.** Nine-dimensional non-split quotient; report.",
-    "**P34, ZPD-A12.** Degree-four $f$-zpd over $\\mathbb F_3$ and $\\mathbb F_4$; paper `zpd-fzpd-m2`.",
+    "**P34, ZPD-A12.** Degree-four $f$-zpd over $\\mathbb F_3$ and $\\mathbb F_4$; paper *Low-Degree f-Zero-Product-Determined Forms on M_2(F)*.",
     "**P35, ZPD-A09.** $m(A_3)=m(A_4)=m(A_5)=40$; $A_5$ papered, $A_3/A_4$ slice gap.",
     "**P36, ZPD-A07.** Nine-dimensional split-basic census; checker passed, candidate.",
-    "**P37, ZPD-A12.** Uniform degree-three $f$-zpd classification; report.",
-    "**P38, ZPD-A09.** Repair of the $A_3/A_4$ slice and $m_{\\mathbb F_2}(N_{11})=40$; report.",
+    "**P37, ZPD-A12.** Uniform degree-three $f$-zpd classification over every field; paper *Low-Degree f-Zero-Product-Determined Forms on M_2(F)* v2.",
+    "**P38, ZPD-A09.** Repair of the $A_3/A_4$ slice and $m_{\\mathbb F_2}(N_{11})=40$; papers *Affine Rank Avoidance for the Model Algebras A_3 and A_4* and *Affine Rank Avoidance for the Nilpotent (1,1) Algebra $N_{11}$ over $\\mathbb F_2$*.",
 ]
 
 BIBTEX = """@misc{AdrabiZPDProgram,
@@ -570,6 +608,8 @@ tr:last-child td{border-bottom:0}
 .res-heading.proved .res-dot{background:var(--ok)}
 .res-heading.refuted .res-dot{background:var(--bad)}
 .res-heading.open .res-dot{background:var(--open)}
+.res-list.open li::marker{color:var(--open)}
+.res-heading.open .res-dot{background:var(--open)}
 .res-count{margin-left:auto;font:500 11px var(--mono);color:var(--faint);letter-spacing:0}
 .res-list{list-style:disc;padding-left:20px;margin:0}
 .res-list li{margin:0 0 9px;font-size:13.8px;color:#b8c7bf;line-height:1.7}
@@ -690,7 +730,7 @@ def main():
     for st in status_order:
         c = by_status.get(st, 0)
         if c:
-            status_items.append(f"<li><strong>{st}</strong>: {c} of {n_nodes} axiom-path nodes.</li>")
+            status_items.append(f"<li><strong>{st}</strong>: {c} of {n_nodes} recorded nodes.</li>")
     status_html = '<ul class="progress-list">' + "".join(status_items) + "</ul>"
 
     page = f"""<!doctype html>
@@ -701,7 +741,7 @@ def main():
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080c0a">
 <title>{esc(TITLE)}</title>
-<meta name="description" content="An algebraic research program on zero-product-determined algebras: definitions, 20 open questions, an axiom path and a series of papers.">
+<meta name="description" content="An algebraic research program on zero-product-determined algebras: definitions, 20 open questions and a series of papers.">
 <meta property="og:title" content="{esc(TITLE)}">
 <meta property="og:description" content="A research program on the algebraic theory of zero-product-determined algebras.">
 <meta property="og:type" content="website">
@@ -713,8 +753,8 @@ def main():
   <a class="brand" href="#top"><span class="prompt">❯</span> zpd <span class="brand-dim">/ algebraic program</span></a>
   <div class="navlinks">
     <a href="#problem">Problem</a><a href="#timeline">Timeline</a><a href="#results">Results</a>
-    <a href="#conjectures">Conjectures</a><a href="#progress">Progress</a>
-    <a href="#axiom-path">Axiom path</a><a href="#lean">Lean</a><a href="#references">References</a>
+    <a href="#conjectures">Conjectures</a><a href="#progress">Progress</a><a href="#axiom-path">Axiom path</a>
+    <a href="#lean">Lean</a><a href="#references">References</a>
     <a class="gh" href="https://github.com/abderrahim-lectures/zero-product-determined" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
@@ -726,16 +766,13 @@ def main():
   <div class="hero-actions">
     <a class="btn primary" href="#results">Results in simple terms</a>
     <a class="btn" href="#timeline">Timeline</a>
-    <a class="btn" href="axiom-path.html">Open the axiom path</a>
     <a class="btn" href="https://github.com/abderrahim-lectures/zero-product-determined" target="_blank" rel="noopener">Source on GitHub</a>
   </div>
   <ul class="status-list">
     <li><strong>The algebraic program is open.</strong> 20 algebraic questions are registered.</li>
     <li><strong>{n_papers}</strong> program papers published.</li>
-    <li><strong>{n_nodes}</strong> nodes in the axiom path.</li>
     <li><strong>{n_open}</strong> open nodes.</li>
     <li><strong>{len(REFERENCES)}</strong> fetched references.</li>
-    <li><strong>{n_lean}</strong> nodes with a Lean check.</li>
   </ul>
 </div></header>
 
@@ -758,11 +795,14 @@ def main():
   <ul class="res-jump">
     <li><a href="#res-proved">Proved <b>{len(SIMPLE_PROVED)}</b></a></li>
     <li><a href="#res-refuted">Refuted or corrected <b>{len(SIMPLE_REFUTED)}</b></a></li>
+    <li><a href="#res-open">Still open <b>{len(SIMPLE_OPEN)}</b></a></li>
   </ul>
   <h3 class="res-heading proved" id="res-proved"><span class="res-dot"></span>Proved <span class="res-count">{len(SIMPLE_PROVED)}</span></h3>
   {result_list(SIMPLE_PROVED, "proved", cache)}
   <h3 class="res-heading refuted" id="res-refuted"><span class="res-dot"></span>Refuted or corrected <span class="res-count">{len(SIMPLE_REFUTED)}</span></h3>
   {result_list(SIMPLE_REFUTED, "refuted", cache)}
+  <h3 class="res-heading open" id="res-open"><span class="res-dot"></span>Still open <span class="res-count">{len(SIMPLE_OPEN)}</span></h3>
+  {result_list(SIMPLE_OPEN, "open", cache)}
 </div></section>
 
 <section id="conjectures"><div class="wrap">
@@ -779,19 +819,12 @@ def main():
   {trial_html}
 </div></section>
 
+
 <section id="axiom-path"><div class="wrap">
   <h2>Interactive axiom path</h2>
-  <p class="sec-sub">From Mathlib's base, through the definitions and known results, to the open questions: {n_nodes} nodes, {n_deps} dependency links and {n_cites} citation links, typeset with KaTeX.</p>
-  <ul class="bullet-list">
-    <li><strong>Search and filters.</strong> Full-text search and filters by kind, status, Lean reference and literature reference, with result lists and graph navigation.</li>
-    <li><strong>Graph and debugger.</strong> Layered and force layouts, neighbor focus, dependency paths and a step debugger; every statement is typeset with KaTeX.</li>
-    <li><strong>Open nodes.</strong> The {n_open} open algebraic questions are nodes of the path, each with what is needed to close it.</li>
-    <li><strong>Lean links.</strong> Known results point to the existing Lean declarations where they exist; the coverage table is in the ledger.</li>
-  </ul>
-  <div style="display:flex;gap:10px;flex-wrap:wrap">
-    <a class="btn primary" href="axiom-path.html">Open the axiom path</a>
-    <a class="btn" href="axiom-path.html#status=open">See the {n_open} open nodes</a>
-  </div>
+  <p class="sec-sub">The axiom path traces every result from the definitions and axioms to the open conjectures.</p>
+  <div class="prose"><p>The current path has <strong>{n_nodes}</strong> nodes: <strong>{by_status.get("proved", 0)}</strong> proved, <strong>{by_status.get("cited", 0)}</strong> cited, <strong>{by_status.get("refuted", 0)}</strong> refuted and <strong>{n_open}</strong> open. The interactive graph supports search, facet filters and a step-through debugger.</p></div>
+  <a class="btn primary" href="axiom-path.html">Open the interactive axiom path</a>
 </div></section>
 
 <section id="lean"><div class="wrap">
@@ -800,7 +833,7 @@ def main():
   <ul class="bullet-list">
     <li><strong>Foundation.</strong> <code>lean-omm/Research/Zpd/Foundation.lean</code> holds the zpd definitions and the kernel criterion; <code>lean-omm/README.md</code> names the toolchain and build command.</li>
     <li><strong>Published checks.</strong> The folders under <code>checks/</code> hold exact certificates and standalone checkers for the program papers; each folder lists one reproduction command.</li>
-    <li><strong>Coverage.</strong> The axiom path has {n_lean} nodes with a Lean check and {n_open} open nodes.</li>
+    <li><strong>Coverage.</strong> The Lean library has {n_lean} recorded checks and {n_open} open questions remain.</li>
   </ul>
   <a class="btn" href="https://github.com/abderrahim-lectures/zero-product-determined/tree/main/checks" target="_blank" rel="noopener">Browse the published checks</a>
 </div></section>
@@ -819,7 +852,7 @@ def main():
 
 <footer><div class="wrap">
   <div class="omm">Supported by <b>Open Math Model (OMM)</b> · team <b>1337_M4th</b></div>
-  <div><a href="https://github.com/abderrahim-lectures/zero-product-determined" target="_blank" rel="noopener">github.com/abderrahim-lectures/zero-product-determined</a> · <a href="axiom-path.html">Axiom path</a></div>
+  <div><a href="https://github.com/abderrahim-lectures/zero-product-determined" target="_blank" rel="noopener">github.com/abderrahim-lectures/zero-product-determined</a></div>
 </div></footer>
 </body></html>
 """
