@@ -870,14 +870,15 @@
    "kind": "conjecture",
    "name": "ZPD-A10: noncommutative ring with ab⊗c=a⊗bc",
    "statement": "Does there exist a noncommutative ring R such that ab⊗c=a⊗bc in R⊗_Z R for all a,b,c?",
-   "status": "open",
+   "status": "proved",
    "depends_on": [
-    "def_zero_product_balanced"
+    "def_zero_product_balanced",
+    "res_balanced_tensor_ring"
    ],
    "refs": [
     "GardellaThiel2023"
    ],
-   "task": "Give an example or prove commutativity."
+   "task": "Answered positively by the paper zpd-balanced-tensor-ring (2026-12-23): R=(Q/Z) ⊕ F_2^2 is a noncommutative ring satisfying the identity. Field algebras, torsion-free rings and rings whose additive group is a direct sum of cyclic groups are commutative; the full classification of all solutions remains open."
   },
   {
    "id": "q_zpb_bound",
@@ -2775,6 +2776,158 @@
    "status": "proved",
    "depends_on": [
     "res_fzpd_core_reduction"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_balanced_tensor_annihilation",
+   "kind": "lemma",
+   "name": "Tensor annihilation of Q/Z in R",
+   "statement": "For P=Q/Z and the ring R=(Q/Z) ⊕ F_2^2 of the paper, x⊗_Z y=0=y⊗_Z x in R⊗_Z R for every x∈P and y∈R.",
+   "status": "proved",
+   "depends_on": [],
+   "refs": []
+  },
+  {
+   "id": "res_balanced_tensor_ring_axioms",
+   "kind": "proposition",
+   "name": "The ring R=(Q/Z) ⊕ F_2^2",
+   "statement": "The abelian group R=P ⊕ V with P=Q/Z, V=F_2^2 and multiplication (x,v)(y,w)=(beta(v,w),0), beta((a,b),(c,d))=ad tau, is an associative, nonunital ring with R^3=0 and e1 e2=tau != 0=e2 e1.",
+   "status": "proved",
+   "depends_on": [],
+   "refs": []
+  },
+  {
+   "id": "res_balanced_tensor_ring",
+   "kind": "theorem",
+   "name": "Noncommutative ring satisfying the balanced tensor identity",
+   "statement": "The ring R=(Q/Z) ⊕ F_2^2 satisfies ab⊗_Z c=a⊗_Z bc in R⊗_Z R for all a,b,c∈R, so a noncommutative solution to Gardella–Thiel Question 6.4 exists.",
+   "status": "proved",
+   "depends_on": [
+    "res_balanced_tensor_annihilation",
+    "res_balanced_tensor_ring_axioms"
+   ],
+   "refs": [
+    "GardellaThiel2023"
+   ]
+  },
+  {
+   "id": "res_balanced_tensor_family",
+   "kind": "proposition",
+   "name": "General family R_{p,D}",
+   "statement": "For every prime p, every nonzero divisible p-primary torsion abelian group D and every nonzero d∈D[p], the ring R_{p,D}=D ⊕ F_p^2 with multiplication (x,(a,b))(y,(c,f))=((af)d,0) is nonunital, noncommutative, associative and satisfies the tensor identity.",
+   "status": "proved",
+   "depends_on": [
+    "res_balanced_tensor_annihilation"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_balanced_tensor_zpd",
+   "kind": "proposition",
+   "name": "R is zero-product balanced and zero product determined",
+   "statement": "For R=(Q/Z) ⊕ F_2^2, R⊗_Z R is isomorphic to F_2^4, ker(mu) has dimension 3 and equals Z_2(R), so R is zero-product balanced and zero product determined as a ring.",
+   "status": "proved",
+   "depends_on": [
+    "res_balanced_tensor_ring",
+    "res_balanced_tensor_annihilation"
+   ],
+   "refs": [
+    "GardellaThiel2023"
+   ]
+  },
+  {
+   "id": "res_balanced_tensor_bilinear",
+   "kind": "lemma",
+   "name": "Biadditive consequence of the tensor identity",
+   "statement": "For a ring R satisfying the tensor identity and every biadditive map phi:R×R→V, phi(ab,c)=phi(a,bc) for all a,b,c∈R.",
+   "status": "proved",
+   "depends_on": [],
+   "refs": []
+  },
+  {
+   "id": "res_balanced_tensor_quotients",
+   "kind": "proposition",
+   "name": "Quotients of solutions satisfy the identity",
+   "statement": "Every quotient R/J of a ring R satisfying the tensor identity satisfies the tensor identity.",
+   "status": "proved",
+   "depends_on": [],
+   "refs": []
+  },
+  {
+   "id": "res_balanced_tensor_field_algebras",
+   "kind": "theorem",
+   "name": "Field algebras satisfying the K-linear identity are commutative",
+   "statement": "If K is a field and A a (not necessarily unital) K-algebra with ab⊗_K c=a⊗_K bc for all a,b,c∈A, then A is commutative; in fact either A^2=0 or A=A^2⊆Z(A).",
+   "status": "proved",
+   "depends_on": [
+    "res_balanced_tensor_bilinear"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_balanced_tensor_field_rings",
+   "kind": "corollary",
+   "name": "Rings that are field algebras are commutative",
+   "statement": "Every ring satisfying the balanced tensor identity that is an algebra over some field K is commutative.",
+   "status": "proved",
+   "depends_on": [
+    "res_balanced_tensor_field_algebras"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_balanced_tensor_torsion_free",
+   "kind": "theorem",
+   "name": "Torsion-free solutions are commutative",
+   "statement": "Every torsion-free ring satisfying the balanced tensor identity is commutative.",
+   "status": "proved",
+   "depends_on": [
+    "res_balanced_tensor_field_algebras"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_balanced_tensor_diagonal",
+   "kind": "theorem",
+   "name": "Diagonal theorem for direct sums of cyclic groups",
+   "statement": "If the additive group of R is a direct sum of cyclic groups Z/n_i e_i and R satisfies the tensor identity, then e_i e_j=0 for i!=j, e_i^2=c_i e_i with c_i=0 mod gcd(n_i,n_j) for j!=i; conversely every such multiplication satisfies the identity.",
+   "status": "proved",
+   "depends_on": [],
+   "refs": []
+  },
+  {
+   "id": "res_balanced_tensor_finite",
+   "kind": "corollary",
+   "name": "Finite, finitely generated and bounded-exponent solutions are commutative",
+   "statement": "Every finite ring, every ring with finitely generated additive group, and every bounded-exponent ring satisfying the tensor identity is commutative.",
+   "status": "proved",
+   "depends_on": [
+    "res_balanced_tensor_diagonal"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_balanced_tensor_reduction",
+   "kind": "proposition",
+   "name": "Commutator lies in the divisible torsion obstruction",
+   "statement": "For a ring R satisfying the tensor identity, [R,R]⊆T(R) ∩ ∩_{n>=1} nR; if that intersection is zero then R is commutative.",
+   "status": "proved",
+   "depends_on": [
+    "res_balanced_tensor_quotients",
+    "res_balanced_tensor_torsion_free",
+    "res_balanced_tensor_finite"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_balanced_tensor_census",
+   "kind": "proposition",
+   "name": "Exact finite-ring census",
+   "statement": "On six finite abelian groups there are 204,961 Z-bilinear multiplications, 2,321 associative rings and 11 rings satisfying the tensor identity, all commutative.",
+   "status": "proved",
+   "depends_on": [
+    "res_balanced_tensor_diagonal"
    ],
    "refs": []
   }

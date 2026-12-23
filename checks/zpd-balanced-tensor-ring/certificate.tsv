@@ -1,0 +1,14 @@
+label	statement	certificate
+lem:tensor-annihilation	P tensor_Z R = R tensor_Z P = 0 for P=Q/Z and the torsion ring R	Exact rational divisibility grid for n=1..12 and the formula a/b -> a/(b n)
+prop:ring-R	R is associative, nonunital, R^3=0, e1 e2 = tau != 0 = e2 e1	Complete 4x4 bilinearity table of beta, product checks and associativity
+thm:noncommutative-solution	ab tensor_Z c = a tensor_Z bc for all a,b,c in R, answering Question 6.4	Both sides are zero in R tensor_Z R by the tensor vanishing lemma
+prop:general-family	R_{p,D} satisfies the tensor identity for every prime p	Proof only; the p=2 case is checked in the R checks
+prop:zpd	R tensor_Z R = F_2^4, ker(mu) = Z_2(R) of dimension 3, so R is zero-product balanced and zpd	Exact F_2 rank computation: zero-product tensors span a 3-dimensional space and ker(mu) = Z_2(R)
+prop:quotients	Quotients of a solution satisfy the identity	Proof only
+thm:field-algebras	Field algebras satisfying the K-linear identity are commutative	Proof only
+cor:field-rings	Rings that are field algebras are commutative	T_3(F_2) and M_2(F_2) failure witnesses
+thm:torsion-free	Torsion-free rings satisfying the identity are commutative	Proof only
+thm:diagonal	Diagonal form of the identity on direct sums of cyclic groups	Exact coordinate congruence checks on nine modulus tuples
+cor:finite	Finite, finitely generated and bounded-exponent rings are commutative	Exhaustive counts on six finite abelian groups
+prop:general-reduction	[R,R] lies in T(R) intersect the ideals nR	Proof only
+prop:finite-census	204,961 tables, 2,321 associative rings, 11 solutions, all commutative	Six exhaustive enumeration counts in the checker

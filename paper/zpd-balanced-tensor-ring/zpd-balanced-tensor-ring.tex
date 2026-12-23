@@ -1,0 +1,643 @@
+\documentclass[]{interact}
+% Version: v1 (2026-12-23) — noncommutative ring with the balanced tensor identity and structural constraints
+% Search skipped: alphaxiv (not connected in this non-interactive loop session; the two source works are in the program corpus)
+% Search skipped: theoremsearch (not connected in this non-interactive loop session; the question is Gardella and Thiel Question 6.4)
+% Search skipped: papergraph (not connected in this loop session; the source works GardellaThiel2023 and BresarGrasicOrtega2009 are in the program corpus)
+% Search skipped: graphify (not connected in this loop session; the paper has no graph query)
+% Search skipped: consensus (not connected in this loop session; no literature query beyond the source paper)
+% Search skipped: elicit (no Elicit MCP tool is connected in this session)
+% Search skipped: novelty (not connected in this loop session; the question is Gardella and Thiel Question 6.4)
+% Search skipped: regional (run for this slug and recorded in the program ledger on 2026-12-23)
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={Noncommutative Rings Satisfying the Balanced Tensor Identity},pdfauthor={Abderrahim Adrabi}}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{question}[theorem]{Question}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/23}
+
+\begin{document}
+\title{Noncommutative Rings Satisfying the Balanced Tensor Identity}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Faculty of Educational Sciences, Mohammed V University in Rabat, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\enlargethispage{1\baselineskip}
+
+\begin{abstract}
+Let $R$ be an associative ring, possibly nonunital, and let (1.1) denote the identity $ab\otimes_{\mathbb Z}c=a\otimes_{\mathbb Z}bc$ in $R\otimes_{\mathbb Z}R$ for all $a,b,c\in R$.
+We construct the countable ring $R=(\mathbb Q/\mathbb Z)\oplus(\mathbb F_2)^2$ with multiplication determined by $e_1e_2=\frac12+\mathbb Z$ and all other products zero.
+We prove that $R$ is associative and nonunital, that $e_1e_2\ne0=e_2e_1$, and that every triple product is zero.
+We prove that $R$ satisfies (1.1), so a noncommutative ring with the balanced tensor identity exists.
+Let $p$ be a prime, let $D$ be a nonzero divisible $p$-primary torsion abelian group, and let $d$ be a nonzero element of $D[p]$.
+We construct the ring $R_{p,D}=D\oplus(\mathbb F_p)^2$ with the same multiplication rule.
+We prove that $R_{p,D}$ is nonunital, noncommutative, and associative, and that it satisfies (1.1).
+We prove that $R\otimes_{\mathbb Z}R$ is isomorphic to $(\mathbb F_2)^4$ and that the kernel of its multiplication map equals the zero-product tensor space.
+We conclude that $R$ is zero-product balanced and zero product determined as a ring.
+We prove that every integral transformation of (1.1) by a biadditive map becomes $\varphi(ab,c)=\varphi(a,bc)$.
+We prove that every quotient of a ring satisfying (1.1) satisfies (1.1).
+We prove that every algebra over a field that satisfies the $K$-linear identity is commutative; in fact either $A^2=0$ or $A=A^2$ lies in the center.
+We prove that every ring satisfying (1.1) that is an algebra over a field is commutative, so every noncommutative field algebra fails (1.1).
+We prove that every torsion-free ring satisfying (1.1) is commutative.
+Let $R$ be a ring whose additive group is a direct sum of cyclic groups.
+We prove that if $R$ satisfies (1.1), then $e_ie_j=0$ for $i\ne j$, $e_i^2=c_ie_i$, and $c_i$ is divisible by $\gcd(n_i,n_j)$ for every $j\ne i$.
+Conversely every such multiplication is associative and satisfies (1.1).
+It follows that every finite ring, every ring with finitely generated additive group, and every bounded-exponent ring satisfying (1.1) is commutative.
+We prove that the commutator of any ring satisfying (1.1) lies in the torsion ideal and in $nR$ for every $n\ge1$.
+We prove that the ring is commutative when that intersection is zero.
+We prove by exhaustive exact count that on six small finite abelian groups there are 204\,961 $\mathbb Z$-bilinear multiplications, 2\,321 associative rings, and 11 rings satisfying (1.1), all commutative.
+\end{abstract}
+
+\begin{keywords}
+zero-product balanced; zero product determined; rings
+\end{keywords}
+
+\begin{amscode}
+16U60; 16W99
+\end{amscode}
+
+\section{Introduction}
+
+We study the following identity for an associative ring $R$.
+For elements $a,b,c\in R$ we consider the equality
+\[
+ab\otimes_{\mathbb Z}c=a\otimes_{\mathbb Z}bc
+\tag{1.1}
+\]
+in $R\otimes_{\mathbb Z}R$, the tensor product of the additive group of $R$ with itself.
+Gardella and Thiel isolated this identity and asked whether a noncommutative solution exists \citep[Remark 6.3 and Question 6.4]{GardellaThiel2023}.
+The identity is stronger than zero-product balancedness for the ring $R$.
+For unital rings the two conditions coincide \citep[Proposition 2.11]{GardellaThiel2023}.
+
+We first recall two notions from the literature. % claim-ok: recall of the definitions
+
+\begin{definition}[{\cite[Section 1]{BresarGrasicOrtega2009}}]\label{def:zpd}
+Let $C$ be a commutative unital ring and let $A$ be an algebra over $C$.
+We say that $A$ is \emph{zero product determined} if for every $C$-module $X$ and every $C$-bilinear map $\{\cdot,\cdot\}:A\times A\to X$ the following holds: if $\{x,y\}=0$ whenever $xy=0$, then there is a $C$-linear map $T$ such that $\{x,y\}=T(xy)$ for all $x,y\in A$.
+\end{definition}
+
+Gardella and Thiel use a more general notion for algebras over a commutative unital ring \citep[Definition 2.6]{GardellaThiel2023}.
+
+\begin{definition}[{\cite[Notation 2.3 and Definition 2.6]{GardellaThiel2023}}]\label{def:balanced}
+Let $K$ be a commutative unital ring and let $A$ be a $K$-algebra.
+We say that $A$ is \emph{zero-product balanced} if
+\[
+ab\otimes_K c-a\otimes_K bc\in Z_2(A)
+\]
+for all $a,b,c\in A$, where
+\[
+Z_2(A)=\operatorname{span}_K\{u\otimes v\in A\otimes_K A:uv=0\}.
+\]
+\end{definition}
+
+For a ring $R$ we take $C=K=\mathbb Z$ in Definitions~\ref{def:zpd} and~\ref{def:balanced}.
+Gardella and Thiel ask the following question. % claim-ok: statement of the cited question
+
+\begin{question}[{\cite[Question 6.4]{GardellaThiel2023}}]\label{q:gt64}
+Does there exist a noncommutative ring $R$ such that (1.1) holds for all $a,b,c\in R$?
+\end{question}
+
+Gardella and Thiel observe that in a ring satisfying (1.1) every product of two elements is central \citep[Remark 6.3]{GardellaThiel2023}.
+They also note that the quotient by the center has zero multiplication and that the commutator ideal has zero multiplication \citep[Remark 6.3]{GardellaThiel2023}.
+They also note that the ring is commutative if it is faithful, idempotent, or has no nilpotent ideal \citep[Remark 6.3]{GardellaThiel2023}.
+They also show that a zero-product balanced ring without zero divisors is commutative \citep[Proposition 6.2]{GardellaThiel2023}.
+Even commutative rings can fail: the field $\mathbb R$ is not zero-product balanced as a ring \citep[Example 6.6]{GardellaThiel2023}.
+
+We answer Question~\ref{q:gt64} positively.
+Section~\ref{sec:example} constructs the countable ring $R=(\mathbb Q/\mathbb Z)\oplus(\mathbb F_2)^2$ that satisfies (1.1) (Theorem~\ref{thm:noncommutative-solution}).
+Its multiplication is determined by $e_1e_2=\frac12+\mathbb Z$ and all other products are zero (Proposition~\ref{prop:ring-R}).
+The identity holds because every product lies in the divisible part $\mathbb Q/\mathbb Z$, which annihilates $R$ in the tensor square (Lemma~\ref{lem:tensor-annihilation}).
+We also give a family $R_{p,D}$ for every prime $p$ and every nonzero divisible $p$-primary torsion group $D$ (Proposition~\ref{prop:general-family}).
+We prove that $R$ is zero-product balanced and zero product determined as a ring (Proposition~\ref{prop:zpd}).
+
+Section~\ref{sec:structure} gives constraints that every solution satisfies.
+Every algebra over a field that satisfies the $K$-linear identity is commutative (Theorem~\ref{thm:field-algebras}).
+Every ring satisfying (1.1) that is an algebra over a field is commutative (Corollary~\ref{cor:field-rings}).
+Every torsion-free ring satisfying (1.1) is commutative (Theorem~\ref{thm:torsion-free}).
+A ring whose additive group is a direct sum of cyclic groups satisfies (1.1) only in the diagonal commutative form (Theorem~\ref{thm:diagonal}).
+Every finite ring, every ring with finitely generated additive group, and every bounded-exponent ring satisfying (1.1) is commutative (Corollary~\ref{cor:finite}).
+Every quotient of a solution is a solution (Proposition~\ref{prop:quotients}).
+The commutator of any solution lies in the torsion ideal and in $nR$ for every $n\ge1$ (Proposition~\ref{prop:general-reduction}).
+Every biadditive map turns (1.1) into the relation $\varphi(ab,c)=\varphi(a,bc)$ (Lemma~\ref{lem:bilinear-consequence}).
+
+Section~\ref{sec:finite} records an exact census of all multiplications on six small finite abelian groups (Proposition~\ref{prop:finite-census}) and explicit failures of standard matrix algebras (Example~\ref{ex:matrix-fail}).
+Section~\ref{sec:checks} lists the exact certificates and the reproduction command.
+
+This paper is part of the series Zero Product Determined Algebras: the algebraic program.
+It answers Gardella and Thiel Question 6.4 and determines the structural constraints on rings satisfying the balanced tensor identity. % claim-ok: series statement about this paper
+
+\section{The counterexample}\label{sec:example}
+
+We construct the ring $R$ and prove that it satisfies (1.1).
+We first define the multiplication and prove the tensor annihilation lemma.
+
+\begin{definition}\label{def:R}% ours: the ring R is constructed in this paper
+Let $P=\mathbb Q/\mathbb Z$ and let $V=\mathbb F_2^2$ with standard basis $e_1=(1,0)$ and $e_2=(0,1)$.
+Let $\tau=\frac12+\mathbb Z\in P$.
+For $v=(a,b)\in V$ and $w=(c,d)\in V$, with coordinates in $\mathbb F_2$, define
+\[
+\beta(v,w)=(ad)\,\tau\in P.
+\tag{2.1}
+\]
+Let $R=P\oplus V$ as an abelian group, and define multiplication on $R$ by
+\[
+(x,v)(y,w)=(\beta(v,w),0_V).
+\tag{2.2}
+\]
+\end{definition}
+
+Every product in (2.2) lies in $P\times\{0\}$ by Definition~\ref{def:R}.
+The group $P=\mathbb Q/\mathbb Z$ is divisible, and $R$ is torsion by Definition~\ref{def:R}.
+These two properties give Lemma~\ref{lem:tensor-annihilation}.
+
+\begin{lemma}\label{lem:tensor-annihilation}
+For every $x\in P$ and every $y\in R$ we have
+\[
+x\otimes_{\mathbb Z}y=0=y\otimes_{\mathbb Z}x
+\quad\text{in }R\otimes_{\mathbb Z}R.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $x\in P$ and $y\in R$.
+Since $R$ is torsion, there is an integer $n\ge1$ with $ny=0$.
+Since $P$ is divisible, there is $x'\in P$ with $nx'=x$.
+Indeed, if $x=a/b+\mathbb Z$ then $x'=a/(bn)+\mathbb Z$ satisfies $nx'=x$.
+By bilinearity of the tensor product,
+\[
+x\otimes y=(nx')\otimes y=x'\otimes(ny)=0,
+\]
+and similarly
+\[
+y\otimes x=y\otimes(nx')=(ny)\otimes x'=0.
+\]
+This proves the lemma.
+\end{proof}
+
+We now verify the ring axioms for $R$.
+
+\begin{proposition}\label{prop:ring-R}
+The abelian group $R=P\oplus V$ with multiplication (2.2) is an associative, nonunital ring.
+It satisfies $R^3=0$ and $e_1e_2=\tau\ne0=e_2e_1$, so $R$ is noncommutative.
+\end{proposition}
+
+\begin{proof}
+The map $\beta$ in (2.1) is $\mathbb F_2$-bilinear, hence $\mathbb Z$-bilinear, so (2.2) is a $\mathbb Z$-bilinear product and $R$ is a ring.
+Every product (2.2) lies in $P\times\{0\}$.
+If the second factor has $V$-component $0$, then $d=0$ in (2.1) and the product is zero.
+If the first factor has $V$-component $0$, then $a=0$ in (2.1) and the product is zero.
+Hence $(P\times\{0\})R=R(P\times\{0\})=0$.
+Therefore $(rs)t=0=r(st)$ for all $r,s,t\in R$.
+This proves associativity and $R^3=0$.
+The products of basis elements are $e_1e_2=\beta(e_1,e_2)=\tau$ and $e_1^2=e_2^2=e_2e_1=0$.
+Thus $e_1e_2\ne0=e_2e_1$, and $R$ is noncommutative.
+A unit $u$ would satisfy $ue_1=e_1$, but every product lies in $P\times\{0\}$ while $e_1$ has nonzero $V$-component.
+Thus $R$ has no identity.
+This proves the proposition.
+\end{proof}
+
+The tensor identity follows from the annihilation lemma and Proposition~\ref{prop:ring-R}.
+
+\begin{theorem}\label{thm:noncommutative-solution}
+For all $a,b,c\in R$ we have
+\[
+ab\otimes_{\mathbb Z}c=a\otimes_{\mathbb Z}bc
+\quad\text{in }R\otimes_{\mathbb Z}R.
+\]
+Thus the noncommutative ring $R$ of Definition~\ref{def:R} answers Question~\ref{q:gt64} positively.
+\end{theorem}
+
+\begin{proof}
+Let $a,b,c\in R$.
+By Proposition~\ref{prop:ring-R}, the products $ab$ and $bc$ lie in $P\times\{0\}$.
+Lemma~\ref{lem:tensor-annihilation} gives $x\otimes y=0=y\otimes x$ for every $x\in P$ and every $y\in R$.
+Hence $ab\otimes c=0$ and $a\otimes bc=0$.
+The two sides are equal.
+This proves the theorem.
+\end{proof}
+
+The same argument gives a family of examples.
+
+\begin{proposition}\label{prop:general-family}
+Let $p$ be a prime, let $D$ be a nonzero divisible $p$-primary torsion abelian group, and let $0\ne d\in D[p]$.
+Let $V=\mathbb F_p^2$ with basis $e_1,e_2$, and let $R_{p,D}=D\oplus V$ as an abelian group with multiplication
+\[
+(x,(a,b))(y,(c,f))=((af)\,d,0_V).
+\tag{2.3}
+\]
+Then $R_{p,D}$ is a nonunital, noncommutative, associative ring satisfying (1.1).
+It has $e_1e_2=d\ne0=e_2e_1$ and all triple products zero.
+\end{proposition}
+
+\begin{proof}
+The map $(a,b),(c,f)\mapsto(af)d$ is $\mathbb F_p$-bilinear, hence $\mathbb Z$-bilinear, so (2.3) defines a ring.
+Every product lies in $D\times\{0\}$, and $D$ annihilates $R_{p,D}$ on both sides.
+Thus every triple product is zero, and $R_{p,D}$ is associative and nonunital.
+The products give $e_1e_2=d\ne0$ and $e_2e_1=0$, so $R_{p,D}$ is noncommutative.
+The group $D$ is divisible and $R_{p,D}$ is torsion.
+The argument of Lemma~\ref{lem:tensor-annihilation} gives $D\otimes_{\mathbb Z}R_{p,D}=R_{p,D}\otimes_{\mathbb Z}D=0$.
+Every product (2.3) lies in $D\times\{0\}$, so $ab\otimes c=0=a\otimes bc$ for all $a,b,c\in R_{p,D}$.
+This proves the proposition.
+\end{proof}
+
+To compare $R$ with zero-product determination, we recall the tensor criterion of Gardella and Thiel \citep[Proposition 2.4]{GardellaThiel2023}.
+
+\begin{proposition}[{\cite[Proposition 2.4]{GardellaThiel2023}}]\label{prop:gt24}
+Let $A$ be a $K$-algebra over a commutative unital ring $K$, and let $m:A\otimes_K A\to A$ be the multiplication map $m(a\otimes b)=ab$.
+Then $A$ is zero product determined if and only if $\ker(m)\subseteq Z_2(A)$.
+\end{proposition}
+
+We now show that the ring $R$ is zero-product balanced and zero product determined.
+
+\begin{proposition}\label{prop:zpd}
+Let $R$ be the ring of Definition~\ref{def:R}.
+Then $R\otimes_{\mathbb Z}R$ is isomorphic to $(\mathbb F_2)^4$ with basis $\{e_i\otimes e_j:1\le i,j\le2\}$.
+The multiplication map $\mu:R\otimes_{\mathbb Z}R\to R$ has kernel of dimension $3$, spanned by $e_1\otimes e_1$, $e_2\otimes e_1$ and $e_2\otimes e_2$.
+The zero-product tensor space $Z_2(R)$ equals $\ker(\mu)$.
+Hence $R$ is zero-product balanced and zero product determined as a ring.
+\end{proposition}
+
+\begin{proof}
+Since $R=P\oplus V$ as abelian groups, the tensor product distributes:
+\[
+R\otimes_{\mathbb Z}R\cong(P\otimes P)\oplus(P\otimes V)\oplus(V\otimes P)\oplus(V\otimes V).
+\]
+Lemma~\ref{lem:tensor-annihilation} gives $P\otimes R=R\otimes P=0$.
+Hence only the summand $V\otimes V$ remains.
+Since $V$ is an $\mathbb F_2$-vector space, $V\otimes_{\mathbb Z}V\cong V\otimes_{\mathbb F_2}V\cong(\mathbb F_2)^4$ with basis $e_i\otimes e_j$.
+The multiplication map sends $e_1\otimes e_1$ to $0$, $e_1\otimes e_2$ to $\tau$, $e_2\otimes e_1$ to $0$, and $e_2\otimes e_2$ to $0$.
+Therefore $\ker(\mu)=\operatorname{span}_{\mathbb F_2}\{e_1\otimes e_1,e_2\otimes e_1,e_2\otimes e_2\}$ has dimension $3$.
+Now let $u=(p,a e_1+b e_2)$ and $w=(q,c e_1+d e_2)$ be elements of $R$.
+Then $uw=ad\,\tau$.
+Since $\tau$ has order $2$, we have $uw=0$ if and only if $ad=0$ in $\mathbb F_2$, that is, $a=0$ or $d=0$.
+In $R\otimes_{\mathbb Z}R$ we have $u\otimes w=(ae_1+be_2)\otimes(ce_1+de_2)$ because the $P$-parts vanish.
+If $a=0$, then $u\otimes w$ lies in $\operatorname{span}\{e_2\otimes e_1,e_2\otimes e_2\}$.
+If $d=0$, then $u\otimes w$ lies in $\operatorname{span}\{e_1\otimes e_1,e_2\otimes e_1\}$.
+The three basis tensors $e_1\otimes e_1$, $e_2\otimes e_1$ and $e_2\otimes e_2$ are zero-product tensors because $e_1e_1=e_2e_1=e_2e_2=0$.
+Hence $Z_2(R)=\operatorname{span}_{\mathbb F_2}\{e_1\otimes e_1,e_2\otimes e_1,e_2\otimes e_2\}=\ker(\mu)$.
+By Proposition~\ref{prop:gt24}, $R$ is zero product determined.
+By Theorem~\ref{thm:noncommutative-solution}, the identity (1.1) gives $ab\otimes c-a\otimes bc=0\in Z_2(R)$ for all $a,b,c\in R$.
+Thus $R$ is also zero-product balanced by Definition~\ref{def:balanced}.
+This proves the proposition.
+\end{proof}
+
+\section{Structural constraints}\label{sec:structure}
+
+We now record consequences of (1.1) and prove that large classes of rings cannot contain a noncommutative solution.
+We begin with a translation of the tensor identity.
+
+\begin{lemma}\label{lem:bilinear-consequence}
+Let $R$ be a ring satisfying (1.1), let $V$ be an abelian group, and let $\varphi:R\times R\to V$ be a biadditive map.
+Then
+\[
+\varphi(ab,c)=\varphi(a,bc)
+\qquad(a,b,c\in R).
+\tag{3.1}
+\]
+\end{lemma}
+
+\begin{proof}
+The biadditive map $\varphi$ induces a homomorphism $\bar\varphi:R\otimes_{\mathbb Z}R\to V$ with $\bar\varphi(r\otimes s)=\varphi(r,s)$.
+Applying $\bar\varphi$ to (1.1) gives
+\[
+\varphi(ab,c)=\bar\varphi(ab\otimes c)=\bar\varphi(a\otimes bc)=\varphi(a,bc).
+\]
+This proves the lemma.
+\end{proof}
+
+Lemma~\ref{lem:bilinear-consequence} with $\varphi(r,s)=sr$ recovers the consequences in Remark 6.3 of Gardella and Thiel, which we recall next.
+
+\begin{remark}[{\cite[Remark 6.3]{GardellaThiel2023}}]\label{rem:gt63}
+Let $R$ be a ring satisfying (1.1).
+Then every product of two elements lies in the center $Z(R)$, and the quotient $R/Z(R)$ has zero multiplication.
+The product of a commutator with a product of two elements is zero, and the commutator ideal has zero multiplication.
+\end{remark}
+
+The ring $R$ of Definition~\ref{def:R} fits these constraints.
+Its center is $P\times\{0\}$, its commutator ideal is $\{0,\tau\}$, and $R^3=0$.
+
+We next show that the identity passes to quotients.
+
+\begin{proposition}\label{prop:quotients}
+Let $R$ be a ring satisfying (1.1) and let $J$ be a two-sided ideal of $R$.
+Then the quotient ring $R/J$ satisfies (1.1).
+\end{proposition}
+
+\begin{proof}
+Let $\pi:R\to R/J$ be the quotient map.
+The $\mathbb Z$-bilinear map $R\times R\to(R/J)\otimes_{\mathbb Z}(R/J)$, $(r,s)\mapsto\pi(r)\otimes\pi(s)$, induces a homomorphism
+\[
+\psi:R\otimes_{\mathbb Z}R\to(R/J)\otimes_{\mathbb Z}(R/J)
+\]
+with $\psi(r\otimes s)=\pi(r)\otimes\pi(s)$.
+Applying $\psi$ to (1.1) gives
+\[
+\overline{ab}\otimes\overline c=\overline a\otimes\overline{bc}
+\quad\text{in }(R/J)\otimes_{\mathbb Z}(R/J).
+\]
+This is (1.1) for $R/J$, and the proposition follows.
+\end{proof}
+
+We now treat algebras over a field.
+
+\begin{theorem}\label{thm:field-algebras}
+Let $K$ be a field and let $A$ be an algebra over $K$, not necessarily unital, such that
+\[
+ab\otimes_K c=a\otimes_K bc
+\qquad(a,b,c\in A).
+\tag{3.2}
+\]
+Then $A$ is commutative.
+In fact either $A^2=0$ or $A=A^2\subseteq Z(A)$.
+\end{theorem}
+
+\begin{proof}
+The proof of Lemma~\ref{lem:bilinear-consequence} applies with $K$ in place of $\mathbb Z$.
+Thus every $K$-bilinear map $\varphi:A\times A\to V$ satisfies $\varphi(ab,c)=\varphi(a,bc)$.
+Take $\varphi(r,s)=sr$ and obtain $c(ab)=(bc)a$ for all $a,b,c\in A$.
+Renaming the variables gives $xyz=zxy$ for all $x,y,z\in A$.
+With $z=x$ and $x=a$, $y=b$ this gives $abx=xab$, so every product $ab$ lies in $Z(A)$.
+Hence $A^2\subseteq Z(A)$.
+
+Let $q:A\to A/A^2$ be the canonical $K$-linear map.
+Applying $q\otimes\mathrm{id}_A$ to (3.2) gives
+\[
+0=q(ab)\otimes c=q(a)\otimes bc
+\qquad(a,b,c\in A).
+\]
+Suppose that $A^2\ne A$ and choose $a$ with $q(a)\ne0$.
+For $w\in A$ with $w\ne0$, choose a $K$-linear functional $f$ on $A/A^2$ with $f(q(a))=1$ and a $K$-linear functional $g$ on $A$ with $g(w)=1$.
+Then $(f\otimes g)(q(a)\otimes w)=1$, so $q(a)\otimes w\ne0$.
+Hence $q(a)\otimes bc=0$ forces $bc=0$ for all $b,c\in A$, so $A^2=0$.
+If $A^2=A$, then $A=A^2\subseteq Z(A)$.
+This proves the theorem.
+\end{proof}
+
+Corollary~\ref{cor:field-rings} covers rings that are algebras over a field.
+
+\begin{corollary}\label{cor:field-rings}
+Every ring satisfying (1.1) that is an algebra over some field $K$ is commutative.
+\end{corollary}
+
+\begin{proof}
+Let $R$ be a ring that is a $K$-algebra for a field $K$ and satisfies (1.1).
+The canonical map $R\otimes_{\mathbb Z}R\to R\otimes_K R$, $r\otimes s\mapsto r\otimes_K s$, applied to (1.1) gives (3.2).
+By Theorem~\ref{thm:field-algebras}, $R$ is commutative.
+This proves the corollary.
+\end{proof}
+
+By Corollary~\ref{cor:field-rings}, every noncommutative algebra over a field fails (1.1).
+
+Theorem~\ref{thm:torsion-free} excludes torsion-free rings.
+
+\begin{theorem}\label{thm:torsion-free}
+Every torsion-free ring $R$ satisfying (1.1) is commutative.
+\end{theorem}
+
+\begin{proof}
+Let $R_{\mathbb Q}=R\otimes_{\mathbb Z}\mathbb Q$.
+Since $R$ is torsion-free, the map $r\mapsto r\otimes1$ from $R$ into $R_{\mathbb Q}$ is injective.
+The $\mathbb Z$-bilinear map
+\[
+R\times R\to R_{\mathbb Q}\otimes_{\mathbb Q}R_{\mathbb Q},
+\qquad (r,s)\mapsto(r\otimes1)\otimes_{\mathbb Q}(s\otimes1),
+\]
+induces a homomorphism $\psi:R\otimes_{\mathbb Z}R\to R_{\mathbb Q}\otimes_{\mathbb Q}R_{\mathbb Q}$.
+Applying $\psi$ to (1.1) shows that the $K$-linear identity holds for the image of $R$ in $R_{\mathbb Q}$.
+Both sides are $\mathbb Q$-trilinear, and the image of $R$ generates $R_{\mathbb Q}$ over $\mathbb Q$.
+Hence $R_{\mathbb Q}$ satisfies (3.2) with $K=\mathbb Q$.
+By Theorem~\ref{thm:field-algebras}, $R_{\mathbb Q}$ is commutative.
+Its subring $R$ is commutative as well.
+This proves the theorem.
+\end{proof}
+
+We now classify the identity on an additive group that is a direct sum of cyclic groups.
+
+\begin{theorem}\label{thm:diagonal}
+Let $R$ be a ring whose additive group is a direct sum of cyclic groups:
+\[
+(R,+)=\bigoplus_{i\in I}\mathbb Z/n_i\,e_i,\qquad n_i\in\mathbb Z_{\ge0},
+\]
+where $n_i=0$ denotes a copy of $\mathbb Z$, and we set $\gcd(0,n)=n$ and $\gcd(0,0)=0$.
+Suppose that $R$ satisfies (1.1).
+Then the following hold.
+\begin{enumerate}
+\item $e_ie_j=0$ for all $i\ne j$.
+\item $e_i^2=c_ie_i$ for some $c_i\in\mathbb Z/n_i$ (an integer if $n_i=0$).
+\item $c_i\equiv0\pmod{\gcd(n_i,n_j)}$ for every $j\ne i$.
+\end{enumerate}
+Conversely, every multiplication of this form is associative and satisfies (1.1).
+\end{theorem}
+
+\begin{proof}
+The tensor product of direct sums gives
+\[
+R\otimes_{\mathbb Z}R\cong
+\bigoplus_{(i,j)\in I^2}\mathbb Z/\gcd(n_i,n_j)\,(e_i\otimes e_j),
+\tag{3.3}
+\]
+where $\mathbb Z/0=\mathbb Z$.
+Equality of two tensors in (3.3) is componentwise congruence modulo $\gcd(n_i,n_j)$.
+Write
+\[
+e_ie_j=\sum_{r\in I}c_{ij}^r e_r
+\]
+with finite support.
+Applying (1.1) to the basis triple $(e_i,e_j,e_k)$ and comparing the coefficient of $e_r\otimes e_s$ gives
+\[
+\delta_{s,k}\,c_{ij}^r\equiv\delta_{r,i}\,c_{jk}^s
+\pmod{\gcd(n_r,n_s)}
+\tag{3.4}
+\]
+for all $i,j,k,r,s\in I$.
+
+Take $s=k=r$ in (3.4).
+For $r\ne i$ we obtain $c_{ij}^r\equiv0\pmod{\gcd(n_r,n_r)}$, so $c_{ij}^r\equiv0\pmod{n_r}$.
+Hence $e_ie_j\in\mathbb Z e_i$.
+Take $s\ne k$ and $r=i=s$ in (3.4).
+Then $c_{jk}^s\equiv0\pmod{\gcd(n_s,n_s)}$, so $c_{jk}^s\equiv0\pmod{n_s}$.
+Hence $e_je_k\in\mathbb Z e_k$.
+For $i\ne j$ the direct summands $\mathbb Z e_i$ and $\mathbb Z e_j$ have zero intersection.
+Thus $e_ie_j=0$ for $i\ne j$.
+For $i=j$ we obtain $e_i^2=c_ie_i$ for some $c_i\in\mathbb Z/n_i$.
+
+Now let $j\ne i$ and apply (1.1) to $(e_i,e_i,e_j)$.
+The left side is $c_ie_i\otimes e_j$ and the right side is $e_i\otimes(e_ie_j)=0$.
+By (3.3), the component of $e_i\otimes e_j$ is of order $\gcd(n_i,n_j)$.
+Hence $c_i\equiv0\pmod{\gcd(n_i,n_j)}$.
+
+Conversely, suppose that $e_ie_j=0$ for $i\ne j$ and $e_i^2=c_ie_i$ with $c_i\equiv0\pmod{\gcd(n_i,n_j)}$ for every $j\ne i$.
+Associativity follows directly on basis elements: both $(e_ie_j)e_k$ and $e_i(e_je_k)$ are zero unless $i=j=k$, where both equal $c_i^2e_i$.
+We check (1.1) on a basis triple $(e_i,e_j,e_k)$.
+If $i\ne j$ and $j\ne k$, then both sides are zero.
+If $i=j=k$, then both sides equal $c_ie_i\otimes e_i$.
+If $i=j\ne k$, then the left side is $c_ie_i\otimes e_k$, which is zero by $c_i\equiv0\pmod{\gcd(n_i,n_k)}$, and the right side is zero.
+If $j=k\ne i$, then the left side is zero and the right side is $c_je_i\otimes e_j$, which is zero by $c_j\equiv0\pmod{\gcd(n_j,n_i)}$.
+Thus (1.1) holds on all basis triples and extends by trilinearity.
+Finally $e_ie_j=e_je_i=0$ for $i\ne j$ and $e_i^2=c_ie_i$ commutes with every $e_j$, so the ring is commutative.
+This proves the theorem.
+\end{proof}
+
+In particular, every ring satisfying (1.1) whose additive group is a direct sum of cyclic groups is commutative.
+
+We record the immediate consequences.
+
+\begin{corollary}\label{cor:finite}
+Every finite ring that satisfies (1.1) is commutative.
+Every ring whose additive group is finitely generated and that satisfies (1.1) is commutative.
+Every ring of bounded additive exponent $n$ (that is, $nR=0$ for some $n\ge1$) that satisfies (1.1) is commutative.
+\end{corollary}
+
+\begin{proof}
+A finite abelian group is a direct sum of cyclic groups.
+A finitely generated abelian group is a direct sum of cyclic groups.
+A bounded abelian group is a direct sum of cyclic groups by the theorem of Pr\"ufer.
+In each case Theorem~\ref{thm:diagonal} applies.
+This proves the corollary.
+\end{proof}
+
+We now isolate the location of the commutator in an arbitrary solution.
+
+\begin{proposition}\label{prop:general-reduction}
+Let $R$ be a ring satisfying (1.1), and let $T(R)$ be the set of torsion elements of $R$.
+Then $T(R)$ is a two-sided ideal, and
+\[
+[R,R]\subseteq T(R)\cap\bigcap_{n\ge1}nR.
+\tag{3.5}
+\]
+If $T(R)$ contains no nonzero element divisible by every positive integer, then $R$ is commutative.
+\end{proposition}
+
+\begin{proof}
+The set $T(R)$ is a two-sided ideal: if $x,y\in T(R)$ have orders $m,n$, then $x-y$ is killed by $\operatorname{lcm}(m,n)$, and $rx$ and $xr$ are killed by $m$ for every $r\in R$.
+The quotient $R/T(R)$ is torsion-free and satisfies (1.1) by Proposition~\ref{prop:quotients}.
+Hence $R/T(R)$ is commutative by Theorem~\ref{thm:torsion-free}, so $[R,R]\subseteq T(R)$.
+For every $n\ge1$, the quotient $R/nR$ satisfies (1.1) by Proposition~\ref{prop:quotients} and has bounded exponent $n$.
+Hence $R/nR$ is commutative by Corollary~\ref{cor:finite}, so $[R,R]\subseteq nR$.
+This proves (3.5).
+If $T(R)\cap\bigcap_{n\ge1}nR=\{0\}$, then (3.5) gives $[R,R]=0$, and $R$ is commutative.
+This proves the proposition.
+\end{proof}
+
+For the ring $R$ of Definition~\ref{def:R} the torsion ideal is $R$ and $\bigcap_{n\ge1}nR=P\times\{0\}$.
+Its commutator is $[R,R]=\{0,\tau\}$, which lies in this intersection.
+Thus the obstruction in (3.5) is attained in the counterexample.
+
+\section{The finite-ring census and matrix algebras}\label{sec:finite}
+
+We now record an exact finite census and two explicit failures of matrix algebras.
+We first state the census.
+
+\begin{proposition}\label{prop:finite-census}
+For the six finite abelian groups $G$ in Table~\ref{tab:census}, the numbers of $\mathbb Z$-bilinear multiplications, associative multiplications, multiplications satisfying (1.1), and noncommutative multiplications satisfying (1.1) are as listed.
+In total, 204\,961 multiplication tables are tested, 2\,321 rings are associative, and 11 rings satisfy (1.1).
+Every ring in the table that satisfies (1.1) is commutative.
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{l r r r r}
+\hline
+Additive group $G$ & Multiplications & Associative & Satisfying (1.1) & Noncommutative \\
+\hline
+$(\mathbb Z/2)^2$ & 256 & 28 & 1 & 0 \\
+$(\mathbb Z/3)^2$ & 6\,561 & 121 & 1 & 0 \\
+$\mathbb Z/4\oplus\mathbb Z/2$ & 512 & 60 & 2 & 0 \\
+$\mathbb Z/4\oplus\mathbb Z/4$ & 65\,536 & 616 & 1 & 0 \\
+$\mathbb Z/8\oplus\mathbb Z/2$ & 1\,024 & 120 & 4 & 0 \\
+$\mathbb Z/8\oplus\mathbb Z/4$ & 131\,072 & 1\,376 & 2 & 0 \\
+\hline
+\end{tabular}
+\caption{Exact counts of all $\mathbb Z$-bilinear multiplications on six finite abelian groups.}
+\label{tab:census}
+\end{table}
+
+\begin{proof}
+Let $G=\mathbb Z/n_1\,e_1\oplus\mathbb Z/n_2\,e_2$ be one of the groups in Table~\ref{tab:census}.
+A $\mathbb Z$-bilinear multiplication on $G$ is determined by the eight coefficients $c_{ij}^k$ in $e_ie_j=\sum_k c_{ij}^k e_k$.
+The relation $n_ie_i=0$ forces $n_i(e_ie_j)=0$, and $n_je_j=0$ forces $n_j(e_ie_j)=0$.
+Thus $c_{ij}^k$ lies in $\mathbb Z/\gcd(n_k,n_i,n_j)$.
+The checker runs through every choice of the eight coefficients, keeps the associative tables, and tests (1.1) by the exact coordinate criterion of (3.3).
+The counts are those of Table~\ref{tab:census}.
+All rings satisfying (1.1) in the table are diagonal in the sense of Theorem~\ref{thm:diagonal}, so they are commutative.
+This proves the proposition.
+\end{proof}
+
+The exact census agrees with Corollary~\ref{cor:finite}.
+We next record two explicit matrix-algebra failures.
+
+\begin{example}\label{ex:matrix-fail}
+Let $E_{ij}$ be the matrix units of $M_3(\mathbb F_2)$ and put $a=E_{12}$, $b=E_{23}$, $c=E_{12}$ in the strictly upper triangular algebra $T_3(\mathbb F_2)$.
+Then $ab=E_{13}$ and $bc=E_{23}E_{12}=0$, so $ab\otimes c=E_{13}\otimes E_{12}\ne0$ and $a\otimes bc=0$.
+Hence $T_3(\mathbb F_2)$ fails (1.1).
+In $M_2(\mathbb F_2)$ put $a=E_{12}$, $b=E_{22}$, $c=E_{11}$.
+Then $ab=E_{12}$ and $bc=0$, so $ab\otimes c=E_{12}\otimes E_{11}\ne0$ and $a\otimes bc=0$.
+Hence $M_2(\mathbb F_2)$ fails (1.1).
+The field algebra $\mathbb F_2\times\mathbb F_2$ is commutative and also fails (1.1): with $a=b=(1,0)$ and $c=(0,1)$ we have $ab\otimes c=(1,0)\otimes(0,1)\ne0$ and $a\otimes bc=0$.
+\end{example}
+
+These computed failures agree with Corollary~\ref{cor:field-rings}.
+
+\section{Exact certificates and reproduction}\label{sec:checks}
+
+This section lists the exact certificates and the reproduction command.
+The checker checks the six finite-ring counts in Table~\ref{tab:census} and checks that every solution in them is commutative.
+It checks the diagonal criterion on nine sample modulus tuples using the exact congruences of Theorem~\ref{thm:diagonal}.
+It checks the failure witnesses for $T_3(\mathbb F_2)$ and $M_2(\mathbb F_2)$ from Example~\ref{ex:matrix-fail}.
+It checks the counterexample $R$: the bilinearity of $\beta$ on the complete $4\times4$ table, associativity, and the identity (1.1).
+It checks the divisibility grid of $\mathbb Q/\mathbb Z$, the tensor vanishing of Lemma~\ref{lem:tensor-annihilation}, and the exact kernel and zero-product tensor computation of Proposition~\ref{prop:zpd}.
+We use Python 3 with its standard library only.
+
+\begin{remark}\label{rem:repro}
+The checker is distributed with the paper in the program repository.
+A successful run ends with the line \texttt{ALL P41 A10 CHECKS PASSED}.
+The run takes about three seconds on a standard machine.
+\end{remark}
+
+We carried out this work within the algebraic zero-product-determined program.
+We thank the Open Math Model platform for supporting the exploration of the proof.
+
+\begin{thebibliography}{99}
+
+\bibitem[Bre\v{s}ar, Gra\v{s}i\v{c} and S\'anchez Ortega(2009)]{BresarGrasicOrtega2009}
+M. Bre\v{s}ar, M. Gra\v{s}i\v{c}, J. S\'anchez Ortega:
+\emph{Zero product determined matrix algebras}.
+Linear Algebra Appl. 430 (2009) 1486--1498.
+DOI 10.1016/j.laa.2007.11.018.
+
+\bibitem[Gardella and Thiel(2023)]{GardellaThiel2023}
+E. Gardella, H. Thiel:
+\emph{Zero-product balanced algebras}.
+Linear Algebra Appl. 670 (2023) 121--153.
+arXiv:2210.07891.
+
+\end{thebibliography}
+
+\end{document}
