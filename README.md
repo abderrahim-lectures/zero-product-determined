@@ -113,7 +113,7 @@ Recent OMM reports (2026-12-23):
 - **P23, ZPD-A13.** The report gives a Lean formalization of the degree-two and degree-four $M_2(F)$ results and $N(2)=4$: 114 declarations with a clean axiom audit.
 - **P24, ZPD-A02/A03.** The report records the seven-dimensional nilpotent complex Lie census: 112 zpd and 38 non-zpd among 150 finite classes, with three zpd and three non-zpd one-parameter families, and $H^2>0$ for every class.
 
-The site shows the status of the 202 axiom-path nodes, the recent OMM reports, the directions, the search coverage, and the milestones as bullet lists.
+The site shows the axiom-path status, the program results, and a short trial log of each OMM trial and its result as bullet lists.
 
 ## Interactive axiom path
 
