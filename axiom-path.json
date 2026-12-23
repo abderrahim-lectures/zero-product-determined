@@ -743,7 +743,7 @@
     "BresarGuoLiuLuZhao2019",
     "ChenWang2023"
    ],
-   "task": "Find a general criterion or classification of zpd Lie algebras."
+   "task": "Find a general criterion or classification of zpd Lie algebras. Report p31-lie7-full-census (2026-12-23; paper candidate; report checker claims ALL P31 LIE7 FULL CENSUS CHECKS PASSED in 936.5 s, not rerun in this pass) gives the complete exact seven-dimensional non-nilpotent complex Lie census across Levi/nilradical strata, including source corrections and exact zpd/H2/defect data; the nilpotent seven-dimensional stratum is p24."
   },
   {
    "id": "q_zpd_h2",
@@ -758,7 +758,7 @@
     "Bresar2021",
     "BresarGuoLiuLuZhao2019"
    ],
-   "task": "Settled negatively by the paper zpd-lie-h2; what remains is a quantitative comparison of the tensor spaces U, U′, V and a classification of the examples."
+   "task": "Settled negatively by the paper zpd-lie-h2; what remains is a quantitative comparison of the tensor spaces U, U′, V and a classification of the examples. Report p31-lie7-full-census (2026-12-23; paper candidate) records all four combinations of zpd and H2=0/H2>0 in seven-dimensional non-nilpotent complex Lie algebras, in several blocks independently; no implication holds in either direction."
   },
   {
    "id": "q_zjpd_zpd",
@@ -831,7 +831,7 @@
     "GhahramaniHosseini2024",
     "Ghahramani2013"
    ],
-   "task": "Paper zpd-truncated-cycle (2026-12-23) proves that for every q >= 2 and every field F, the truncated oriented q-cycle algebra B_q is zpd and not 2-zpd (Corollary 5.2), with exact ranks over F_2, F_3 and Q for q = 2,...,6 (Theorem 7.1). Remain: classify all finite-dimensional zpd algebras that are 2-zpd, and the nonunital case. Paper zpd-dim8-nonsplit (2026-12-23) classifies the eight-dimensional algebras with semisimple quotient not a product of copies of F: the zpd-not-2-zpd classes are D_8 = M_2(F[eps]/(eps^2)) over every field and Q_D = M_2(D) for purely inseparable quadratic D/F, with defects 1 and 2 (Theorem 3.3)."
+   "task": "Paper zpd-truncated-cycle (2026-12-23) proves that for every q >= 2 and every field F, the truncated oriented q-cycle algebra B_q is zpd and not 2-zpd (Corollary 5.2), with exact ranks over F_2, F_3 and Q for q = 2,...,6 (Theorem 7.1). Remain: classify all finite-dimensional zpd algebras that are 2-zpd, and the nonunital case. Paper zpd-dim8-nonsplit (2026-12-23) classifies the eight-dimensional algebras with semisimple quotient not a product of copies of F: the zpd-not-2-zpd classes are D_8 = M_2(F[eps]/(eps^2)) over every field and Q_D = M_2(D) for purely inseparable quadratic D/F, with defects 1 and 2 (Theorem 3.3). Report p36-a07-dim9-splitbasic (2026-12-23; local checker printed ALL P36 CHECKS PASSED in 14.5 s; paper candidate) completes the nine-dimensional split-basic classification over every field with field-dependent families in i_F and j_F and finite-field failure totals 79, 81, 82 and 87 over F_2, F_3, F_4 and F_5; report p33 settles the non-split quotient."
   },
   {
    "id": "q_zpb",
