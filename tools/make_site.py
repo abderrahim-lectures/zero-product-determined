@@ -485,15 +485,14 @@ section{padding:42px 0;border-top:1px solid var(--line)}h2{font-size:clamp(23px,
 .katex{max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
 .res-lead .katex,.res-body .katex,.res-list .katex,.conc-list .katex,.conc-stmt .katex,.conc-ours .katex,.tl-text .katex,.ref-cite .katex,.ref-simple .katex,.bullet-list .katex,.prose p .katex{display:inline-block}
 .res-list,.conc-list,.bullet-list,.tl-text{min-width:0;max-width:100%}
-.grid2>*{min-width:0}
 .res-jump{list-style:disc;padding-left:22px;margin:0 0 16px;font-size:13.5px;font-weight:600}.res-jump li{margin:0 0 4px}.res-heading{display:flex;align-items:center;gap:8px;margin:22px 0 8px;font-size:17px}.res-dot{width:9px;height:9px;border-radius:50%;flex:none}.res-heading.proved .res-dot{background:var(--ok)}.res-heading.refuted .res-dot{background:var(--bad)}.res-heading.open .res-dot{background:var(--open)}.res-count{margin-left:auto;font:600 12px var(--mono);color:var(--muted)}.res-list{list-style:disc;padding-left:22px;margin:0}.res-list li{margin:0 0 9px;font-size:14.5px;color:#1e293b}.res-list.proved li::marker{color:var(--ok)}.res-list.refuted li::marker{color:var(--bad)}.res-list.open li::marker{color:var(--open)}.res-lead{font-weight:650}.res-body{color:#334155}
 .conc-list{list-style:disc;padding-left:22px;margin:0}.conc-list li{margin:0 0 11px;font-size:14.5px}.badge{font-size:12px;font-weight:650;padding:2px 8px;border-radius:999px;background:var(--open-bg);color:var(--open)}.badge.proved{background:var(--ok-bg);color:var(--ok)}.badge.refuted{background:var(--bad-bg);color:var(--bad)}.conc-who{color:var(--muted);font-size:13px}.conc-stmt{font-weight:600}.conc-ours{color:var(--muted);font-size:13.5px}.conc-label{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-right:4px}
-.statusbar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:#e2e8f0;margin:8px 0 6px}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:18px}.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.milestones ul{margin:6px 0 0;padding-left:22px}.milestones li{margin-bottom:5px;font-size:14px}
+.progress-list{list-style:disc;padding-left:22px;margin:0 0 18px}.progress-list li{margin:0 0 8px;font-size:14.5px;color:#334155}.progress-list strong{color:var(--ink)}
 .bullet-list{list-style:disc;padding-left:22px;margin:0 0 20px}.bullet-list li{margin-bottom:8px;font-size:14.5px;color:#334155}.bullet-list strong{color:var(--ink)}code{overflow-wrap:anywhere}
 .refs{list-style:none;margin:0;padding:0}.ref-item{border-bottom:1px solid var(--line);padding:11px 0}.ref-num{font:600 12px var(--mono);color:var(--muted);margin-right:4px}.ref-cite{font-size:14.5px}.ref-simple{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
 pre.bib{position:relative;background:#0f172a;color:#e2e8f0;border-radius:14px;padding:16px;overflow-x:auto;font:13px/1.55 var(--mono)}pre.bib code{white-space:pre}.copy{position:absolute;right:10px;top:10px;background:#334155;color:#e2e8f0;border:0;border-radius:8px;padding:4px 9px;font-size:12px;cursor:pointer}
 footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:13px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.omm b{color:var(--ink)}
-@media(max-width:900px){.grid2{grid-template-columns:1fr}.hero{padding-top:38px}}
+@media(max-width:900px){.hero{padding-top:38px}}
 """
 
 
@@ -537,14 +536,19 @@ def main():
     )
 
     defs_html = table(["Symbol", "Meaning"], [(render_mixed(a, cache), render_mixed(b, cache)) for a, b in DEFS], cls="tbl defs")
-    progress_table = table(
-        [render_mixed("Direction", cache), render_mixed("Known state", cache), render_mixed("Open target", cache), "Next step"],
-        [(render_mixed(a, cache), render_mixed(b, cache), render_mixed(c, cache), render_mixed(d, cache)) for a, b, c, d in PROGRESS_ROWS],
-    )
-    ranges_table = table(
-        ["Source", "Coverage", "Use"],
-        [(render_mixed(a, cache), render_mixed(b, cache), render_mixed(c, cache)) for a, b, c in RANGES],
-    )
+    progress_items = []
+    for a, b, c, d in PROGRESS_ROWS:
+        progress_items.append(
+            f'<li><strong>{render_mixed(a, cache)}</strong> <span class="progress-target">({render_mixed(c, cache)})</span>. '
+            f'Known state: {render_mixed(b, cache)}. Next step: {render_mixed(d, cache)}.</li>'
+        )
+    progress_html = '<ul class="progress-list">' + "".join(progress_items) + "</ul>"
+    range_items = []
+    for a, b, c in RANGES:
+        range_items.append(
+            f'<li><strong>{render_mixed(a, cache)}</strong>: {render_mixed(b, cache)}. {render_mixed(c, cache)}.</li>'
+        )
+    ranges_html = '<ul class="progress-list">' + "".join(range_items) + "</ul>"
 
     conc_items = []
     for stmt, who, state, ours in CONJECTURES:
@@ -574,17 +578,13 @@ def main():
         )
     references_html = '<ol class="refs">' + "".join(ref_items) + "</ol>"
 
-    order = [("proved", "#15803d"), ("checked", "#0d9488"), ("cited", "#6d28d9"),
-             ("refuted", "#b91c1c"), ("open", "#1d4ed8"), ("missing", "#b45309")]
-    bar_parts, legend_parts = [], []
-    for s, col in order:
-        c = by_status.get(s, 0)
-        if not c:
-            continue
-        pct = 100.0 * c / n_nodes
-        bar_parts.append(f'<span style="width:{pct:.2f}%;background:{col}" title="{s}: {c}"></span>')
-        legend_parts.append(f'<span><i style="background:{col}"></i>{s} {c}</span>')
-    status_bar = '<div class="statusbar">' + "".join(bar_parts) + '</div><div class="legend">' + "".join(legend_parts) + "</div>"
+    status_order = ["proved", "checked", "cited", "refuted", "open", "missing"]
+    status_items = []
+    for st in status_order:
+        c = by_status.get(st, 0)
+        if c:
+            status_items.append(f"<li><strong>{st}</strong>: {c} of {n_nodes} axiom-path nodes.</li>")
+    status_html = '<ul class="progress-list">' + "".join(status_items) + "</ul>"
 
     page = f"""<!doctype html>
 <html lang="en">
@@ -668,10 +668,14 @@ def main():
 
 <section id="progress"><div class="wrap">
   <h2>Progress</h2>
-  <p class="sec-sub">Where the algebraic directions stand and what the literature search covered. The bar shows the status of the {n_nodes} axiom-path nodes.</p>
-  {status_bar}
-  <div class="grid2"><div><h3>Directions</h3>{progress_table}</div><div><h3>Search coverage</h3>{ranges_table}</div></div>
-  <div class="milestones" style="margin-top:6px"><h3>Milestones</h3><ul>{lis(MILESTONES)}</ul></div>
+  <p class="sec-sub">Where the algebraic directions stand and what the literature search covered. The lists give the status of the {n_nodes} axiom-path nodes.</p>
+  {status_html}
+  <h3>Directions</h3>
+  {progress_html}
+  <h3>Search coverage</h3>
+  {ranges_html}
+  <h3>Milestones</h3>
+  <ul class="progress-list">{lis(MILESTONES)}</ul>
 </div></section>
 
 <section id="axiom-path"><div class="wrap">

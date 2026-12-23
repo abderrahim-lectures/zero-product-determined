@@ -91,7 +91,7 @@ The six directions opened as issues #1710–#1715 are:
 - **ZPD-A07** #1714: finite-dimensional two-sided zero-product determined algebras. Partly settled by `zpd-truncated-cycle` v1: $B_q$ is zpd and not 2-zpd for every $q\ge2$; the general classification is open.
 - **ZPD-A02/A03** #1715: four-dimensional Lie algebras, a zpd census and the H² comparison. #1715 is closed by `zpd-lie-h2` v1.
 
-The site shows the status of the 147 axiom-path nodes, the directions table, the search coverage, and the milestones.
+The site shows the status of the 147 axiom-path nodes, the directions, the search coverage, and the milestones as bullet lists.
 
 ## Interactive axiom path
 
