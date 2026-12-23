@@ -823,14 +823,15 @@
     "def_two_sided_zpd",
     "thm_2zpd_simple",
     "res_bq_not_2zpd",
-    "res_bq_exact_ranks"
+    "res_bq_exact_ranks",
+    "res_dim8_main"
    ],
    "refs": [
     "BajukBresar2022",
     "GhahramaniHosseini2024",
     "Ghahramani2013"
    ],
-   "task": "Paper zpd-truncated-cycle (2026-12-23) proves that for every q >= 2 and every field F, the truncated oriented q-cycle algebra B_q is zpd and not 2-zpd (Corollary 5.2), with exact ranks over F_2, F_3 and Q for q = 2,...,6 (Theorem 7.1). Remain: classify all finite-dimensional zpd algebras that are 2-zpd, and the nonunital case."
+   "task": "Paper zpd-truncated-cycle (2026-12-23) proves that for every q >= 2 and every field F, the truncated oriented q-cycle algebra B_q is zpd and not 2-zpd (Corollary 5.2), with exact ranks over F_2, F_3 and Q for q = 2,...,6 (Theorem 7.1). Remain: classify all finite-dimensional zpd algebras that are 2-zpd, and the nonunital case. Paper zpd-dim8-nonsplit (2026-12-23) classifies the eight-dimensional algebras with semisimple quotient not a product of copies of F: the zpd-not-2-zpd classes are D_8 = M_2(F[eps]/(eps^2)) over every field and Q_D = M_2(D) for purely inseparable quadratic D/F, with defects 1 and 2 (Theorem 3.3)."
   },
   {
    "id": "q_zpb",
@@ -2102,6 +2103,165 @@
     "res_dim7_kernels",
     "res_dim7_left_right"
    ]
+  },
+  {
+   "id": "res_dim8_rank_identity",
+   "kind": "lemma",
+   "name": "Rank identity for the two-sided map",
+   "statement": "For a finite-dimensional unital associative F-algebra A of dimension n, rank T_A = n + dim[A,A] and dim ker T_A = n^2 - n - dim[A,A].",
+   "status": "proved",
+   "depends_on": [],
+   "refs": []
+  },
+  {
+   "id": "res_dim8_two_sided",
+   "kind": "lemma",
+   "name": "Two-sided tensor criterion",
+   "statement": "A finite-dimensional unital associative F-algebra A is 2-zpd if and only if W_0(A) = ker T_A.",
+   "status": "proved",
+   "depends_on": [
+    "def_two_sided_zpd"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_dim8_local",
+   "kind": "lemma",
+   "name": "Local zpd algebras",
+   "statement": "A finite-dimensional local unital associative F-algebra that is zpd is isomorphic to F.",
+   "status": "proved",
+   "depends_on": [
+    "thm_finite_dim_zpd"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_dim8_quadratic",
+   "kind": "lemma",
+   "name": "Quadratic field extension dichotomy",
+   "statement": "A quadratic field extension is separable, or the characteristic is two, F is not equal to F^2, and it has the form F(alpha) with alpha^2 = c and c outside F^2.",
+   "status": "proved",
+   "depends_on": [],
+   "refs": []
+  },
+  {
+   "id": "res_dim8_quotient_semisimple",
+   "kind": "lemma",
+   "name": "Quotient by the radical is semisimple",
+   "statement": "For a finite-dimensional associative algebra A with J = rad A, the quotient A/J is semisimple.",
+   "status": "proved",
+   "depends_on": [],
+   "refs": []
+  },
+  {
+   "id": "res_dim8_loop",
+   "kind": "lemma",
+   "name": "Loop lemma for split semisimple subalgebras",
+   "statement": "If A is finite-dimensional unital zpd with A = S_0 + J for a split semisimple subalgebra S_0 and e is the identity of an F-factor of S_0, then e(J/J^2)e = 0.",
+   "status": "proved",
+   "depends_on": [
+    "def_zpd",
+    "res_dim8_local"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_dim8_mixed_pair",
+   "kind": "lemma",
+   "name": "Mixed-pair sufficient condition",
+   "statement": "If A = S + J for a split semisimple subalgebra S, J^2 = 0 and e_i J e_i = 0 for every block identity e_i, then A is 2-zpd.",
+   "status": "proved",
+   "depends_on": [
+    "res_dim8_two_sided",
+    "thm_2zpd_simple"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_dim8_simple",
+   "kind": "proposition",
+   "name": "Simple quadratic quotient case",
+   "statement": "For a quadratic field extension L/F, the algebra M_2(L) is zpd; it is 2-zpd if and only if L/F is separable; if L/F is purely inseparable then it has defect two.",
+   "status": "proved",
+   "depends_on": [
+    "res_dim8_quadratic",
+    "res_dim8_qd"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_dim8_blocks",
+   "kind": "proposition",
+   "name": "Eight-dimensional algebras with M_2(F) quotient",
+   "statement": "An eight-dimensional unital zpd algebra whose semisimple quotient contains M_2(F) is one of eight classes; seven are 2-zpd and only D_8 fails.",
+   "status": "proved",
+   "depends_on": [
+    "res_dim8_rank_identity",
+    "res_dim8_two_sided",
+    "res_dim8_loop",
+    "res_dim8_mixed_pair"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_dim8_main",
+   "kind": "theorem",
+   "name": "Eight-dimensional non-split semisimple classification",
+   "statement": "An eight-dimensional unital associative algebra A with A/J not isomorphic to F^k is zpd and not 2-zpd if and only if A is D_8 = M_2(F[epsilon]/(epsilon^2)) or Q_D = M_2(D) for a purely inseparable quadratic field extension D/F.",
+   "status": "proved",
+   "depends_on": [
+    "res_dim8_simple",
+    "res_dim8_blocks",
+    "res_dim8_d8",
+    "res_dim8_qd"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_dim8_counts",
+   "kind": "corollary",
+   "name": "Count of eight-dimensional failures",
+   "statement": "The number of failures in a field F is 1 + N_F, where N_F is the number of purely inseparable quadratic field extensions of F, equivalently the number of lines in F/F^2.",
+   "status": "proved",
+   "depends_on": [
+    "res_dim8_main"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_dim8_examples",
+   "kind": "corollary",
+   "name": "Values of N_F for several fields",
+   "statement": "For finite fields, algebraically closed fields, Q and R, N_F = 0; for F_2(t) and F_2((u)), N_F = 1; for F_2(u,v), N_F is countably infinite; for F_2((u,v)), N_F is infinite with continuum cardinality.",
+   "status": "proved",
+   "depends_on": [
+    "res_dim8_counts"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_dim8_d8",
+   "kind": "theorem",
+   "name": "Exact defect of D_8",
+   "statement": "For D_8 = M_2(F[epsilon]/(epsilon^2)) over every field, rank T = 14, dim ker T = 50, dim W_0 = 49 and defect = 1; D_8 is zpd and not 2-zpd.",
+   "status": "proved",
+   "depends_on": [
+    "res_dim8_rank_identity",
+    "res_dim8_two_sided"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_dim8_qd",
+   "kind": "theorem",
+   "name": "Exact defect of Q_D",
+   "statement": "In characteristic two with c outside F^2 and D = F(alpha), alpha^2 = c, the algebra Q_D = M_2(D) has rank T = 14, dim ker T = 50, dim W_0 = 48 and defect = 2; it is zpd and not 2-zpd.",
+   "status": "proved",
+   "depends_on": [
+    "res_dim8_rank_identity",
+    "res_dim8_two_sided"
+   ],
+   "refs": []
   }
  ],
  "lean_path_map": {

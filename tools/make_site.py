@@ -47,7 +47,7 @@ METHODS = (
     r"path are kept in the ledger; the algebraic literature is searched across the local "
     r"library, papergraph and the literature services; finite statements are tested in Lean; "
     r"every paper treats one question and publishes its verification path. This page reports "
-    r"the known algebraic background, the eight program papers and the open register."
+    r"the known algebraic background, the nine program papers and the open register."
 )
 
 DEFS = [
@@ -210,6 +210,18 @@ REFERENCES = [
      "cite": "Exact certificate and standalone checker for <em>zpd-nullstellensatz-m3-d5</em>.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-nullstellensatz-m3-d5/README.md",
      "simple": "The isolating tuple, chain equations and relabelled tuples checked on all 120 words, with Python 3 standard library only."},
+    {"key": "ZpdDim8Nonsplit", "label": "zpd-dim8-nonsplit v1 (PDF)",
+     "cite": "A. Adrabi, <em>Eight-Dimensional Zero Product Determined Algebras with Non-Split Semisimple Quotient</em>, program paper v1 (2026).",
+     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/pdf/zpd-dim8-nonsplit-v1.pdf",
+     "simple": "The program paper classifying the eight-dimensional zpd-not-2-zpd algebras whose semisimple quotient is not a product of copies of F: D_8 and Q_D, with exact defects."},
+    {"key": "ZpdDim8NonsplitSrc", "label": "zpd-dim8-nonsplit source",
+     "cite": "A. Adrabi, <em>Eight-Dimensional Zero Product Determined Algebras with Non-Split Semisimple Quotient</em>, LaTeX source.",
+     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/paper/zpd-dim8-nonsplit/zpd-dim8-nonsplit.tex",
+     "simple": "The LaTeX source of the ninth program paper."},
+    {"key": "ZpdDim8NonsplitCheck", "label": "check zpd-dim8-nonsplit",
+     "cite": "Exact certificate and standalone checker for <em>zpd-dim8-nonsplit</em>.",
+     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-dim8-nonsplit/README.md",
+     "simple": "The 49 integer zero pairs for D_8 and the 48 polynomial zero pairs over F_2[c] for Q_D, verified by a Python 3 + SymPy checker."},
 ]
 
 SIMPLE_PROVED = [
@@ -244,6 +256,7 @@ SIMPLE_PROVED = [
     "**Degree-two and degree-four results are formalized in Lean (zpd-nullstellensatz-m2).** `lean-omm/Research/Zpd/MultilinearNullstellensatzM2Deg4.lean` (114 declarations) proves the degree-two theorem, $\\operatorname{PI}_{2,4}=F s_4$ with the $23\\times23$ integer certificate, the degree-four witness pair, Proposition 4.5 and $N(2)=4$; the build and the 114-declaration axiom audit are clean [[ZpdNullstellensatz]].",
     "**Exact affine rank avoidance for the decomposition class (zpd-affine-rank-dim7, Theorem 9.1).** Let $A$ be a seven-dimensional associative algebra with $\\dim A^2=5$ in the decomposition class. There are exactly $13$ isomorphism classes over every field: $8$ non-nilpotent classes ($R_2$, $R_{3a}$, $R_{3b}$, $R_{3c}$, $R_{3d}$, $R_{4i}$, $R_{4p}$, $R_6$) and $5$ nilpotent classes ($N_{\\mathrm{all}}$, $N_{mn}$, $N_{ml}$, $N_{nl}$, $N_{\\mathrm{dist}}$). Every kernel is left-right equivalent to one of $\\mathcal K_A$, $\\mathcal K_{A'}$, $\\mathcal K_{A''}$, $\\mathcal K_B$ or $\\mathcal K_C$. The exact values are $m(A)=41$ for the nine classes $R_2$, $R_{3b}$, $R_{3c}$, $R_{3d}$, $N_{\\mathrm{all}}$, $N_{mn}$, $N_{ml}$, $N_{nl}$, $N_{\\mathrm{dist}}$ and $m(A)=40$ for the four classes $R_{3a}$, $R_{4i}$, $R_{4p}$, $R_6$; none attains $42$ [[ZpdAffineRankDim7,ZpdAffineRankDim7Check]].",
     "**Degree-five identities and support inclusion for $M_3(F)$ (zpd-nullstellensatz-m3-d5, Theorem 3.1).** Over every field, $\\operatorname{PI}_{3,5}=0$, and $Z_{M_3(F)}(f)\\subseteq Z_{M_3(F)}(g)$ implies $\\operatorname{supp}(g)\\subseteq\\operatorname{supp}(f)$ for $f,g\\in P_5$. The isolating tuple $T=(E_{00},E_{01},E_{11},E_{12},E_{22})$ gives $f(T_\\pi)=f(\\pi)E_{02}$ for every relabelling. Also $Z(0)\\subseteq Z(g)$ implies $g=0$, and a polynomial supported in one word is a scalar multiple of any $g$ whose zero set contains its zero set. All $42$ declarations are formalized in `lean-omm/Research/Zpd/MultilinearNullstellensatzDeg5.lean` [[ZpdNullstellensatzM3D5,ZpdNullstellensatzM3D5Check]].",
+    "**Eight-dimensional non-split semisimple classification (zpd-dim8-nonsplit, Theorem 3.3).** Let $F$ be a field and let $A$ be an eight-dimensional unital associative $F$-algebra whose semisimple quotient $A/J$ is not a product of copies of $F$. Then $A$ is zpd and not 2-zpd if and only if $A$ is isomorphic to $\\mathcal D_8=M_2(F[\\varepsilon]/(\\varepsilon^2))$ or to $Q_D=M_2(D)$ for a purely inseparable quadratic field extension $D/F$. The first class exists over every field with $\\operatorname{rank}T=14$, $\\dim\\ker T=50$, $\\dim W_0=49$ and defect $1$. The second exists exactly when $\\operatorname{char}F=2$ and $F\\ne F^2$, with $\\operatorname{rank}T=14$, $\\dim\\ker T=50$, $\\dim W_0=48$ and defect $2$. The eight-dimensional zpd algebras with $M_2(F)$ in the semisimple quotient form eight classes, seven of them 2-zpd. Also $M_2(L)$ is zpd for every quadratic $L/F$ and 2-zpd iff $L/F$ is separable, and the number of failures over $F$ is $1+N_F$, where $N_F$ is the number of purely inseparable quadratic extensions of $F$ [[ZpdDim8Nonsplit,ZpdDim8NonsplitCheck]].",
 ]
 
 SIMPLE_REFUTED = [
@@ -265,12 +278,12 @@ SIMPLE_REFUTED = [
 ]
 
 SIMPLE_OPEN = [
-    "**Target ZPD-A01.** Is there an infinite-dimensional unital zpd algebra over a field that is not generated by idempotents? The book conjectures that one exists and calls it a major problem; the finite-dimensional case cannot provide one [[Bresar2021]]. The target node is `q_inf_zpd` on the axiom path, which now has 174 nodes: 97 proved, 57 cited, 18 open and 2 refuted. The 2026-12-23 papers and Lean formalizations do not depend on the target, so the distance to closing it is unchanged: the target still needs a candidate infinite-dimensional unital algebra that is zpd with no generating set of idempotents, or a proof that no such algebra exists.",
+    "**Target ZPD-A01.** Is there an infinite-dimensional unital zpd algebra over a field that is not generated by idempotents? The book conjectures that one exists and calls it a major problem; the finite-dimensional case cannot provide one [[Bresar2021]]. The target node is `q_inf_zpd` on the axiom path, which now has 188 nodes: 111 proved, 57 cited, 18 open and 2 refuted. The 2026-12-23 papers and Lean formalizations do not depend on the target, so the distance to closing it is unchanged: the target still needs a candidate infinite-dimensional unital algebra that is zpd with no generating set of idempotents, or a proof that no such algebra exists.",
     "**ZPD-A02.** Which Lie algebras are zero product determined? Finite-dimensional semisimple complex Lie algebras and all Lie algebras of dimension less than four are known cases; the general problem is largely open [[Bresar2021]]. The seven-dimensional nilpotent complex census (report p24) records 87 zpd and 32 non-zpd among 119 isolated classes, three zpd and three non-zpd one-parameter families, and 25 zpd and 6 non-zpd among 31 decomposable classes; this report is not verified locally because Singular is absent.",
     "**ZPD-A04.** For which algebras does zJpd equal zpd? The equivalence is open for infinite-dimensional unital algebras over a field of characteristic not two; it fails in characteristic two and in the nonunital class, as the program papers show [[JiaXiao2026,Bresar2021,ZpdChar2]].",
     "**ZPD-A05.** Is every unital zJpd algebra over a field of characteristic not 2 generated by idempotents? Finite dimension is settled by Jia–Xiao (2026); the infinite-dimensional case is open, and in characteristic two the question fails because every commutative algebra is zJpd [[JiaXiao2026,Bresar2021,ZpdChar2]].",
     "**ZPD-A06.** What is a structural description of zLpd algebras? Idempotent generation does not imply zLpd (Example 3.13); Jia–Xiao ask for a description through generators modulo $Z(A)$ [[Bresar2021,JiaXiao2026]].",
-    "**ZPD-A07.** Which algebras are two-sided zero product determined? Finite-dimensional simple and triangular cases are known. For every $q\\ge2$ and every field $F$, the truncated oriented $q$-cycle algebra $B_q$ is zpd and not 2-zpd [[ZpdTruncatedCycle]]; report p18-a07-zpd7 records the exact seven-dimensional census (83 unital zpd classes, three zpd-not-2-zpd: $A_6\\times F$, $C_7$, $E_7$) and the general derivation defect formula. Report p27-a07-dim8-census (verified locally) completes the eight-dimensional split-basic census: 16 field-independent defect-1 classes and two field-dependent defect-2 families, with $17+q/2$ classes over $\\mathbb F_q$ for even $q$ and $17+(q+1)/2$ for odd $q$. The general classification is open [[BajukBresar2022]].",
+    "**ZPD-A07.** Which algebras are two-sided zero product determined? Finite-dimensional simple and triangular cases are known. For every $q\\ge2$ and every field $F$, the truncated oriented $q$-cycle algebra $B_q$ is zpd and not 2-zpd [[ZpdTruncatedCycle]]; report p18-a07-zpd7 records the exact seven-dimensional census (83 unital zpd classes, three zpd-not-2-zpd: $A_6\\times F$, $C_7$, $E_7$) and the general derivation defect formula. Report p27-a07-dim8-census (verified locally) completes the eight-dimensional split-basic census: 16 field-independent defect-1 classes and two field-dependent defect-2 families, with $17+q/2$ classes over $\\mathbb F_q$ for even $q$ and $17+(q+1)/2$ for odd $q$. Paper `zpd-dim8-nonsplit` v1 settles the non-split semisimple quotient: the only failures are $\\mathcal D_8$ over every field and $Q_D$ for purely inseparable quadratic $D/F$, with exact defects $1$ and $2$, and the eight classes with $M_2(F)$ in the quotient are listed [[ZpdDim8Nonsplit]]. The general classification is open [[BajukBresar2022]].",
     "**ZPD-A08.** Which algebras are zero-product balanced? This is Question F of Gardella–Thiel; the finite-dimensional unital case coincides with zpd and the commutative reduced case is settled [[GardellaThiel2023]].",
     "**ZPD-A09 follow-up.** The minimal dimension of an algebra $A$ with $M_2(A)$ not zpd is $8$ for every field [[ZpdMinimalNonunital]]. Report p17-a09-equality classifies the equality-case admissible 3-spaces in $M_3(K)$ over every field and proves that no associative 7-dimensional algebra with $\\dim A^2=5$ realizes the P12 equality-case kernel; the case outside that block form remains open.",
     "**ZPD-A10.** Is there a noncommutative ring $R$ with $ab\\otimes c=a\\otimes bc$ in $R\\otimes_{\\mathbb Z}R$ for all $a,b,c$? (Gardella–Thiel Question 6.4) [[GardellaThiel2023]].",
@@ -331,6 +344,8 @@ TIMELINE = [
      "The seventh program paper classifies the 13 decomposition classes of seven-dimensional algebras with $\\dim A^2=5$, computes the five kernel normal forms, and proves $m(A)=41$ for nine classes and $m(A)=40$ for four classes. It is merged with Python 3 + SymPy exact checkers [[ZpdAffineRankDim7,ZpdAffineRankDim7Src,ZpdAffineRankDim7Check]]."),
     ("2026-12-23", "zpd-nullstellensatz-m3-d5 v1",
      "The eighth program paper proves $\\operatorname{PI}_{3,5}=0$ and support inclusion for degree-five multilinear polynomials on $M_3(F)$ over every field, with the isolating tuple and the exact checker. All results are formalized in Lean (42 declarations, clean axiom audit) [[ZpdNullstellensatzM3D5,ZpdNullstellensatzM3D5Src,ZpdNullstellensatzM3D5Check]]."),
+    ("2026-12-23", "zpd-dim8-nonsplit v1",
+     "The ninth program paper proves that the eight-dimensional zpd-not-2-zpd algebras with non-split semisimple quotient are exactly $\\mathcal D_8=M_2(F[\\varepsilon]/(\\varepsilon^2))$ (defect 1) and $Q_D=M_2(D)$ for purely inseparable quadratic $D/F$ (defect 2). It classifies the eight $M_2(F)$-quotient classes, proves $M_2(L)$ is zpd for every quadratic $L/F$ and 2-zpd iff $L/F$ is separable, and counts the failures as $1+N_F$. It is merged with a Python 3 + SymPy exact checker [[ZpdDim8Nonsplit,ZpdDim8NonsplitSrc,ZpdDim8NonsplitCheck]]]."),
     ("2026-12-23", "Degree-two and degree-four results formalized in Lean",
      "The degree-two theorem, $\\operatorname{PI}_{2,4}=F s_4$, the degree-four witness pair, Proposition 4.5 and $N(2)=4$ of `zpd-nullstellensatz-m2` are formalized in `lean/Research/Zpd/MultilinearNullstellensatzM2Deg4.lean` (114 declarations, clean axiom audit) [[ZpdNullstellensatz]]."),
 ]
@@ -359,7 +374,7 @@ PROGRESS_ROWS = [
     ("zLpd", "Commutative algebras are zLpd; $M_n(B)$ is zLpd when $B$ is; idempotent generation is insufficient", "ZPD-A06", "Find a generator description modulo $Z(A)$"),
     ("zJpd", "Idempotent generation implies zJpd in char $\\ne2$; finite-dimensional converse proved; the two classes differ in char 2 and outside the unital class", "ZPD-A04, ZPD-A05", "Study infinite dimension and the remaining unital char $\\ne2$ case"),
     ("Lie algebras and cohomology", "Two-dimensional abelian is zpd with $H^2\\ne0$; a four-dimensional Lie algebra has $H^2=0$ and is not zpd", "ZPD-A02, ZPD-A03", "Classify Lie algebras by dimension and structure"),
-    ("2-zpd", "Finite-dimensional simple separability criterion; triangular algebras in the 2024 lead; the truncated oriented cycle algebra $B_q$ is zpd and not 2-zpd for every $q\\ge2$", "ZPD-A07", "General finite-dimensional and nonunital classification"),
+    ("2-zpd", "Finite-dimensional simple separability criterion; triangular algebras in the 2024 lead; the truncated oriented cycle algebra $B_q$ is zpd and not 2-zpd for every $q\\ge2$; eight-dimensional non-split quotient settled by $\\mathcal D_8$ and $Q_D$", "ZPD-A07", "General finite-dimensional and nonunital classification"),
     ("Zero-product balanced", "More general than zpd; commutator theorem; commutative reduced theorem; every nonunital matrix algebra is balanced but not always zpd", "ZPD-A08–A11", "Answer Questions F, 6.4 and 8.4; classify balanced algebras"),
     ("Nonunital matrix algebras and ideals", "Not every $M_n(A)$ is zpd; ideal closure fails; $d_{\\min}(K)=8$; equality-case admissible 3-spaces classified and non-realizable", "ZPD-A09", "Classify the 7-dimensional algebras with $\\dim A^2=5$ outside the equality-case block form and characterize when $M_n(A)$ is zpd"),
     ("f-zpd", "Matrix algebras are f-zpd for three basic polynomials; Nullstellensatz for $m<2d-3$; $N(2)=4$; degree-three theorem for every $M_d(F)$, $\\operatorname{PI}_{d,3}=0$ and $N(d)\\ge4$ for every $d\\ge2$; $\\operatorname{PI}_{d,4}=0$ for $d\\ge3$", "ZPD-A12, ZPD-A13", "Characterize $f$ and find $N(d)$ for $d\\ge3$"),
@@ -368,7 +383,7 @@ PROGRESS_ROWS = [
 ]
 
 RANGES = [
-    ("Axiom path", "174 nodes: 97 proved, 57 cited, 18 open and 2 refuted", "The map of definitions, results and questions"),
+    ("Axiom path", "188 nodes: 111 proved, 57 cited, 18 open and 2 refuted", "The map of definitions, results and questions"),
     ("Local library", "Book and 23 zpd-related texts searched; 13 registered sources", "Full-text basis for the register"),
     ("Papergraph", "Hybrid-master search returned 10 algebraic works; web MCP timed out", "Citation graph and local PDFs"),
     ("AlphaXiv", "11 recent works including the 2026 zJpd paper and Munn algebras lead", "Post-2021 leads"),
@@ -381,7 +396,7 @@ MILESTONES = [
     "Book located in the central library and registered in papergraph (id 544575).",
     "Algebraic scope fixed: Part I and the algebraic applications; Banach theory excluded.",
     "20 algebraic open questions entered in the register (`ZPD-A01`–`ZPD-A20`).",
-    "Axiom path built with 174 nodes: 97 proved, 57 cited, 18 open and 2 refuted.",
+    "Axiom path built and extended: 188 nodes, 111 proved, 57 cited, 18 open and 2 refuted.",
     "Public repository and program site launched; the first paper directions are ordered easiest-first.",
     "Six candidate directions opened as issues #1710–#1715; OMM chats are running on the new directions.",
     "Two program papers merged (`zpd-char2-nonunital` v1 and `zpd-lie-h2` v1), each with an exact Lean certificate and checker in `checks/`.",
@@ -394,9 +409,11 @@ MILESTONES = [
     "Seventh program paper merged (`zpd-affine-rank-dim7` v1): the decomposition class of seven-dimensional algebras with dim A^2 = 5 has 13 classes, five kernel normal forms, and exact values m(A) = 41 or 40.",
     "Eighth program paper merged (`zpd-nullstellensatz-m3-d5` v1): PI_{3,5}=0, support inclusion and support zero/one statements for M_3(F), formalized in Lean (42 declarations).",
     "Degree-two and degree-four results of `zpd-nullstellensatz-m2` formalized in Lean (114 declarations, clean axiom audit).",
+    "Ninth program paper merged (`zpd-dim8-nonsplit` v1): the eight-dimensional non-split quotient failures are D_8 and Q_D, with exact defects and the eight-class M_2(F) census.",
 ]
 
 RECENT_REPORTS = [
+    "**P29, ZPD-A07.** The exact checker passes for the eight-dimensional non-split quotient classification: the failures are $\\mathcal D_8$ (defect 1) and $Q_D$ (defect 2); the paper `zpd-dim8-nonsplit` v1 publishes the checker and both certificates.",
     "**P25, ZPD-A09.** The exact checker passes for the 13 decomposition classes: $m(A)=41$ for 9 classes and $m(A)=40$ for the other 4, and no class attains 42.",
     "**P26, ZPD-A13.** The report gives a Lean formalization of $\\operatorname{PI}_{3,5}=0$ and support inclusion for $M_3(F)$: 42 declarations with a clean axiom audit.",
     "**P23, ZPD-A13.** The report gives a Lean formalization of the degree-two and degree-four $M_2(F)$ results and $N(2)=4$: 114 declarations with a clean axiom audit.",
@@ -665,7 +682,7 @@ def main():
     <a class="btn" href="https://github.com/abderrahim-lectures/zero-product-determined" target="_blank" rel="noopener">Source on GitHub</a>
   </div>
   <ul class="status-list">
-    <li><strong>The algebraic program is open.</strong> 20 algebraic questions are registered; eight program papers are published.</li>
+    <li><strong>The algebraic program is open.</strong> 20 algebraic questions are registered; nine program papers are published.</li>
     <li><strong>{n_papers}</strong> program papers.</li>
     <li><strong>{n_nodes}</strong> nodes in the axiom path.</li>
     <li><strong>{n_open}</strong> open nodes.</li>

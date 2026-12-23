@@ -1,0 +1,1089 @@
+\documentclass[]{interact}
+% Version: v1 (2026-12-23) — eight-dimensional zpd algebras with non-split semisimple quotient
+% Search skipped: elicit (no Elicit MCP tool is connected in this session; the prior-art sweep is recorded in the program search log)
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={Eight-Dimensional Zero Product Determined Algebras with Non-Split Semisimple Quotient},pdfauthor={Abderrahim Adrabi}}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/23}
+
+\begin{document}
+\title{Eight-Dimensional Zero Product Determined Algebras with Non-Split Semisimple Quotient}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Faculty of Educational Sciences, Mohammed V University in Rabat, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\enlargethispage{1\baselineskip}
+
+\begin{abstract}
+Let $F$ be a field.
+Let $A$ be a finite-dimensional unital associative $F$-algebra.
+We write $W_0(A)$ for the linear span of the tensors $x\otimes y$ with $xy=yx=0$, and we write $T_A$ for the linear map $x\otimes y\mapsto(xy,yx)$.
+We prove that $A$ is two-sided zero product determined if and only if $W_0(A)=\ker T_A$, and that $\dim\ker T_A=(\dim A)^2-\dim A-\dim[A,A]$.
+We study eight-dimensional $A$ whose semisimple quotient $A/J$ is not a product of copies of $F$.
+We prove that such an $A$ is zero product determined and not two-sided zero product determined in exactly two cases.
+The first case is $A\cong\mathcal D_8=M_2(F[\varepsilon]/(\varepsilon^2))$.
+The second case is $A\cong Q_D=M_2(D)$ for a purely inseparable quadratic field extension $D/F$.
+We prove $\operatorname{rank}T_{\mathcal D_8}=14$, $\dim\ker T_{\mathcal D_8}=50$, $\dim W_0(\mathcal D_8)=49$ and $\delta(\mathcal D_8)=1$ over every field.
+We prove $\operatorname{rank}T_{Q_D}=14$, $\dim\ker T_{Q_D}=50$, $\dim W_0(Q_D)=48$ and $\delta(Q_D)=2$.
+Such a field extension $D/F$ exists if and only if $\operatorname{char}F=2$ and $F\ne F^2$.
+We prove that the eight-dimensional zero product determined algebras whose semisimple quotient contains $M_2(F)$ are eight classes.
+Seven of them are two-sided zero product determined, and only $\mathcal D_8$ fails.
+We prove that $M_2(L)$ is zero product determined for every quadratic field extension $L/F$, and it is two-sided zero product determined if and only if $L/F$ is separable.
+We prove that the number of failures in a field $F$ is $1+N_F$.
+Here $N_F$ is the number of purely inseparable quadratic field extensions of $F$.
+For finite fields, algebraically closed fields, $\mathbb Q$ and $\mathbb R$, we prove $N_F=0$.
+For $\mathbb F_2(t)$ and $\mathbb F_2((u))$, we prove $N_F=1$.
+For $\mathbb F_2(u,v)$, $N_F$ is countably infinite.
+For $\mathbb F_2((u,v))$, $N_F$ is infinite with continuum cardinality.
+The statements for $\mathcal D_8$ hold in every characteristic, and the statements for $Q_D$ hold in characteristic two.
+\end{abstract}
+
+\begin{keywords}
+zero product determined; two-sided zero product determined; matrix algebra; eight-dimensional algebra
+\end{keywords}
+
+\begin{amscode}
+16S50; 16P10; 15A03
+\end{amscode}
+
+\section{Introduction}
+
+We recall the notion of a zero product determined algebra from the book of Bre\v{s}ar \citep[Definition 1.1]{Bresar2021}.
+
+\begin{definition}[{\cite[Definition 1.1]{Bresar2021}}]\label{def:zpd}
+A nonassociative algebra $A$ over a field $F$ is said to be \emph{zero product determined} if, for every bilinear functional $\varphi:A\times A\to F$ satisfying $\varphi(x,y)=0$ whenever $x,y\in A$ are such that $xy=0$, there exists a linear functional $\tau$ on $A$ such that $\varphi(x,y)=\tau(xy)$ for all $x,y\in A$.
+\end{definition}
+
+We recall the two-sided version from Bajuk and Bre\v{s}ar \citep[Definition 1.1]{BajukBresar2022}.
+
+\begin{definition}[{\cite[Definition 1.1]{BajukBresar2022}}]\label{def:2zpd}
+An algebra $A$ is \emph{two-sided zero product determined} (2-zpd for short) if every bilinear functional $\varphi:A\times A\to F$ with $\varphi(x,y)=0$ whenever $xy=yx=0$ has the form
+\[
+\varphi(x,y)=\tau_1(xy)+\tau_2(yx)
+\]
+for some linear functionals $\tau_1,\tau_2$ on $A$.
+\end{definition}
+
+Throughout the paper $A$ is a finite-dimensional unital associative $F$-algebra over a field $F$.
+We put $J=\operatorname{rad}A$ and $S=A/J$.
+We write $[A,A]$ for the linear span of the commutators $xy-yx$.
+We write
+\[
+W_0(A)=\operatorname{span}_F\{x\otimes y:xy=yx=0\}
+\]
+inside $A\otimes_FA$.
+We define the linear map
+\[
+T_A:A\otimes_FA\longrightarrow A\oplus A,\qquad T_A(x\otimes y)=(xy,yx),
+\]
+and we put $\delta(A)=\dim_F\ker T_A-\dim_FW_0(A)$.
+The inclusion $W_0(A)\subseteq\ker T_A$ always holds, so $\delta(A)\ge0$.
+We prove in Lemma~\ref{lem:two-sided-criterion} that $A$ is 2-zpd if and only if $A$ is finite-dimensional and $W_0(A)=\ker T_A$, that is, if and only if $\delta(A)=0$.
+We call an algebra $A$ separable if it is a direct product of matrix algebras $M_n(D)$ whose centers are finite separable field extensions of $F$.
+This is the characterization used by Bajuk and Bre\v{s}ar \citep[Section 4]{BajukBresar2022}.
+
+We recall the results on idempotent generation and quotients from Bre\v{s}ar \citep[Theorem 2.15, Theorem 2.27 and Corollary 1.15]{Bresar2021}.
+
+\begin{theorem}[{\cite[Theorem 2.15]{Bresar2021}}]\label{thm:idempotent-zpd}
+If a unital algebra $A$ is generated by idempotents, then $A$ is zpd.
+\end{theorem}
+
+In finite dimension the converse also holds. % claim-ok: linking sentence about the recalled result
+
+\begin{theorem}[{\cite[Theorem 2.27]{Bresar2021}}]\label{thm:finite-idempotent}
+A finite-dimensional unital algebra $A$ is zpd if and only if it is generated by idempotents.
+\end{theorem}
+
+The zpd property also passes to quotients. % claim-ok: linking sentence about the recalled result
+
+\begin{corollary}[{\cite[Corollary 1.15]{Bresar2021}}]\label{thm:quotient-zpd}
+If $A$ is a unital zpd nonassociative algebra, then so is any homomorphic image of $A$.
+\end{corollary}
+
+We recall the main theorem and two basic results of Bajuk and Bre\v{s}ar \citep[Proposition 2.7 and Theorem 4.1]{BajukBresar2022}.
+
+\begin{proposition}[{\cite[Proposition 2.7]{BajukBresar2022}}]\label{thm:product-2zpd}
+Algebras $A_1$ and $A_2$ are 2-zpd if and only if their direct product $A=A_1\times A_2$ is 2-zpd.
+\end{proposition}
+
+We also recall the simple classification.
+
+\begin{theorem}[{\cite[Theorem 4.1]{BajukBresar2022}}]\label{thm:simple-separable}
+Let $A$ be a finite-dimensional simple algebra that is not a division algebra.
+Then $A$ is 2-zpd if and only if $A$ is separable.
+\end{theorem}
+
+We recall the structure results for finite-dimensional algebras from Drozd and Kirichenko.
+
+\begin{theorem}[{\cite[Theorem 2.4.3]{DrozdKirichenko1994}}]\label{thm:wedderburn-artin}
+Every semisimple algebra is isomorphic to a direct product of matrix algebras over division algebras.
+Conversely, a direct product of matrix algebras over division algebras is a semisimple algebra.
+\end{theorem}
+
+We also recall the nilpotence of the radical.
+
+\begin{proposition}[{\cite[Proposition 3.1.9]{DrozdKirichenko1994}}]\label{thm:radical-nilpotent}
+The radical $R$ of an algebra $A$ is a nilpotent ideal containing all nilpotent right and left ideals.
+\end{proposition}
+
+
+
+Let $\pi:A\to A/J$ be the canonical projection.
+A lifting of $A/J$ is an algebra homomorphism $\varepsilon:A/J\to A$ such that $\pi\circ\varepsilon=1$. % claim-ok: definition of a lifting before the recalled lifting theorem
+We recall the lifting theorem \citep[Theorem 6.2.1]{DrozdKirichenko1994}.
+
+\begin{theorem}[{\cite[Theorem 6.2.1]{DrozdKirichenko1994}}]\label{thm:wedderburn-malcev}
+If the quotient algebra $A/J$ is separable, then a lifting always exists and any two liftings are unipotently conjugate.
+\end{theorem}
+
+We study the following question.
+Let $F$ be a field and let $A$ be an eight-dimensional unital associative $F$-algebra.
+Suppose that $A/J$ is not isomorphic to $F^k$ for any integer $k\ge1$.
+When is $A$ zpd and not 2-zpd? % claim-ok: statement of the question studied in the paper
+
+This paper is part of the series Zero Product Determined Algebras: the algebraic program; it studies eight-dimensional zpd algebras with a non-split semisimple quotient. % claim-ok: series statement about this paper
+Section~\ref{sec:prelim} proves the tensor criterion, the rank identity and the auxiliary lemmas.
+Section~\ref{sec:classification} classifies the eight-dimensional strata and proves the main theorem.
+Section~\ref{sec:defects} determines the exact defects of $\mathcal D_8$ and $Q_D$.
+Section~\ref{sec:checks} lists the exact certificates and the reproduction command.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout this section $A$ is a finite-dimensional unital associative $F$-algebra of dimension $n$.
+We first compute the dimension of $\ker T_A$.
+
+\begin{lemma}\label{lem:rank-identity}
+Let $A$ be a finite-dimensional unital associative $F$-algebra of dimension $n$.
+Then
+\[
+\operatorname{rank}T_A=n+\dim_F[A,A],\qquad
+\dim_F\ker T_A=n^2-n-\dim_F[A,A].
+\]
+\end{lemma}
+
+\begin{proof}
+We identify the dual space of $A\otimes_FA$ with bilinear forms on $A\times A$.
+The dual map $T_A^*:(A\oplus A)^*\to(A\otimes_FA)^*$ sends $(\tau_1,\tau_2)$ to the bilinear form
+\[
+(x,y)\longmapsto \tau_1(xy)+\tau_2(yx).
+\]
+Hence $(\tau_1,\tau_2)\in\ker T_A^*$ if and only if $\tau_1(xy)+\tau_2(yx)=0$ for all $x,y\in A$.
+Setting $y=1$ gives $\tau_1(x)+\tau_2(x)=0$, so $\tau_2=-\tau_1$.
+The remaining condition is $\tau_1(xy-yx)=0$ for all $x,y\in A$.
+Thus such $\tau_1$ are exactly the linear functionals vanishing on $[A,A]$.
+The space of these functionals has dimension $n-\dim_F[A,A]$.
+Therefore $\dim_F\ker T_A^*=n-\dim_F[A,A]$.
+Since $\operatorname{rank}T_A=\operatorname{rank}T_A^*=2n-\dim_F\ker T_A^*$, we get $\operatorname{rank}T_A=n+\dim_F[A,A]$.
+The rank-nullity theorem gives $\dim_F\ker T_A=n^2-\operatorname{rank}T_A=n^2-n-\dim_F[A,A]$.
+This proves the lemma.
+\end{proof}
+
+We next give the tensor criterion for the two-sided condition.
+
+\begin{lemma}\label{lem:two-sided-criterion}
+Let $A$ be a finite-dimensional unital associative $F$-algebra.
+Then $A$ is 2-zpd if and only if $W_0(A)=\ker T_A$.
+\end{lemma}
+
+\begin{proof}
+Suppose first that $A$ is 2-zpd.
+The inclusion $W_0(A)\subseteq\ker T_A$ holds because $T_A(x\otimes y)=0$ whenever $xy=yx=0$.
+Let $z=\sum_i x_i\otimes y_i\in\ker T_A$.
+Let $\Phi$ be any linear functional on $A\otimes_FA$ that vanishes on $W_0(A)$.
+Define $\varphi(x,y)=\Phi(x\otimes y)$.
+Then $\varphi(x,y)=0$ whenever $xy=yx=0$, so there exist linear functionals $\tau_1,\tau_2$ with $\varphi(x,y)=\tau_1(xy)+\tau_2(yx)$.
+Hence
+\[
+\Phi(z)=\sum_i\varphi(x_i,y_i)=\tau_1\Bigl(\sum_i x_i y_i\Bigr)+\tau_2\Bigl(\sum_i y_i x_i\Bigr)=0.
+\]
+This holds for every $\Phi$ that vanishes on $W_0(A)$.
+Since $A\otimes_FA$ is finite-dimensional, it follows that $z\in W_0(A)$.
+Thus $\ker T_A\subseteq W_0(A)$, and so $W_0(A)=\ker T_A$.
+
+Conversely, assume that $W_0(A)=\ker T_A$.
+Let $\varphi:A\times A\to F$ be a bilinear functional with $\varphi(x,y)=0$ whenever $xy=yx=0$.
+Let $\Phi$ be the linear functional on $A\otimes_FA$ with $\Phi(x\otimes y)=\varphi(x,y)$.
+Then $\Phi$ vanishes on $W_0(A)=\ker T_A$.
+Hence $\Phi$ factors through $T_A$.
+There is a linear functional $F_0$ on $A\oplus A$ such that $\Phi=F_0\circ T_A$.
+Write $F_0(u,v)=\tau_1(u)+\tau_2(v)$ with linear functionals $\tau_1,\tau_2$ on $A$.
+Then $\varphi(x,y)=\tau_1(xy)+\tau_2(yx)$.
+So $A$ is 2-zpd.
+This proves the lemma.
+\end{proof}
+
+We next show that a finite-dimensional local zpd algebra is the base field.
+
+\begin{lemma}\label{lem:local-zpd}
+Let $A$ be a finite-dimensional local unital associative $F$-algebra.
+If $A$ is zpd, then $A\cong F$.
+\end{lemma}
+
+\begin{proof}
+A local finite-dimensional algebra has exactly two idempotents, $0$ and $1$.
+Indeed, if $e\ne0,1$ is idempotent, then $e$ and $1-e$ are nonzero non-units.
+They both lie in the unique maximal ideal of $A$, so $1=e+(1-e)$ lies in that ideal, a contradiction.
+If $A$ is zpd, then $A$ is generated by idempotents by Theorem~\ref{thm:finite-idempotent}.
+The only idempotents are $0$ and $1$, so the subalgebra they generate is $F\cdot1$.
+Hence $A=F\cdot1\cong F$.
+This proves the lemma.
+\end{proof}
+
+We next record the two possibilities for a quadratic field extension.
+
+\begin{lemma}\label{lem:quadratic}
+Let $L/F$ be a field extension of degree two.
+Then exactly one of the following holds.
+\begin{enumerate}[label=(\roman*)]
+\item $L/F$ is separable.
+\item $\operatorname{char}F=2$, $F\ne F^2$, and $L=F(\alpha)$ with $\alpha^2=c$ for some $c\in F\setminus F^2$.
+\end{enumerate}
+In case (ii) the extension $L/F$ is purely inseparable.
+\end{lemma}
+
+\begin{proof}
+Choose $\alpha\in L\setminus F$.
+The minimal polynomial of $\alpha$ has the form $m(T)=T^2+aT+b$ with $a,b\in F$.
+If $\operatorname{char}F\ne2$, then $m'(T)=2T+a$ is nonzero.
+If $m$ and $m'$ had a common root, then this root would lie in $F$ and $m$ would be reducible.
+So $m$ is separable and $L/F$ is separable.
+Now assume $\operatorname{char}F=2$.
+Then $m'(T)=a$.
+If $a\ne0$, then $m'$ is a nonzero constant and $L/F$ is separable.
+If $a=0$, then $m(T)=T^2+b$.
+Since $m$ is irreducible, $b\notin F^2$.
+Thus $\alpha^2=b\in F\setminus F^2$, and $L=F(\alpha)$ is purely inseparable.
+Conversely, if $\operatorname{char}F=2$ and $c\in F\setminus F^2$, then $T^2-c$ is irreducible and has zero derivative.
+So $F(\alpha)$ with $\alpha^2=c$ is a purely inseparable quadratic extension.
+This proves the lemma.
+\end{proof}
+
+We next prove a loop lemma for split semisimple subalgebras.
+
+\begin{lemma}\label{lem:loop}
+Let $A$ be a finite-dimensional unital zpd $F$-algebra and let $J=\operatorname{rad}A$.
+Suppose that $A=S_0\oplus J$ for a split semisimple subalgebra $S_0\subseteq A$.
+Let $e\in S_0$ be the identity of an $F$-factor of $S_0$, so $eS_0e=Fe$ and $eS_0(1-e)=(1-e)S_0e=0$.
+Then $e(J/J^2)e=0$.
+\end{lemma}
+
+\begin{proof}
+Put $I=J^2+A(1-e)A$.
+The map $a+I\mapsto eae+eJ^2e$ is an $F$-algebra isomorphism from $A/I$ onto $eAe/eJ^2e$.
+Indeed, the map $a\mapsto eae$ has kernel $A(1-e)A$.
+Also $eAe=Fe\oplus eJe$ is local with radical $eJe$.
+If $eae\in eJ^2e\subseteq eJe$, its scalar part is zero, so $eae\in J^2$.
+Hence the kernel of the composite is $I$.
+The quotient $eAe/eJ^2e$ equals $F(e+I)\oplus V$, where
+\[
+V=(eJe+eJ^2e)/eJ^2e\cong e(J/J^2)e
+\]
+and $V^2=0$.
+Suppose that $V\ne0$.
+Choose a nonzero linear functional $\ell:V\to F$.
+Define a map $A/I\to F[\varepsilon]/(\varepsilon^2)$ by $e+I\mapsto1$ and $v\mapsto\ell(v)\varepsilon$ on $V$.
+Since $V^2=0$ and $A/I=F(e+I)\oplus V$, this is a surjective unital algebra homomorphism.
+By Theorem~\ref{thm:quotient-zpd}, the algebra $F[\varepsilon]/(\varepsilon^2)$ would be zpd.
+But $F[\varepsilon]/(\varepsilon^2)$ is local and has dimension two, so it is not isomorphic to $F$.
+This contradicts Lemma~\ref{lem:local-zpd}.
+Therefore $V=0$, which means $e(J/J^2)e=0$.
+This proves the lemma.
+\end{proof}
+
+We next prove a sufficient condition for the two-sided condition when the radical has square zero.
+
+\begin{lemma}\label{lem:mixed-pair}
+Let $A$ be a finite-dimensional unital $F$-algebra.
+Suppose that $A=S\oplus J$ for a split semisimple subalgebra $S$ with block identities $e_1,\dots,e_r$, that $J^2=0$, and that $e_iJe_i=0$ for every $i$.
+Then $A$ is 2-zpd.
+\end{lemma}
+
+\begin{proof}
+The algebra $S$ is a product of matrix algebras $M_{n_i}(F)$.
+Each $M_{n_i}(F)$ with $n_i\ge2$ is 2-zpd by Theorem~\ref{thm:simple-separable}.
+The field $F$ is 2-zpd by a direct check: every bilinear functional on $F\times F$ has the form $\varphi(x,y)=xy\varphi(1,1)$.
+By Theorem~\ref{thm:product-2zpd} and induction, $S$ is 2-zpd.
+
+Let $J_{pq}=e_pJe_q$.
+By assumption $J_{pp}=0$, so $J=\bigoplus_{p\ne q}J_{pq}$.
+Let $\varphi:A\times A\to F$ be a bilinear functional with $\varphi(x,y)=0$ whenever $xy=yx=0$.
+The restriction of $\varphi$ to $S\times S$ vanishes on two-sided zero pairs of $S$.
+Since $S$ is 2-zpd, there are linear functionals $\alpha,\beta$ on $S$ such that
+\[
+\varphi(s,t)=\alpha(st)+\beta(ts)\qquad(s,t\in S).
+\]
+For $p\ne q$ and $z\in J_{pq}$ we define
+\[
+\tau_1(z)=\varphi(e_p,z),\qquad \tau_2(z)=\varphi(e_q,z).
+\]
+We claim that the identities
+\[
+\varphi(s,z)=\tau_1(sz),\qquad \varphi(z,t)=\tau_1(zt),
+\]
+\[
+\varphi(z,s)=\tau_2(sz),\qquad \varphi(t,z)=\tau_2(zt)
+\]
+hold for all $p\ne q$, $s\in S_p$, $t\in S_q$ and $z\in J_{pq}$.
+First, for any $z\in J_{pq}$ the pair $(e_p+z,e_q-z)$ is a two-sided zero pair.
+Hence $\varphi(e_p,z)=\varphi(z,e_q)$.
+Next, the pairs $(s+sz,e_q-z)$ and $(e_q-z,s+sz)$ are two-sided zero pairs.
+Their vanishing gives $\varphi(s,z)=\varphi(sz,e_q)=\varphi(e_p,sz)=\tau_1(sz)$.
+Similarly, the pairs $(e_p+z,t-zt)$ and $(t-zt,e_p+z)$ are two-sided zero pairs.
+Their vanishing gives $\varphi(z,t)=\varphi(e_p,zt)=\tau_1(zt)$.
+The pairs $(e_q+z,e_p-z)$ and $(e_p-z,e_q+z)$ are two-sided zero pairs.
+Since $\varphi(e_q,z)=\varphi(z,e_p)$, we get $\varphi(z,s)=\varphi(e_q,sz)=\tau_2(sz)$.
+The same calculation with $t$ gives $\varphi(t,z)=\varphi(e_q,zt)=\tau_2(zt)$.
+Now extend $\tau_1$ and $\tau_2$ to $A$ by setting their restrictions to $S$ equal to $\alpha$ and $\beta$.
+We check the identity $\varphi(x,y)=\tau_1(xy)+\tau_2(yx)$ on each pair of Peirce components.
+It holds on $S\times S$ by definition.
+It holds on $J\times J$ because $J^2=0$ and $\varphi$ vanishes on two-sided zero pairs.
+For $x\in S_p$ and $y\in J_{pq}$, we have $yx=0$ and $\varphi(x,y)=\tau_1(xy)$.
+If $y\in J_{rs}$ with $s\ne p$, then $xy=yx=0$ and both sides are zero.
+The other three mixed cases are the identities proved above, including the zero cases when the block indices do not match.
+Hence $\varphi(x,y)=\tau_1(xy)+\tau_2(yx)$ for all $x,y\in A$.
+Therefore $A$ is 2-zpd.
+This proves the lemma.
+\end{proof}
+
+\section{Classification of the eight-dimensional strata}\label{sec:classification}
+
+In this section $A$ is an eight-dimensional unital associative $F$-algebra. % claim-ok: setting of the classification section
+We assume throughout that $A/J$ is not isomorphic to $F^k$ for any $k\ge1$.
+Suppose first that $A$ is zpd.
+By Theorem~\ref{thm:quotient-zpd}, the algebra $S=A/J$ is zpd.
+Every simple factor of $S$ is a quotient of $S$, so it is also zpd.
+By Theorem~\ref{thm:wedderburn-artin}, we can write
+\[
+S\cong\prod_i M_{n_i}(D_i),
+\]
+where each $D_i$ is a finite-dimensional division $F$-algebra.
+
+We first restrict the simple factors.
+If $n_i=1$, then $D_i$ is a local finite-dimensional zpd algebra, so $D_i\cong F$ by Lemma~\ref{lem:local-zpd}.
+If $n_i\ge2$, then $n_i^2[D_i:F]=\dim_FM_{n_i}(D_i)\le8$. % claim-ok: elementary step of the classification argument, proved in the surrounding text
+Thus either $n_i=2$ and $[D_i:F]=1$, or $n_i=2$ and $[D_i:F]=2$.
+No $n_i\ge3$ fits because $3^2=9>8$.
+In the second case $D_i$ is a two-dimensional division $F$-algebra. % claim-ok: elementary step of the classification argument, proved in the surrounding text
+Every two-dimensional division $F$-algebra is commutative: for $x\in D_i\setminus F$ the subalgebra $F[x]$ is a finite domain of dimension two over $F$, hence a quadratic field extension, and it equals $D_i$. % claim-ok: elementary step of the classification argument, proved in the surrounding text
+Thus $D_i$ is a quadratic field extension $L/F$, and the simple factor is $M_2(L)$.
+Hence every simple factor of $S$ is one of
+\[
+F,\qquad M_2(F),\qquad M_2(L)\quad(L/F\text{ quadratic}).
+\tag{3.1}
+\]
+
+If $S$ contains a factor $M_2(L)$ with $[L:F]=2$, then $\dim_FS\ge8$, so $\dim_FS=8$ and $J=0$.
+Then $A$ is simple and $A\cong M_2(L)$.
+We treat this case in Proposition~\ref{prop:simple}.
+Otherwise $S$ contains a factor $M_2(F)$, because $S$ is not a product of copies of $F$.
+Since $\dim_FM_2(F)=4$ and $\dim_FA=8$, the possible quotients are
+\[
+S\cong M_2(F)\times M_2(F)
+\quad\text{or}\quad
+S\cong M_2(F)\times F^t\quad(0\le t\le4).
+\tag{3.2}
+\]
+We treat these cases in Proposition~\ref{prop:blocks}.
+
+We first settle the simple case.
+
+\begin{proposition}\label{prop:simple}
+Let $L/F$ be a quadratic field extension and let $A=M_2(L)$.
+Then $A$ is zpd.
+Also $A$ is 2-zpd if and only if $L/F$ is separable.
+If $L/F$ is purely inseparable, then $A$ is not 2-zpd and has defect two.
+\end{proposition}
+
+\begin{proof}
+Let $E_{ij}$ be the standard matrix units of $M_2(F)\subseteq M_2(L)$.
+We show first that $A$ is zpd.
+The elements
+\[
+E_{11},\qquad E_{11}+xE_{12},\qquad E_{11}+xE_{21}\qquad(x\in L)
+\]
+are idempotents.
+Indeed, $(E_{11}+xE_{12})^2=E_{11}+xE_{12}$ and $(E_{11}+xE_{21})^2=E_{11}+xE_{21}$, and no division by $2$ occurs.
+Their differences generate $xE_{12}$ and $xE_{21}$ for every $x\in L$.
+Products generate $xE_{11}$ and $xE_{22}$ for every $x\in L$.
+Hence the idempotents generate $A$.
+By Theorem~\ref{thm:idempotent-zpd}, $A$ is zpd.
+
+Now suppose that $L/F$ is separable.
+Then $A=M_2(L)$ is separable, because it is a matrix algebra over the separable field extension $L/F$.
+It is finite-dimensional and simple, and it is not a division algebra.
+By Theorem~\ref{thm:simple-separable}, $A$ is 2-zpd.
+
+Now suppose that $L/F$ is purely inseparable.
+By Lemma~\ref{lem:quadratic}, $\operatorname{char}F=2$, $F\ne F^2$, and $L=F(\alpha)$ with $\alpha^2=c$ for some $c\in F\setminus F^2$.
+Then $A=Q_L$ has defect two by Theorem~\ref{thm:qd}.
+Hence $A$ is not 2-zpd.
+By Lemma~\ref{lem:quadratic}, every quadratic extension is separable or purely inseparable.
+This proves the proposition.
+\end{proof}
+
+We next settle the split $M_2(F)$-block strata.
+We use the following notation.
+Let $T_2(F)$ be the algebra of upper triangular $2\times2$ matrices over $F$.
+For a unital $F$-algebra $A_0$, a unital $(A_0,B_0)$-bimodule $M$ and a unital $F$-algebra $B_0$, let $\operatorname{Tri}(A_0,M,B_0)$ be the triangular algebra of block matrices
+\[
+\begin{pmatrix}a&m\\0&b\end{pmatrix},\qquad a\in A_0,\ m\in M,\ b\in B_0.
+\]
+Let $B_{\parallel}$ be the four-dimensional algebra with basis $e_1,e_2,a,b$ and products
+\[
+e_1^2=e_1,\quad e_2^2=e_2,\quad e_1e_2=e_2e_1=0,
+\]
+\[
+e_1a=ae_2=a,\quad e_1b=be_2=b,
+\]
+\[
+e_2a=ae_1=e_2b=be_1=0,
+\]
+and with all products among $a,b$ equal to zero.
+Let $A_4$ be the four-dimensional algebra with basis $e_1,e_2,a,b$ and products
+\[
+e_1^2=e_1,\quad e_2^2=e_2,\quad e_1e_2=e_2e_1=0,
+\]
+\[
+e_1a=ae_2=a,\quad e_2b=be_1=b,
+\]
+\[
+e_2a=ae_1=e_1b=be_2=0,
+\]
+and with all products among $a,b$ equal to zero.
+
+\begin{proposition}\label{prop:blocks}
+Let $A$ be an eight-dimensional unital zpd associative $F$-algebra.
+Suppose that $S=A/J$ contains a factor $M_2(F)$.
+Then $A$ is one of the eight classes in Table~\ref{tab:blocks}.
+Seven classes are 2-zpd.
+The remaining class $\mathcal D_8$ is not 2-zpd and has defect one.
+\begin{center}
+\footnotesize
+\begin{tabular}{llclccc}
+\hline
+class & $S=A/J$ & $\dim J$ & $S_0$-bimodule $J$ & $\operatorname{rank}T$ & $\dim\ker T$ & $\dim W_0$ \\
+\hline
+$M_2(F)\times M_2(F)$ & $M_2\times M_2$ & $0$ & $0$ & $14$ & $50$ & $50$ \\
+$M_2(F)\times F^4$ & $M_2\times F^4$ & $0$ & $0$ & $11$ & $53$ & $53$ \\
+$M_2(F)\times T_2(F)\times F$ & $M_2\times F^3$ & $1$ & $L_{12}$ & $12$ & $52$ & $52$ \\
+$\operatorname{Tri}(M_2(F),F^2,F)\times F$ & $M_2\times F^2$ & $2$ & $V_1$ & $13$ & $51$ & $51$ \\
+the opposite & $M_2\times F^2$ & $2$ & $W_1$ & $13$ & $51$ & $51$ \\
+$M_2(F)\times B_{\parallel}$ & $M_2\times F^2$ & $2$ & $L_{12}\oplus L_{12}$ & $13$ & $51$ & $51$ \\
+$M_2(F)\times A_4$ & $M_2\times F^2$ & $2$ & $L_{12}\oplus L_{21}$ & $13$ & $51$ & $51$ \\
+$\mathcal D_8=M_2(F[\varepsilon]/(\varepsilon^2))$ & $M_2$ & $4$ & regular $R$, $J^2=0$ & $14$ & $50$ & $49$ \\
+\hline
+\end{tabular}
+
+\smallskip
+Table 3.1: The eight classes with semisimple quotient containing $M_2(F)$. For the first seven rows $\delta=0$. For the last row $\delta=1$.\label{tab:blocks}
+\end{center}
+\end{proposition}
+
+
+
+\begin{proof}
+By (3.2), we have $S\cong M_2(F)\times M_2(F)$ or $S\cong M_2(F)\times F^t$ with $0\le t\le4$.
+If $S\cong M_2(F)\times M_2(F)$, then $\dim_FS=8$, so $J=0$ and $A\cong S$.
+This algebra is 2-zpd by Theorem~\ref{thm:simple-separable} and Theorem~\ref{thm:product-2zpd}.
+
+Assume now that $S\cong M_2(F)\times F^t$ with $0\le t\le4$.
+The algebra $S$ is split semisimple, hence separable.
+By Theorem~\ref{thm:wedderburn-malcev}, there is a subalgebra $S_0\subseteq A$ with $S_0\cong S$ and $A=S_0\oplus J$.
+We identify $S_0$ with $M_2(F)\times F^t$ and write $e_0$ for the identity of the $M_2(F)$ factor.
+For $i=1,\dots,t$ we write $e_i$ for the identity of the $i$-th field factor.
+The algebra $S_0$ is separable and its enveloping algebra is
+\[
+S_0\otimes_FS_0^{\mathrm{op}}
+\cong M_4(F)\times\prod_{i=1}^tM_2(F)\times\prod_{i=1}^tM_2(F)^{\mathrm{op}}\times\prod_{i,j=1}^tF.
+\]
+Hence the simple $S_0$-bimodules are as follows.
+The regular bimodule $R$ has dimension $4$ and belongs to the $M_2(F)$ factor.
+Each bimodule $V_i$ has dimension $2$ and has type $M_2$--$F_i$.
+Each bimodule $W_i$ has dimension $2$ and has type $F_i$--$M_2$.
+Each bimodule $L_{ij}$ has dimension $1$ and has type $F_i$--$F_j$.
+Since $S_0$ is split, every finite-dimensional $S_0$-bimodule is semisimple.
+Also $J$ is nilpotent by Theorem~\ref{thm:radical-nilpotent}.
+We have
+\[
+\dim_FJ=8-(4+t)=4-t.
+\]
+We now examine $t=0,1,2,3,4$.
+
+\textbf{The case $t=0$.}
+Here $\dim_FJ=4$ and $R$ is the only simple $S_0$-bimodule of dimension at most four.
+So $J\cong R\cong S_0$ as an $S_0$-bimodule.
+Multiplication gives an $S_0$-bimodule map
+\[
+\mu:J\otimes_{S_0}J\longrightarrow J.
+\]
+Since $J\otimes_{S_0}J\cong S_0$ as an $S_0$-bimodule, and the endomorphism ring of $S_0$ as an $S_0$-bimodule is $Z(S_0)=F$, we have $\mu(x,y)=\lambda xy$ for some $\lambda\in F$ under the identification $J\cong S_0$.
+If $\lambda\ne0$, then $J^m=\lambda^{m-1}J\ne0$ for all $m\ge1$, which contradicts the nilpotence of $J$.
+So $\lambda=0$ and $J^2=0$.
+Thus $A$ is the split extension $M_2(F)\ltimes M_2(F)$ with regular bimodule, and it is isomorphic to
+\[
+\mathcal D_8=M_2(F[\varepsilon]/(\varepsilon^2))
+\]
+via $(X_0,X_1)\mapsto X_0+\varepsilon X_1$.
+This is the unique class for $t=0$.
+
+\textbf{The case $t=1$.}
+Here $\dim_FJ=3$.
+The simple $S_0$-bimodules of dimension at most three are $V_1$, $W_1$ and $L_{11}$.
+So $J$ is isomorphic to $V_1\oplus L_{11}$, to $W_1\oplus L_{11}$, or to $L_{11}^{\oplus3}$.
+If $J=V_1\oplus L_{11}$, then $V_1V_1=0$ and $L_{11}^2=0$.
+The last equality holds because $J$ is nilpotent and $L_{11}$ has dimension one.
+Products involving $L_{11}$ and $V_1$ lie in $V_1$ or are zero, so $J^2\subseteq V_1$.
+Hence $L_{11}\cap J^2=0$ and $e_1(J/J^2)e_1\ne0$.
+Lemma~\ref{lem:loop} excludes this case.
+If $J=W_1\oplus L_{11}$, the same argument gives $J^2\subseteq W_1$ and $e_1(J/J^2)e_1\ne0$, so Lemma~\ref{lem:loop} excludes it.
+If $J=L_{11}^{\oplus3}$, then $J=e_1Je_1$.
+Since $J$ is nilpotent and nonzero, $J^2\ne J$.
+Hence $e_1(J/J^2)e_1=J/J^2\ne0$, and Lemma~\ref{lem:loop} excludes this case too.
+So no zpd algebra occurs for $t=1$.
+
+\textbf{The case $t=2$.}
+Here $\dim_FJ=2$.
+The simple $S_0$-bimodules of dimension at most two are $V_1,V_2,W_1,W_2$ of dimension two and the $L_{ij}$ of dimension one.
+If $J=V_i$ or $J=W_i$ for some $i$, then $J^2=0$.
+All diagonal corners vanish: $e_0Je_0=0$ and $e_rJe_r=0$ for each $r$.
+The algebra $S$ is split semisimple, hence 2-zpd as in the proof of Lemma~\ref{lem:mixed-pair}.
+By Lemma~\ref{lem:mixed-pair}, $A$ is 2-zpd.
+Up to permutation of the two field blocks, the classes $V_1$ and $V_2$ give one class, and the classes $W_1$ and $W_2$ give one class.
+These are the two classes
+\[
+\operatorname{Tri}(M_2(F),F^2,F)\times F
+\]
+and its opposite.
+
+Assume now that $J=L_{ij}\oplus L_{kl}$ for one-dimensional bimodules.
+Suppose first that one summand is diagonal, say $L_{11}$ after a permutation of the field blocks.
+The other summand is one of $L_{11},L_{22},L_{12},L_{21}$.
+If it is $L_{11}$, then $J=e_1Je_1$ and $J^2\ne J$, so $e_1(J/J^2)e_1\ne0$.
+If it is $L_{22}$, then $J^2=0$ and $L_{11}$ survives in $J/J^2$.
+If it is $L_{12}$, then products involving $L_{11}$ and $L_{12}$ lie in $L_{12}$ or are zero, so $J^2\subseteq L_{12}$ and $L_{11}$ survives.
+The case $L_{21}$ is symmetric, with $J^2\subseteq L_{21}$.
+In all four cases $e_1(J/J^2)e_1\ne0$, and Lemma~\ref{lem:loop} excludes the algebra.
+
+The remaining pairs of one-dimensional bimodules are $L_{12}\oplus L_{12}$ and $L_{12}\oplus L_{21}$ up to a permutation of the field blocks.
+If $J=L_{12}\oplus L_{12}$, then $J^2=0$ and all diagonal corners vanish.
+If $J=L_{12}\oplus L_{21}$, then products lie in $L_{11}\oplus L_{22}$, which meets $J$ only at zero, so $J^2=0$.
+Again all diagonal corners vanish.
+By Lemma~\ref{lem:mixed-pair}, both classes are 2-zpd.
+They are $M_2(F)\times B_{\parallel}$ and $M_2(F)\times A_4$.
+Thus the stratum $t=2$ contains exactly four zpd classes, all 2-zpd.
+
+\textbf{The case $t=3$.}
+Here $\dim_FJ=1$, so $J=L_{ij}$ for some $i,j\in\{1,2,3\}$.
+If $i=j$, then $J=e_iJe_i$ and $J^2=0$ by nilpotence, so $e_i(J/J^2)e_i\ne0$.
+Lemma~\ref{lem:loop} excludes this case.
+If $i\ne j$, then $J^2=0$ and all diagonal corners vanish.
+Lemma~\ref{lem:mixed-pair} shows that $A$ is 2-zpd.
+All pairs $i\ne j$ are isomorphic under permutations of the three field blocks.
+There is one class, namely $M_2(F)\times T_2(F)\times F$.
+
+\textbf{The case $t=4$.}
+Here $J=0$ and $A\cong S=M_2(F)\times F^4$.
+This algebra is 2-zpd by Theorem~\ref{thm:simple-separable} and Theorem~\ref{thm:product-2zpd}.
+This gives one class.
+
+Together with the class $M_2(F)\times M_2(F)$, this lists eight classes.
+The seven classes other than $\mathcal D_8$ are 2-zpd by the arguments above.
+For each of these seven classes, the algebra $S$ is split semisimple, the radical satisfies $J^2=0$, and every diagonal corner $e_iJe_i$ vanishes.
+For each block identity $e_p$, the commutator $[e_p,z]=z$ for $z\in J_{pq}$ with $p\ne q$, so $J\subseteq[A,A]$.
+Also $[S,S]=\bigoplus_p[S_p,S_p]$ has dimension $\dim_FS-r$, where $r$ is the number of simple blocks.
+Hence $\dim_F[A,A]=\dim_FJ+\dim_FS-r=8-r$.
+By Lemma~\ref{lem:rank-identity}, $\operatorname{rank}T=8+(8-r)=16-r$ and $\dim\ker T=64-16+r=48+r$.
+This gives the rank and kernel dimensions in Table~\ref{tab:blocks}.
+Since these seven classes are 2-zpd, Lemma~\ref{lem:two-sided-criterion} gives $\dim W_0=\dim\ker T$.
+The last row is treated in Theorem~\ref{thm:d8}.
+The pairs $(S,J)$ are different for different rows up to isomorphism, so the classes are pairwise non-isomorphic.
+This proves the proposition.
+\end{proof}
+
+We can now state and prove the main theorem.
+
+\begin{theorem}\label{thm:main-census}
+Let $F$ be a field and let $A$ be an eight-dimensional unital associative $F$-algebra.
+Suppose that $A/J$ is not isomorphic to $F^k$ for any $k\ge1$.
+Then $A$ is zpd and not 2-zpd if and only if $A$ is one of the following:
+\begin{enumerate}[label=(\Alph*)]
+\item $\mathcal D_8=M_2(F[\varepsilon]/(\varepsilon^2))$, over every field $F$;
+\item $Q_D=M_2(D)$, where $D/F$ is a purely inseparable quadratic field extension.
+Such $D/F$ exists if and only if $\operatorname{char}F=2$ and $F\ne F^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $A$ be zpd with eight dimensions and $A/J\not\cong F^k$.
+The reduction at the beginning of this section shows that every simple factor of $S=A/J$ is one of $F$, $M_2(F)$ or $M_2(L)$ with $L/F$ quadratic.
+If $S$ has a factor $M_2(L)$ with $[L:F]=2$, then $S=A\cong M_2(L)$.
+By Proposition~\ref{prop:simple}, $A$ is zpd and it is not 2-zpd exactly when $L/F$ is purely inseparable.
+In that case $A=Q_L$, and Theorem~\ref{thm:qd} gives the defect data of $Q_D$.
+If $S$ has no such factor, then $S$ contains $M_2(F)$ because $S\not\cong F^k$.
+By Proposition~\ref{prop:blocks}, $A$ is one of the eight classes of Table~\ref{tab:blocks}.
+Seven of them are 2-zpd.
+The remaining class is $\mathcal D_8$, and Theorem~\ref{thm:d8} gives the defect data of $\mathcal D_8$ and shows that it is not 2-zpd.
+Conversely, the algebras $\mathcal D_8$ and $Q_D$ are zpd by Proposition~\ref{prop:simple} and Theorem~\ref{thm:d8}, and they are not 2-zpd by Theorems~\ref{thm:d8} and \ref{thm:qd}.
+Finally, a purely inseparable quadratic extension exists if and only if $\operatorname{char}F=2$ and $F\ne F^2$, by Lemma~\ref{lem:quadratic}.
+This proves the theorem.
+\end{proof}
+
+We now count the failures in a field $F$.
+
+\begin{corollary}\label{cor:counts}
+Let $F$ be a field.
+Let $N_F$ be the number of purely inseparable quadratic field extensions of $F$.
+Then the number of eight-dimensional unital associative $F$-algebras $A$ with $A/J\not\cong F^k$ that are zpd and not 2-zpd is $1+N_F$.
+The number $N_F$ is the number of one-dimensional $F^2$-subspaces of $F/F^2$.
+It satisfies $N_F=0$ when $\operatorname{char}F\ne2$ or $F=F^2$, and $N_F\ge1$ when $\operatorname{char}F=2$ and $F\ne F^2$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:main-census}, the failures are $\mathcal D_8$ over every field and $Q_D$ for each purely inseparable quadratic extension $D/F$.
+Distinct such extensions give non-isomorphic algebras because their centers are the non-isomorphic fields $D$.
+Also $Q_D$ is simple, while $\mathcal D_8$ has nonzero radical, so they are distinct.
+Hence the number of failures is $1+N_F$.
+
+We now identify $N_F$ with the number of lines in $F/F^2$.
+Assume $\operatorname{char}F=2$.
+Every purely inseparable quadratic extension has the form $D=F(\sqrt c)$ with $c\in F\setminus F^2$.
+Let $c,d\in F\setminus F^2$.
+Suppose that $F(\sqrt c)\cong F(\sqrt d)$ as $F$-algebras.
+Then $\sqrt d=a+b\sqrt c$ for some $a,b\in F$.
+If $b=0$, then $d=a^2\in F^2$, a contradiction.
+So $b\ne0$.
+Squaring in characteristic two gives $d=a^2+b^2c$.
+Hence $d+F^2=b^2(c+F^2)$ in $F/F^2$, so $c$ and $d$ span the same one-dimensional $F^2$-subspace.
+Conversely, if $d=a^2+b^2c$ with $b\ne0$, then $\sqrt d=a+b\sqrt c$ lies in $F(\sqrt c)$, so the two extensions are equal.
+This gives the bijection.
+If $\operatorname{char}F\ne2$, every quadratic extension is separable by Lemma~\ref{lem:quadratic}, so $N_F=0$.
+If $\operatorname{char}F=2$, we have $N_F=0$ exactly when $F/F^2=0$, that is, $F=F^2$.
+This proves the first two statements and the value of $N_F$ in general.
+
+This proves the corollary.
+\end{proof}
+
+We next record the values of $N_F$ for several fields in Corollary~\ref{cor:examples}.
+
+\begin{corollary}\label{cor:examples}
+For finite fields, algebraically closed fields, $\mathbb Q$ and $\mathbb R$, $N_F=0$.
+For $F=\mathbb F_2(t)$ and $F=\mathbb F_2((u))$, $N_F=1$.
+For $F=\mathbb F_2(u,v)$, $N_F$ is countably infinite.
+For $F=\mathbb F_2((u,v))$, $N_F$ is infinite with continuum cardinality.
+\end{corollary}
+
+\begin{proof}
+Every finite field is perfect, and the fields $\mathbb Q$, $\mathbb R$ and algebraically closed fields are perfect, so $N_F=0$ for them.
+For $F=\mathbb F_2(t)$ and $F=\mathbb F_2((u))$, we have $[F:F^2]=2$.
+Hence $F/F^2$ has dimension one over $F^2$, so $N_F=1$.
+For $F=\mathbb F_2(u,v)$, we have $[F:F^2]=4$, so $F/F^2$ has dimension three over the infinite field $F^2$.
+The number of lines in a three-dimensional space over the countable field $F^2$ is countably infinite.
+For $F=\mathbb F_2((u,v))$, we again have $[F:F^2]=4$, and the field $F^2$ has continuum cardinality.
+The number of lines is then infinite with continuum cardinality.
+This proves the corollary.
+\end{proof}
+
+\section{Exact defects of $\mathcal D_8$ and $Q_D$}\label{sec:defects}
+
+We first treat the universal class $\mathcal D_8$.
+
+\begin{theorem}\label{thm:d8}
+Let $F$ be a field and let $\mathcal D_8=M_2(F[\varepsilon]/(\varepsilon^2))$.
+Then $\mathcal D_8$ is zpd, not 2-zpd, and
+\[
+\operatorname{rank}T_{\mathcal D_8}=14,\qquad
+\dim\ker T_{\mathcal D_8}=50,\qquad
+\dim W_0(\mathcal D_8)=49,\qquad
+\delta(\mathcal D_8)=1.
+\]
+All these statements hold in every characteristic.
+\end{theorem}
+
+\begin{proof}
+We use the basis
+\[
+E_{11},\ E_{12},\ E_{21},\ E_{22},\ \varepsilon E_{11},\ \varepsilon E_{12},\ \varepsilon E_{21},\ \varepsilon E_{22}
+\]
+of $\mathcal D_8$ over $F$.
+The unit is $E_{11}+E_{22}$.
+The multiplication is given by
+\[
+E_{ij}E_{kl}=\delta_{jk}E_{il},\qquad
+E_{ij}(\varepsilon E_{kl})=(\varepsilon E_{ij})E_{kl}=\delta_{jk}\varepsilon E_{il},\qquad
+(\varepsilon E_{ij})(\varepsilon E_{kl})=0.
+\tag{4.1}
+\]
+This is the standard multiplication of $M_2(F[\varepsilon]/(\varepsilon^2))$ via $X_0+\varepsilon X_1$.
+
+First, $\mathcal D_8$ is generated by idempotents.
+The elements
+\[
+E_{11},\quad E_{11}+E_{12},\quad E_{11}+E_{21},\quad
+E_{11}+\varepsilon E_{12},\quad E_{11}+\varepsilon E_{21}
+\]
+are idempotents over every field.
+For example, $(E_{11}+xE_{12})^2=E_{11}+xE_{12}$ and $(E_{11}+xE_{21})^2=E_{11}+xE_{21}$ for $x\in\{1,\varepsilon\}$, with no division by $2$.
+These idempotents generate $E_{12},E_{21}$ and then $\varepsilon E_{12},\varepsilon E_{21}$.
+Products then give $\varepsilon E_{11},\varepsilon E_{22}$ and all basis elements.
+So $\mathcal D_8$ is generated by idempotents and is zpd by Theorem~\ref{thm:idempotent-zpd}.
+
+Next, we compute the commutator space.
+In $M_2(F)$ the commutator space is the space of trace-zero matrices.
+It has dimension $3$ over every field, including characteristic two.
+In $\mathcal D_8$, commutators with entries in the $\varepsilon$-part give
+\[
+[\varepsilon X,Y]=\varepsilon[X,Y],\qquad [\varepsilon X,\varepsilon Y]=0.
+\]
+Hence
+\[
+[\mathcal D_8,\mathcal D_8]=\operatorname{span}\{E_{12},E_{21},E_{11}-E_{22},\ \varepsilon E_{12},\varepsilon E_{21},\varepsilon(E_{11}-E_{22})\}.
+\]
+All six elements occur as commutators:
+\[
+E_{12}=[E_{11},E_{12}],\quad E_{21}=[E_{21},E_{11}],\quad E_{11}-E_{22}=[E_{12},E_{21}],
+\]
+and their $\varepsilon$-multiples occur by replacing one factor by its $\varepsilon$-multiple.
+Thus $\dim_F[\mathcal D_8,\mathcal D_8]=6$ over every field.
+By Lemma~\ref{lem:rank-identity},
+\[
+\operatorname{rank}T_{\mathcal D_8}=8+6=14,\qquad
+\dim\ker T_{\mathcal D_8}=64-14=50.
+\tag{4.2}
+\]
+
+We now prove the lower bound $\dim W_0(\mathcal D_8)\ge49$.
+The certificate file published with the paper contains $49$ pairs $(x_\ell,y_\ell)$ of integer vectors in the basis above.
+The standalone checker checks that each pair satisfies $x_\ell y_\ell=y_\ell x_\ell=0$ in the integral table (4.1).
+It also computes the $49\times64$ integer matrix of the tensors $x_\ell\otimes y_\ell$ and checks that its Smith form is
+\[
+\operatorname{diag}(1^{49},0^{15}).
+\]
+The greatest common divisor of the $49\times49$ minors is therefore $1$.
+So some $49\times49$ minor is nonzero in every field.
+Hence the $49$ tensors are linearly independent over every field $F$, and
+\[
+\dim_FW_0(\mathcal D_8)\ge49.
+\tag{4.3}
+\]
+
+We next prove the upper bound.
+Write an element of $\mathcal D_8$ as $X=X_0+\varepsilon X_1$ with $X_0,X_1\in M_2(F)$.
+Define the bilinear form
+\[
+\Phi_{\mathcal D}(X,Y)=\operatorname{tr}(X_0Y_1).
+\tag{4.4}
+\]
+We show that $\Phi_{\mathcal D}$ vanishes on every two-sided zero pair.
+Let $X=X_0+\varepsilon X_1$ and $Y=Y_0+\varepsilon Y_1$ satisfy $XY=YX=0$.
+Then
+\[
+X_0Y_0=0,\quad Y_0X_0=0,\quad
+X_0Y_1+X_1Y_0=0,\quad Y_0X_1+Y_1X_0=0.
+\tag{4.5}
+\]
+If $X_0=0$, then $\Phi_{\mathcal D}(X,Y)=0$.
+If $Y_0=0$, then $X_0Y_1=0$ by (4.5), so again $\Phi_{\mathcal D}(X,Y)=0$.
+Assume now that $X_0$ and $Y_0$ are both nonzero.
+From $X_0Y_0=0$ and $Y_0X_0=0$ we get $\operatorname{im}Y_0\subseteq\ker X_0$ and $\operatorname{im}X_0\subseteq\ker Y_0$.
+So $\operatorname{rank}X_0+\operatorname{rank}Y_0\le2$.
+Both ranks are at least one, so both matrices have rank one.
+
+Suppose first that $X_0^2\ne0$.
+Write $X_0=u\varphi$ with $\varphi(u)=a\ne0$.
+From $Y_0X_0=0$ we get $Y_0u=0$.
+From $X_0Y_0=0$ we get $\operatorname{im}Y_0\subseteq\ker\varphi=\ker X_0$.
+Choose $v\in\ker\varphi$ with $Y_0v\ne0$.
+Then $(u,v)$ is a basis of $F^2$.
+In this basis we have $X_0=\operatorname{diag}(a,0)$ and $Y_0=\operatorname{diag}(0,b)$ with $b\ne0$.
+Multiply $X_0Y_1+X_1Y_0=0$ on the right by $X_0$.
+Since $Y_0X_0=0$, we get $X_0Y_1X_0=0$.
+The $(1,1)$ entry of this matrix is $a^2(Y_1)_{11}$, so $(Y_1)_{11}=0$.
+Therefore $\operatorname{tr}(X_0Y_1)=a(Y_1)_{11}=0$, and $\Phi_{\mathcal D}(X,Y)=0$.
+
+Suppose now that $X_0^2=0$.
+Then $X_0$ is a rank-one nilpotent matrix over $F$.
+Hence $\operatorname{im}X_0=\ker X_0=\langle u\rangle$ for some nonzero $u$.
+Write $X_0=u\varphi$ with $\varphi(u)=0$.
+From $X_0Y_0=0$ and $Y_0X_0=0$ we get $Y_0u=0$ and $\operatorname{im}Y_0\subseteq\ker\varphi=\langle u\rangle$.
+So $Y_0=u\psi$ with $\psi(u)=0$.
+Again $X_0Y_1X_0=0$ gives $u\varphi(Y_1u)\varphi=0$.
+So $\varphi(Y_1u)=0$.
+Then $\operatorname{tr}(X_0Y_1)=\operatorname{tr}(u\varphi Y_1)=\varphi(Y_1u)=0$, and $\Phi_{\mathcal D}(X,Y)=0$.
+This proves that $\Phi_{\mathcal D}$ vanishes on every two-sided zero pair.
+The argument uses only field arithmetic and works in every characteristic.
+
+Now consider the tensor
+\[
+t_{\mathcal D}=E_{11}\otimes\varepsilon E_{11}-\varepsilon E_{11}\otimes E_{11}.
+\]
+Then $T_{\mathcal D_8}(t_{\mathcal D})=(0,0)$.
+Also
+\[
+\Phi_{\mathcal D}(t_{\mathcal D})=\operatorname{tr}(E_{11}\cdot E_{11})=1.
+\]
+Every functional of the form $(X,Y)\mapsto\tau_1(XY)+\tau_2(YX)$ vanishes on $\ker T_{\mathcal D_8}$.
+So $\Phi_{\mathcal D}$ is not in the image of $T_{\mathcal D_8}^*$, while it lies in $W_0(\mathcal D_8)^\perp$.
+Hence
+\[
+\dim_FW_0(\mathcal D_8)^\perp\ge\operatorname{rank}T_{\mathcal D_8}+1=15.
+\]
+Therefore $\dim_FW_0(\mathcal D_8)\le64-15=49$.
+Together with (4.3), this gives $\dim_FW_0(\mathcal D_8)=49$.
+Then $\delta(\mathcal D_8)=50-49=1$ by (4.2).
+Since $\delta(\mathcal D_8)\ne0$, Lemma~\ref{lem:two-sided-criterion} shows that $\mathcal D_8$ is not 2-zpd.
+This proves the theorem.
+\end{proof}
+
+We now treat the purely inseparable family $Q_D$.
+
+\begin{theorem}\label{thm:qd}
+Let $F$ be a field of characteristic two and let $c\in F\setminus F^2$.
+Let $D=F(\alpha)$ with $\alpha^2=c$ and let $Q_D=M_2(D)$.
+Then $Q_D$ is zpd, not 2-zpd, and
+\[
+\operatorname{rank}T_{Q_D}=14,\qquad
+\dim\ker T_{Q_D}=50,\qquad
+\dim W_0(Q_D)=48,\qquad
+\delta(Q_D)=2.
+\]
+\end{theorem}
+
+\begin{proof}
+The algebra $Q_D=M_2(D)$ is simple of dimension $8$ over $F$.
+A basis over $F$ is
+\[
+E_{11},\ E_{12},\ E_{21},\ E_{22},\ \alpha E_{11},\ \alpha E_{12},\ \alpha E_{21},\ \alpha E_{22},
+\]
+with unit $E_{11}+E_{22}$ and multiplication determined by
+\[
+E_{ij}E_{kl}=\delta_{jk}E_{il},\qquad
+E_{ij}(\alpha E_{kl})=(\alpha E_{ij})E_{kl}=\delta_{jk}\alpha E_{il},\qquad
+(\alpha E_{ij})(\alpha E_{kl})=\delta_{jk}cE_{il}.
+\tag{4.6}
+\]
+The algebra $Q_D$ is zpd by Proposition~\ref{prop:simple}: it is generated by the idempotents $E_{11}$, $E_{11}+xE_{12}$ and $E_{11}+xE_{21}$ with $x\in D$.
+
+We compute the commutator space.
+The map $\operatorname{Tr}_D:M_2(D)\to D$ given by the matrix trace over $D$ is surjective.
+Its kernel has $F$-dimension $8-2=6$.
+Every commutator has zero $D$-trace.
+The matrices $E_{12}$, $E_{21}$ and $E_{11}-E_{22}$ are $D$-linearly independent and span the kernel of $\operatorname{Tr}_D$ over $D$.
+They are commutators:
+\[
+E_{12}=[E_{11},E_{12}],\quad E_{21}=[E_{21},E_{11}],\quad E_{11}-E_{22}=[E_{12},E_{21}].
+\]
+This computation also holds in characteristic two, where $E_{11}-E_{22}=I_2$.
+Hence
+\[
+[Q_D,Q_D]=\ker\operatorname{Tr}_D,\qquad \dim_F[Q_D,Q_D]=6.
+\tag{4.7}
+\]
+By Lemma~\ref{lem:rank-identity},
+\[
+\operatorname{rank}T_{Q_D}=8+6=14,\qquad
+\dim\ker T_{Q_D}=64-14=50.
+\tag{4.8}
+\]
+
+We now prove the lower bound $\dim W_0(Q_D)\ge48$.
+The certificate file contains $48$ pairs $(X_\ell,Y_\ell)$ of $2\times2$ matrices over $D$.
+Each entry is written as $a+b\alpha$ with $a,b\in\mathbb F_2[c]$, encoded as polynomial bitmasks.
+The checker checks symbolically over the ring $\mathbb F_2[c][\alpha]/(\alpha^2-c)$ that
+\[
+X_\ell Y_\ell=Y_\ell X_\ell=0\qquad(\ell=1,\dots,48).
+\tag{4.9}
+\]
+It forms the $48\times64$ matrix $M(c)$ over $\mathbb F_2[c]$ of the coordinates of the tensors $X_\ell\otimes_FY_\ell$.
+By exact row reduction over the fraction field $\mathbb F_2(c)$, it finds
+\[
+\operatorname{rank}_{\mathbb F_2(c)}M(c)=48.
+\tag{4.10}
+\]
+Hence some $48\times48$ minor has determinant $D(c)\in\mathbb F_2[c]\setminus\{0\}$.
+Let $c_0\in F\setminus F^2$.
+Then $c_0$ is transcendental over $\mathbb F_2$.
+Indeed, if $c_0$ were algebraic over $\mathbb F_2$, it would lie in a finite field.
+Every finite field is perfect, so $c_0$ would be a square in $F$, a contradiction.
+Thus $D(c_0)\ne0$ in $F$.
+Hence the $48$ tensors are linearly independent over $F$, and
+\[
+\dim_FW_0(Q_D)\ge48.
+\tag{4.11}
+\]
+
+We next prove the upper bound.
+Let $X=X_0+\alpha X_1$ and $Y=Y_0+\alpha Y_1$ with $X_0,X_1,Y_0,Y_1\in M_2(F)$.
+Define
+\[
+\Phi_1(X,Y)=\operatorname{tr}(X_1Y_0),\qquad
+\Phi_2(X,Y)=\operatorname{tr}(X_1Y_1),
+\tag{4.12}
+\]
+where $\operatorname{tr}$ is the usual $2\times2$ matrix trace over $F$.
+Let $\partial:D\to D$ be the $F$-linear map
+\[
+\partial(a+b\alpha)=b\qquad(a,b\in F).
+\tag{4.13}
+\]
+Since $\operatorname{char}F=2$, the map $\partial$ is a derivation.
+Indeed, for $x=a+b\alpha$ and $y=a'+b'\alpha$, we have
+\[
+\partial(xy)=\partial\bigl((aa'+bb'c)+(ab'+ba')\alpha\bigr)=ab'+ba'
+=\partial(x)y+x\partial(y),
+\]
+because $2bb'\alpha=0$.
+Extend $\partial$ entrywise to a derivation $d:M_2(D)\to M_2(D)$.
+Then $d(X)=X_1$ for $X=X_0+\alpha X_1$.
+
+Let $XY=YX=0$ in $Q_D$.
+If $X=0$ or $Y=0$, both functionals vanish.
+Assume now that $X$ and $Y$ are nonzero.
+Since $D$ is a field, $XY=0$ gives $\operatorname{rank}_DX+\operatorname{rank}_DY\le2$.
+If one of the matrices is invertible, the other is zero, a contradiction.
+So both have $D$-rank one.
+Write $X=u\varphi$ and $Y=v\psi$ with columns $u,v\in D^2$ and rows $\varphi,\psi$.
+From $XY=u\varphi(v)\psi=0$ we get $\varphi(v)=0$.
+From $YX=v\psi(u)\varphi=0$ we get $\psi(u)=0$.
+Since $d$ is entrywise,
+\[
+d(X)=\partial(u)\varphi+u\,\partial(\varphi).
+\]
+Then
+\[
+d(X)Y=\partial(u)\varphi(v)\psi+u\,\partial(\varphi)(v)\psi
+=u\,\partial(\varphi)(v)\psi.
+\]
+Its $D$-matrix trace is
+\[
+\operatorname{Tr}_D(d(X)Y)=\partial(\varphi)(v)\psi(u)=0.
+\]
+On the other hand, $d(X)=X_1\in M_2(F)$ and $Y=Y_0+\alpha Y_1$, so
+\[
+\operatorname{Tr}_D(d(X)Y)
+=\operatorname{tr}(X_1Y_0)+\alpha\operatorname{tr}(X_1Y_1)
+=\Phi_1(X,Y)+\alpha\Phi_2(X,Y).
+\]
+Since $\{1,\alpha\}$ is a basis of $D$ over $F$, both coefficients vanish:
+\[
+\Phi_1(X,Y)=\Phi_2(X,Y)=0.
+\tag{4.14}
+\]
+This proof uses only characteristic two.
+
+Now consider
+\[
+t_1=E_{11}\otimes\alpha E_{11}-\alpha E_{11}\otimes E_{11},\qquad
+t_2=\alpha E_{11}\otimes\alpha E_{11}-E_{11}\otimes cE_{11}.
+\tag{4.15}
+\]
+By (4.6), we have $T_{Q_D}(t_1)=0$ and $T_{Q_D}(t_2)=0$.
+Also
+\[
+\Phi_1(t_1)=1,\quad \Phi_2(t_1)=0,\quad
+\Phi_1(t_2)=0,\quad \Phi_2(t_2)=1.
+\tag{4.16}
+\]
+Every functional of the form $(X,Y)\mapsto\tau_1(XY)+\tau_2(YX)$ vanishes on $\ker T_{Q_D}$.
+If a combination $a\Phi_1+b\Phi_2$ had this form, then (4.16) would give $a=b=0$.
+So $\Phi_1$ and $\Phi_2$ are linearly independent modulo the image of $T_{Q_D}^*$.
+Both vanish on two-sided zero pairs by (4.14), so they lie in $W_0(Q_D)^\perp$.
+Hence
+\[
+\dim_FW_0(Q_D)^\perp\ge\operatorname{rank}T_{Q_D}+2=16,
+\]
+and $\dim_FW_0(Q_D)\le64-16=48$.
+Together with (4.11), this gives $\dim_FW_0(Q_D)=48$.
+Then $\delta(Q_D)=50-48=2$ by (4.8).
+By Lemma~\ref{lem:two-sided-criterion}, $Q_D$ is not 2-zpd.
+This proves the theorem.
+\end{proof}
+
+We record two consequences of the formulas in characteristic two and characteristic three.
+
+\begin{remark}\label{rem:char}
+The proofs of Theorems~\ref{thm:d8} and \ref{thm:qd} use no division by $2$ or $3$.
+In characteristic not two, every quadratic field extension is separable by Lemma~\ref{lem:quadratic}, so no algebra $Q_D$ exists.
+Thus the only failure over a field of characteristic not two is $\mathcal D_8$.
+In characteristic two, a separable quadratic extension $L/F$ gives a 2-zpd algebra $M_2(L)$ by Proposition~\ref{prop:simple}, while a purely inseparable extension gives the defect-two family $Q_D$.
+If $K/F$ is a field extension that contains $\sqrt c$, then $D\otimes_FK\cong K[\eta]/(\eta^2)$ and $Q_D\otimes_FK\cong\mathcal D_8\otimes_FK$.
+So the defect of $Q_D$ drops from $2$ to $1$ under this extension, and it does not drop to $0$.
+\end{remark}
+
+\section{Verification}\label{sec:checks}
+
+This section describes the exact certificate and the reproduction command for the finite computations of Theorems~\ref{thm:d8} and \ref{thm:qd}.
+One standalone checker reads the certificate file.
+For $\mathcal D_8$, it builds the multiplication table (4.1), checks associativity on all $8^3$ basis triples and checks unitality.
+It calculates the $16\times64$ matrix of $T_{\mathcal D_8}$ and checks the Smith form $\operatorname{diag}(1^{14},0^{50})$. % claim-ok: description of the published exact checker
+It checks all $49$ stored pairs are two-sided zero pairs and that their tensor matrix has Smith form $\operatorname{diag}(1^{49},0^{15})$. % claim-ok: description of the published exact checker
+It checks that $\Phi_{\mathcal D}$ vanishes on all stored pairs, that $t_{\mathcal D}\in\ker T_{\mathcal D_8}$ and that $\Phi_{\mathcal D}(t_{\mathcal D})=1$. % claim-ok: description of the published exact checker
+It also checks that $\Phi_{\mathcal D}$ is not in the row span of $T_{\mathcal D_8}$ modulo $2$, $3$ and $1000000007$. % claim-ok: description of the published exact checker
+
+For $Q_D$, the checker checks symbolically over $\mathbb F_2[c]$ that all $48$ stored pairs satisfy $X_\ell Y_\ell=Y_\ell X_\ell=0$.
+It calculates the exact rank $48$ of the $48\times64$ tensor matrix over $\mathbb F_2(c)$ and the exact rank $14$ of the $16\times64$ matrix of $T_{Q_D}$. % claim-ok: description of the published exact checker
+It also cross-checks both ranks by evaluation at $c=\tau$ in the field $\mathrm{GF}(2^8)$ with modulus $x^8+x^4+x^3+x+1$. % claim-ok: description of the published exact checker
+It checks that $\Phi_1$ and $\Phi_2$ vanish on all stored pairs. % claim-ok: description of the published exact checker
+It checks $t_1,t_2\in\ker T_{Q_D}$ and that the evaluation matrix of $\Phi_i(t_j)$ is the identity matrix $I_2$. % claim-ok: description of the published exact checker
+The checker uses Python 3 with SymPy. % claim-ok: description of the published exact checker
+
+\begin{remark}\label{rem:certificates}
+The exact checks described above are collected in a single standalone program.
+On success the program prints \texttt{ALL P29 CHECKS PASSED} and returns code zero.
+The program and its certificate data are published with the paper in the program repository.
+\end{remark}
+
+\section*{Acknowledgments}
+
+We carried out this work within the algebraic zero-product-determined program.
+We thank the Open Math Model platform for supporting the exploration of the proof.
+
+\begin{thebibliography}{99}
+
+\bibitem[Bajuk and Bre\v{s}ar(2022)]{BajukBresar2022}
+\v{Z}. Bajuk, M. Bre\v{s}ar:
+Two-sided zero product determined algebras.
+Linear Algebra Appl. \textbf{643}, 125--136 (2022).
+DOI 10.1016/j.laa.2022.02.022.
+
+\bibitem[Bre\v{s}ar(2021)]{Bresar2021}
+M. Bre\v{s}ar:
+\emph{Zero Product Determined Algebras}.
+Frontiers in Mathematics, Birkh\"auser/Springer, Cham (2021).
+DOI 10.1007/978-3-030-80242-4.
+
+\bibitem[Drozd and Kirichenko(1994)]{DrozdKirichenko1994}
+Y. A. Drozd, V. V. Kirichenko:
+\emph{Finite Dimensional Algebras}.
+Springer, Berlin, Heidelberg (1994).
+DOI 10.1007/978-3-642-76244-4.
+
+\end{thebibliography}
+
+\end{document}
