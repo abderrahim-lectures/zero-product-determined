@@ -199,7 +199,7 @@ REFERENCES = [
      "simple": "Python 3 + SymPy + gcc + g++ checkers for the uniform degree-three classification, the quartic strata, the F_2 quartic census, the F_4 lift and the small-support orbits."},
     {"key": "ZpdAffineRankA4", "label": "Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$",
      "cite": "A. Adrabi, <em>Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$</em>, program paper v1 (2026).",
-     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/pdf/zpd-affine-rank-a4-v1.pdf",
+     "url": "https://www.alphaxiv.org/abs/2612.affine-rank-avoidance-model-algebras",
      "simple": "The program paper proving m(A_4)=40 over every field, the rank-one pair dichotomy for K_3 and K_4, and the bounds 40<=m(A_3)<=41."},
     {"key": "ZpdAffineRankA4Check", "label": "Check: Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$",
      "cite": "Exact certificate and standalone checker for <em>Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$</em>.",
@@ -207,7 +207,7 @@ REFERENCES = [
      "simple": "Kernel models, rank-one bases, Case B spanning certificates, the A_4 rank-one-plane certificates and the A_3 F_2 SAT certificate, verified by Python 3, SymPy and minisat."},
     {"key": "ZpdAffineRankN11", "label": "Affine Rank Avoidance for the Nilpotent $(1,1)$ Algebra $N_{11}$ over $\\mathbb F_2$",
      "cite": "A. Adrabi, <em>Affine Rank Avoidance for the Nilpotent $(1,1)$ Algebra $N_{11}$ over $\mathbb F_2$</em>, program paper v1 (2026).",
-     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/pdf/zpd-affine-rank-n11-v1.pdf",
+     "url": "https://www.alphaxiv.org/abs/2612.affine-rank-avoidance-nilpotent-algebra",
      "simple": "The program paper proving m_{F_2}(N_{11})=40 by four border-image cases, exact coset scans, SAT and pair checks, and a repaired s=2 analysis."},
     {"key": "ZpdAffineRankN11Check", "label": "Check: Affine Rank Avoidance for the Nilpotent $(1,1)$ Algebra $N_{11}$ over $\mathbb F_2$",
      "cite": "Exact certificate and standalone checker for <em>Affine Rank Avoidance for the Nilpotent $(1,1)$ Algebra $N_{11}$ over $\mathbb F_2$</em>.",
@@ -323,7 +323,7 @@ PAPERS = [
     ('Eight-Dimensional Zero Product Determined Algebras with Non-Split Semisimple Quotient', 'https://www.alphaxiv.org/abs/2612.zero-product-determined-algebras', 'zpd-dim8-nonsplit-v2.pdf'),
     ('Low-Degree $f$-Zero-Product-Determined Forms on $M_2(F)$', 'https://www.alphaxiv.org/abs/2612.low-degree-fzpd-matrix-forms', 'zpd-fzpd-m2-v2.pdf'),
     ('Affine Rank Avoidance for the Model Algebra $A_5$', 'https://www.alphaxiv.org/abs/2612.affine-rank-avoidance-model-algebra', 'zpd-affine-rank-a5-v1.pdf'),
-    ('Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$', '', 'zpd-affine-rank-a4-v1.pdf'),
+    ('Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$', 'https://www.alphaxiv.org/abs/2612.affine-rank-avoidance-model-algebras', 'zpd-affine-rank-a4-v1.pdf'),
     ('Affine Rank Avoidance for the Nilpotent $(1,1)$ Algebra $N_{11}$ over $\\mathbb F_2$', '', 'zpd-affine-rank-n11-v1.pdf'),
 ]
 
