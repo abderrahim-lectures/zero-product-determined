@@ -6,6 +6,8 @@ cd "$(dirname "$0")"
 python3 p32_a12_fzpd_lowdeg_check.py
 python3 p37_a12_fzpd_deg3_uniform_check.py
 python3 p34_a12_fzpd_deg4_check.py
+python3 p40_a12_deg4_trace_check.py
+python3 verify_p40_core.py
 python3 verify_extras.py
 rm -rf .scratch
 echo "ALL ZPD-FZPD-M2 CHECKS PASSED"

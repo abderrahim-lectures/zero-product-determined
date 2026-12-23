@@ -1,0 +1,9520 @@
+{
+ "records": [
+  {
+   "mask": "0x3",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 2,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    4,
+    12,
+    12
+   ],
+   "gauge_mask": "0x3"
+  },
+  {
+   "mask": "0x6",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 2,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    12,
+    16
+   ],
+   "gauge_mask": "0x6"
+  },
+  {
+   "mask": "0xf",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 4,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    12
+   ],
+   "gauge_mask": "0xf"
+  },
+  {
+   "mask": "0x17",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 4,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    12,
+    16,
+    16
+   ],
+   "gauge_mask": "0x17"
+  },
+  {
+   "mask": "0x1e",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 4,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    8,
+    12
+   ],
+   "gauge_mask": "0x1e"
+  },
+  {
+   "mask": "0xc3",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 6,
+   "support": 4,
+   "V0": true,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    3,
+    9,
+    9
+   ],
+   "gauge_mask": "0xc3"
+  },
+  {
+   "mask": "0x79e",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 8,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    6,
+    11,
+    12
+   ],
+   "gauge_mask": "0x79e"
+  },
+  {
+   "mask": "0x1806",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 4,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    12
+   ],
+   "gauge_mask": "0x1806"
+  },
+  {
+   "mask": "0x2190",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 4,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    4
+   ],
+   "gauge_mask": "0x2190"
+  },
+  {
+   "mask": "0x30cf",
+   "dimE": 249,
+   "dimU": 4,
+   "orbit_size": 12,
+   "support": 8,
+   "V0": true,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    9,
+    9,
+    6
+   ],
+   "gauge_mask": "0x30cf"
+  },
+  {
+   "mask": "0x5df7",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 12,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    6,
+    11,
+    14
+   ],
+   "gauge_mask": "0x5df7"
+  },
+  {
+   "mask": "0x59ff",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    15,
+    16
+   ],
+   "gauge_mask": "0x59ff"
+  },
+  {
+   "mask": "0x5bef",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    6,
+    12,
+    16
+   ],
+   "gauge_mask": "0x5bef"
+  },
+  {
+   "mask": "0x71ff",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 6,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    11,
+    11,
+    6
+   ],
+   "gauge_mask": "0x71ff"
+  },
+  {
+   "mask": "0x73ef",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    9
+   ],
+   "gauge_mask": "0x73ef"
+  },
+  {
+   "mask": "0x73fe",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0x73fe"
+  },
+  {
+   "mask": "0x67fe",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    12,
+    16
+   ],
+   "gauge_mask": "0x67fe"
+  },
+  {
+   "mask": "0x6dfd",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    12,
+    16
+   ],
+   "gauge_mask": "0x6dfd"
+  },
+  {
+   "mask": "0x79fd",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0x79fd"
+  },
+  {
+   "mask": "0x7bfc",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    14,
+    12,
+    12
+   ],
+   "gauge_mask": "0x7bfc"
+  },
+  {
+   "mask": "0xa28a",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 8,
+   "support": 6,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    6,
+    6,
+    16
+   ],
+   "gauge_mask": "0xa28a"
+  },
+  {
+   "mask": "0xa28f",
+   "dimE": 249,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 8,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    12
+   ],
+   "gauge_mask": "0xa28f"
+  },
+  {
+   "mask": "0xa2cb",
+   "dimE": 249,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 8,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    6,
+    12,
+    16
+   ],
+   "gauge_mask": "0xa2cb"
+  },
+  {
+   "mask": "0xa2ce",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 8,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    12,
+    6,
+    12
+   ],
+   "gauge_mask": "0xa2ce"
+  },
+  {
+   "mask": "0xa38e",
+   "dimE": 249,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 8,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    3,
+    6,
+    12
+   ],
+   "gauge_mask": "0xa38e"
+  },
+  {
+   "mask": "0xa3cf",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    3,
+    12,
+    12
+   ],
+   "gauge_mask": "0xa3cf"
+  },
+  {
+   "mask": "0x6ffc",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    15,
+    16
+   ],
+   "gauge_mask": "0x6ffc"
+  },
+  {
+   "mask": "0x77e7",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    16
+   ],
+   "gauge_mask": "0x77e7"
+  },
+  {
+   "mask": "0xb2cf",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    7
+   ],
+   "gauge_mask": "0xb2cf"
+  },
+  {
+   "mask": "0xb38f",
+   "dimE": 249,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    6,
+    12,
+    16
+   ],
+   "gauge_mask": "0xb38f"
+  },
+  {
+   "mask": "0xb3ce",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    6,
+    6,
+    16
+   ],
+   "gauge_mask": "0xb3ce"
+  },
+  {
+   "mask": "0xbe3f",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    12,
+    7
+   ],
+   "gauge_mask": "0xbe3f"
+  },
+  {
+   "mask": "0xbe77",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0xbe77"
+  },
+  {
+   "mask": "0xbe9f",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    10
+   ],
+   "gauge_mask": "0xbe9f"
+  },
+  {
+   "mask": "0xf3fa",
+   "dimE": 249,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    9
+   ],
+   "gauge_mask": "0xf3fa"
+  },
+  {
+   "mask": "0xbed7",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    12,
+    12
+   ],
+   "gauge_mask": "0xbed7"
+  },
+  {
+   "mask": "0xf9f9",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    11,
+    12
+   ],
+   "gauge_mask": "0xf9f9"
+  },
+  {
+   "mask": "0xfbf8",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0xfbf8"
+  },
+  {
+   "mask": "0x14530",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 12,
+   "support": 6,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    6
+   ],
+   "gauge_mask": "0x14530"
+  },
+  {
+   "mask": "0x167be",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0x167be"
+  },
+  {
+   "mask": "0x159fd",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0x159fd"
+  },
+  {
+   "mask": "0x16dbd",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    14
+   ],
+   "gauge_mask": "0x16dbd"
+  },
+  {
+   "mask": "0x15df5",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    10,
+    16,
+    16
+   ],
+   "gauge_mask": "0x15df5"
+  },
+  {
+   "mask": "0x15bed",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    10,
+    10,
+    15
+   ],
+   "gauge_mask": "0x15bed"
+  },
+  {
+   "mask": "0x16fbc",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0x16fbc"
+  },
+  {
+   "mask": "0x179bd",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    16,
+    16
+   ],
+   "gauge_mask": "0x179bd"
+  },
+  {
+   "mask": "0x15fe5",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    6,
+    16
+   ],
+   "gauge_mask": "0x15fe5"
+  },
+  {
+   "mask": "0x1889d",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 8,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    14
+   ],
+   "gauge_mask": "0x1889d"
+  },
+  {
+   "mask": "0x17bbc",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    14,
+    16,
+    16
+   ],
+   "gauge_mask": "0x17bbc"
+  },
+  {
+   "mask": "0x188d9",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 8,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    16,
+    16
+   ],
+   "gauge_mask": "0x188d9"
+  },
+  {
+   "mask": "0x1899c",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 8,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    13,
+    15,
+    15
+   ],
+   "gauge_mask": "0x1899c"
+  },
+  {
+   "mask": "0x1999d",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    13,
+    16,
+    16
+   ],
+   "gauge_mask": "0x1999d"
+  },
+  {
+   "mask": "0x19d3f",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    15,
+    7
+   ],
+   "gauge_mask": "0x19d3f"
+  },
+  {
+   "mask": "0x19d77",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0x19d77"
+  },
+  {
+   "mask": "0x19d9f",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    10
+   ],
+   "gauge_mask": "0x19d9f"
+  },
+  {
+   "mask": "0x1c735",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    12
+   ],
+   "gauge_mask": "0x1c735"
+  },
+  {
+   "mask": "0x1bc77",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    15,
+    12
+   ],
+   "gauge_mask": "0x1bc77"
+  },
+  {
+   "mask": "0x1bc9f",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    15,
+    9
+   ],
+   "gauge_mask": "0x1bc9f"
+  },
+  {
+   "mask": "0x1c8dd",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    13,
+    16
+   ],
+   "gauge_mask": "0x1c8dd"
+  },
+  {
+   "mask": "0x1d9dd",
+   "dimE": 252,
+   "dimU": 3,
+   "orbit_size": 8,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    13,
+    13,
+    12
+   ],
+   "gauge_mask": "0x1d9dd"
+  },
+  {
+   "mask": "0x1e7ba",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    12
+   ],
+   "gauge_mask": "0x1e7ba"
+  },
+  {
+   "mask": "0x1dd2f",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    10,
+    10
+   ],
+   "gauge_mask": "0x1dd2f"
+  },
+  {
+   "mask": "0x1dd67",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 12,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    14,
+    6,
+    11
+   ],
+   "gauge_mask": "0x1dd67"
+  },
+  {
+   "mask": "0x1fc2f",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    6,
+    9
+   ],
+   "gauge_mask": "0x1fc2f"
+  },
+  {
+   "mask": "0x1edb9",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    12
+   ],
+   "gauge_mask": "0x1edb9"
+  },
+  {
+   "mask": "0x30c35",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 8,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0x30c35"
+  },
+  {
+   "mask": "0x30c71",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 8,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    6,
+    15,
+    16
+   ],
+   "gauge_mask": "0x30c71"
+  },
+  {
+   "mask": "0x30d34",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 8,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    6,
+    9,
+    15
+   ],
+   "gauge_mask": "0x30d34"
+  },
+  {
+   "mask": "0x31d35",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    9,
+    15,
+    16
+   ],
+   "gauge_mask": "0x31d35"
+  },
+  {
+   "mask": "0x30efb",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    6,
+    16,
+    15
+   ],
+   "gauge_mask": "0x30efb"
+  },
+  {
+   "mask": "0x1efb8",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    14
+   ],
+   "gauge_mask": "0x1efb8"
+  },
+  {
+   "mask": "0x31ef9",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    10,
+    16,
+    16
+   ],
+   "gauge_mask": "0x31ef9"
+  },
+  {
+   "mask": "0x35d75",
+   "dimE": 250,
+   "dimU": 3,
+   "orbit_size": 4,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    6,
+    6,
+    11
+   ],
+   "gauge_mask": "0x35d75"
+  },
+  {
+   "mask": "0x35e79",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    6,
+    16,
+    12
+   ],
+   "gauge_mask": "0x35e79"
+  },
+  {
+   "mask": "0x41f77",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    10,
+    15
+   ],
+   "gauge_mask": "0x41f77"
+  },
+  {
+   "mask": "0x43e77",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    9,
+    11
+   ],
+   "gauge_mask": "0x43e77"
+  },
+  {
+   "mask": "0x43e9f",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    11,
+    6
+   ],
+   "gauge_mask": "0x43e9f"
+  },
+  {
+   "mask": "0x43ed7",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0x43ed7"
+  },
+  {
+   "mask": "0x44335",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 8,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    12
+   ],
+   "gauge_mask": "0x44335"
+  },
+  {
+   "mask": "0x459fe",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    9,
+    16
+   ],
+   "gauge_mask": "0x459fe"
+  },
+  {
+   "mask": "0x45f2f",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    10
+   ],
+   "gauge_mask": "0x45f2f"
+  },
+  {
+   "mask": "0x466fe",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    16,
+    16
+   ],
+   "gauge_mask": "0x466fe"
+  },
+  {
+   "mask": "0x45bee",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    10,
+    16,
+    16
+   ],
+   "gauge_mask": "0x45bee"
+  },
+  {
+   "mask": "0x472fe",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0x472fe"
+  },
+  {
+   "mask": "0x46cfd",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    12,
+    16,
+    16
+   ],
+   "gauge_mask": "0x46cfd"
+  },
+  {
+   "mask": "0x478fd",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0x478fd"
+  },
+  {
+   "mask": "0x47e2f",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    15,
+    7
+   ],
+   "gauge_mask": "0x47e2f"
+  },
+  {
+   "mask": "0x47e67",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0x47e67"
+  },
+  {
+   "mask": "0x47e8f",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    10
+   ],
+   "gauge_mask": "0x47e8f"
+  },
+  {
+   "mask": "0x47ec7",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    15,
+    12
+   ],
+   "gauge_mask": "0x47ec7"
+  },
+  {
+   "mask": "0x46efc",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    16,
+    16
+   ],
+   "gauge_mask": "0x46efc"
+  },
+  {
+   "mask": "0x47afc",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    12
+   ],
+   "gauge_mask": "0x47afc"
+  },
+  {
+   "mask": "0x48330",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 6,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    6
+   ],
+   "gauge_mask": "0x48330"
+  },
+  {
+   "mask": "0x4a28e",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 8,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0x4a28e"
+  },
+  {
+   "mask": "0x4a2ca",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 8,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    10,
+    16,
+    16
+   ],
+   "gauge_mask": "0x4a2ca"
+  },
+  {
+   "mask": "0x4a38f",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    7,
+    15,
+    15
+   ],
+   "gauge_mask": "0x4a38f"
+  },
+  {
+   "mask": "0x4a3cb",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    15,
+    16
+   ],
+   "gauge_mask": "0x4a3cb"
+  },
+  {
+   "mask": "0x4b28f",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    15,
+    16
+   ],
+   "gauge_mask": "0x4b28f"
+  },
+  {
+   "mask": "0x4b2cb",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    10,
+    15,
+    15
+   ],
+   "gauge_mask": "0x4b2cb"
+  },
+  {
+   "mask": "0x4b38e",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    7,
+    16,
+    16
+   ],
+   "gauge_mask": "0x4b38e"
+  },
+  {
+   "mask": "0x4b3ca",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    12
+   ],
+   "gauge_mask": "0x4b3ca"
+  },
+  {
+   "mask": "0x4c320",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 12,
+   "support": 6,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    7
+   ],
+   "gauge_mask": "0x4c320"
+  },
+  {
+   "mask": "0x4e4fb",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    14,
+    16,
+    16
+   ],
+   "gauge_mask": "0x4e4fb"
+  },
+  {
+   "mask": "0x4e28a",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 8,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    10,
+    13,
+    15
+   ],
+   "gauge_mask": "0x4e28a"
+  },
+  {
+   "mask": "0x4e2ce",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    13,
+    16
+   ],
+   "gauge_mask": "0x4e2ce"
+  },
+  {
+   "mask": "0x4ecf9",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    16,
+    16
+   ],
+   "gauge_mask": "0x4ecf9"
+  },
+  {
+   "mask": "0x4e38b",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0x4e38b"
+  },
+  {
+   "mask": "0x4e3cf",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    7,
+    16,
+    16
+   ],
+   "gauge_mask": "0x4e3cf"
+  },
+  {
+   "mask": "0x4e6fa",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    12,
+    16,
+    16
+   ],
+   "gauge_mask": "0x4e6fa"
+  },
+  {
+   "mask": "0x4f0fb",
+   "dimE": 249,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    12
+   ],
+   "gauge_mask": "0x4f0fb"
+  },
+  {
+   "mask": "0x4eef8",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    9,
+    16,
+    16
+   ],
+   "gauge_mask": "0x4eef8"
+  },
+  {
+   "mask": "0x4f28b",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    10,
+    16,
+    16
+   ],
+   "gauge_mask": "0x4f28b"
+  },
+  {
+   "mask": "0x4f2cf",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    9
+   ],
+   "gauge_mask": "0x4f2cf"
+  },
+  {
+   "mask": "0x4f2fa",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    12
+   ],
+   "gauge_mask": "0x4f2fa"
+  },
+  {
+   "mask": "0x4f38a",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    13,
+    16
+   ],
+   "gauge_mask": "0x4f38a"
+  },
+  {
+   "mask": "0x4f3ce",
+   "dimE": 252,
+   "dimU": 3,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    7,
+    13,
+    12
+   ],
+   "gauge_mask": "0x4f3ce"
+  },
+  {
+   "mask": "0x4f8f9",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0x4f8f9"
+  },
+  {
+   "mask": "0x4faf8",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    12
+   ],
+   "gauge_mask": "0x4faf8"
+  },
+  {
+   "mask": "0x4f5d6",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    10,
+    16,
+    16
+   ],
+   "gauge_mask": "0x4f5d6"
+  },
+  {
+   "mask": "0x4f7c6",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    16
+   ],
+   "gauge_mask": "0x4f7c6"
+  },
+  {
+   "mask": "0x5179c",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 10,
+   "V0": true,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    6,
+    9,
+    9
+   ],
+   "gauge_mask": "0x5179c"
+  },
+  {
+   "mask": "0x51d77",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    9,
+    11,
+    11
+   ],
+   "gauge_mask": "0x51d77"
+  },
+  {
+   "mask": "0x51d9f",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    11,
+    6,
+    6
+   ],
+   "gauge_mask": "0x51d9f"
+  },
+  {
+   "mask": "0x52790",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 12,
+   "support": 8,
+   "V0": true,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    9,
+    9,
+    3
+   ],
+   "gauge_mask": "0x52790"
+  },
+  {
+   "mask": "0x53c77",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0x53c77"
+  },
+  {
+   "mask": "0x53c9f",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    10,
+    10
+   ],
+   "gauge_mask": "0x53c9f"
+  },
+  {
+   "mask": "0x55d2f",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    12,
+    7
+   ],
+   "gauge_mask": "0x55d2f"
+  },
+  {
+   "mask": "0x559fc",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    12
+   ],
+   "gauge_mask": "0x559fc"
+  },
+  {
+   "mask": "0x55d8f",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    10
+   ],
+   "gauge_mask": "0x55d8f"
+  },
+  {
+   "mask": "0x55df4",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    9,
+    12,
+    16
+   ],
+   "gauge_mask": "0x55df4"
+  },
+  {
+   "mask": "0x566be",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    11,
+    15
+   ],
+   "gauge_mask": "0x566be"
+  },
+  {
+   "mask": "0x55bec",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    9,
+    11,
+    12
+   ],
+   "gauge_mask": "0x55bec"
+  },
+  {
+   "mask": "0x572be",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    14,
+    16
+   ],
+   "gauge_mask": "0x572be"
+  },
+  {
+   "mask": "0x57c67",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    12,
+    12
+   ],
+   "gauge_mask": "0x57c67"
+  },
+  {
+   "mask": "0x57c8f",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    12,
+    9
+   ],
+   "gauge_mask": "0x57c8f"
+  },
+  {
+   "mask": "0x57cc7",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0x57cc7"
+  },
+  {
+   "mask": "0x56ebc",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0x56ebc"
+  },
+  {
+   "mask": "0x57abc",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    12,
+    16
+   ],
+   "gauge_mask": "0x57abc"
+  },
+  {
+   "mask": "0x5889c",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 8,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    12
+   ],
+   "gauge_mask": "0x5889c"
+  },
+  {
+   "mask": "0x5899d",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    9,
+    6,
+    11
+   ],
+   "gauge_mask": "0x5899d"
+  },
+  {
+   "mask": "0x589d9",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    9,
+    16
+   ],
+   "gauge_mask": "0x589d9"
+  },
+  {
+   "mask": "0x5989d",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    9,
+    16
+   ],
+   "gauge_mask": "0x5989d"
+  },
+  {
+   "mask": "0x598d9",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    11,
+    6,
+    12
+   ],
+   "gauge_mask": "0x598d9"
+  },
+  {
+   "mask": "0x5999c",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    16
+   ],
+   "gauge_mask": "0x5999c"
+  },
+  {
+   "mask": "0x599d8",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    12
+   ],
+   "gauge_mask": "0x599d8"
+  },
+  {
+   "mask": "0x5c898",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 8,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    11,
+    6,
+    11
+   ],
+   "gauge_mask": "0x5c898"
+  },
+  {
+   "mask": "0x5c8dc",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    9,
+    16
+   ],
+   "gauge_mask": "0x5c8dc"
+  },
+  {
+   "mask": "0x5c999",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    12
+   ],
+   "gauge_mask": "0x5c999"
+  },
+  {
+   "mask": "0x5c9dd",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    16
+   ],
+   "gauge_mask": "0x5c9dd"
+  },
+  {
+   "mask": "0x5d49c",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": true,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    9,
+    6,
+    9
+   ],
+   "gauge_mask": "0x5d49c"
+  },
+  {
+   "mask": "0x5d899",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    16
+   ],
+   "gauge_mask": "0x5d899"
+  },
+  {
+   "mask": "0x5d8dd",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    12
+   ],
+   "gauge_mask": "0x5d8dd"
+  },
+  {
+   "mask": "0x5d998",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    9,
+    16
+   ],
+   "gauge_mask": "0x5d998"
+  },
+  {
+   "mask": "0x5d9dc",
+   "dimE": 252,
+   "dimU": 3,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    9,
+    6,
+    9
+   ],
+   "gauge_mask": "0x5d9dc"
+  },
+  {
+   "mask": "0x5e4bb",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    11,
+    12,
+    12
+   ],
+   "gauge_mask": "0x5e4bb"
+  },
+  {
+   "mask": "0x5ddd4",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    10,
+    16
+   ],
+   "gauge_mask": "0x5ddd4"
+  },
+  {
+   "mask": "0x5e30d",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    7,
+    12,
+    12
+   ],
+   "gauge_mask": "0x5e30d"
+  },
+  {
+   "mask": "0x5e30e",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    6,
+    11,
+    12
+   ],
+   "gauge_mask": "0x5e30e"
+  },
+  {
+   "mask": "0x5e310",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 8,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    6,
+    2
+   ],
+   "gauge_mask": "0x5e310"
+  },
+  {
+   "mask": "0x5e6ba",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0x5e6ba"
+  },
+  {
+   "mask": "0x5ecb9",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0x5ecb9"
+  },
+  {
+   "mask": "0x5f2ba",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    12,
+    16
+   ],
+   "gauge_mask": "0x5f2ba"
+  },
+  {
+   "mask": "0x5f8b9",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    12,
+    16
+   ],
+   "gauge_mask": "0x5f8b9"
+  },
+  {
+   "mask": "0x5fab8",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    14,
+    16
+   ],
+   "gauge_mask": "0x5fab8"
+  },
+  {
+   "mask": "0x5eeb8",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    9,
+    11,
+    11
+   ],
+   "gauge_mask": "0x5eeb8"
+  },
+  {
+   "mask": "0x616fd",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0x616fd"
+  },
+  {
+   "mask": "0x61ef9",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    9,
+    16,
+    15
+   ],
+   "gauge_mask": "0x61ef9"
+  },
+  {
+   "mask": "0x61f3e",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    9,
+    16,
+    16
+   ],
+   "gauge_mask": "0x61f3e"
+  },
+  {
+   "mask": "0x61f76",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0x61f76"
+  },
+  {
+   "mask": "0x62626",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 8,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0x62626"
+  },
+  {
+   "mask": "0x626ef",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    10
+   ],
+   "gauge_mask": "0x626ef"
+  },
+  {
+   "mask": "0x62727",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    9,
+    9,
+    14
+   ],
+   "gauge_mask": "0x62727"
+  },
+  {
+   "mask": "0x62763",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    9,
+    16
+   ],
+   "gauge_mask": "0x62763"
+  },
+  {
+   "mask": "0x62eeb",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    16,
+    15
+   ],
+   "gauge_mask": "0x62eeb"
+  },
+  {
+   "mask": "0x63627",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    9,
+    16
+   ],
+   "gauge_mask": "0x63627"
+  },
+  {
+   "mask": "0x63663",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    11,
+    9,
+    12
+   ],
+   "gauge_mask": "0x63663"
+  },
+  {
+   "mask": "0x63e3e",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0x63e3e"
+  },
+  {
+   "mask": "0x63e76",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    12,
+    16,
+    16
+   ],
+   "gauge_mask": "0x63e76"
+  },
+  {
+   "mask": "0x63e9e",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    16,
+    16
+   ],
+   "gauge_mask": "0x63e9e"
+  },
+  {
+   "mask": "0x63ed6",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    12
+   ],
+   "gauge_mask": "0x63ed6"
+  },
+  {
+   "mask": "0x63ee9",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    16,
+    16
+   ],
+   "gauge_mask": "0x63ee9"
+  },
+  {
+   "mask": "0x636ed",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    12,
+    16,
+    12
+   ],
+   "gauge_mask": "0x636ed"
+  },
+  {
+   "mask": "0x63726",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    15,
+    16
+   ],
+   "gauge_mask": "0x63726"
+  },
+  {
+   "mask": "0x63762",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0x63762"
+  },
+  {
+   "mask": "0x6597e",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0x6597e"
+  },
+  {
+   "mask": "0x65b6e",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    9,
+    7,
+    15
+   ],
+   "gauge_mask": "0x65b6e"
+  },
+  {
+   "mask": "0x65e79",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    10,
+    16,
+    16
+   ],
+   "gauge_mask": "0x65e79"
+  },
+  {
+   "mask": "0x65f2e",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    7,
+    15
+   ],
+   "gauge_mask": "0x65f2e"
+  },
+  {
+   "mask": "0x66622",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 8,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    11,
+    7,
+    14
+   ],
+   "gauge_mask": "0x66622"
+  },
+  {
+   "mask": "0x65f66",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 12,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    7,
+    16
+   ],
+   "gauge_mask": "0x65f66"
+  },
+  {
+   "mask": "0x66666",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    7,
+    16
+   ],
+   "gauge_mask": "0x66666"
+  },
+  {
+   "mask": "0x6666f",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    12,
+    16,
+    7
+   ],
+   "gauge_mask": "0x6666f"
+  },
+  {
+   "mask": "0x666f6",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    12,
+    16,
+    16
+   ],
+   "gauge_mask": "0x666f6"
+  },
+  {
+   "mask": "0x66723",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0x66723"
+  },
+  {
+   "mask": "0x66cf5",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    16,
+    16
+   ],
+   "gauge_mask": "0x66cf5"
+  },
+  {
+   "mask": "0x6674f",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    13,
+    15,
+    10
+   ],
+   "gauge_mask": "0x6674f"
+  },
+  {
+   "mask": "0x66767",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    15,
+    16
+   ],
+   "gauge_mask": "0x66767"
+  },
+  {
+   "mask": "0x672f6",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0x672f6"
+  },
+  {
+   "mask": "0x6736e",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    7,
+    16
+   ],
+   "gauge_mask": "0x6736e"
+  },
+  {
+   "mask": "0x67576",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0x67576"
+  },
+  {
+   "mask": "0x66e6b",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    16,
+    16
+   ],
+   "gauge_mask": "0x66e6b"
+  },
+  {
+   "mask": "0x67623",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    15,
+    16
+   ],
+   "gauge_mask": "0x67623"
+  },
+  {
+   "mask": "0x678f5",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    14
+   ],
+   "gauge_mask": "0x678f5"
+  },
+  {
+   "mask": "0x66ef4",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    12,
+    16,
+    16
+   ],
+   "gauge_mask": "0x66ef4"
+  },
+  {
+   "mask": "0x67667",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0x67667"
+  },
+  {
+   "mask": "0x67722",
+   "dimE": 249,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    7,
+    16
+   ],
+   "gauge_mask": "0x67722"
+  },
+  {
+   "mask": "0x66f4b",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0x66f4b"
+  },
+  {
+   "mask": "0x67766",
+   "dimE": 252,
+   "dimU": 3,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    9,
+    7,
+    12
+   ],
+   "gauge_mask": "0x67766"
+  },
+  {
+   "mask": "0x680e9",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 8,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    4,
+    12
+   ],
+   "gauge_mask": "0x680e9"
+  },
+  {
+   "mask": "0x684a5",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 8,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    4,
+    12
+   ],
+   "gauge_mask": "0x684a5"
+  },
+  {
+   "mask": "0x684ed",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    4,
+    16
+   ],
+   "gauge_mask": "0x684ed"
+  },
+  {
+   "mask": "0x67e2e",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    7,
+    16
+   ],
+   "gauge_mask": "0x67e2e"
+  },
+  {
+   "mask": "0x67e66",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    7,
+    12
+   ],
+   "gauge_mask": "0x67e66"
+  },
+  {
+   "mask": "0x67e69",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    16,
+    12
+   ],
+   "gauge_mask": "0x67e69"
+  },
+  {
+   "mask": "0x67af4",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    12
+   ],
+   "gauge_mask": "0x67af4"
+  },
+  {
+   "mask": "0x67e8e",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    12,
+    12
+   ],
+   "gauge_mask": "0x67e8e"
+  },
+  {
+   "mask": "0x692fd",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    16,
+    12
+   ],
+   "gauge_mask": "0x692fd"
+  },
+  {
+   "mask": "0x69af9",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    16,
+    16
+   ],
+   "gauge_mask": "0x69af9"
+  },
+  {
+   "mask": "0x6a2ef",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    16,
+    7
+   ],
+   "gauge_mask": "0x6a2ef"
+  },
+  {
+   "mask": "0x6a3cf",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    7,
+    15,
+    10
+   ],
+   "gauge_mask": "0x6a3cf"
+  },
+  {
+   "mask": "0x6aaeb",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    10,
+    16,
+    16
+   ],
+   "gauge_mask": "0x6aaeb"
+  },
+  {
+   "mask": "0x6b2ed",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0x6b2ed"
+  },
+  {
+   "mask": "0x6b3cd",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    6,
+    14,
+    11
+   ],
+   "gauge_mask": "0x6b3cd"
+  },
+  {
+   "mask": "0x6bae9",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    9,
+    16,
+    12
+   ],
+   "gauge_mask": "0x6bae9"
+  },
+  {
+   "mask": "0x6da79",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    16,
+    15
+   ],
+   "gauge_mask": "0x6da79"
+  },
+  {
+   "mask": "0x6ecf1",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    9,
+    16,
+    16
+   ],
+   "gauge_mask": "0x6ecf1"
+  },
+  {
+   "mask": "0x6e34f",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    6,
+    15,
+    9
+   ],
+   "gauge_mask": "0x6e34f"
+  },
+  {
+   "mask": "0x6ea6b",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    9,
+    16,
+    15
+   ],
+   "gauge_mask": "0x6ea6b"
+  },
+  {
+   "mask": "0x6eb4b",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    15,
+    16
+   ],
+   "gauge_mask": "0x6eb4b"
+  },
+  {
+   "mask": "0x6eef0",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    16,
+    16
+   ],
+   "gauge_mask": "0x6eef0"
+  },
+  {
+   "mask": "0x6e6f2",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    14,
+    16,
+    16
+   ],
+   "gauge_mask": "0x6e6f2"
+  },
+  {
+   "mask": "0x6f0f3",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    12
+   ],
+   "gauge_mask": "0x6f0f3"
+  },
+  {
+   "mask": "0x6f8f1",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0x6f8f1"
+  },
+  {
+   "mask": "0x70d35",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    10,
+    15,
+    15
+   ],
+   "gauge_mask": "0x70d35"
+  },
+  {
+   "mask": "0x70d71",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    15,
+    16
+   ],
+   "gauge_mask": "0x70d71"
+  },
+  {
+   "mask": "0x71c35",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    15,
+    16
+   ],
+   "gauge_mask": "0x71c35"
+  },
+  {
+   "mask": "0x71c71",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    10,
+    15,
+    15
+   ],
+   "gauge_mask": "0x71c71"
+  },
+  {
+   "mask": "0x71d34",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    10,
+    16,
+    16
+   ],
+   "gauge_mask": "0x71d34"
+  },
+  {
+   "mask": "0x71d70",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    9
+   ],
+   "gauge_mask": "0x71d70"
+  },
+  {
+   "mask": "0x71d76",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    9,
+    16,
+    16
+   ],
+   "gauge_mask": "0x71d76"
+  },
+  {
+   "mask": "0x71d9e",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    14,
+    16,
+    16
+   ],
+   "gauge_mask": "0x71d9e"
+  },
+  {
+   "mask": "0x73c76",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0x73c76"
+  },
+  {
+   "mask": "0x73c9e",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    12
+   ],
+   "gauge_mask": "0x73c9e"
+  },
+  {
+   "mask": "0x74c74",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    13,
+    16
+   ],
+   "gauge_mask": "0x74c74"
+  },
+  {
+   "mask": "0x74d31",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0x74d31"
+  },
+  {
+   "mask": "0x74d75",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    10,
+    16,
+    16
+   ],
+   "gauge_mask": "0x74d75"
+  },
+  {
+   "mask": "0x75c31",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    10,
+    16,
+    16
+   ],
+   "gauge_mask": "0x75c31"
+  },
+  {
+   "mask": "0x75c75",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    14
+   ],
+   "gauge_mask": "0x75c75"
+  },
+  {
+   "mask": "0x7597c",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    12,
+    16
+   ],
+   "gauge_mask": "0x7597c"
+  },
+  {
+   "mask": "0x75d2e",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    13,
+    16
+   ],
+   "gauge_mask": "0x75d2e"
+  },
+  {
+   "mask": "0x75d30",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    13,
+    16
+   ],
+   "gauge_mask": "0x75d30"
+  },
+  {
+   "mask": "0x75d66",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    12,
+    12
+   ],
+   "gauge_mask": "0x75d66"
+  },
+  {
+   "mask": "0x75d74",
+   "dimE": 252,
+   "dimU": 3,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    10,
+    13,
+    12
+   ],
+   "gauge_mask": "0x75d74"
+  },
+  {
+   "mask": "0x75d8e",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    9,
+    12
+   ],
+   "gauge_mask": "0x75d8e"
+  },
+  {
+   "mask": "0x766b6",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0x766b6"
+  },
+  {
+   "mask": "0x76cb5",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0x76cb5"
+  },
+  {
+   "mask": "0x76eb4",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    14,
+    12
+   ],
+   "gauge_mask": "0x76eb4"
+  },
+  {
+   "mask": "0x7ecb1",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    9,
+    15,
+    15
+   ],
+   "gauge_mask": "0x7ecb1"
+  },
+  {
+   "mask": "0xc3a17",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    4,
+    12,
+    12
+   ],
+   "gauge_mask": "0xc3a17"
+  },
+  {
+   "mask": "0xc3ac6",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    12
+   ],
+   "gauge_mask": "0xc3ac6"
+  },
+  {
+   "mask": "0xc3ac9",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    11,
+    12
+   ],
+   "gauge_mask": "0xc3ac9"
+  },
+  {
+   "mask": "0xc3acf",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    12,
+    16
+   ],
+   "gauge_mask": "0xc3acf"
+  },
+  {
+   "mask": "0xc3ad7",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 12,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    6,
+    11,
+    11
+   ],
+   "gauge_mask": "0xc3ad7"
+  },
+  {
+   "mask": "0xc3ad8",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    12
+   ],
+   "gauge_mask": "0xc3ad8"
+  },
+  {
+   "mask": "0xc3ade",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    16,
+    16
+   ],
+   "gauge_mask": "0xc3ade"
+  },
+  {
+   "mask": "0xc3aeb",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    16,
+    16
+   ],
+   "gauge_mask": "0xc3aeb"
+  },
+  {
+   "mask": "0xc3aed",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    12
+   ],
+   "gauge_mask": "0xc3aed"
+  },
+  {
+   "mask": "0xc3afc",
+   "dimE": 250,
+   "dimU": 3,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    8,
+    9,
+    9
+   ],
+   "gauge_mask": "0xc3afc"
+  },
+  {
+   "mask": "0x7e6b2",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 12,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    11,
+    14,
+    14
+   ],
+   "gauge_mask": "0x7e6b2"
+  },
+  {
+   "mask": "0xc7a8f",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    12,
+    7
+   ],
+   "gauge_mask": "0xc7a8f"
+  },
+  {
+   "mask": "0xc927a",
+   "dimE": 247,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    12
+   ],
+   "gauge_mask": "0xc927a"
+  },
+  {
+   "mask": "0xca2ce",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    16
+   ],
+   "gauge_mask": "0xca2ce"
+  },
+  {
+   "mask": "0xca38b",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    9,
+    11,
+    15
+   ],
+   "gauge_mask": "0xca38b"
+  },
+  {
+   "mask": "0xcb2cf",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 6,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    11,
+    11,
+    6
+   ],
+   "gauge_mask": "0xcb2cf"
+  },
+  {
+   "mask": "0xcb2d8",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    12,
+    16,
+    16
+   ],
+   "gauge_mask": "0xcb2d8"
+  },
+  {
+   "mask": "0xcb2de",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0xcb2de"
+  },
+  {
+   "mask": "0xcb2f3",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    12,
+    16,
+    16
+   ],
+   "gauge_mask": "0xcb2f3"
+  },
+  {
+   "mask": "0xcb2f5",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0xcb2f5"
+  },
+  {
+   "mask": "0xcacf9",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    9,
+    16
+   ],
+   "gauge_mask": "0xcacf9"
+  },
+  {
+   "mask": "0xcb3da",
+   "dimE": 247,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    12
+   ],
+   "gauge_mask": "0xcb3da"
+  },
+  {
+   "mask": "0xcc3f3",
+   "dimE": 248,
+   "dimU": 4,
+   "orbit_size": 6,
+   "support": 12,
+   "V0": true,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    6,
+    9,
+    9
+   ],
+   "gauge_mask": "0xcc3f3"
+  },
+  {
+   "mask": "0xcb8c3",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0xcb8c3"
+  },
+  {
+   "mask": "0xcb8c5",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    16,
+    16
+   ],
+   "gauge_mask": "0xcb8c5"
+  },
+  {
+   "mask": "0xcb8ca",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    12,
+    16
+   ],
+   "gauge_mask": "0xcb8ca"
+  },
+  {
+   "mask": "0xcb8cc",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    14,
+    12,
+    12
+   ],
+   "gauge_mask": "0xcb8cc"
+  },
+  {
+   "mask": "0xcb8d2",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    14
+   ],
+   "gauge_mask": "0xcb8d2"
+  },
+  {
+   "mask": "0xcb8d4",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    12,
+    16
+   ],
+   "gauge_mask": "0xcb8d4"
+  },
+  {
+   "mask": "0xcb8db",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    16,
+    16
+   ],
+   "gauge_mask": "0xcb8db"
+  },
+  {
+   "mask": "0xcb8dd",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0xcb8dd"
+  },
+  {
+   "mask": "0xcb8e1",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    12,
+    16
+   ],
+   "gauge_mask": "0xcb8e1"
+  },
+  {
+   "mask": "0xcb8e7",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    14,
+    11,
+    14
+   ],
+   "gauge_mask": "0xcb8e7"
+  },
+  {
+   "mask": "0xcb8e8",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0xcb8e8"
+  },
+  {
+   "mask": "0xcb8ee",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    16,
+    16
+   ],
+   "gauge_mask": "0xcb8ee"
+  },
+  {
+   "mask": "0xcb8f0",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    16,
+    16
+   ],
+   "gauge_mask": "0xcb8f0"
+  },
+  {
+   "mask": "0xcb8f9",
+   "dimE": 252,
+   "dimU": 3,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    6,
+    12
+   ],
+   "gauge_mask": "0xcb8f9"
+  },
+  {
+   "mask": "0xce3b0",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 12,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    6
+   ],
+   "gauge_mask": "0xce3b0"
+  },
+  {
+   "mask": "0xcd9da",
+   "dimE": 249,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    7,
+    12,
+    16
+   ],
+   "gauge_mask": "0xcd9da"
+  },
+  {
+   "mask": "0xcbacb",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    14,
+    16
+   ],
+   "gauge_mask": "0xcbacb"
+  },
+  {
+   "mask": "0xcbacd",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0xcbacd"
+  },
+  {
+   "mask": "0xcbad3",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0xcbad3"
+  },
+  {
+   "mask": "0xcbad5",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    14,
+    16
+   ],
+   "gauge_mask": "0xcbad5"
+  },
+  {
+   "mask": "0xcbada",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    12,
+    16,
+    16
+   ],
+   "gauge_mask": "0xcbada"
+  },
+  {
+   "mask": "0xcbadc",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    12
+   ],
+   "gauge_mask": "0xcbadc"
+  },
+  {
+   "mask": "0xcbae6",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0xcbae6"
+  },
+  {
+   "mask": "0xcbae9",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0xcbae9"
+  },
+  {
+   "mask": "0xcbaf1",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    16,
+    16
+   ],
+   "gauge_mask": "0xcbaf1"
+  },
+  {
+   "mask": "0xcbaf8",
+   "dimE": 252,
+   "dimU": 3,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    12
+   ],
+   "gauge_mask": "0xcbaf8"
+  },
+  {
+   "mask": "0xd88dc",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    10,
+    16,
+    16
+   ],
+   "gauge_mask": "0xd88dc"
+  },
+  {
+   "mask": "0xd9899",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    10,
+    16
+   ],
+   "gauge_mask": "0xd9899"
+  },
+  {
+   "mask": "0xd98dd",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    10,
+    10,
+    15
+   ],
+   "gauge_mask": "0xd98dd"
+  },
+  {
+   "mask": "0xd8999",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    7,
+    10,
+    15
+   ],
+   "gauge_mask": "0xd8999"
+  },
+  {
+   "mask": "0xd89dd",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    10,
+    16
+   ],
+   "gauge_mask": "0xd89dd"
+  },
+  {
+   "mask": "0xd9998",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    7,
+    16,
+    16
+   ],
+   "gauge_mask": "0xd9998"
+  },
+  {
+   "mask": "0xd99dc",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    12
+   ],
+   "gauge_mask": "0xd99dc"
+  },
+  {
+   "mask": "0xdc89c",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    10,
+    10,
+    15
+   ],
+   "gauge_mask": "0xdc89c"
+  },
+  {
+   "mask": "0xdd89d",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    10,
+    16,
+    16
+   ],
+   "gauge_mask": "0xdd89d"
+  },
+  {
+   "mask": "0xdc8d8",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    10,
+    16
+   ],
+   "gauge_mask": "0xdc8d8"
+  },
+  {
+   "mask": "0xdd8d9",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0xdd8d9"
+  },
+  {
+   "mask": "0xdd99c",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    10,
+    16
+   ],
+   "gauge_mask": "0xdd99c"
+  },
+  {
+   "mask": "0xdd9d8",
+   "dimE": 252,
+   "dimU": 3,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    7,
+    10,
+    12
+   ],
+   "gauge_mask": "0xdd9d8"
+  },
+  {
+   "mask": "0xdc99d",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    14
+   ],
+   "gauge_mask": "0xdc99d"
+  },
+  {
+   "mask": "0xdc9d9",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    7,
+    16,
+    16
+   ],
+   "gauge_mask": "0xdc9d9"
+  },
+  {
+   "mask": "0xe1cf9",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    12,
+    16
+   ],
+   "gauge_mask": "0xe1cf9"
+  },
+  {
+   "mask": "0xe1b76",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    16,
+    16
+   ],
+   "gauge_mask": "0xe1b76"
+  },
+  {
+   "mask": "0xe1b9e",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    12,
+    16,
+    16
+   ],
+   "gauge_mask": "0xe1b9e"
+  },
+  {
+   "mask": "0xe38c6",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    15,
+    16
+   ],
+   "gauge_mask": "0xe38c6"
+  },
+  {
+   "mask": "0xe38d1",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0xe38d1"
+  },
+  {
+   "mask": "0xe38d8",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    15,
+    16
+   ],
+   "gauge_mask": "0xe38d8"
+  },
+  {
+   "mask": "0xe38de",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    9,
+    15,
+    15
+   ],
+   "gauge_mask": "0xe38de"
+  },
+  {
+   "mask": "0xe38f5",
+   "dimE": 250,
+   "dimU": 3,
+   "orbit_size": 12,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    11,
+    11,
+    11
+   ],
+   "gauge_mask": "0xe38f5"
+  },
+  {
+   "mask": "0xe3a76",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    12
+   ],
+   "gauge_mask": "0xe3a76"
+  },
+  {
+   "mask": "0xe3a94",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    6,
+    16,
+    16
+   ],
+   "gauge_mask": "0xe3a94"
+  },
+  {
+   "mask": "0xe3a9e",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0xe3a9e"
+  },
+  {
+   "mask": "0xe3ace",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0xe3ace"
+  },
+  {
+   "mask": "0xe3ad6",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    7,
+    16,
+    16
+   ],
+   "gauge_mask": "0xe3ad6"
+  },
+  {
+   "mask": "0xe3ad9",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    14,
+    16
+   ],
+   "gauge_mask": "0xe3ad9"
+  },
+  {
+   "mask": "0xe3ae3",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    16,
+    16
+   ],
+   "gauge_mask": "0xe3ae3"
+  },
+  {
+   "mask": "0xe3ae5",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    14
+   ],
+   "gauge_mask": "0xe3ae5"
+  },
+  {
+   "mask": "0xe3aea",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0xe3aea"
+  },
+  {
+   "mask": "0xe3af4",
+   "dimE": 252,
+   "dimU": 3,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    12
+   ],
+   "gauge_mask": "0xe3af4"
+  },
+  {
+   "mask": "0xe597a",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    12
+   ],
+   "gauge_mask": "0xe597a"
+  },
+  {
+   "mask": "0xe4d5b",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    16,
+    12
+   ],
+   "gauge_mask": "0xe4d5b"
+  },
+  {
+   "mask": "0xe5c79",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    12
+   ],
+   "gauge_mask": "0xe5c79"
+  },
+  {
+   "mask": "0xe5b2e",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    7,
+    16
+   ],
+   "gauge_mask": "0xe5b2e"
+  },
+  {
+   "mask": "0xe5b6a",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    7,
+    15
+   ],
+   "gauge_mask": "0xe5b6a"
+  },
+  {
+   "mask": "0xe5b8e",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    12,
+    15
+   ],
+   "gauge_mask": "0xe5b8e"
+  },
+  {
+   "mask": "0xe79f0",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    11,
+    11,
+    6
+   ],
+   "gauge_mask": "0xe79f0"
+  },
+  {
+   "mask": "0xe6c6b",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0xe6c6b"
+  },
+  {
+   "mask": "0xe7a66",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    7,
+    16
+   ],
+   "gauge_mask": "0xe7a66"
+  },
+  {
+   "mask": "0xe7a8e",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    13,
+    16
+   ],
+   "gauge_mask": "0xe7a8e"
+  },
+  {
+   "mask": "0xe7ac6",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    12,
+    12
+   ],
+   "gauge_mask": "0xe7ac6"
+  },
+  {
+   "mask": "0xe6d4b",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    10,
+    16,
+    16
+   ],
+   "gauge_mask": "0xe6d4b"
+  },
+  {
+   "mask": "0xebac3",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    15,
+    16
+   ],
+   "gauge_mask": "0xebac3"
+  },
+  {
+   "mask": "0xebac5",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 12,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    14,
+    14,
+    11
+   ],
+   "gauge_mask": "0xebac5"
+  },
+  {
+   "mask": "0xebaca",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    12
+   ],
+   "gauge_mask": "0xebaca"
+  },
+  {
+   "mask": "0xebad2",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    16,
+    16
+   ],
+   "gauge_mask": "0xebad2"
+  },
+  {
+   "mask": "0xebad4",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    12
+   ],
+   "gauge_mask": "0xebad4"
+  },
+  {
+   "mask": "0xebaf0",
+   "dimE": 252,
+   "dimU": 3,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    6
+   ],
+   "gauge_mask": "0xebaf0"
+  },
+  {
+   "mask": "0xebce1",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    7,
+    15
+   ],
+   "gauge_mask": "0xebce1"
+  },
+  {
+   "mask": "0xedb4a",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0xedb4a"
+  },
+  {
+   "mask": "0xf2cb5",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0xf2cb5"
+  },
+  {
+   "mask": "0xf1c75",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 12,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    11,
+    11,
+    11
+   ],
+   "gauge_mask": "0xf1c75"
+  },
+  {
+   "mask": "0xf4d35",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    12
+   ],
+   "gauge_mask": "0xf4d35"
+  },
+  {
+   "mask": "0xf4d71",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    15,
+    16
+   ],
+   "gauge_mask": "0xf4d71"
+  },
+  {
+   "mask": "0xf1d74",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    12
+   ],
+   "gauge_mask": "0xf1d74"
+  },
+  {
+   "mask": "0x146e6b",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    16,
+    15
+   ],
+   "gauge_mask": "0x146e6b"
+  },
+  {
+   "mask": "0x147e2b",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    14,
+    16,
+    16
+   ],
+   "gauge_mask": "0x147e2b"
+  },
+  {
+   "mask": "0x14ab2c",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 12,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    6,
+    16,
+    16
+   ],
+   "gauge_mask": "0x14ab2c"
+  },
+  {
+   "mask": "0x14bae9",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    10,
+    16,
+    16
+   ],
+   "gauge_mask": "0x14bae9"
+  },
+  {
+   "mask": "0x1588dc",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0x1588dc"
+  },
+  {
+   "mask": "0x159899",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    10,
+    15
+   ],
+   "gauge_mask": "0x159899"
+  },
+  {
+   "mask": "0x158999",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    10,
+    16
+   ],
+   "gauge_mask": "0x158999"
+  },
+  {
+   "mask": "0x1589dd",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    13,
+    10,
+    15
+   ],
+   "gauge_mask": "0x1589dd"
+  },
+  {
+   "mask": "0x159998",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    12
+   ],
+   "gauge_mask": "0x159998"
+  },
+  {
+   "mask": "0x1599dc",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    13,
+    16,
+    16
+   ],
+   "gauge_mask": "0x1599dc"
+  },
+  {
+   "mask": "0x15c89c",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    10,
+    16
+   ],
+   "gauge_mask": "0x15c89c"
+  },
+  {
+   "mask": "0x15c8d8",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    10,
+    15
+   ],
+   "gauge_mask": "0x15c8d8"
+  },
+  {
+   "mask": "0x15d89d",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    9
+   ],
+   "gauge_mask": "0x15d89d"
+  },
+  {
+   "mask": "0x15d8b9",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0x15d8b9"
+  },
+  {
+   "mask": "0x15d8d9",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    16,
+    16
+   ],
+   "gauge_mask": "0x15d8d9"
+  },
+  {
+   "mask": "0x15c99d",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    13,
+    16,
+    16
+   ],
+   "gauge_mask": "0x15c99d"
+  },
+  {
+   "mask": "0x15d9d8",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    10,
+    16
+   ],
+   "gauge_mask": "0x15d9d8"
+  },
+  {
+   "mask": "0x15dab8",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    14,
+    14,
+    11
+   ],
+   "gauge_mask": "0x15dab8"
+  },
+  {
+   "mask": "0x1758b5",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0x1758b5"
+  },
+  {
+   "mask": "0x175ab4",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    11,
+    12
+   ],
+   "gauge_mask": "0x175ab4"
+  },
+  {
+   "mask": "0x17a366",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    9,
+    12,
+    12
+   ],
+   "gauge_mask": "0x17a366"
+  },
+  {
+   "mask": "0x17a38e",
+   "dimE": 247,
+   "dimU": 4,
+   "orbit_size": 12,
+   "support": 12,
+   "V0": true,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    3,
+    9,
+    9
+   ],
+   "gauge_mask": "0x17a38e"
+  },
+  {
+   "mask": "0x189999",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 12,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    7,
+    15,
+    15
+   ],
+   "gauge_mask": "0x189999"
+  },
+  {
+   "mask": "0x1899f9",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    16,
+    16
+   ],
+   "gauge_mask": "0x1899f9"
+  },
+  {
+   "mask": "0x18ba9b",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    12,
+    16,
+    16
+   ],
+   "gauge_mask": "0x18ba9b"
+  },
+  {
+   "mask": "0x18bad3",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0x18bad3"
+  },
+  {
+   "mask": "0x18db2b",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    12,
+    15
+   ],
+   "gauge_mask": "0x18db2b"
+  },
+  {
+   "mask": "0x18db8b",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 12,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    7,
+    16
+   ],
+   "gauge_mask": "0x18db8b"
+  },
+  {
+   "mask": "0x19899c",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    15,
+    16
+   ],
+   "gauge_mask": "0x19899c"
+  },
+  {
+   "mask": "0x1998d8",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    15,
+    16
+   ],
+   "gauge_mask": "0x1998d8"
+  },
+  {
+   "mask": "0x198db9",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    15,
+    16
+   ],
+   "gauge_mask": "0x198db9"
+  },
+  {
+   "mask": "0x1998f9",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    12
+   ],
+   "gauge_mask": "0x1998f9"
+  },
+  {
+   "mask": "0x19999b",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    7,
+    16,
+    16
+   ],
+   "gauge_mask": "0x19999b"
+  },
+  {
+   "mask": "0x19999d",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 12,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    7
+   ],
+   "gauge_mask": "0x19999d"
+  },
+  {
+   "mask": "0x1999a1",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    12,
+    16
+   ],
+   "gauge_mask": "0x1999a1"
+  },
+  {
+   "mask": "0x1999a7",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0x1999a7"
+  },
+  {
+   "mask": "0x1999ae",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    16,
+    16
+   ],
+   "gauge_mask": "0x1999ae"
+  },
+  {
+   "mask": "0x1999b6",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0x1999b6"
+  },
+  {
+   "mask": "0x1999b9",
+   "dimE": 252,
+   "dimU": 3,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    12
+   ],
+   "gauge_mask": "0x1999b9"
+  },
+  {
+   "mask": "0x199b8b",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    15,
+    16
+   ],
+   "gauge_mask": "0x199b8b"
+  },
+  {
+   "mask": "0x199b8d",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    9
+   ],
+   "gauge_mask": "0x199b8d"
+  },
+  {
+   "mask": "0x199b95",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    15,
+    16
+   ],
+   "gauge_mask": "0x199b95"
+  },
+  {
+   "mask": "0x199b9a",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    16,
+    16
+   ],
+   "gauge_mask": "0x199b9a"
+  },
+  {
+   "mask": "0x199b9c",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0x199b9c"
+  },
+  {
+   "mask": "0x199ba6",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    9,
+    15
+   ],
+   "gauge_mask": "0x199ba6"
+  },
+  {
+   "mask": "0x199bb8",
+   "dimE": 252,
+   "dimU": 3,
+   "orbit_size": 12,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    11,
+    11,
+    11
+   ],
+   "gauge_mask": "0x199bb8"
+  },
+  {
+   "mask": "0x19d879",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    14,
+    16
+   ],
+   "gauge_mask": "0x19d879"
+  },
+  {
+   "mask": "0x19e862",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 12,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    6
+   ],
+   "gauge_mask": "0x19e862"
+  },
+  {
+   "mask": "0x1a2726",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    15,
+    16
+   ],
+   "gauge_mask": "0x1a2726"
+  },
+  {
+   "mask": "0x1a3662",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    15,
+    16
+   ],
+   "gauge_mask": "0x1a3662"
+  },
+  {
+   "mask": "0x1a3727",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    14
+   ],
+   "gauge_mask": "0x1a3727"
+  },
+  {
+   "mask": "0x1a3763",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    10,
+    16,
+    16
+   ],
+   "gauge_mask": "0x1a3763"
+  },
+  {
+   "mask": "0x1a5b2b",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    13,
+    15
+   ],
+   "gauge_mask": "0x1a5b2b"
+  },
+  {
+   "mask": "0x1a6623",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 10,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    13,
+    16
+   ],
+   "gauge_mask": "0x1a6623"
+  },
+  {
+   "mask": "0x1a7723",
+   "dimE": 252,
+   "dimU": 3,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    10,
+    13,
+    12
+   ],
+   "gauge_mask": "0x1a7723"
+  },
+  {
+   "mask": "0x1b1d35",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    12
+   ],
+   "gauge_mask": "0x1b1d35"
+  },
+  {
+   "mask": "0x1b199e",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0x1b199e"
+  },
+  {
+   "mask": "0x1b1d71",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    false,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    16
+   ],
+   "gauge_mask": "0x1b1d71"
+  },
+  {
+   "mask": "0x1b19ab",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0x1b19ab"
+  },
+  {
+   "mask": "0x1b19b5",
+   "dimE": 252,
+   "dimU": 3,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    12
+   ],
+   "gauge_mask": "0x1b19b5"
+  },
+  {
+   "mask": "0x1b4c75",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    11,
+    6,
+    11
+   ],
+   "gauge_mask": "0x1b4c75"
+  },
+  {
+   "mask": "0x1b1b87",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    12,
+    16
+   ],
+   "gauge_mask": "0x1b1b87"
+  },
+  {
+   "mask": "0x1b1b8e",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    15
+   ],
+   "gauge_mask": "0x1b1b8e"
+  },
+  {
+   "mask": "0x1b1b96",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    16,
+    16
+   ],
+   "gauge_mask": "0x1b1b96"
+  },
+  {
+   "mask": "0x1b1b99",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    12,
+    16
+   ],
+   "gauge_mask": "0x1b1b99"
+  },
+  {
+   "mask": "0x1b1baa",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 12,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    14,
+    11,
+    14
+   ],
+   "gauge_mask": "0x1b1baa"
+  },
+  {
+   "mask": "0x1b4d74",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    12
+   ],
+   "gauge_mask": "0x1b4d74"
+  },
+  {
+   "mask": "0x1b1bac",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    12,
+    16
+   ],
+   "gauge_mask": "0x1b1bac"
+  },
+  {
+   "mask": "0x1b1bb4",
+   "dimE": 252,
+   "dimU": 3,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    6,
+    12
+   ],
+   "gauge_mask": "0x1b1bb4"
+  },
+  {
+   "mask": "0x1b5d31",
+   "dimE": 250,
+   "dimU": 3,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    9,
+    6,
+    9
+   ],
+   "gauge_mask": "0x1b5d31"
+  },
+  {
+   "mask": "0x1b9371",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 12,
+   "support": 12,
+   "V0": true,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    6,
+    9,
+    9
+   ],
+   "gauge_mask": "0x1b9371"
+  },
+  {
+   "mask": "0x1b9387",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    11
+   ],
+   "gauge_mask": "0x1b9387"
+  },
+  {
+   "mask": "0x1b938e",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    12,
+    16,
+    16
+   ],
+   "gauge_mask": "0x1b938e"
+  },
+  {
+   "mask": "0x1b9399",
+   "dimE": 249,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    9,
+    12,
+    12
+   ],
+   "gauge_mask": "0x1b9399"
+  },
+  {
+   "mask": "0x1b9972",
+   "dimE": 249,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    9,
+    6,
+    6
+   ],
+   "gauge_mask": "0x1b9972"
+  },
+  {
+   "mask": "0x1b93a3",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    12
+   ],
+   "gauge_mask": "0x1b93a3"
+  },
+  {
+   "mask": "0x1b998b",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    12
+   ],
+   "gauge_mask": "0x1b998b"
+  },
+  {
+   "mask": "0x1b93b2",
+   "dimE": 252,
+   "dimU": 3,
+   "orbit_size": 12,
+   "support": 12,
+   "V0": true,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    6,
+    5,
+    5
+   ],
+   "gauge_mask": "0x1b93b2"
+  },
+  {
+   "mask": "0x1b9995",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    12
+   ],
+   "gauge_mask": "0x1b9995"
+  },
+  {
+   "mask": "0x1b999a",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 12,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    7,
+    11,
+    11
+   ],
+   "gauge_mask": "0x1b999a"
+  },
+  {
+   "mask": "0x1b99a6",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    15,
+    16,
+    16
+   ],
+   "gauge_mask": "0x1b99a6"
+  },
+  {
+   "mask": "0x1b99b1",
+   "dimE": 252,
+   "dimU": 3,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    9,
+    9,
+    9
+   ],
+   "gauge_mask": "0x1b99b1"
+  },
+  {
+   "mask": "0x1e5b2a",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 6,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    11,
+    4,
+    11
+   ],
+   "gauge_mask": "0x1e5b2a"
+  },
+  {
+   "mask": "0x1f598a",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 12,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    14,
+    7,
+    11
+   ],
+   "gauge_mask": "0x1f598a"
+  },
+  {
+   "mask": "0x29ec71",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    6,
+    11,
+    6
+   ],
+   "gauge_mask": "0x29ec71"
+  },
+  {
+   "mask": "0x2b56b1",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    9,
+    6,
+    6
+   ],
+   "gauge_mask": "0x2b56b1"
+  },
+  {
+   "mask": "0x2b5c71",
+   "dimE": 251,
+   "dimU": 3,
+   "orbit_size": 6,
+   "support": 12,
+   "V0": true,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    3,
+    6,
+    6
+   ],
+   "gauge_mask": "0x2b5c71"
+  },
+  {
+   "mask": "0x2cb2ce",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 12,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    16,
+    16,
+    7
+   ],
+   "gauge_mask": "0x2cb2ce"
+  },
+  {
+   "mask": "0x2cb2d9",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 48,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    true,
+    false
+   ],
+   "flatten_ranks": [
+    16,
+    14,
+    16
+   ],
+   "gauge_mask": "0x2cb2d9"
+  },
+  {
+   "mask": "0x2cb2e3",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    false,
+    false
+   ],
+   "flatten_ranks": [
+    14,
+    16,
+    16
+   ],
+   "gauge_mask": "0x2cb2e3"
+  },
+  {
+   "mask": "0x2cb2f4",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0x2cb2f4"
+  },
+  {
+   "mask": "0x2d98dc",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    15,
+    15
+   ],
+   "gauge_mask": "0x2d98dc"
+  },
+  {
+   "mask": "0x2e32e6",
+   "dimE": 252,
+   "dimU": 3,
+   "orbit_size": 8,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    12
+   ],
+   "gauge_mask": "0x2e32e6"
+  },
+  {
+   "mask": "0x2e3666",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    false,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    12,
+    12
+   ],
+   "gauge_mask": "0x2e3666"
+  },
+  {
+   "mask": "0x2e3723",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    15,
+    7,
+    16
+   ],
+   "gauge_mask": "0x2e3723"
+  },
+  {
+   "mask": "0x2d9999",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 24,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    false,
+    true,
+    false,
+    true
+   ],
+   "flatten_ranks": [
+    12,
+    7,
+    16
+   ],
+   "gauge_mask": "0x2d9999"
+  },
+  {
+   "mask": "0x2dc99c",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 12,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    11,
+    7,
+    14
+   ],
+   "gauge_mask": "0x2dc99c"
+  },
+  {
+   "mask": "0x2f498e",
+   "dimE": 252,
+   "dimU": 3,
+   "orbit_size": 4,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    11,
+    7,
+    7
+   ],
+   "gauge_mask": "0x2f498e"
+  },
+  {
+   "mask": "0x2e6726",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 6,
+   "support": 12,
+   "V0": false,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    11,
+    4,
+    11
+   ],
+   "gauge_mask": "0x2e6726"
+  },
+  {
+   "mask": "0x566a66",
+   "dimE": 251,
+   "dimU": 4,
+   "orbit_size": 6,
+   "support": 12,
+   "V0": true,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    9,
+    4,
+    9
+   ],
+   "gauge_mask": "0x566a66"
+  },
+  {
+   "mask": "0x566aa5",
+   "dimE": 250,
+   "dimU": 4,
+   "orbit_size": 12,
+   "support": 12,
+   "V0": true,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    9,
+    9,
+    3
+   ],
+   "gauge_mask": "0x566aa5"
+  },
+  {
+   "mask": "0x666666",
+   "dimE": 250,
+   "dimU": 3,
+   "orbit_size": 1,
+   "support": 12,
+   "V0": true,
+   "T_slots": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "flatten_ranks": [
+    4,
+    4,
+    4
+   ],
+   "gauge_mask": "0x666666"
+  }
+ ],
+ "total_negative_V_points": 16785,
+ "orbit_sizes": {
+  "24": 168,
+  "48": 257,
+  "6": 8,
+  "12": 28,
+  "8": 3,
+  "4": 2,
+  "1": 1
+ },
+ "support": {
+  "2": 2,
+  "4": 6,
+  "8": 24,
+  "12": 335,
+  "6": 4,
+  "10": 96
+ },
+ "V0_orbits": 13,
+ "T_status": {
+  "(False, False, True, True)": 59,
+  "(True, False, True, False)": 37,
+  "(True, False, False, True)": 83,
+  "(True, True, False, False)": 56,
+  "(True, True, True, True)": 136,
+  "(False, True, True, False)": 35,
+  "(False, True, False, True)": 56,
+  "(False, False, False, False)": 5
+ },
+ "flattening": {
+  "(4, 12, 12)": 2,
+  "(16, 12, 16)": 15,
+  "(16, 16, 12)": 26,
+  "(12, 16, 16)": 12,
+  "(12, 8, 12)": 1,
+  "(3, 9, 9)": 2,
+  "(6, 11, 12)": 2,
+  "(12, 12, 12)": 22,
+  "(12, 12, 4)": 1,
+  "(9, 9, 6)": 1,
+  "(6, 11, 14)": 1,
+  "(16, 15, 16)": 17,
+  "(6, 12, 16)": 3,
+  "(11, 11, 6)": 3,
+  "(16, 16, 9)": 4,
+  "(15, 15, 15)": 35,
+  "(14, 12, 12)": 2,
+  "(6, 6, 16)": 2,
+  "(12, 6, 12)": 3,
+  "(3, 6, 12)": 1,
+  "(3, 12, 12)": 1,
+  "(12, 12, 16)": 7,
+  "(12, 12, 7)": 1,
+  "(16, 12, 7)": 3,
+  "(16, 16, 15)": 32,
+  "(16, 16, 10)": 6,
+  "(12, 12, 9)": 1,
+  "(16, 12, 12)": 5,
+  "(15, 11, 12)": 3,
+  "(16, 16, 6)": 4,
+  "(16, 16, 14)": 8,
+  "(10, 16, 16)": 16,
+  "(10, 10, 15)": 3,
+  "(15, 16, 16)": 27,
+  "(15, 6, 16)": 1,
+  "(14, 16, 16)": 6,
+  "(13, 15, 15)": 1,
+  "(13, 16, 16)": 3,
+  "(16, 15, 7)": 2,
+  "(16, 15, 12)": 2,
+  "(16, 15, 9)": 1,
+  "(16, 13, 16)": 8,
+  "(13, 13, 12)": 1,
+  "(15, 10, 10)": 2,
+  "(14, 6, 11)": 1,
+  "(15, 6, 9)": 1,
+  "(6, 15, 16)": 1,
+  "(6, 9, 15)": 1,
+  "(9, 15, 16)": 1,
+  "(6, 16, 15)": 1,
+  "(6, 6, 11)": 1,
+  "(6, 16, 12)": 1,
+  "(15, 10, 15)": 3,
+  "(12, 9, 11)": 1,
+  "(12, 11, 6)": 1,
+  "(15, 9, 16)": 5,
+  "(7, 15, 15)": 2,
+  "(10, 15, 15)": 3,
+  "(7, 16, 16)": 6,
+  "(15, 15, 7)": 1,
+  "(10, 13, 15)": 1,
+  "(9, 16, 16)": 4,
+  "(7, 13, 12)": 1,
+  "(6, 9, 9)": 3,
+  "(9, 11, 11)": 2,
+  "(11, 6, 6)": 1,
+  "(9, 9, 3)": 2,
+  "(9, 12, 16)": 1,
+  "(12, 11, 15)": 1,
+  "(9, 11, 12)": 1,
+  "(16, 14, 16)": 7,
+  "(16, 12, 9)": 1,
+  "(9, 6, 11)": 1,
+  "(11, 6, 12)": 1,
+  "(11, 6, 11)": 2,
+  "(9, 6, 9)": 3,
+  "(11, 12, 12)": 1,
+  "(16, 10, 16)": 8,
+  "(7, 12, 12)": 1,
+  "(12, 6, 2)": 1,
+  "(9, 16, 15)": 2,
+  "(9, 9, 14)": 1,
+  "(12, 9, 16)": 2,
+  "(12, 16, 15)": 3,
+  "(11, 9, 12)": 1,
+  "(12, 16, 12)": 3,
+  "(12, 15, 16)": 4,
+  "(9, 7, 15)": 1,
+  "(16, 7, 15)": 1,
+  "(11, 7, 14)": 2,
+  "(16, 7, 16)": 6,
+  "(12, 7, 16)": 3,
+  "(12, 16, 7)": 1,
+  "(13, 15, 10)": 1,
+  "(9, 7, 12)": 1,
+  "(16, 4, 12)": 1,
+  "(12, 4, 12)": 1,
+  "(12, 4, 16)": 1,
+  "(16, 7, 12)": 1,
+  "(15, 16, 12)": 1,
+  "(15, 16, 7)": 1,
+  "(7, 15, 10)": 1,
+  "(6, 14, 11)": 1,
+  "(9, 16, 12)": 1,
+  "(6, 15, 9)": 1,
+  "(15, 12, 16)": 1,
+  "(10, 13, 12)": 2,
+  "(16, 9, 12)": 1,
+  "(12, 14, 12)": 1,
+  "(9, 15, 15)": 2,
+  "(6, 11, 11)": 1,
+  "(8, 9, 9)": 1,
+  "(11, 14, 14)": 1,
+  "(9, 11, 15)": 1,
+  "(16, 9, 16)": 1,
+  "(12, 12, 14)": 1,
+  "(14, 11, 14)": 2,
+  "(7, 12, 16)": 1,
+  "(7, 10, 15)": 1,
+  "(7, 10, 12)": 1,
+  "(11, 11, 11)": 3,
+  "(6, 16, 16)": 2,
+  "(15, 7, 15)": 2,
+  "(16, 12, 15)": 2,
+  "(14, 14, 11)": 2,
+  "(12, 12, 6)": 1,
+  "(13, 10, 15)": 1,
+  "(9, 12, 12)": 2,
+  "(16, 16, 7)": 2,
+  "(15, 15, 9)": 1,
+  "(15, 9, 15)": 1,
+  "(15, 13, 15)": 1,
+  "(12, 12, 11)": 1,
+  "(9, 6, 6)": 2,
+  "(6, 5, 5)": 1,
+  "(7, 11, 11)": 1,
+  "(9, 9, 9)": 1,
+  "(11, 4, 11)": 2,
+  "(14, 7, 11)": 1,
+  "(6, 11, 6)": 1,
+  "(3, 6, 6)": 1,
+  "(15, 7, 16)": 1,
+  "(11, 7, 7)": 1,
+  "(9, 4, 9)": 1,
+  "(4, 4, 4)": 1
+ }
+}

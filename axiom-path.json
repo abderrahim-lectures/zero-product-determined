@@ -907,7 +907,7 @@
    "refs": [
     "BajukBresarFagundesIoppolo2024"
    ],
-   "task": "Characterize the multilinear polynomials f for which M_d(F) is f-zpd. Positive known cases: x1x2, [x1,x2], x1 o x2 and the listed Lie, Jordan, cyclic and commutator families. Paper zpd-fzpd-m2 v2 (2026-12-23) proves the complete degree-three classification over every field: all nonzero ternary forms are positive in characteristic not two (including three), and in characteristic two the negative forms are exactly the |F|-2 Lie-plane points with all three parameters nonzero when |F|>2, plus 12 forms in two orbits over F_2. The exact classification of all quartic forms over F_3 and F_4 remains open (981,225,500 and 488,696,076,899 projective orbits), as does the general question for all d and all m."
+   "task": "Characterize the multilinear polynomials f for which M_d(F) is f-zpd. Positive known cases: x1x2, [x1,x2], x1 o x2 and the listed Lie, Jordan, cyclic and commutator families. Paper zpd-fzpd-m2 v3 (2026-12-23) proves the complete degree-three classification over every field, settles the quartic F_2 census and explicit quartic strata over F_3 and F_4, and in degree four proves the trace condition equivalence, the reduction for S nonzero to the 81-dimensional core lemma, the F_2 trace theorem and its extension to all characteristic-two fields, the squarefree-determinant theorem and the regular-zero theorem over algebraically closed fields. The trace conjecture (every negative quartic form has S=0) remains open over arbitrary fields. The exact classification of all quartic forms over F_3 and F_4 remains open (981,225,500 and 488,696,076,899 projective orbits), as does the general question for all d and all m."
   },
   {
    "id": "q_nullstellensatz_n",
@@ -2685,6 +2685,96 @@
     "res_n11_no_s0",
     "res_n11_no_s1",
     "res_n11_no_s2"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_deg4_trace_equiv",
+   "kind": "lemma",
+   "name": "Trace condition equivalence in degree four",
+   "statement": "For a quartic form f and its coefficient sum S, the conditions f(I,I,I,I)=0, S=0 and B_ij(x,x)=0 for all six double contractions B_ij are equivalent over every field, and f with a in one slot and I in the other slots equals S a.",
+   "status": "proved",
+   "depends_on": [],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_deg4_rf4",
+   "kind": "corollary",
+   "name": "Image rank four when S is nonzero",
+   "statement": "For m=3 or 4 and f in P_m(F) with coefficient sum S nonzero, r_f=4.",
+   "status": "proved",
+   "depends_on": [
+    "res_fzpd_deg4_trace_equiv"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_deg3_negative_sum",
+   "kind": "lemma",
+   "name": "Negative ternary forms have zero coefficient sum",
+   "statement": "Every nonzero ternary form f in P_3(F) that is not f-zpd on M_2(F) has coefficient sum zero.",
+   "status": "proved",
+   "depends_on": [
+    "res_fzpd_uniform_deg3"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_core_reduction",
+   "kind": "theorem",
+   "name": "Core lemma reduction for quartic forms with S nonzero",
+   "statement": "For f in P_4(F) with coefficient sum S nonzero, f is f-zpd on M_2(F) if and only if the projected zero tensors span V^{tensor 4} of dimension 81, where V=A/FI.",
+   "status": "proved",
+   "depends_on": [
+    "res_fzpd_deg4_rf4",
+    "res_fzpd_deg3_negative_sum",
+    "res_fzpd_rank_criterion"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_f2_trace",
+   "kind": "theorem",
+   "name": "Trace condition over F_2",
+   "statement": "Every negative quartic form over F_2 has coefficient sum zero; hence every F_2-rational quartic form with nonzero coefficient sum is f-zpd over every field of characteristic two.",
+   "status": "proved",
+   "depends_on": [
+    "res_fzpd_f2_deg4",
+    "res_fzpd_core_reduction"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_core_not_enough",
+   "kind": "proposition",
+   "name": "The core lemma alone does not imply f-zpd",
+   "statement": "There is a quartic form over F_2 with coefficient sum zero whose projected zero tensors span V^{tensor 4} and which is not f-zpd on M_2(F_2).",
+   "status": "proved",
+   "depends_on": [
+    "res_fzpd_rank_criterion"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_deg4_squarefree",
+   "kind": "theorem",
+   "name": "Squarefree determinant theorem for quartic forms",
+   "statement": "Over an algebraically closed field K, if f in P_4(K) has coefficient sum S nonzero and the determinant of the slice map d -> f(a,b,c,d) is squarefree, then f is f-zpd on M_2(K).",
+   "status": "proved",
+   "depends_on": [
+    "res_fzpd_deg4_rf4",
+    "res_fzpd_rank_criterion"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_fzpd_deg4_regular_zero",
+   "kind": "theorem",
+   "name": "Regular zeros and the core lemma",
+   "statement": "Over an algebraically closed field K, if f in P_4(K) has a regular zero, then the projected zero tensors span V^{tensor 4}; if S is nonzero, then f is f-zpd on M_2(K).",
+   "status": "proved",
+   "depends_on": [
+    "res_fzpd_core_reduction"
    ],
    "refs": []
   }

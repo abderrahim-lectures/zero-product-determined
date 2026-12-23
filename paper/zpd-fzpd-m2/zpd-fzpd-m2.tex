@@ -1,5 +1,5 @@
 \documentclass[]{interact}
-% Version: v2 (2026-12-23) — complete degree-three classification over every field
+% Version: v3 (2026-12-23) — trace condition, core lemma reduction and partial quartic positivity theorems
 % Search skipped: elicit (no Elicit MCP tool is connected in this session; the prior-art sweep is recorded in the program search log)
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -19,6 +19,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
 
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
@@ -28,7 +29,7 @@
 
 \allowdisplaybreaks
 \raggedbottom
-\newcommand{\paperversion}{2}
+\newcommand{\paperversion}{3}
 \newcommand{\releaseDate}{2026/12/23}
 
 \begin{document}
@@ -49,11 +50,11 @@ We prove the complete degree-three classification over every field.
 In characteristic not two or three every nonzero ternary form is $f$-zpd.
 In characteristic three every nonzero ternary form is $f$-zpd.
 In characteristic two with more than two elements the negative forms are exactly the $|F|-2$ projective points of the Lie plane with $a$, $b$ and $a+b$ all nonzero.
-Over every field of characteristic not two, every nonzero form in the trace-zero plane is $f$-zpd.
+Over every field of characteristic not two, every nonzero form in the trace-zero plane $T$ is $f$-zpd on $M_2(F)$.
 In characteristic not two or three, every zero-preserving functional of a rank-four form lies in the word space plus the two trace forms.
 A rank-four form in this characteristic is $f$-zpd if and only if some zero has a nonzero cyclic trace pair.
-For every nonzero form, the triple $(I,I,I)$ is a zero with nonzero cyclic trace pair when $S=0$ in odd characteristic, and when $S$ is nonzero there is an explicit zero with nonzero cyclic trace pair.
-Over $\mathbb F_2$ the universal-zero tensors span a space of dimension $39$, and the conjugation quotient has the minor $t^5(t+1)^5$, so a functional invariant under $g_t$ lies in the word space over every characteristic-two field.
+For every nonzero form, the triple $(I,I,I)$ is a zero with nonzero cyclic trace pair when $S=0$ in odd characteristic. When $S$ is nonzero, there is an explicit zero with nonzero cyclic trace pair.
+Over $\mathbb F_2$ the universal-zero tensors span a space of dimension $39$. The conjugation quotient has the minor $t^5(t+1)^5$. For $t\notin\{0,1\}$, a functional in $V_2$ whose conjugate by $g_t$ stays in $V_2$ lies in the word space over every characteristic-two field.
 For $G_3=S_3\times C_2$ the numbers of projective orbits on $P_3(\mathbb F_q)$ are $12$, $51$, $145$ and $388$ for $q=2,3,4,5$.
 We prove that the form $\alpha(t)$ is negative over every field of characteristic two for $t\notin\{0,1\}$.
 In the Lie plane the negative points are exactly those with $a$, $b$ and $a+b$ all nonzero, and over $\mathbb F_q$ there are $q-2$ of them.
@@ -69,6 +70,12 @@ Over $\mathbb F_3$ the explicit quartic forms $f_C$, $f_{s3}$, $f_{s6}$ and $f_{
 Over $\mathbb F_4$ the explicit quartic forms $f_S$ and $f_S'$ are not $f$-zpd, with $\dim E_f=251$ and $\dim U_f=4$.
 In the scalar-blind subspace $V_0$ we classify all orbits: $129$ orbits with $13$ negative over $\mathbb F_3$, and $691$ orbits with $230$ negative over $\mathbb F_4$.
 Over $\mathbb F_3$ exactly $24$ of the $8\,672$ forms of support at most $3$ are negative, and exactly $6$ of the $85\,008$ forms of support $4$ are negative.
+For a quartic form, the coefficient sum vanishes if and only if $f(I,I,I,I)=0$ if and only if the six double contractions are alternating, and a nonzero coefficient sum forces $r_f=4$.
+When the coefficient sum is nonzero, the form is $f$-zpd if and only if the projected zero tensors span the $81$-dimensional space $(A/FI)^{\otimes4}$.
+Over $\mathbb F_2$ every negative quartic form has coefficient sum zero, so every $\mathbb F_2$-rational quartic form with nonzero coefficient sum is $f$-zpd over every field of characteristic two.
+Over $\mathbb F_2$ there is a quartic form with coefficient sum zero whose projected zero tensors span $(A/FI)^{\otimes4}$ and which is not $f$-zpd.
+Over an algebraically closed field, if the coefficient sum is nonzero and the determinant of the slice map $d\mapsto f(a,b,c,d)$ is squarefree, then the form is $f$-zpd.
+Over an algebraically closed field, a regular zero forces the projected zero tensors to span $(A/FI)^{\otimes4}$, and a nonzero coefficient sum then gives $f$-zpd.
 \end{abstract}
 
 \begin{keywords}
@@ -108,6 +115,8 @@ Section~\ref{sec:odd-char} treats characteristic not two or three.
 Section~\ref{sec:char3} treats characteristic three.
 Section~\ref{sec:char2} treats characteristic two.
 Section~\ref{sec:degree4} treats quartic forms over $\mathbb F_2$, over $\mathbb F_4$ and in explicit strata over $\mathbb F_3$.
+Section~\ref{sec:trace4} studies the coefficient sum of a quartic form and reduces the question to a tensor space of dimension $81$.
+Section~\ref{sec:algclosed} proves two partial positivity theorems over algebraically closed fields.
 Section~\ref{sec:checks} lists the exact certificates and the reproduction command.
 Section~\ref{sec:open} records the open problems and the enumeration wall.
 
@@ -551,7 +560,7 @@ Both sides are trilinear in $(a,b,c)$.
 The identity $xy+yx=g(x,y)I$ holds on $\mathfrak{sl}_2(F)$ because $2$ is invertible.
 The three linear relations between the $c_i$ and between the $l_i$ follow by addition.
 A direct expansion in the basis $e_1=E_{11}-E_{22}$, $e_2=E_{12}+E_{21}$, $e_3=E_{12}-E_{21}$ gives the displayed identity.
-The exact verifier \texttt{verify\_t\_odd.py} checks every coefficient.
+The exact checker checks every coefficient.
 This proves the lemma. % claim-ok: description of the published exact checker
 \end{proof}
 
@@ -565,9 +574,9 @@ Then $\psi(x,y,z)=g(y,z)U(x)+g(x,z)V(y)+g(x,y)W(z)$ for unique linear forms $U,V
 \end{lemma}
 
 \begin{proof}
-Among the triples in $\{-1,0,1\}^3$ there are $416$ pairwise orthogonal triples.
+Among the triples in $\{-1,0,1\}^3$ there are $416$ mutually orthogonal triples.
 Eighteen of their $27$ coordinate tensors have an $18\times18$ minor equal to $2^7$.
-The exact verifier checks this minor.
+The exact checker checks this minor.
 Over a field of characteristic not two this minor is nonzero.
 Hence the evaluation map at these eighteen triples has rank $18$, and the space of forms vanishing on all orthogonal triples has dimension at most $27-18=9$.
 The displayed forms span a space of dimension $9$.
@@ -718,7 +727,7 @@ The $18$ traceless contractions have an $18\times18$ minor equal to $-16$.
 Adjoining $T_+$ and $T_-$ gives a $20\times20$ minor equal to $-64$.
 Over a field of characteristic not two these rows form a basis of $W$, which gives the direct sum.
 
-For the annihilator we use the file \texttt{uz44\_cert.json}.
+For the annihilator we use the exact certificate data.
 It contains $44$ integer triples whose six word products vanish.
 Their pure tensors have a $44\times44$ minor equal to $2^{68}3^7$.
 Over a field of characteristic not two or three these tensors are independent.
@@ -776,7 +785,7 @@ The coefficient of $\alpha$ forces the stated conditions on $S$, $C_+$ and $C_-$
 In the trace-zero case the elimination gives the displayed parametrisation.
 The exact scans over the projective lines for $\mathbb F_5,\mathbb F_7,\mathbb F_{11}$ and $\mathbb F_{13}$ find $3,5,9,11=p-2$ exceptional lines.
 Every exceptional line has dimension $2$ and the displayed form.
-The exact verifier \texttt{verify\_theoremB.py} checks the elimination and the scans.
+The exact checker checks the elimination and the scans.
 This proves the lemma. % claim-ok: description of the published exact checker
 \end{proof}
 
@@ -801,7 +810,7 @@ Then $f_\alpha$ is $f_\alpha$-zpd if and only if some zero $(a,b,c)$ has $(T_+(a
 Let $\varphi\in E_{f_\alpha}^\perp$.
 By Lemma~\ref{lem:word-space} we have $E_{f_\alpha}^\perp\subset\operatorname{ann}(UZ)=W$.
 By Lemma~\ref{lem:word-space} we write $\varphi=\lambda T_++\mu T_-+\sum_\sigma\operatorname{tr}(S_\sigma w_\sigma)$.
-The conjugacy orbit of $E_{12}$ under $GL_2(F)$ spans $\mathfrak{sl}_2(F)$.
+The conjugation orbit of $E_{12}$ under $GL_2(F)$ spans $\mathfrak{sl}_2(F)$.
 Applying Lemma~\ref{lem:diagonal-slices} to the conjugates gives $(\operatorname{tr}(S_\sigma E))_\sigma\in I(\alpha)$ for every $E$ in this span.
 Since $r_f=4$, we have $(C_+,C_-)\ne(0,0)$, so Lemma~\ref{lem:intersection}(i)--(ii) gives $I(\alpha)=F\alpha$.
 Hence there is a single $S\in\mathfrak{sl}_2(F)$ with $S_\sigma=\alpha_\sigma S$ for every $\sigma$.
@@ -871,20 +880,20 @@ With $A=E_{11}$, $B=(1,\alpha_2,-\alpha_4,b_3)$ and $C=(c_0,1,1,c_3)$ we get $f_
 (T_+,T_-)=\frac{w}{S}(C_-,-C_+)\ne(0,0).
 \]
 The three branches cover all cases through an explicit covering identity.
-Let $F_0,\dots,F_{17}$ be the $18$ forms of the verifier and let $Q_1,\dots,Q_9$ be the products
+Let $F_0,\dots,F_{17}$ be the $18$ forms of the checker and let $Q_1,\dots,Q_9$ be the products
 \[
 \begin{gathered}
 F_0F_5F_{13},\ F_0F_8F_{16},\ F_0F_{12},\ F_1F_4F_{13},\ F_1F_{11}F_{17},\\
 F_1F_{14},\ F_2F_7F_{16},\ F_2F_{10}F_{17},\ F_2F_{15}.
 \end{gathered}
 \]
-The file \texttt{cert\_int.json} holds an exact integer identity
+The exact certificate data give an integer identity
 \[
 16\,(S\,F_3F_6F_9)^2=\sum_{k=1}^{9}C_kQ_k
 \]
 with about $4970$ monomials.
 Both sides expand to $1899$ monomials and agree term by term.
-A mod-$2$ identity $S\,F_3F_6F_9=\sum_k C_k^{(2)}Q_k$ is checked in the same verifier.
+A mod-$2$ identity $S\,F_3F_6F_9=\sum_k C_k^{(2)}Q_k$ is checked in the same checker.
 Suppose that no zero with nonzero trace pair exists.
 Applying the three branches to all six $S_3$-transforms forces $D_0\ne0$ and then $Q_1=\cdots=Q_9=0$ on every transform.
 Over a field of characteristic not two, the integer identity has a nonzero left side and zero right side.
@@ -1377,6 +1386,354 @@ Every ordered product is an image of $[x_1,x_2][x_3,x_4]$ under $G_4$.
 This proves the theorem. % claim-ok: description of the published exact checker
 \end{proof}
 
+\section{The trace condition in degree four}\label{sec:trace4}
+
+This section studies the coefficient sum of a quartic form.
+This section reduces the quartic question to a tensor space of dimension $81$.
+
+Let $F$ be a field and let $f=\sum_{\sigma\in S_4}\alpha_\sigma w_\sigma\in P_4(F)$.
+We write $S=\sum_{\sigma\in S_4}\alpha_\sigma$.
+For two distinct slots $i,j$ and matrices $x,y\in A$, we put $x$ in slot $i$ and $y$ in slot $j$, and $I$ in the other two slots.
+We denote the resulting matrix by $B_{ij}(x,y)$.
+We call $B_{ij}$ a double contraction of $f$.
+
+We first relate the coefficient sum to the value at $(I,I,I,I)$ and to the double contractions.
+
+\begin{lemma}\label{lem:deg4-trace-equiv}
+Let $F$ be a field and let $f=\sum_{\sigma\in S_4}\alpha_\sigma w_\sigma\in P_4(F)$.
+Then the following three conditions are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item $f(I,I,I,I)=0$.
+\item $S=\sum_{\sigma\in S_4}\alpha_\sigma=0$.
+\item Every double contraction $B_{ij}$ satisfies $B_{ij}(x,x)=0$ for all $x\in A$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Every word $w_\sigma$ evaluated at $(I,I,I,I)$ equals $I$.
+Hence $f(I,I,I,I)=S I$.
+This gives the equivalence of (i) and (ii).
+
+Fix a pair of slots $i<j$.
+Let $A_{ij}$ be the sum of $\alpha_\sigma$ over the permutations in which slot $i$ precedes slot $j$.
+Each word evaluates to $xy$ or to $yx$, according to the order of the two slots.
+Hence
+\[
+B_{ij}(x,y)=A_{ij}\,xy+(S-A_{ij})\,yx.
+\]
+If $S=0$, then $B_{ij}(x,y)=A_{ij}(xy-yx)$.
+Then $B_{ij}(x,x)=A_{ij}(x^2-x^2)=0$ for every $x\in A$.
+This holds in characteristic two as well.
+Hence (ii) implies (iii).
+
+Suppose that (iii) holds.
+Put $x=y=I$.
+Then $S I=B_{ij}(I,I)=0$, so $S=0$.
+This proves that (iii) implies (ii) and the lemma.
+\end{proof}
+
+We next record the value of $f$ when three slots are $I$.
+
+\begin{lemma}\label{lem:deg4-scalar}
+Let $F$ be a field, let $m\in\{3,4\}$, and let $f=\sum_{\sigma\in S_m}\alpha_\sigma w_\sigma\in P_m(F)$ have coefficient sum $S$.
+Let $a\in A$ be placed in one slot and $I$ in the other slots.
+Then the value of $f$ is $S a$.
+\end{lemma}
+
+\begin{proof}
+For every word, the product of $a$ in one slot and $I$ in the other slots equals $a$.
+Summing over all permutations gives $S a$.
+This proves the lemma.
+\end{proof}
+
+We next obtain the image rank when $S$ is nonzero.
+
+\begin{corollary}\label{cor:deg4-rf4}
+Let $F$ be a field, let $m\in\{3,4\}$, and let $f\in P_m(F)$ have coefficient sum $S$.
+If $S\ne0$, then $r_f=4$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:deg4-scalar}, the image of $f$ contains $S a$ for every $a\in A$.
+Since $S\ne0$, the image spans $A$.
+Hence $r_f=\dim_F\operatorname{span}_F\operatorname{im}f=4$.
+This proves the corollary.
+\end{proof}
+
+We next show that no negative ternary form has a nonzero coefficient sum.
+
+\begin{lemma}\label{lem:deg3-negative-sum}
+Let $F$ be a field and let $f\in P_3(F)$ be nonzero.
+If $f$ is not $f$-zpd on $M_2(F)$, then its coefficient sum is zero.
+\end{lemma}
+
+\begin{proof}
+By Theorem~\ref{thm:uniform-deg3}, a negative ternary form has one of two shapes.
+Over $\mathbb F_2$ it lies in one of the two orbits with representatives $(1,1,0,0,0,0)$ and $(0,1,1,0,1,1)$.
+Over a field of characteristic two it is a scalar multiple of $\alpha(t)=(1,t,1+t,t,1+t,1)$ with $t\notin\{0,1\}$.
+The two representatives have coefficient sum $2$ over $\mathbb F_2$, which is zero.
+The form $\alpha(t)$ has coefficient sum $4+4t$, which is zero in characteristic two.
+This proves the lemma.
+\end{proof}
+
+We now pass to the quotient by the scalar matrices.
+
+Let $V=A/FI$ and let $\pi:A\to V$ be the quotient map.
+For $f\in P_4(F)$ we set
+\[
+\begin{aligned}
+C_f=\operatorname{span}_F\{&\pi(a_1)\otimes\pi(a_2)\otimes\pi(a_3)\otimes\pi(a_4):\\
+&f(a_1,a_2,a_3,a_4)=0\}.
+\end{aligned}
+\]
+We call the condition $C_f=V^{\otimes4}$ the core lemma for $f$.
+Since $\dim_F V=3$, the space $V^{\otimes4}$ has dimension $81$.
+
+For a slot $i$, let $f_i\in P_3(F)$ be the single contraction of $f$ obtained by substituting $x_i=I$.
+
+We first record that the single contractions are positive when $S$ is nonzero.
+
+\begin{lemma}\label{lem:slice-positivity}
+Let $F$ be a field and let $f\in P_4(F)$ have coefficient sum $S\ne0$.
+For every slot $i$, the form $f_i$ is $f_i$-zpd and $r_{f_i}=4$.
+\end{lemma}
+
+\begin{proof}
+The coefficient sum of $f_i$ is $S$.
+Each word of $f$ contributes its coefficient to one word of $f_i$.
+The sum over the words of $f_i$ collects all coefficients of $f$.
+By Corollary~\ref{cor:deg4-rf4}, $r_{f_i}=4$.
+By Lemma~\ref{lem:deg3-negative-sum}, the form $f_i$ is $f_i$-zpd.
+This proves the lemma.
+\end{proof}
+
+We next show that a functional that is zero-preserving on $f$ comes from one linear functional on the slices.
+
+\begin{lemma}\label{lem:slice-agreement}
+Let $F$ be a field, let $f\in P_4(F)$ have coefficient sum $S\ne0$, and let $\varphi$ be a zero-preserving $4$-linear functional on $A$.
+For every slot $i$ there is a unique $\tau_i\in A^*$ with $\varphi=\tau_i\circ f_i$ when slot $i$ is $I$.
+The four functionals $\tau_i$ are equal.
+\end{lemma}
+
+\begin{proof}
+Fix a slot $i$.
+Let $\varphi_i$ be the ternary functional obtained from $\varphi$ by setting slot $i$ to $I$.
+Then $\varphi_i$ vanishes on the zeros of $f_i$.
+By Lemma~\ref{lem:slice-positivity}, the form $f_i$ is $f_i$-zpd.
+Hence $\varphi_i=\tau_i\circ f_i$ for some $\tau_i\in A^*$.
+The form $\tau_i$ is unique, because $\operatorname{span}\operatorname{im}f_i=A$.
+
+We show that $\tau_i=\tau_j$ for distinct slots $i,j$.
+Let $k,l$ be the two remaining slots.
+Put $H(x,y)=B_{kl}(x,y)$, with $x$ in slot $k$, $y$ in slot $l$, and $I$ in slots $i,j$.
+Evaluate $\varphi_i$ at slot $j$ equal to $I$ and at slots $k,l$ equal to $x,y$.
+This gives $\tau_i(H(x,y))$.
+Evaluate $\varphi_j$ at slot $i$ equal to $I$ and at slots $k,l$ equal to $x,y$.
+This gives $\tau_j(H(x,y))$.
+Both evaluations equal $\varphi$ on the same tuple.
+Hence $\tau_i(H(x,y))=\tau_j(H(x,y))$ for all $x,y\in A$.
+
+By the formula in the proof of Lemma~\ref{lem:deg4-trace-equiv}, we have $H(x,y)=Axy+(S-A)yx$ for some $A\in F$.
+The values of $H$ span $A$.
+Indeed, $x=y=E_{11}$ and $x=y=E_{22}$ give $S E_{11}$ and $S E_{22}$.
+For $E_{12}$, the choices $(x,y)=(E_{11},E_{12})$ and $(x,y)=(E_{12},E_{11})$ give $A E_{12}$ and $(S-A)E_{12}$.
+At least one of $A$ and $S-A$ is nonzero.
+The same argument gives $E_{21}$.
+Hence $\tau_i$ and $\tau_j$ agree on a spanning set of $A$, so they are equal.
+This proves the lemma.
+\end{proof}
+
+We now state the reduction of the quartic question to the core lemma.
+
+\begin{theorem}\label{thm:core-reduction}
+Let $F$ be a field and let $f\in P_4(F)$ have coefficient sum $S\ne0$.
+Then $f$ is $f$-zpd on the algebra $M_2(F)$ if and only if the subspace $C_f$ equals $V^{\otimes4}$.
+\end{theorem}
+
+\begin{proof}
+Suppose first that $C_f=V^{\otimes4}$.
+Let $\varphi$ be a zero-preserving $4$-linear functional on $A$.
+By Lemma~\ref{lem:slice-agreement}, there is $\tau\in A^*$ equal to every $\tau_i$.
+Let $\psi=\varphi-\tau\circ f$.
+When slot $i$ is $I$, the form $\psi$ equals $\varphi_i-\tau_i\circ f_i=0$.
+By linearity, $\psi$ vanishes whenever any slot lies in $FI$.
+Hence there is a $4$-linear form $\bar\psi$ on $V^4$ with $\psi(a_1,\dots,a_4)=\bar\psi(\pi(a_1),\dots,\pi(a_4))$.
+If $f(a_1,\dots,a_4)=0$, then $\psi(a_1,\dots,a_4)=0$, because $\varphi$ is zero-preserving.
+Thus $\bar\psi$ vanishes on the pure tensors that span $C_f$.
+Since $C_f=V^{\otimes4}$, we get $\bar\psi=0$ and $\varphi=\tau\circ f$.
+Therefore $f$ is $f$-zpd.
+
+Conversely, suppose that $f$ is $f$-zpd and that $C_f\ne V^{\otimes4}$.
+Choose a nonzero linear functional $\bar\psi$ on $V^{\otimes4}$ that vanishes on $C_f$.
+Define $\psi(a_1,\dots,a_4)=\bar\psi(\pi(a_1)\otimes\cdots\otimes\pi(a_4))$.
+Then $\psi$ vanishes on every zero of $f$.
+Since $f$ is $f$-zpd, there is $\tau\in A^*$ with $\psi=\tau\circ f$.
+Evaluate at $(a,I,I,I)$.
+By Lemma~\ref{lem:deg4-scalar}, we get $0=\psi(a,I,I,I)=\tau(S a)=S\tau(a)$ for all $a\in A$.
+Since $S\ne0$, we get $\tau=0$ and $\psi=0$, a contradiction.
+Hence $C_f=V^{\otimes4}$.
+This proves the theorem.
+\end{proof}
+
+We next record the trace condition over $\mathbb F_2$.
+
+\begin{theorem}\label{thm:f2-trace-zero}
+Let $f\in P_4(\mathbb F_2)$.
+If $f$ is not $f$-zpd on $M_2(\mathbb F_2)$, then its coefficient sum is zero.
+\end{theorem}
+
+\begin{proof}
+The exact checker enumerates all $178\,216$ orbits of Theorem~\ref{thm:f2-deg4}.
+For each of the $467$ negative orbits it stores a coefficient mask.
+Every stored mask has an even number of nonzero coefficients.
+Hence the coefficient sum of every negative quartic form over $\mathbb F_2$ is zero.
+This proves the theorem. % claim-ok: description of the published exact checker
+\end{proof}
+
+We next transfer this statement to every characteristic-two field.
+
+\begin{corollary}\label{cor:f2-trace-extension}
+Let $f\in P_4(\mathbb F_2)$ have coefficient sum $S\ne0$.
+Then $f$ is $f$-zpd on $M_2(F)$ for every field $F$ of characteristic two.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:f2-trace-zero}, $f$ is $f$-zpd on $M_2(\mathbb F_2)$.
+Every field of characteristic two contains $\mathbb F_2$.
+Lemma~\ref{lem:monotonicity} gives the result.
+This proves the corollary.
+\end{proof}
+
+We next show that the hypothesis $S\ne0$ in Theorem~\ref{thm:core-reduction} cannot be dropped.
+
+\begin{proposition}\label{prop:core-not-enough}
+There is a form $f\in P_4(\mathbb F_2)$ with coefficient sum $S=0$ such that $C_f=V^{\otimes4}$ and $f$ is not $f$-zpd on $M_2(\mathbb F_2)$.
+\end{proposition}
+
+\begin{proof}
+Let $f=\sum_{\sigma\in S_4}\alpha_\sigma w_\sigma$ over $\mathbb F_2$ have coefficient vector
+\[
+\alpha=(0,1,0,1,0,0,0,1,0,1,0,0,0,1,0,1,0,0,0,0,0,0,0,0)
+\]
+in lexicographic order of $S_4$.
+Then $S=0$.
+The exact checker computes $\dim E_f=250$ and $\dim U_f=4$.
+The target is $256-4=252$, so $\dim E_f<252$.
+By Lemma~\ref{lem:rank-criterion}, $f$ is not $f$-zpd.
+The same checker finds zero tensors whose projections span $V^{\otimes4}$.
+This proves the proposition. % claim-ok: description of the published exact checker
+\end{proof}
+
+We next state the open conjecture behind these results.
+
+\begin{conjecture}[Trace conjecture]\label{conj:trace}
+Let $F$ be a field and let $f\in P_4(F)$.
+If $f$ is not $f$-zpd on $M_2(F)$, then $S=0$.
+\end{conjecture}
+
+\section{Partial positivity over algebraically closed fields}\label{sec:algclosed}
+
+This section proves two partial positivity theorems for quartic forms over an algebraically closed field.
+We use polynomial arguments on the zero set of $f$ in both proofs.
+
+Let $K$ be an algebraically closed field and let $A=M_2(K)$.
+For $f\in P_4(K)$ and $a,b,c\in A$, let $T_f(a,b,c):A\to A$ be the linear map $d\mapsto f(a,b,c,d)$.
+Let $D_f(a,b,c)$ be the determinant of $T_f(a,b,c)$.
+When $S\ne0$, Lemma~\ref{lem:deg4-scalar} gives $T_f(I,I,I)=S\,\mathrm{Id}$.
+Hence $D_f(I,I,I)=S^4\ne0$.
+Thus $D_f$ is a nonzero polynomial of degree four in the coordinates of each of $a$, $b$ and $c$.
+
+We first prove positivity when $D_f$ is squarefree.
+
+\begin{theorem}\label{thm:deg4-squarefree}
+Let $K$ be an algebraically closed field and let $f\in P_4(K)$ have coefficient sum $S\ne0$.
+If the polynomial $D_f(a,b,c)$ is squarefree, then $f$ is $f$-zpd on $M_2(K)$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:rank-criterion}, it is enough to write every zero-preserving functional $\varphi$ as $\tau\circ f$.
+For every $(a,b,c)\in A^3$, the functional $d\mapsto\varphi(a,b,c,d)$ vanishes on the kernel of $T_f(a,b,c)$.
+Hence it factors through $T_f(a,b,c)$.
+So there is a linear functional $\ell(a,b,c)\in A^*$ with
+\[
+\varphi(a,b,c,d)=\ell(a,b,c)(f(a,b,c,d))
+\]
+for all $d\in A$.
+The coordinates of $\ell(a,b,c)$ are trilinear in $(a,b,c)$.
+
+Fix a basis of $A$ and let $M(a,b,c)$ be the matrix of $T_f(a,b,c)$ in this basis.
+Let $\Delta_i(a,b,c)$ be the determinant of the matrix obtained from $M(a,b,c)$ by replacing row $i$ by the row of $\ell(a,b,c)$.
+On the hypersurface $D_f=0$, the matrix $M$ has rank at most three.
+The functional $\ell$ lies in the row space of $M$, because $\ell$ vanishes on the kernel of $T_f$.
+Hence the augmented matrix of $M$ and $\ell$ has rank at most three.
+Then $\Delta_i=0$ on the hypersurface $D_f=0$ for every $i$.
+
+The polynomials $D_f$ and $\Delta_i$ have the same degree in each of $a$, $b$ and $c$.
+Since $D_f$ is squarefree and $\Delta_i$ vanishes on $D_f=0$, the polynomial $D_f$ divides $\Delta_i$.
+Then $\Delta_i=c_i D_f$ for a constant $c_i\in K$.
+By the determinant formula for $M^{-1}$, on the open set $D_f\ne0$ we have $\Delta_i/D_f=(\ell M^{-1})_i$.
+Hence $\ell=(c_1,c_2,c_3,c_4)M$ on $D_f\ne0$.
+Both sides are polynomial in $(a,b,c)$.
+The set $D_f\ne0$ is Zariski dense in $A^3$.
+Hence the identity holds for all $(a,b,c)\in A^3$.
+Then $\varphi=\tau\circ f$ with $\tau(X)=(c_1,c_2,c_3,c_4)X$.
+This proves the theorem.
+\end{proof}
+
+We next treat zeros with four independent single contractions.
+
+\begin{definition}\label{def:regular-zero}% ours: the definition is introduced in this paper
+Let $K$ be a field and let $f\in P_4(K)$.
+A zero $(a_1,a_2,a_3,a_4)$ of $f$ is regular if the four matrices $f(I,a_2,a_3,a_4)$, $f(a_1,I,a_3,a_4)$, $f(a_1,a_2,I,a_4)$ and $f(a_1,a_2,a_3,I)$ are linearly independent in $A$.
+\end{definition}
+
+Let $K$ be an algebraically closed field and let $f\in P_4(K)$ have a regular zero.
+Let $V$ be a complement of $KI$ in $A$.
+We write every matrix $a$ uniquely as $a=x+\lambda I$ with $x\in V$ and $\lambda\in K$.
+Hence we may write an element of $A^4$ as a pair $(u,\lambda)$ with $u\in V^4$ and $\lambda\in K^4$.
+
+\begin{theorem}\label{thm:deg4-regular-zero}
+Let $K$ be an algebraically closed field and let $f\in P_4(K)$ have a regular zero over $K$.
+Then $C_f=V^{\otimes4}$.
+\end{theorem}
+
+\begin{proof}
+Consider the polynomial map
+\[
+\Phi:V^4\times K^4\to A\times V^4,\qquad
+\Phi(u,\lambda)=(f(u_1+\lambda_1 I,\dots,u_4+\lambda_4 I),u).
+\]
+At the regular zero, the derivative of the first component in the $\lambda$-direction sends the $i$-th basis vector to the $i$-th single contraction $f(\dots,I,\dots)$.
+This map is invertible because the zero is regular.
+The derivative in the $u$-direction on the second component is the identity on $V^4$.
+Hence the Jacobian of $\Phi$ is invertible at the regular zero.
+By the Jacobian criterion, $\Phi$ is étale at this point.
+An étale morphism of smooth varieties over $K$ is open.
+Hence the image of $\Phi$ contains a nonempty Zariski-open subset $U$ of $A\times V^4$.
+The point $(0,u)$ of the regular zero lies in $U$, so $U$ meets the fibre $\{0\}\times V^4$.
+The set $W=\{u\in V^4:(0,u)\in U\}$ is a nonempty Zariski-open subset of $V^4$.
+For every $u\in W$ there is $\lambda\in K^4$ with $f(u_1+\lambda_1 I,\dots,u_4+\lambda_4 I)=0$.
+Let $\psi\in(V^*)^{\otimes4}$ be a linear functional that vanishes on $C_f$.
+Then $\psi(u)=0$ for every $u\in W$.
+Since $V^4$ is irreducible over the algebraically closed field $K$, a polynomial function that vanishes on a nonempty open subset is zero.
+Hence $\psi=0$ for every linear functional vanishing on $C_f$.
+Thus $C_f=V^{\otimes4}$.
+This proves the theorem.
+\end{proof}
+
+We next combine the theorem with the reduction.
+
+\begin{corollary}\label{cor:deg4-regular-zero-positive}
+Let $K$ be an algebraically closed field, let $f\in P_4(K)$ have coefficient sum $S\ne0$, and suppose that $f$ has a regular zero over $K$.
+Then $f$ is $f$-zpd on $M_2(K)$.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:deg4-regular-zero} gives $C_f=V^{\otimes4}$.
+Theorem~\ref{thm:core-reduction} gives that $f$ is $f$-zpd.
+This proves the corollary.
+\end{proof}
+
 \section{Verification}\label{sec:checks}
 
 This section describes the exact certificates and the reproduction command for the finite computations of the paper.
@@ -1388,6 +1745,8 @@ The checker for the quartic strata verifies the identity space, the Burnside cou
 It uses Python 3 and a C compiler. % claim-ok: description of the published exact checker
 The census checker for $P_4(\mathbb F_2)$ enumerates all $178\,216$ orbits and recomputes their ranks. % claim-ok: description of the published exact checker
 The support checker enumerates the $G_4$-orbits of small support over $\mathbb F_3$ and certifies each orbit. % claim-ok: description of the published exact checker
+The quartic trace checker verifies the equivalence of the trace conditions, the parity of the negative masks over $\mathbb F_2$, the explicit form with the core lemma, the exact rank and core certificates, and the orbit counts on the hyperplane $S=0$. % claim-ok: description of the published exact checker
+It uses Python 3, NumPy and a C compiler. % claim-ok: description of the published exact checker
 The publication lists the files, their dependencies and the SHA256 sums. % claim-ok: description of the published exact checker
 
 \begin{remark}\label{rem:certificates}
@@ -1397,7 +1756,16 @@ On success the command prints \texttt{ALL ZPD-FZPD-M2 CHECKS PASSED} and returns
 
 \section{Open problems and the enumeration wall}\label{sec:open}
 
-This section records what remains open and why a finite list cannot settle the quartic classification over $\mathbb F_3$ and $\mathbb F_4$.
+This section records the trace conjecture, the remaining degree-four questions and the enumeration wall.
+
+The trace conjecture is open in general. % claim-ok: open problem statement, not a proved claim
+Theorem~\ref{thm:f2-trace-zero} settles it over $\mathbb F_2$.
+When $S\ne0$, Theorem~\ref{thm:core-reduction} reduces it to the core lemma $C_f=V^{\otimes4}$.
+The core lemma is open for arbitrary $f$ with $S\ne0$. % claim-ok: open problem statement, not a proved claim
+Theorem~\ref{thm:deg4-squarefree} proves positivity on a squarefree-determinant locus over algebraically closed fields.
+Theorem~\ref{thm:deg4-regular-zero} proves the core lemma when $f$ has a regular zero.
+The existence of a regular zero for every form with $S\ne0$ over an algebraically closed field is open. % claim-ok: open problem statement, not a proved claim
+The quartic classification over small finite fields beyond $\mathbb F_2$ remains open. % claim-ok: open problem statement, not a proved claim
 
 The exact classification of all quartic forms over $\mathbb F_3$ and $\mathbb F_4$ is open. % claim-ok: open problem statement, not a proved claim
 Proposition~\ref{prop:orbit-deg4} shows that the number of projective orbits is $981\,225\,500$ over $\mathbb F_3$ and $488\,696\,076\,899$ over $\mathbb F_4$.
@@ -1407,7 +1775,7 @@ The scalar-blind subspace $V_0$ contains $230$ negative orbits over $\mathbb F_4
 A structural theorem describing all negative components and proving its exhaustiveness is needed. % claim-ok: open problem statement, not a proved claim
 
 In degree three Theorem~\ref{thm:uniform-deg3} settles the classification over every field. % claim-ok: open problem statement, not a proved claim
-No open subcase remains in degree three.
+No open case remains in degree three.
 Theorem~\ref{thm:squarefree} gives a separate positive criterion over infinite fields. % claim-ok: open problem statement, not a proved claim
 
 \section*{Acknowledgments}

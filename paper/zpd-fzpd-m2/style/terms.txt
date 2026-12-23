@@ -1,33 +1,47 @@
-f-zero product determined
-f-zpd
-multilinear polynomial
-matrix algebra
-polynomial identity
-standard polynomial
+affine
+algebraically
 annihilate
 annihilates
 annihilator
 annihilators
+associative
 bidegree
 canonicalizes
 certifies
+codimension
+cofactor
 computes
+denominators
 determinants
 enumerates
 enumeration
 equalities
 equivalently
+etale
 evaluates
 exhaustiveness
+f-zero product determined
+f-zpd
 functionals
+hyperplanes
+hypersurface
+idempotent
+idempotents
 invariance
 lexicographic
+matrix algebra
+monomials
 monotonicity
+multilinear polynomial
+nonassociative
 nonempty
+nonunital
 orthogonal
 orthogonality
+parametrisation
 permutation
 permuted
+polynomial identity
 projective
 quadruples
 quartic
@@ -35,8 +49,23 @@ recomputes
 relabelling
 squarefree
 squarefree-determinant
+standard polynomial
 stratum
 symmetries
+tensor
 ternary
+trace-cyclicity
+traceless
+trilinear
 triples
+tuple
+unimodular
+unital
+unitization
 verifies
+zero-product balanced
+zero-product tensor
+zjpd
+zlpd
+zpd
+étale

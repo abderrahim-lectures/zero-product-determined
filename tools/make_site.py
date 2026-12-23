@@ -190,13 +190,13 @@ REFERENCES = [
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-dim8-nonsplit/README.md",
      "simple": "The 49 integer zero pairs for D_8 and the 48 polynomial zero pairs over F_2[c] for Q_D, verified by a Python 3 + SymPy checker."},
     {"key": "ZpdFzpdM2", "label": "Low-Degree $f$-Zero-Product-Determined Forms on $M_2(F)$",
-     "cite": "A. Adrabi, <em>Low-Degree $f$-Zero-Product-Determined Forms on $M_2(F)$</em>, program paper v2 (2026).",
+     "cite": "A. Adrabi, <em>Low-Degree $f$-Zero-Product-Determined Forms on $M_2(F)$</em>, program paper v3 (2026).",
      "url": "https://www.alphaxiv.org/abs/2612.low-degree-fzpd-matrix-forms",
-     "simple": "The program paper classifying ternary forms over every field and quartic f-zpd forms on $M_2(F)$ over small fields and in explicit strata."},
+     "simple": "The program paper classifying ternary forms over every field, quartic f-zpd forms on $M_2(F)$ over small fields and in explicit strata, the quartic trace condition, the core-lemma reduction and partial positivity theorems."},
     {"key": "ZpdFzpdM2Check", "label": "Check: Low-Degree $f$-Zero-Product-Determined Forms on $M_2(F)$",
      "cite": "Exact certificate and standalone checker for <em>Low-Degree $f$-Zero-Product-Determined Forms on $M_2(F)$</em>.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-fzpd-m2/README.md",
-     "simple": "Python 3 + SymPy + gcc + g++ checkers for the uniform degree-three classification, the quartic strata, the F_2 quartic census, the F_4 lift and the small-support orbits."},
+     "simple": "Python 3 + SymPy + NumPy + gcc + g++ checkers for the uniform degree-three classification, the quartic strata, the F_2 quartic census, the F_4 lift, the small-support orbits, the quartic trace suite and the F_2 core example."},
     {"key": "ZpdAffineRankA4", "label": "Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$",
      "cite": "A. Adrabi, <em>Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$</em>, program paper v1 (2026).",
      "url": "https://www.alphaxiv.org/abs/2612.affine-rank-avoidance-model-algebras",
@@ -227,7 +227,7 @@ SIMPLE_PROVED = [
     "**Exact affine rank avoidance (*Affine Rank Avoidance in Seven-Dimensional Algebras*).** In the decomposition class of seven-dimensional algebras with $\\dim A^2=5$ there are 13 classes, with $m(A)=41$ for nine and $m(A)=40$ for four; none attains 42 [[ZpdAffineRankDim7,ZpdAffineRankDim7Check]].",
     "**Degree-five results on $M_3(F)$ (*Degree-Five Multilinear Polynomials on $M_3(F)$*).** Over every field, $\\operatorname{PI}_{3,5}=0$, and support inclusion holds for degree-five multilinear polynomials [[ZpdNullstellensatzM3D5,ZpdNullstellensatzM3D5Check]].",
     "**Eight-dimensional non-split algebras (*Eight-Dimensional Zero Product Determined Algebras*).** The eight-dimensional zpd-not-2-zpd algebras whose semisimple quotient is not a product of copies of $F$ are exactly $\\mathcal D_8$ and $Q_D$ [[ZpdDim8Nonsplit,ZpdDim8NonsplitCheck]].",
-    "**Low-degree $f$-zpd forms (*Low-Degree $f$-Zero-Product-Determined Forms on $M_2(F)$* v2).** The tensor-rank criterion; the complete degree-three classification over every field; the ternary and quartic $f$-zpd strata on $M_2(F)$ over the stated fields [[ZpdFzpdM2,ZpdFzpdM2Check]].",
+    "**Low-degree $f$-zpd forms (*Low-Degree $f$-Zero-Product-Determined Forms on $M_2(F)$* v3).** The tensor-rank criterion; the complete degree-three classification over every field; the ternary and quartic $f$-zpd strata on $M_2(F)$ over the stated fields; the quartic trace condition; the reduction for nonzero coefficient sum to the $81$-dimensional core lemma; the $\mathbb F_2$ trace theorem and its extension to all characteristic-two fields; the core-not-enough example; and the squarefree-determinant and regular-zero partial positivity theorems over algebraically closed fields [[ZpdFzpdM2,ZpdFzpdM2Check]].",
     "**Model algebra $A_5$ (*Affine Rank Avoidance for the Model Algebra $A_5$*).** The seven-dimensional model algebra $A_5$ satisfies $m(A_5)=40$ over every field [[ZpdAffineRankA5,ZpdAffineRankA5Check]].",
     "**Model algebras $A_3$ and $A_4$ (*Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$*).** Over every field $m(A_4)=40$, the rank-one pair dichotomy repairs the $s=1$ slice elimination for $K_3$ and $K_4$, and $40\le m(A_3)\le41$, with $m(A_3)=40$ over $\mathbb F_2$ [[ZpdAffineRankA4,ZpdAffineRankA4Check]].",
     "**Nilpotent $(1,1)$ algebra $N_{11}$ (*Affine Rank Avoidance for the Nilpotent (1,1) Algebra $N_{11}$ over $\mathbb F_2$*).** The exact value $m_{\mathbb F_2}(N_{11})=40$, with the kernel normal form, the lower $40$-flat and the four border-image exclusions [[ZpdAffineRankN11,ZpdAffineRankN11Check]].",
@@ -244,8 +244,8 @@ SIMPLE_REFUTED = [
 ]
 
 SIMPLE_OPEN = [
-    "**Target ZPD-A01 (infinite-dimensional unital zpd algebra).** What is needed: a unital zpd algebra with no nontrivial idempotents, or a proof that none exists. The 226-node axiom path has 18 open nodes, 2 refuted, 149 proved and 57 cited; the new papers do not depend on the target, so its distance is unchanged.",
-    "**ZPD-A12 (f-zpd classification).** Degree three is now settled over every field. What is needed: a structural classification of the quartic negative locus over $\mathbb F_3$ and $\mathbb F_4$ (981,225,500 and 488,696,076,899 projective orbits), and the general classification for all $d$ and $m$.",
+    "**Target ZPD-A01 (infinite-dimensional unital zpd algebra).** What is needed: a unital zpd algebra with no nontrivial idempotents, or a proof that none exists. The 234-node axiom path has 18 open nodes, 2 refuted, 157 proved and 57 cited; the new papers do not depend on the target, so its distance is unchanged.",
+    "**ZPD-A12 (f-zpd classification).** Degree three is now settled over every field. Paper v3 proves the quartic trace condition, the reduction for nonzero coefficient sum to the $81$-dimensional core lemma, the $\mathbb F_2$ trace theorem and its extension, and the squarefree-determinant and regular-zero partial positivity theorems over algebraically closed fields. What is needed: the trace conjecture and core lemma over arbitrary fields, the existence of a regular zero, a structural classification of the quartic negative locus over $\mathbb F_3$ and $\mathbb F_4$ (981,225,500 and 488,696,076,899 projective orbits), and the general classification for all $d$ and $m$.",
     "**ZPD-A09 follow-up (seven-dimensional model algebras).** $m(A_4)=40$ and $m(A_5)=40$ are settled over every field, and $m_{\\mathbb F_2}(N_{11})=m_{\\mathbb F_2}(A_3)=40$. What is needed: the all-field $s=0$ case for $A_3$ to decide $m(A_3)=40$ versus $41$, and the characteristic-two value of $m(K[t]/(t^5)\oplus N_2)$.",
     "**ZPD-A07 (two-sided zpd classification).** The split-basic, non-split and nine-dimensional strata are classified in the reports. What is needed: an all-field structural classification of 2-zpd algebras in arbitrary finite dimension.",
     "**ZPD-A02, ZPD-A13 and the other open nodes.** Lie zpd classification, the exact $N(d)$ for $d\\ge3$, the degree-five implication Q, and the remaining questions ZPD-A04 to ZPD-A20 stay open; the register records each known partial result.",
@@ -306,6 +306,8 @@ TIMELINE = [
      "Twelfth and thirteenth program papers: the rank-one pair dichotomy repairs the $s=1$ slice elimination for the model algebras $A_3$ and $A_4$; every affine codimension-three subspace of $K_4$ meets rank at most two, so $m(A_4)=40$ over every field; for $A_3$, $40\\le m(A_3)\\le41$ and $m_{\\mathbb F_2}(A_3)=40$; for the nilpotent $(1,1)$ algebra $N_{11}$, $m_{\\mathbb F_2}(N_{11})=40$ [[ZpdAffineRankA4,ZpdAffineRankA4Check,ZpdAffineRankN11,ZpdAffineRankN11Check]]."),
     ("2026-12-23", "Low-Degree $f$-Zero-Product-Determined Forms on $M_2(F)$ v2",
      "The tenth program paper is extended to v2: the complete degree-three classification over every field. Every nonzero ternary form is positive in characteristic not two (including three); in characteristic two with more than two elements the negative forms are exactly the $|F|-2$ Lie-plane points $\\alpha(t)$; over $\\mathbb F_2$ exactly 12 of 63 forms are negative. The published checker adds the p37 suite [[ZpdFzpdM2,ZpdFzpdM2Check]]."),
+    ("2026-12-23", "Low-Degree $f$-Zero-Product-Determined Forms on $M_2(F)$ v3",
+     "The tenth program paper is extended to v3: the quartic trace condition, the reduction for nonzero coefficient sum to the $81$-dimensional core lemma, the $\\mathbb F_2$ trace theorem and its extension to all characteristic-two fields, the core-not-enough example, the squarefree-determinant theorem and the regular-zero theorem over algebraically closed fields. The published checker adds the p40 suite and the core example check [[ZpdFzpdM2,ZpdFzpdM2Check]]."),
     ("2026-12-23", "Degree-two and degree-four results formalized in Lean",
      "The degree-two theorem, $\\operatorname{PI}_{2,4}=F s_4$, the degree-four witness pair, Proposition 4.5 and $N(2)=4$ of *The Degree-Three Multilinear Nullstellensatz for Matrix Algebras* are formalized in `lean/Research/Zpd/MultilinearNullstellensatzM2Deg4.lean` (114 declarations, clean axiom audit) [[ZpdNullstellensatz]]."),
 ]
@@ -321,7 +323,7 @@ PAPERS = [
     ('Affine Rank Avoidance in Seven-Dimensional Algebras with $\\dim A^2=5$', 'https://www.alphaxiv.org/abs/2612.affine-rank-seven-dimensional-algebras', 'zpd-affine-rank-dim7-v1.pdf'),
     ('Degree-Five Multilinear Polynomials on $M_3(F)$: Identities and Support Inclusion', 'https://www.alphaxiv.org/abs/2612.degree-five-multilinear-polynomials-support-inclusion', 'zpd-nullstellensatz-m3-d5-v1.pdf'),
     ('Eight-Dimensional Zero Product Determined Algebras with Non-Split Semisimple Quotient', 'https://www.alphaxiv.org/abs/2612.zero-product-determined-algebras', 'zpd-dim8-nonsplit-v2.pdf'),
-    ('Low-Degree $f$-Zero-Product-Determined Forms on $M_2(F)$', 'https://www.alphaxiv.org/abs/2612.low-degree-fzpd-matrix-forms', 'zpd-fzpd-m2-v2.pdf'),
+    ('Low-Degree $f$-Zero-Product-Determined Forms on $M_2(F)$', 'https://www.alphaxiv.org/abs/2612.low-degree-fzpd-matrix-forms', 'zpd-fzpd-m2-v3.pdf'),
     ('Affine Rank Avoidance for the Model Algebra $A_5$', 'https://www.alphaxiv.org/abs/2612.affine-rank-avoidance-model-algebra', 'zpd-affine-rank-a5-v1.pdf'),
     ('Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$', 'https://www.alphaxiv.org/abs/2612.affine-rank-avoidance-model-algebras', 'zpd-affine-rank-a4-v1.pdf'),
     ('Affine Rank Avoidance for the Nilpotent $(1,1)$ Algebra $N_{11}$ over $\\mathbb F_2$', '', 'zpd-affine-rank-n11-v1.pdf'),
@@ -341,7 +343,7 @@ CONJECTURES = [
     ("Is every nonunital matrix algebra zero-product determined?",
      "Gardella–Thiel 2023, Question 3.9", "Refuted", "ZPD-A09; the paper shows that $M_n(A)$ is zero-product balanced and not zpd for every field and every $n\\ge2$ [[ZpdNonunitalMatrix]]."),
     ("For which multilinear polynomials $f$ is $M_d(F)$ f-zpd?",
-     "Bajuk–Bresar–Fagundes–Ioppolo 2024, §1", "Partly settled: degree three over every field; quartic strata on $M_2(F)$", "ZPD-A12; positive for $x_1x_2$, $[x_1,x_2]$ and $x_1\\circ x_2$. Paper *Low-Degree $f$-Zero-Product-Determined Forms on $M_2(F)$* v2 proves the complete degree-three classification over every field and settles the $\\mathbb F_2$ quartic classification and explicit quartic strata over $\\mathbb F_3$ and $\\mathbb F_4$; the quartic classification over $\\mathbb F_3$ and $\\mathbb F_4$ and the general classification remain open [[ZpdFzpdM2]]."),
+     "Bajuk–Bresar–Fagundes–Ioppolo 2024, §1", "Partly settled: degree three over every field; quartic strata on $M_2(F)$", "ZPD-A12; positive for $x_1x_2$, $[x_1,x_2]$ and $x_1\\circ x_2$. Paper *Low-Degree $f$-Zero-Product-Determined Forms on $M_2(F)$* v3 proves the complete degree-three classification over every field, the quartic trace condition, the core-lemma reduction for nonzero coefficient sum, the $\\mathbb F_2$ trace theorem and extension, and the squarefree-determinant and regular-zero partial positivity theorems over algebraically closed fields; the trace conjecture, the core lemma over arbitrary fields, the quartic classification over $\\mathbb F_3$ and $\\mathbb F_4$ and the general classification remain open [[ZpdFzpdM2]]."),
     ("What is the sharp bound $N(d)$ in the multilinear Nullstellensatz?",
      "Bajuk–Bresar–Fagundes–Ioppolo 2024, §4", "Partly settled: $N(2)=4$, open for $d\\ge3$", "ZPD-A13; the program settles $d=2$ with $N(2)=4$, and proves $\\operatorname{PI}_{d,3}=0$ and $N(d)\\ge4$ for every $d\\ge2$, with $\\operatorname{PI}_{d,4}=0$ for $d\\ge3$ [[ZpdNullstellensatz]]."),
 ]
@@ -385,6 +387,7 @@ TRIAL_LOG = [
     "**P36, ZPD-A07.** Nine-dimensional split-basic census; checker passed, candidate.",
     "**P37, ZPD-A12.** Uniform degree-three $f$-zpd classification over every field; paper *Low-Degree $f$-Zero-Product-Determined Forms on $M_2(F)$* v2.",
     "**P38, ZPD-A09.** Repair of the $A_3/A_4$ slice and $m_{\\mathbb F_2}(N_{11})=40$; papers *Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$* and *Affine Rank Avoidance for the Nilpotent (1,1) Algebra $N_{11}$ over $\\mathbb F_2$*.",
+    "**P40, ZPD-A12.** Quartic trace condition, core-lemma reduction, $\\mathbb F_2$ trace theorem, squarefree-determinant and regular-zero partial theorems; trace conjecture wall; paper *Low-Degree $f$-Zero-Product-Determined Forms on $M_2(F)$* v3.",
 ]
 
 BIBTEX = """@misc{AdrabiZPDProgram,

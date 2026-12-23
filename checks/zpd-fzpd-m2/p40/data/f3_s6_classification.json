@@ -1,0 +1,60 @@
+{
+ "total_support6_S0_forms": 1480556,
+ "orbits": 31581,
+ "negative_orbits": 5,
+ "negative_forms": 132,
+ "negative_indices": [
+  18716,
+  18718,
+  18723,
+  20054,
+  20075
+ ],
+ "negative_records": [
+  {
+   "index": 18716,
+   "rep": "1 2 0 0 0 0 2 1 0 0 0 0 0 0 0 0 2 1 0 0 0 0 0 0",
+   "rank": 251,
+   "dimU": 4,
+   "target": 252,
+   "orbit_size": 24,
+   "nzeros": 49420
+  },
+  {
+   "index": 18718,
+   "rep": "1 1 0 0 0 0 2 2 0 0 0 0 0 0 0 0 2 1 0 0 0 0 0 0",
+   "rank": 251,
+   "dimU": 4,
+   "target": 252,
+   "orbit_size": 24,
+   "nzeros": 49420
+  },
+  {
+   "index": 18723,
+   "rep": "1 2 0 0 0 0 2 2 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 1",
+   "rank": 250,
+   "dimU": 4,
+   "target": 252,
+   "orbit_size": 24,
+   "nzeros": 37600
+  },
+  {
+   "index": 20054,
+   "rep": "1 1 0 0 0 0 2 0 0 0 0 0 0 0 0 0 2 2 0 0 0 0 0 1",
+   "rank": 250,
+   "dimU": 4,
+   "target": 252,
+   "orbit_size": 48,
+   "nzeros": 37600
+  },
+  {
+   "index": 20075,
+   "rep": "1 2 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 1 2",
+   "rank": 251,
+   "dimU": 4,
+   "target": 252,
+   "orbit_size": 12,
+   "nzeros": 48988
+  }
+ ]
+}
