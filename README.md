@@ -120,9 +120,6 @@ Recent OMM reports (2026-12-23):
 The site shows the program results and a short trial log of each OMM trial and its result as bullet lists.
 
 
-## Interactive axiom path
-
-The interactive axiom path traces every result from the definitions and axioms to the open conjectures: <https://abderrahim-lectures.github.io/zero-product-determined/axiom-path.html>. The current path has 226 nodes: 149 proved, 57 cited, 18 open and 2 refuted.
 
 ## Lean checks
 
