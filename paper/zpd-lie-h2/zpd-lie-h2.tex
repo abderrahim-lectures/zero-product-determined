@@ -62,13 +62,16 @@ zero product determined; 2-cocycle; coboundary; second cohomology
 
 \section{Introduction}
 
-We recall the two definitions used in the paper.
+The zero product condition was introduced for matrix algebras and for general algebras \citep[Section 1]{BresarGrasicOrtega2009}.
+For Lie algebras it has a natural form, and it was studied by Bre\v{s}ar, Guo, Liu, L\"u and Zhao \citep{BresarGuoLiuLuZhao2019}.
+Recall that a Lie algebra over a field $F$ is a vector space with a bilinear alternating bracket that satisfies the Jacobi identity.
+We write $[L,L]$ for the linear span of the commutators $[x,y]$ with $x,y\in L$, and we call $L$ abelian when $[x,y]=0$ for all $x,y\in L$.
 
 \begin{definition}[{\cite[Section 1]{BresarGuoLiuLuZhao2019}}]\label{def:zpd}
 A Lie algebra $L$ over a field $F$ is \emph{zero product determined} (zpd) if for every bilinear map $f:L\times L\to F$ with $f(x,y)=0$ whenever $[x,y]=0$, there is a linear map $\Phi:[L,L]\to F$ with $f(x,y)=\Phi([x,y])$ for all $x,y\in L$.
 \end{definition}
 
-We next recall the second cohomology.
+The second cohomology gives a second property to compare with zpd.
 
 \begin{definition}[{\cite[Remark 3.4]{Bresar2021}}]\label{def:h2}
 Let $L$ be a Lie algebra over a field $F$.
@@ -82,32 +85,27 @@ The second cohomology $H^2(L,F)$ is the space of 2-cocycles modulo the space of 
 We write $H^2(L,F)=0$ when every 2-cocycle is a coboundary.
 \end{definition}
 
-We record one elementary observation about coboundaries.
+Every coboundary is a 2-cocycle.
 
 \begin{remark}\label{rem:coboundary-cocycle}
 Every coboundary is a 2-cocycle.
 Indeed, $\tau([x,y])$ is skew-symmetric, and the cocycle identity follows from the Jacobi identity \citep[Definition 3.1]{Bresar2021}.
 \end{remark}
 
-The notion of a zero product determined algebra was introduced by \citet[Section 1]{BresarGrasicOrtega2009} for matrix algebras and for general algebras.
-For Lie algebras it has a natural form.
-A Lie algebra $L$ over a field $F$ is zero product determined when every bilinear functional that vanishes on commuting pairs is a coboundary \citep[Section 1]{BresarGuoLiuLuZhao2019}.
+A Lie algebra $L$ over a field $F$ is zpd when every bilinear functional that vanishes on commuting pairs is a coboundary \citep[Section 1]{BresarGuoLiuLuZhao2019}.
 The book of \citet[Remark 3.4]{Bresar2021} points out a strong resemblance between this property and the vanishing of the second cohomology $H^2(L,F)$.
-The book also says that the two problems are independent in general.
-It does not give explicit separating examples for both implications.
+It also says that the two problems are independent in general, but it gives no explicit separating examples for both implications.
 
 The main purpose of this paper is to give such examples.
-This paper belongs to the series Zero Product Determined Algebras: the algebraic programme; it settles the comparison between zero product determined Lie algebras and Lie algebras with vanishing second cohomology. % claim-ok: series statement about this paper
+This paper belongs to the series Zero Product Determined Algebras: the algebraic programme. % claim-ok: series statement about this paper
 We show that both implications fail.
-Section~\ref{sec:abelian} treats the two-dimensional abelian Lie algebra.
-It is zpd and has a nonzero second cohomology.
-Section~\ref{sec:l4} treats a four-dimensional Lie algebra over a field of characteristic zero.
-Its second cohomology vanishes, and it is not zpd.
+Section~\ref{sec:abelian} treats the two-dimensional abelian Lie algebra: it is zpd and has a nonzero second cohomology.
+Section~\ref{sec:l4} treats a four-dimensional Lie algebra over a field of characteristic zero: its second cohomology vanishes and it is not zpd.
 
 \section{The two-dimensional abelian Lie algebra}\label{sec:abelian}
 
 Throughout this section $F$ is a field and $L$ is the two-dimensional abelian Lie algebra over $F$.
-We show that $L$ is zpd and that $H^2(L,F)$ is not zero.
+We show that $L$ is zpd and that $H^2(L,F)$ is nonzero.
 
 \begin{proposition}\label{prop:abelian}
 Let $L$ be the two-dimensional abelian Lie algebra over a field $F$.
