@@ -725,7 +725,7 @@ def main():
   <a class="brand" href="#top"><span class="prompt">❯</span> zpd <span class="brand-dim">/ algebraic program</span></a>
   <div class="navlinks">
     <a href="#problem">Problem</a><a href="#papers">Papers</a><a href="#timeline">Timeline</a><a href="#results">Results</a>
-    <a href="#conjectures">Conjectures</a><a href="#progress">Progress</a><a href="#axiom-path">Axiom path</a>
+    <a href="#conjectures">Conjectures</a><a href="#progress">Progress</a>
     <a href="#lean">Lean</a><a href="#references">References</a>
     <a class="gh" href="https://github.com/abderrahim-lectures/zero-product-determined" target="_blank" rel="noopener">GitHub</a>
   </div>
@@ -798,12 +798,6 @@ def main():
 </div></section>
 
 
-<section id="axiom-path"><div class="wrap">
-  <h2>Interactive axiom path</h2>
-  <p class="sec-sub">The axiom path traces every result from the definitions and axioms to the open conjectures.</p>
-  <div class="prose"><p>The current path has <strong>{n_nodes}</strong> nodes: <strong>{by_status.get("proved", 0)}</strong> proved, <strong>{by_status.get("cited", 0)}</strong> cited, <strong>{by_status.get("refuted", 0)}</strong> refuted and <strong>{n_open}</strong> open. The interactive graph supports search, facet filters and a step-through debugger.</p></div>
-  <a class="btn primary" href="axiom-path.html">Open the interactive axiom path</a>
-</div></section>
 
 <section id="lean"><div class="wrap">
   <h2>Lean checks</h2>
