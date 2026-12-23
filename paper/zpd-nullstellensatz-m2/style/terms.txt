@@ -2,12 +2,16 @@ associative
 bilinear
 characteristic
 commutator
+deterministic
 idempotent
 identities
 identity
+injective
+injectivity
 linear
 matrices
 matrix
+monomials
 multilinear
 multilinearity
 nonassociative

@@ -1,5 +1,5 @@
 \documentclass[]{interact}
-% Version: v1 (2026-12-23) — initial draft: the degree-three multilinear Nullstellensatz for M_2(F) and N(2)=4
+% Version: v2 (2026-12-23) — extend the degree-three theorem to M_d(F) for every d, add PI_{3,4}=0 and the degree-four wall
 % Search skipped: elicit (no Elicit MCP tool is connected in this session; the prior-art sweep is recorded in the programme search log)
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -9,7 +9,7 @@
 \usepackage{enumitem}
 \usepackage[hidelinks,pagebackref=false]{hyperref}
 \usepackage[all]{hypcap}
-\hypersetup{linktoc=all,pdftitle={The Multilinear Nullstellensatz for 2 by 2 Matrices and the Sharp Bound N(2)=4},pdfauthor={Abderrahim Adrabi}}
+\hypersetup{linktoc=all,pdftitle={The Degree-Three Multilinear Nullstellensatz for Matrix Algebras and the Sharp Bound N(2)=4},pdfauthor={Abderrahim Adrabi}}
 \usepackage[numbers,sort&compress]{natbib}
 \bibpunct[, ]{[}{]}{,}{n}{,}{,}
 \renewcommand\bibfont{\fontsize{10}{12}\selectfont}
@@ -30,11 +30,11 @@
 
 \allowdisplaybreaks
 \raggedbottom
-\newcommand{\paperversion}{1}
+\newcommand{\paperversion}{2}
 \newcommand{\releaseDate}{2026/12/23}
 
 \begin{document}
-\title{The Multilinear Nullstellensatz for 2 by 2 Matrices and the Sharp Bound $N(2)=4$}
+\title{The Degree-Three Multilinear Nullstellensatz for Matrix Algebras and the Sharp Bound $N(2)=4$}
 \author{
 \name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma}}
 	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Faculty of Educational Sciences, Mohammed V University in Rabat, Morocco}
@@ -53,6 +53,10 @@ A second proof shows that if $Z(f)$ is contained in $Z(g)$ and the coefficient v
 The paper proves that the sharp bound $N(2)$ equals $4$.
 It proves that the standard polynomial $s_4$ spans the space of degree-four multilinear identities on $M_2(F)$.
 The polynomials $[x_1,x_2][x_3,x_4]$ and $[x_3,x_4][x_1,x_2]$ have the same zero set and are not linearly dependent modulo identities.
+For the block embedding of $M_2(F)$ into $M_d(F)$, the inclusion $Z_{M_d(F)}(f)\subseteq Z_{M_d(F)}(g)$ implies $Z_{M_2(F)}(f)\subseteq Z_{M_2(F)}(g)$.
+The paper proves that $Z_{M_d(F)}(f)\subseteq Z_{M_d(F)}(g)$ implies $g\in Ff$ for all $f,g\in P_3$ and all $d\ge2$.
+The paper proves $\operatorname{PI}_{d,3}=0$ and $N(d)\ge4$ for every $d\ge2$.
+For $M_3(F)$ it proves $\operatorname{PI}_{3,4}=0$ and that the $M_2$ degree-four pair does not lift.
 \end{abstract}
 
 \begin{keywords}
@@ -124,11 +128,14 @@ Z(f)\subseteq Z(g)\quad\Longrightarrow\quad g=\lambda f+h
 for some $\lambda\in F$ and some $h\in\operatorname{PI}_{d,m}$.
 \end{definition}
 
-This paper belongs to the series Zero Product Determined Algebras: the algebraic programme; it settles the degree-three case for $M_2(F)$ and the value $N(2)=4$. % claim-ok: series statement about this paper
+This paper belongs to the series Zero Product Determined Algebras: the algebraic programme. % claim-ok: series statement about this paper
+We settle the degree-three case for $M_2(F)$, the value $N(2)=4$, and the degree-three case for $M_d(F)$ over every $d\ge2$.
 We state the contributions in the order of the sections.
 Section~\ref{sec:m3} proves that $Z(f)\subseteq Z(g)$ implies $g\in Ff$ for all $f,g\in P_3$ over every field (Theorem~\ref{thm:m3}), and it proves $\operatorname{PI}_{2,3}=0$ (Corollary~\ref{cor:pi23}).
 Section~\ref{sec:bilinear} gives a second proof through three bilinear forms and one exceptional plane (Proposition~\ref{prop:constraints} and Lemma~\ref{lem:lieplane}).
 Section~\ref{sec:n2} proves the degree-two and degree-four cases (Lemma~\ref{lem:degree-two} and Lemma~\ref{lem:pi24}) and obtains $N(2)=4$ (Theorem~\ref{thm:sharp}).
+Section~\ref{sec:all-d} extends the degree-three theorem to $M_d(F)$ for every $d\ge2$ (Theorem~\ref{thm:all-d-m3}), $\operatorname{PI}_{d,3}=0$ (Corollary~\ref{cor:all-d-pi}) and $N(d)\ge4$ (Corollary~\ref{cor:all-d-n4}).
+Section~\ref{sec:m3deg4} records the proved facts and the wall at degree four for $M_3(F)$ (Lemma~\ref{lem:pi34-zero} and Proposition~\ref{prop:no-lift}).
 Section~\ref{sec:checks} lists the exact certificates and the reproduction command (Remark~\ref{rem:certificates}).
 We use the notation of the source paper \citep[Section 4]{BajukBresarFagundesIoppolo2024} throughout.
 
@@ -661,6 +668,155 @@ Together with $N(2)\ge4$ this gives $N(2)=4$.
 This proves the theorem.
 \end{proof}
 
+We record the pair behind the degree-four failure.
+
+\begin{proposition}\label{prop:pair}
+Put $f_4=[x_1,x_2][x_3,x_4]$ and $g_4=[x_3,x_4][x_1,x_2]$.
+Then $Z(f_4)=Z(g_4)$ over every field, and $g_4\notin Ff_4+\operatorname{PI}_{2,4}$.
+\end{proposition}
+
+\begin{proof}
+Equation (4.2) and the argument after it give $Z(f_4)=Z(g_4)$.
+Evaluation at (4.3) and equation (4.4), together with Lemma~\ref{lem:pi24}, give $g_4\notin Ff_4+\operatorname{PI}_{2,4}$.
+This proves the proposition.
+\end{proof}
+
+\section{The degree-three theorem for every matrix algebra}\label{sec:all-d}
+
+This section extends Theorem~\ref{thm:m3} from $M_2(F)$ to $M_d(F)$ for every $d\ge2$.
+We use the block embedding of $M_2(F)$ in $M_d(F)$ and need no new computation.
+
+\begin{lemma}\label{lem:embedding}
+Let $F$ be a field, let $d\ge2$, and define $\iota:M_2(F)\to M_d(F)$ by
+\[
+\iota(B)=\begin{pmatrix}B&0\\0&0_{d-2}\end{pmatrix}.
+\]
+Then $\iota$ is an injective $F$-algebra homomorphism.
+For every multilinear $h\in P_m$ and all $b_1,\dots,b_m\in M_2(F)$,
+\[
+h\bigl(\iota(b_1),\dots,\iota(b_m)\bigr)=\iota\bigl(h(b_1,\dots,b_m)\bigr).
+\tag{5.1}
+\]
+\end{lemma}
+
+\begin{proof}
+The map $\iota$ is an injective ring map that fixes $F$, so $\iota(BC)=\iota(B)\iota(C)$ for all $B,C\in M_2(F)$.
+Expanding $h$ in the six words gives (5.1).
+Let $(b_1,\dots,b_m)\in Z_{M_2(F)}(f)$.
+Then $f(\iota(b))=\iota(0)=0$, so $\iota(b)\in Z_{M_d(F)}(f)\subseteq Z_{M_d(F)}(g)$.
+Hence $\iota(g(b))=0$, and injectivity gives $g(b)=0$.
+This proves the lemma.
+\end{proof}
+
+The lemma has the following consequence for zero sets. % claim-ok: links lemma to corollary
+
+\begin{corollary}\label{cor:embedding-zero}
+Let $F$ be a field, $d\ge2$, and $f,g\in P_m$.
+If $Z_{M_d(F)}(f)\subseteq Z_{M_d(F)}(g)$, then $Z_{M_2(F)}(f)\subseteq Z_{M_2(F)}(g)$.
+\end{corollary}
+
+\begin{proof}
+Let $b\in Z_{M_2(F)}(f)$.
+By (5.1), $f(\iota(b))=\iota(0)=0$, so $\iota(b)\in Z_{M_d(F)}(f)\subseteq Z_{M_d(F)}(g)$.
+Hence $\iota(g(b))=0$, and injectivity of $\iota$ gives $g(b)=0$.
+This proves the corollary.
+\end{proof}
+
+We can now extend the theorem.
+
+\begin{theorem}\label{thm:all-d-m3}
+Let $F$ be a field, let $d\ge2$, and let $f,g\in P_3$.
+If $Z_{M_d(F)}(f)\subseteq Z_{M_d(F)}(g)$, then $g\in Ff$.
+\end{theorem}
+
+\begin{proof}
+Apply Corollary~\ref{cor:embedding-zero} to the inclusion of zero sets.
+Then $Z_{M_2(F)}(f)\subseteq Z_{M_2(F)}(g)$, and Theorem~\ref{thm:m3} gives $g=\lambda f$ for some $\lambda\in F$.
+This proves the theorem.
+\end{proof}
+
+We record the vanishing of the degree-three identities.
+
+\begin{corollary}\label{cor:all-d-pi}
+For every field $F$ and every $d\ge2$, we have $\operatorname{PI}_{d,3}=0$.
+\end{corollary}
+
+\begin{proof}
+Let $h\in\operatorname{PI}_{d,3}$.
+For every $b\in M_2(F)^3$, equation (5.1) gives $h(\iota(b))=\iota(h(b))=0$.
+Hence $h\in\operatorname{PI}_{2,3}=0$ by Corollary~\ref{cor:pi23}, so $h=0$.
+This proves the corollary.
+\end{proof}
+
+We next record the bound on $N(d)$.
+
+\begin{corollary}\label{cor:all-d-n4}
+For every field $F$ and every $d\ge2$, we have $N(d)\ge4$.
+\end{corollary}
+
+\begin{proof}
+We check the cases $m=1,2,3$ of Definition~\ref{def:N}.
+At $m=1$, $P_1=F x_1$ is one-dimensional.
+At $m=2$, Corollary~\ref{cor:embedding-zero} and Lemma~\ref{lem:degree-two} give $g\in Ff$ for every $d\ge2$, and $\operatorname{PI}_{d,2}=0$ follows from (5.1) and Example~\ref{ex:pi2}.
+At $m=3$, Theorem~\ref{thm:all-d-m3} gives the claim.
+Thus $N(d)\ge4$.
+This proves the corollary.
+\end{proof}
+
+\section{The degree-four wall for $M_3(F)$}\label{sec:m3deg4}
+
+This section records what is proved at degree four for $M_3(F)$ and the exact point where the argument stops.
+We first show that the degree-four identities of $M_3(F)$ vanish.
+
+\begin{lemma}\label{lem:pi34-zero}
+For every field $F$, we have $\operatorname{PI}_{3,4}=0$.
+\end{lemma}
+
+\begin{proof}
+Let $h\in\operatorname{PI}_{3,4}$.
+By Lemma~\ref{lem:embedding}, $h\in\operatorname{PI}_{2,4}$.
+By Lemma~\ref{lem:pi24}, $\operatorname{PI}_{2,4}=F s_4$, so $h=c\,s_4$ for some $c\in F$.
+We evaluate $s_4$ at $(E_{12},E_{23},E_{31},E_{22})$.
+A direct computation gives
+\[
+s_4(E_{12},E_{23},E_{31},E_{22})=E_{11}-E_{22}\ne0.
+\tag{6.1}
+\]
+This identity holds over every field, including characteristics $2$ and $3$.
+Hence $c=0$ and $h=0$.
+This proves the lemma.
+\end{proof}
+
+The degree-four pair of Theorem~\ref{thm:sharp} does not lift from $M_2(F)$ to $M_3(F)$.
+
+\begin{proposition}\label{prop:no-lift}
+Let $f_4=[x_1,x_2][x_3,x_4]$ and $g_4=[x_3,x_4][x_1,x_2]$.
+Over every field $F$, the inclusion $Z_{M_3(F)}(f_4)\subseteq Z_{M_3(F)}(g_4)$ fails.
+\end{proposition}
+
+\begin{proof}
+Take
+\[
+a=E_{11},\qquad b=E_{12},\qquad c=E_{13},\qquad d=E_{31}.
+\]
+Then $U=[a,b]=E_{12}$ and $V=[c,d]=E_{11}-E_{33}$.
+Hence
+\[
+f_4(a,b,c,d)=UV=E_{12}(E_{11}-E_{33})=0,
+\]
+while
+\[
+g_4(a,b,c,d)=VU=(E_{11}-E_{33})E_{12}=E_{12}\ne0.
+\]
+This proves the proposition.
+\end{proof}
+
+Therefore the degree-four failure of $M_2(F)$ does not transfer upward.
+We run exact deterministic tests for $M_3(F)$ at degree four; they find no further counterexample.
+We verify rank $23$ over $\mathbb Q$ for $33$ named coefficient vectors: the $24$ basis words, $s_4$, $f_4$, $g_4$ and six degree-four Lie monomials.
+We also check zero-generation rank $23$ over $\mathbb F_2$, $\mathbb F_3$, $\mathbb F_7$, $\mathbb F_{1000003}$ and $\mathbb Q$ for the tested vectors.
+We leave open whether $W_{M_3(F)}(f)=Ff$ for every $f\in P_4$.
+
 \section{Exact verification}\label{sec:checks}
 
 This section lists the exact certificates for the finite computations and the one reproduction command.
@@ -678,8 +834,11 @@ We describe the standalone checker, which uses exact integer and symbolic arithm
 \item The degree-two witness and the degree-four evaluation (4.4).
 \item A $23\times23$ integer minor with determinant $\pm1$, and the kernel condition for $s_4$.
 \item All nonzero $f\in P_3$ over $\mathbb{F}_2$ against all $4096$ triples of $2\times2$ matrices over $\mathbb{F}_2$.
+\item The embedding identity (5.1) with generic entries of $2\times2$ matrices.
+\item The evaluation (6.1) of $s_4$ and the non-lift witness of Proposition~\ref{prop:no-lift}.
+\item Rank $23$ over $\mathbb Q$ for $33$ degree-four coefficient vectors, the modular and rational zero-generation tests, and the exhaustive $9^4$ template search in $M_3$.
 \end{enumerate}
-For each $f$ in the last item, the zero constraints on $g$ have rank $5$ in the six-dimensional space $P_3$.
+For each $f$ in item (ix), the zero constraints on $g$ have rank $5$ in the six-dimensional space $P_3$.
 
 We use Python 3 and the exact algebra package SymPy in the checker.
 We publish the checker, a certificate table with the selected minor data, and a record of the files in one folder.
@@ -688,9 +847,11 @@ We note that it prints \texttt{ALL CERTIFICATES VERIFIED} and exits with code ze
 
 We close with the scope of the result.
 The source theorem gives the bound $m<2d-3$, which at $d=2$ covers no degree $m\ge1$.
-We handle $m=3$ for $d=2$ directly above.
+We handle $m=3$ for every $d\ge2$ by the block embedding, and we obtain $N(d)\ge4$ for every $d\ge2$.
+For $d=2$ we also have the sharp value $N(2)=4$.
 For $d\ge3$ the exact value of $N(d)$ remains open in the source paper \citep[Section 4]{BajukBresarFagundesIoppolo2024}.
-The proof of Theorem~\ref{thm:m3} uses special identities of $2\times2$ matrices, so it does not extend to $M_d(F)$ for $d\ge3$ without a new argument.
+For $M_3(F)$ at degree four, Lemma~\ref{lem:pi34-zero} gives $\operatorname{PI}_{3,4}=0$ and Proposition~\ref{prop:no-lift} shows that the $M_2$ pair does not lift.
+The question whether $W_{M_3(F)}(f)=Ff$ for every $f\in P_4$ remains open.
 
 \begin{remark}\label{rem:certificates}
 The finite computations above are checked by one standalone exact checker.
