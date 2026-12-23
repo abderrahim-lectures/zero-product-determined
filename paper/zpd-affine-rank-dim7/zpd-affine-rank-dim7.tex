@@ -1,0 +1,1164 @@
+\documentclass[]{interact}
+% Version: v1 (2026-12-23) — affine rank avoidance for 7-dimensional algebras with dim A^2 = 5
+% Search skipped: elicit (no Elicit MCP tool is connected in this session; the prior-art sweep is recorded in the program search log)
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={Affine Rank Avoidance in Seven-Dimensional Algebras with Dim A^2 = 5},pdfauthor={Abderrahim Adrabi}}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/23}
+
+\begin{document}
+\title{Affine Rank Avoidance in Seven-Dimensional Algebras with $\dim A^2=5$}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Faculty of Educational Sciences, Mohammed V University in Rabat, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\enlargethispage{1\baselineskip}
+
+\begin{abstract}
+Let $K$ be a field and let $A$ be a seven-dimensional associative $K$-algebra with $\dim_K A^2=5$.
+Let $\mu_A:A\otimes_K A\to A$ be the multiplication map, and let $m(A)$ be the maximal affine dimension of an affine subspace of $\ker\mu_A$ whose tensors all have rank at least three.
+We study the decomposition class $A=X_1\oplus X_0=Y_1\oplus Y_0$, where $X_0\subseteq\operatorname{Ann}_\ell(A)$, $Y_0\subseteq\operatorname{Ann}_r(A)$, and $\dim X_1=\dim Y_1=3$.
+We prove that this class has exactly $13$ isomorphism classes over every field: $8$ non-nilpotent classes and $5$ nilpotent classes.
+We prove that every multiplication kernel in this class is left-right equivalent to one of five normal forms.
+We prove the exact values $m(\mathcal K_A)=m(\mathcal K_{A'})=m(\mathcal K_{A''})=41$ for the three normal forms of type A.
+We prove $m(\mathcal K_B)=40$ for the normal form of type B.
+We prove $m(\mathcal K_C)=41$ for the normal form of type C.
+We prove that $m(A)=41$ for nine classes and $m(A)=40$ for four classes.
+We prove that $m(A)$ does not depend on the choice of the decompositions.
+Thus no algebra in this class reaches the affine rank bound $43$.
+All statements hold over every field.
+\end{abstract}
+
+\begin{keywords}
+zero product determined; tensor rank; affine rank bound; matrix algebra
+\end{keywords}
+
+\begin{amscode}
+16S50; 15A03
+\end{amscode}
+
+\section{Introduction}
+
+For an associative algebra $A$ over a field $K$ let $\mu_A:A\otimes_K A\to A$ be the multiplication map $\mu_A(a\otimes b)=ab$.
+We recall the notion of a zero product determined algebra from the book of Bre\v{s}ar \citep[Definition 1.1]{Bresar2021}.
+
+\begin{definition}[{\cite[Definition 1.1]{Bresar2021}}]\label{def:zpd}
+A nonassociative algebra $A$ over $K$ is \emph{zero product determined} (zpd) if every bilinear functional $\varphi:A\times A\to K$ with $\varphi(x,y)=0$ whenever $xy=0$ has the form $\varphi(x,y)=\tau(xy)$ for a linear functional $\tau$ on $A$.
+\end{definition}
+
+The tensor criterion of the same book turns this definition into an equality in $A\otimes_K A$ \citep[Proposition 1.3]{Bresar2021}.
+The kernel $\ker\mu_A$ and its elements of bounded tensor rank measure how far an algebra is from this condition.
+For a tensor $z\in A\otimes_K A$ we write $\operatorname{trank}(z)$ for its tensor rank, the least $r$ with $z=\sum_{j=1}^r a_j\otimes b_j$.
+When $A$ is finite-dimensional, a choice of bases of $A$ in the two tensor factors identifies $A\otimes_K A$ with a full matrix algebra, and $\operatorname{trank}(z)$ is the matrix rank.
+We study the following quantity. Define
+\[
+R_{\le2}(A)=\{z\in\ker\mu_A:\operatorname{trank}(z)\le2\}
+\]
+and
+\[
+\begin{aligned}
+m(A)=\max\{\dim_{\mathrm{aff}}S:S\subseteq\ker\mu_A\text{ affine and}\\
+S\cap R_{\le2}(A)=\varnothing\}.
+\end{aligned}
+\]
+Thus $m(A)$ is the largest affine dimension of a subspace of $\ker\mu_A$ on which every tensor has rank at least three.
+The affine rank bound of de Seguins Pazzis \citep[Theorem 9]{Rubei2024} gives the general bound $m(A)\le43$ for every seven-dimensional algebra $A$, because $\ker\mu_A\subseteq A\otimes_K A\cong M_7(K)$.
+
+In an earlier paper of the program \citep[Section 2]{AdrabiMinimalNonunital} we defined the filtration $R_n(A)$ of $\ker\mu_A$. This filtration is spanned by kernel tensors of rank at most $n$. We proved $d_{\min}(K)=8$ for the minimal dimension of a non-unital algebra $A$ with $M_2(A)$ not zero product determined \citep[Theorem 4.14]{AdrabiMinimalNonunital}.
+The present paper studies the affine version of the rank condition for seven-dimensional algebras with $\dim A^2=5$.
+
+We fix the following class of algebras.
+
+\begin{definition}\label{def:decomposition}% ours: the decomposition class is defined in this paper
+Let $A$ be a seven-dimensional associative $K$-algebra with $\dim_K A^2=5$.
+Let $L=\operatorname{Ann}_\ell(A)=\{a\in A:aA=0\}$ and $R=\operatorname{Ann}_r(A)=\{a\in A:Aa=0\}$.
+We say that $A$ lies in the decomposition class if there are decompositions
+\[
+A=X_1\oplus X_0=Y_1\oplus Y_0,\qquad
+X_0\subseteq L,\quad Y_0\subseteq R,
+\]
+\[
+\dim X_1=\dim Y_1=3,\quad \dim X_0=\dim Y_0=4.
+\tag{1.1}
+\]
+\end{definition}
+
+The condition (1.1) is equivalent to $\dim L\ge4$ and $\dim R\ge4$. % claim-ok: proof in the next sentences
+Indeed, if (1.1) holds, then $\dim L\ge4$ and $\dim R\ge4$. % claim-ok: proof in the next sentences
+Conversely, choose $X_0\subseteq L$ and $Y_0\subseteq R$ of dimension $4$, and choose complements $X_1$ and $Y_1$.
+Then $X_0A=AY_0=0$, so $A^2=A\cdot A=X_1Y_1$ (the products $X_0A$, $AY_0$ and $X_0Y_0$ vanish), and the decompositions (1.1) hold.
+
+We study the following question.
+For an algebra $A$ in the decomposition class, what is the exact value of $m(A)$?
+
+This paper is part of the series Zero Product Determined Algebras: the algebraic program; it studies affine rank avoidance in the multiplication kernel of seven-dimensional algebras. % claim-ok: series statement about this paper
+Section~\ref{sec:prelim} records two elementary lemmas.
+Section~\ref{sec:classes} classifies the algebras in the decomposition class: there are exactly $8$ non-nilpotent classes (Theorem~\ref{thm:nonnilpotent}) and $5$ nilpotent classes (Theorem~\ref{thm:nilpotent}).
+Section~\ref{sec:kernels} determines the multiplication kernels of all classes (Theorem~\ref{thm:kernels}).
+Section~\ref{sec:lower} constructs affine spaces of rank at least three.
+Section~\ref{sec:upper} proves the upper bounds, including the sparse point lemma (Lemma~\ref{lem:sparse}) and the reciprocal pair lemma (Lemma~\ref{lem:reciprocal}).
+Section~\ref{sec:main} proves the exact values (Theorem~\ref{thm:main}).
+Section~\ref{sec:checks} lists the exact certificates.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout the paper $K$ is a field and all algebras are finite-dimensional associative $K$-algebras, which need not be unital.
+For a tensor $z\in A\otimes_K A\cong M_7(K)$ we write $\operatorname{rank}(z)$ for the matrix rank in any bases of $A$ in the two tensor factors.
+This rank does not depend on the choice of bases. % claim-ok: standard basis independence of matrix rank
+
+We first record that $m$ depends only on the left-right equivalence class of the kernel.
+
+\begin{lemma}\label{lem:left-right}
+Let $K$ be a field, let $3\times3$ matrices act on the first three basis vectors of $K^7$, and let $V_{\mathcal K}\subseteq M_7(K)$ be the space of matrices whose top-left $3\times3$ block lies in a subspace $\mathcal K\le M_3(K)$.
+For $P,Q\in\mathrm{GL}_3(K)$ define $\mathcal K'=P\mathcal K Q$.
+Then $m(\mathcal K')=m(\mathcal K)$.
+Also $m(\mathcal K^T)=m(\mathcal K)$, where $\mathcal K^T=\{M^T:M\in\mathcal K\}$.
+\end{lemma}
+
+\begin{proof}
+The map $M\mapsto \operatorname{diag}(P,I_4)\,M\,\operatorname{diag}(Q,I_4)$ is a linear isomorphism from $V_{\mathcal K}$ to $V_{\mathcal K'}$.
+Left multiplication and right multiplication by invertible matrices preserve matrix rank.
+Hence the map sends affine subspaces of rank at least three in $V_{\mathcal K}$ to affine subspaces of rank at least three in $V_{\mathcal K'}$ and preserves affine dimension.
+Its inverse has the same property, so $m(\mathcal K')=m(\mathcal K)$.
+Transposition $M\mapsto M^T$ is a linear isomorphism from $V_{\mathcal K}$ to $V_{\mathcal K^T}$ and preserves rank, so $m(\mathcal K^T)=m(\mathcal K)$.
+This proves the lemma.
+\end{proof}
+
+We next record the affine fibre criterion for an affine subspace avoiding a set that contains zero.
+
+\begin{lemma}\label{lem:affine-fibre}
+Let $A$ be a seven-dimensional associative $K$-algebra with $\dim A^2=5$, let $V=\ker\mu_A$ and let $X=R_{\le2}(A)$.
+Let $\pi:V\to K^c$ be a linear map that is onto, and let $b\in K^c$.
+Set $S=\{v\in V:\pi(v)=b\}$.
+Then $S\cap X=\varnothing$ if and only if $b\ne0$ and $b\notin\pi(X)$.
+\end{lemma}
+
+\begin{proof}
+If $b=0$, then $0\in S\cap X$.
+If $b\ne0$ and $b=\pi(x)$ for some $x\in X$, then $x\in S\cap X$.
+Conversely, if $x\in S\cap X$, then $\pi(x)=b$.
+If $b=0$ we are done.
+If $b\ne0$, then $b\in\pi(X)$.
+This proves the lemma.
+\end{proof}
+
+\section{Classification of the decomposition class}\label{sec:classes}
+
+Throughout this section $A$ is a seven-dimensional algebra with $\dim A^2=5$.
+We write $L=\operatorname{Ann}_\ell(A)$, $R=\operatorname{Ann}_r(A)$ and $\operatorname{Ann}(A)=L\cap R$.
+We omit all products not listed in the displayed bases.
+
+\section{The non-nilpotent classes}
+
+We first suppose that $A$ is not nilpotent and that $A$ lies in the decomposition class.
+Then $\dim L\ge4$ and $\dim R\ge4$.
+
+\begin{theorem}\label{thm:nonnilpotent}
+Let $K$ be a field and let $A$ be a non-nilpotent seven-dimensional associative $K$-algebra with $\dim A^2=5$ in the decomposition class.
+Then $A$ is isomorphic to exactly one of the eight algebras listed in the proof.
+\end{theorem}
+
+\begin{proof}
+Let $J=\operatorname{rad}A$ be the radical.
+The algebra $A/J$ is semisimple and unital.
+Idempotents lift modulo the nilpotent ideal $J$, so choose an idempotent $e\in A$ mapping to $1_{A/J}$.
+Put $f=1-e$ in the unitization of $A$.
+The Peirce components are
+\[
+S:=eAe,\qquad X:=eAf,\qquad Y:=fAe,\qquad C:=fAf.
+\]
+Here $S$ is a unital $K$-algebra, which need not be semisimple.
+The elements $f$, hence $X$, $Y$ and $C$, lie in $J$, and $C$ is nilpotent.
+Peirce multiplication gives
+\[
+A=S\oplus X\oplus Y\oplus C,\qquad
+A^2=S\oplus X\oplus Y\oplus(C^2+YX),
+\tag{3.1}
+\]
+so
+\[
+\dim(C^2+YX)=\dim C-2.
+\tag{3.2}
+\]
+Put $a=\dim S$, $b=\dim X$, $c=\dim Y$ and $r=\dim C$.
+Then $a+b+c+r=7$, $a\ge1$ and $2\le r\le6$.
+Since $S$ is unital, $S\subseteq A^2$, and $X=eX\subseteq A^2$, $Y=Ye\subseteq A^2$.
+For $z=(s,x,y,c)\in S\oplus X\oplus Y\oplus C$ direct multiplication using $e\in S$ gives
+\[
+z\in L\iff s=y=0,\ xY=xC=0,\ cY=cC=0,
+\tag{3.3a}
+\]
+\[
+z\in R\iff s=x=0,\ Xy=Cy=0,\ Xc=Cc=0.
+\tag{3.3b}
+\]
+In particular
+\[
+L=X_\ell\oplus C_\ell,\qquad R=Y_r\oplus C_r,\qquad \operatorname{Ann}(A)=C_\ell\cap C_r,
+\tag{3.4}
+\]
+where
+\[
+X_\ell=\{x\in X:xY=xC=0\},\qquad C_\ell=\{c\in C:cY=cC=0\},
+\]
+\[
+Y_r=\{y\in Y:Xy=Cy=0\},\qquad C_r=\{c\in C:Xc=Cc=0\}.
+\]
+Put $L_C:=\{c\in C:cC=0\}$ and $R_C:=\{c\in C:Cc=0\}$.
+Then $C_\ell\subseteq L_C$ and $C_r\subseteq R_C$, so
+\[
+\dim L_C\ge4-b,\qquad \dim R_C\ge4-c.
+\tag{3.5}
+\]
+The product on $C$ factors through $C/L_C\times C/R_C$, hence
+\[
+\dim C^2\le(r-\dim L_C)(r-\dim R_C)\le(r+b-4)(r+c-4)
+\tag{3.6}
+\]
+whenever the last factors are at least zero, which holds when $C^2\ne0$.
+We now run through the possible values of $r$.
+
+If $r=2$, then $a+b+c=5$ and $\dim(C^2+YX)=0$.
+Hence $C^2=0$ and $YX=0$.
+By (3.5) and (3.6) we need $b,c\ge2$, while $a\ge1$, so $(a,b,c)=(1,2,2)$.
+Equality forces $L_C=R_C=C$, $X_\ell=X$, $Y_r=Y$ and $C_\ell=C_r=C$.
+Since $S=K$, the only nonzero products are $e^2=e$, $ex=x$ for $x\in X$, and $ye=y$ for $y\in Y$.
+This gives the unique class $R_2$.
+
+If $r=3$, then $a+b+c=4$ and $b,c\ge1$.
+The possible triples $(a,b,c)$ with $a\ge1$ are $(2,1,1)$, $(1,1,2)$ and $(1,2,1)$.
+
+For $(2,1,1)$, the algebra $S$ is two-dimensional and unital, and $X$ and $Y$ are one-dimensional $S$-modules.
+A one-dimensional left $S$-module gives a unital algebra map $\chi:S\to K$, and a one-dimensional right $S$-module gives a map $\psi:S\to K$.
+Associativity $(y(sx))=(ys)x$ with $yx\ne0$ forces $\chi=\psi$.
+Let $I=\ker\chi$, a two-sided ideal of codimension one.
+Write $S=K e\oplus I$ and $I=Ka$ with $a^2=\lambda a$.
+If $\lambda\ne0$, then $a/\lambda$ is a nontrivial idempotent and $S\cong K\times K$.
+If $\lambda=0$, then $S\cong K[\varepsilon]/(\varepsilon^2)$.
+The one-dimensional modules are unique in both cases.
+The bounds (3.5) and (3.6) force $XY=XC=0$, $X_\ell=X$, $C_\ell=C_r=C$, $C^2=CY=0$, and $YX$ is a nonzero line in $C$.
+After scaling we get two classes: $R_{3a}$ with $S\cong K\times K$ and $R_{3d}$ with $S\cong K[\varepsilon]/(\varepsilon^2)$.
+They are not isomorphic because $\dim(A/J)$ is $2$ for $R_{3a}$ and $1$ for $R_{3d}$.
+For $(1,1,2)$, we have $S=K$.
+The bounds force $X_\ell=X$ and $C_\ell=C$, hence $XY=XC=CY=0$ and $C^2=0$.
+Then $C_r=C$ and $Y_r=Y$, so $\dim R=5$.
+The only nonzero product is the map $Y\otimes X\to C$, which has rank one and is unique up to bases.
+This is the class $R_{3b}$.
+The case $(1,2,1)$ is obtained from $R_{3b}$ by reversing the multiplication and is the class $R_{3c}$.
+
+If $r=4$, then $a+b+c=3$.
+Every triple except $(1,1,1)$ has $b=0$ or $c=0$.
+Then $\dim L=4$ or $\dim R=4$ forces $C^2=0$ or $C_\ell=C$, hence $\dim(C^2+YX)\le1<2$, a contradiction.
+Thus $(a,b,c)=(1,1,1)$.
+If $C^2=0$, then $\dim YX\le bc=1<2$, a contradiction.
+Hence $C^2\ne0$ and $\dim L_C,\dim R_C\le3$.
+The bounds (3.5) force $X_\ell=X$, $Y_r=Y$, $\dim C_\ell=\dim C_r=3$, and $\dim L_C=\dim R_C=3$.
+We claim that $\dim C^2=1$.
+Since $C^2\subseteq C^2+YX$ has dimension at most $2$ and is nonzero, suppose that $\dim C^2=2$.
+If $C^3=0$, then the product $C/C^2\times C/C^2\to C^2$ has left kernel of dimension $\dim L_C/C^2=1$; the remaining two-dimensional quotient maps one-to-one onto $C^2$, so the right kernel is zero, contradicting $\dim R_C=3$.
+If $C^3\ne0$, the nilpotent property of the four-dimensional algebra $C$ gives $\dim C^3=1$ and $C^4=0$; since $C^3\subseteq L_C\cap C^2$, a dimension count gives $L_C+C^2=C$, so $C^2=CC\subseteq C^2C\subseteq C^3$, a contradiction.
+Thus $\dim C^2=1$ and $C^3=0$.
+Put $V=C/C^2$, of dimension $3$.
+The product on $C$ is a scalar bilinear form $B:V\times V\to K$ times a generator of $C^2$.
+The condition $\dim L_C=3$ says that the left kernel of $B$ has dimension $2$, so $\operatorname{rank}B=1$.
+Thus $B(v,w)=p(v)q(w)$ for nonzero $p,q\in V^*$.
+Let $u$ generate $X$ with $eu=u$, let $v$ generate $Y$ with $ve=v$, and put $w=vu\in C$.
+Associativity gives $wC=v(uC)=0$ and $Cw=(Cv)u=0$, so $w\in L_C\cap R_C$.
+Since $\dim(C^2+YX)=2$, the image of $w$ in $V$ is nonzero and lies in $\ker p\cap\ker q$.
+Conversely any such $w$ gives an associative algebra.
+Up to isomorphism there are two cases: $p,q$ linearly independent, giving $R_{4i}$, or $p,q$ proportional, giving $R_{4p}$.
+They are distinguished by $\dim\operatorname{Ann}(A)=1+\dim(\ker p\cap\ker q)$, which is $2$ in the independent case and $3$ in the proportional case.
+
+If $r=5$, then $a+b+c=2$, so $(a,b,c)\in\{(2,0,0),(1,1,0),(1,0,1)\}$.
+In the first case (3.6) gives $\dim C^2\le1$, but $Y=0$ gives $\dim C^2=3$.
+In the second case (3.5) gives $\dim L_C\ge3$ and $\dim R_C\ge4$, so (3.6) gives $\dim C^2\le2$, while $Y=0$ gives $\dim C^2=3$.
+The third case is symmetric.
+Hence $r=5$ does not occur.
+
+If $r=6$, then $(a,b,c)=(1,0,0)$, $Y=0$, and $\dim C^2=4$.
+By (3.6),
+\[
+4=\dim C^2\le(6-\dim L_C)(6-\dim R_C)\le2\cdot2=4,
+\]
+so $\dim C=6$, $\dim C^2=4$ and $\dim L_C=\dim R_C=4$.
+Put $U=C/L_C$ and $V=C/R_C$, both two-dimensional.
+The product induces an isomorphism $\Phi:U\otimes V\to C^2$, since both sides have dimension $4$.
+Define $\alpha:U\otimes V\to U$ and $\beta:U\otimes V\to V$ by projecting $\Phi(u\otimes v)$ to $U$ and $V$.
+Associativity for $a,b,c\in C$ gives
+\[
+\alpha(u_a\otimes v_b)\otimes v_c=u_a\otimes\beta(u_b\otimes v_c)
+\tag{3.7}
+\]
+with $u_a=\pi_L(a)$ and $v_a=\pi_R(a)$.
+Fixing $b$, comparison of pure tensors over a two-dimensional space gives $\ell\in V^*$ and $m\in U^*$ with
+\[
+\alpha(u\otimes v)=\ell(v)u,\qquad \beta(u\otimes v)=m(u)v,
+\tag{3.8}
+\]
+and (3.7) gives $\ell(v_b)=m(u_b)$ for all $b\in C$.
+If $\ell\ne0$, then $C^2C=C^2$, hence $C^k=C^2$ for all $k\ge2$, contradicting the nilpotent property.
+Thus $\ell=m=0$.
+Therefore $C^2\subseteq L_C\cap R_C$, and dimensions force $C^2=L_C=R_C$ and $C^3=0$.
+Choosing a basis $x,y$ of a complement of $C/C^2$, the four products $x^2,xy,yx,y^2$ form a basis of $C^2$, and all higher products vanish.
+This is the unique truncated free nilpotent algebra on two generators of index $4$, the class $R_6$.
+
+We now obtain the eight classes.
+All omitted products are zero.
+
+\begin{definition}\label{def:eight-classes}% ours: defines the eight non-nilpotent classes
+The eight non-nilpotent classes are defined by the following bases and nonzero products.
+All omitted products are zero.
+\begin{center}
+\footnotesize
+\begin{tabular}{c|l|l|c}
+Class & Basis & Nonzero products & $(\dim L,\dim R,\dim\operatorname{Ann})$ \\ \hline
+$R_2$ & $e,x_1,x_2,y_1,y_2,c_1,c_2$ & $e^2=e,\ ex_i=x_i,\ y_ie=y_i$ & $(4,4,2)$\\
+$R_{3a}$ & $e_1,e_2,x,y,c_1,c_2,c_3$ & $e_1^2=e_1,\ e_2^2=e_2,\ e_1x=x,\ ye_1=y,\ yx=c_1$ & $(4,4,3)$\\
+$R_{3b}$ & $e,x,y_1,y_2,c_1,c_2,c_3$ & $e^2=e,\ ex=x,\ y_ie=y_i,\ y_1x=c_1$ & $(4,5,3)$\\
+$R_{3c}$ & $e,x_1,x_2,y,c_1,c_2,c_3$ & $e^2=e,\ ex_i=x_i,\ ye=y,\ yx_1=c_1$ & $(5,4,3)$\\
+$R_{3d}$ & $e,\varepsilon,x,y,c_1,c_2,c_3$ & $e^2=e,\ e\varepsilon=\varepsilon e=\varepsilon,\ ex=x,\ ye=y,\ yx=c_1$ & $(4,4,3)$\\
+$R_{4i}$ & $e,x,y,u_1,u_2,u_3,d$ & $e^2=e,\ ex=x,\ ye=y,\ u_1u_2=d,\ yx=u_3$ & $(4,4,2)$\\
+$R_{4p}$ & $e,x,y,u_1,u_2,u_3,d$ & $e^2=e,\ ex=x,\ ye=y,\ u_1^2=d,\ yx=u_3$ & $(4,4,3)$\\
+$R_6$ & $e,x,y,x^2,xy,yx,y^2$ & $e^2=e$, concatenation in $x,y$, length $\ge3$ zero & $(4,4,4)$
+\end{tabular}
+\end{center}
+\end{definition}
+
+The tuple $(\dim(A/J),\dim L,\dim R,\dim\operatorname{Ann},\dim A^3)$ is respectively
+\[
+\begin{aligned}
+R_2&:(1,4,4,2,5), & R_{3a}&:(2,4,4,3,5), & R_{3b}&:(1,4,5,3,5), & R_{3c}&:(1,5,4,3,5),\\
+R_{3d}&:(1,4,4,3,5), & R_{4i}&:(1,4,4,2,4), & R_{4p}&:(1,4,4,3,4), & R_6&:(1,4,4,4,1).
+\end{aligned}
+\]
+Here $\dim A^3=\dim A^4=\cdots$ is $5$ for $R_2,R_{3a},R_{3b},R_{3c},R_{3d}$, it is $4$ for $R_{4i},R_{4p}$, and it is $1$ for $R_6$.
+The five numbers separate the eight classes over every field.
+This proves the theorem.
+\end{proof}
+
+\section{The nilpotent classes}
+
+We now suppose that $A$ is nilpotent and lies in the decomposition class, so $\dim L=\dim R\ge4$.
+Since $A$ is nilpotent, $\operatorname{gen}(A)=\dim(A/A^2)=2$.
+Put $V:=A/A^2$ of dimension $2$ and choose generators $x,y$ lifting a basis of $V$.
+Let $d_k=\dim(A^k/A^{k+1})$.
+Then $d_1=2$ and $\sum_{k\ge2}d_k=\dim A^2=5$, and $d_k\ge1$ up to the last nonzero power.
+
+We first bound the annihilators.
+
+\begin{lemma}\label{lem:nilpotent-annihilator}
+Let $A$ be nilpotent with $\dim A=7$ and $\dim A^2=5$.
+Then $\dim L\le4$ and $\dim R\le4$.
+\end{lemma}
+
+\begin{proof}
+Put $l=\dim L$ and $P:=A/L$.
+Left multiplication makes $A$ a left module over the nilpotent algebra $P$, with $(x+L)\cdot a=xa$, because $L\cdot A=0$.
+Let $V=\langle x,y\rangle$ be a two-dimensional complement to $A^2$ in $A$, so $A=V+A^2$ and $A^2=P\cdot A$.
+If $l\ge5$, then $\dim P=7-l\le2$.
+Every nilpotent associative algebra of dimension at most two has $P^3=0$.
+Since $A^2=P\cdot(V+A^2)=PV+PA^2$ and $PA^2=P^2V+P^2A^2$ with $P^2A^2=P^2(PV+PA^2)=P^3V+P^3A^2=0$, also $P^2V\subseteq PV$.
+Hence $A^2=PV$ and
+\[
+\dim A^2\le\dim P\cdot\dim V=2(7-l)\le4,
+\]
+contradicting $\dim A^2=5$.
+Thus $l\le4$.
+Applying the same argument to the algebra with the reversed multiplication gives $\dim R\le4$.
+This proves the lemma.
+\end{proof}
+
+By Lemma~\ref{lem:nilpotent-annihilator} we have $l=r=4$ in the decomposition class, and $c:=\dim\operatorname{Ann}(A)$ lies in $\{3,4\}$, because $4+4-7\le c\le4$.
+
+\begin{lemma}\label{lem:graded-dimension}
+Let $A$ be nilpotent with $\dim A=7$, $\dim A^2=5$ and $\dim L=\dim R=4$.
+Then $\dim A^3=1$ and $A^4=0$.
+\end{lemma}
+
+\begin{proof}
+Put $B:=A/L$ and $C:=A/R$, both three-dimensional and nilpotent.
+The images of $A^2$ in $B$ and $C$ are $B^2$ and $C^2$, of dimensions $0,1$ or $2$.
+
+If $\dim B^2=0$, then $A^2\subseteq L$ and $5=\dim A^2\le\dim L=4$, impossible.
+
+Suppose that $\dim B^2=2$.
+Then $B/B^2$ is one-dimensional, so $B$ is generated by one element $\bar x$.
+As a non-unital algebra, $B=K\bar x\oplus K\bar x^2\oplus K\bar x^3$ with $\bar x^4=0$, because $B^2$ has dimension $2$.
+Since $A=V+A^2$ with $\dim V=2$ and $A^2=B\cdot A$, iteration gives $A=V+BV+B^2V+B^3V$.
+Thus $A$ is generated as a $B$-module by two elements.
+The operator $L_{\bar x}:A\to A$ is nilpotent with $L_{\bar x}^4=0$ on the seven-dimensional space $A$.
+The number of Jordan blocks of a nilpotent operator is $\dim\ker L_{\bar x}$; it is at most the number of module generators, $2$, and at least $\lceil7/4\rceil=2$.
+Thus $\dim\ker L_{\bar x}=2$.
+Now $y\in R$ means $Ay=0$; since the left action factors through $B=K[\bar x]$ and is generated by $\bar x$, this is equivalent to $\bar x y=0$, that is, $y\in\ker L_{\bar x}$.
+Hence $\dim R=2$, contradicting $\dim R=4$.
+Thus $\dim B^2\ne2$, and by symmetry $\dim C^2\ne2$.
+
+Therefore $\dim B^2=\dim C^2=1$.
+Then $\dim(A^2\cap L)=\dim(A^2\cap R)=4$, so $L,R\subseteq A^2$.
+The image of $A^3=A\cdot A^2$ in $B$ is $B\cdot B^2=B^3$.
+Since $B$ is nilpotent of dimension $3$ with $\dim B^2=1$, we have $B^3=0$: otherwise $B^k=B^2$ for all $k\ge2$, contradicting the nilpotent property.
+Similarly $C^3=0$.
+Hence
+\[
+A^3\subseteq L\cap R=\operatorname{Ann}(A),\qquad
+A^4\subseteq A^3A\subseteq\operatorname{Ann}(A)\cdot A=0.
+\]
+Let $k=\dim A^3$.
+Since $L,R\subseteq A^2$ and $\dim L=\dim R=4$, we have $\dim(L+R)=8-c\le5=\dim A^2$, and $A^3\subseteq\operatorname{Ann}(A)$ gives $k\le c\le4$.
+If $c=4$, then $L=R=\operatorname{Ann}(A)$ and $A^2=\operatorname{Ann}(A)\oplus Kw$ for some $w$; then $A^3=Aw$, and the map $a\mapsto aw$ factors through $A/L$ of dimension $3$, so $k\le3$.
+If $c=3$, then $A^3\subseteq L\cap R$ has dimension at most $3$ as well.
+Thus $k\in\{0,1,2,3\}$.
+Also $k\ne0$, because $A^3=0$ forces $A^2=V^2$ of dimension at most $4$.
+So $k\in\{1,2,3\}$.
+
+If $k=3$, then $\dim(A^2/A^3)=2$.
+Let $R_2:=\ker(V\otimes V\to A^2/A^3)$, a two-dimensional subspace of $V\otimes V$.
+In the degree-three word space $V^{\otimes3}$, of dimension $8$, the relations generated by $R_2$ are $R_2V+VR_2$.
+We claim that $\dim(R_2V+VR_2)\ge6$.
+Write $T=\sum_{i,j,k}t_{ijk}e_i\otimes e_j\otimes e_k$ and define the slices $M_k=(t_{ijk})_{i,j}$ and $N_i=(t_{ijk})_{j,k}$ for $i,j,k\in\{1,2\}$.
+Then $T\in R_2\otimes V$ if and only if $M_1,M_2\in R_2$, and $T\in V\otimes R_2$ if and only if $N_1,N_2\in R_2$.
+Thus the intersection $(R_2\otimes V)\cap(V\otimes R_2)$ is the kernel of the linear map
+\[
+\Psi:R_2\oplus R_2\longrightarrow M_2(K)\oplus M_2(K),\qquad (M_1,M_2)\mapsto(N_1,N_2).
+\]
+The $k$-th column of $N_1$ is the first row of $M_k$, and the $k$-th column of $N_2$ is the second row of $M_k$.
+Let $r_i$ be the dimension of the space of $i$-th rows of matrices in $R_2$.
+As $M_1,M_2$ range over $R_2$, the map $(M_1,M_2)\mapsto N_i$ has rank $2r_i$, because its columns vary independently in an $r_i$-dimensional space.
+If $\dim\ker\Psi\ge3$, then $\dim\operatorname{im}\Psi\le1$, so the rank of each component $N_i$ is at most $1$.
+Hence $2r_1\le1$ and $2r_2\le1$, forcing $r_1=r_2=0$ and $R_2=0$, a contradiction.
+Therefore $\dim\ker\Psi\le2$, so $\dim((R_2\otimes V)\cap(V\otimes R_2))\le2$ and $\dim(R_2V+VR_2)=8-\dim\ker\Psi\ge6$.
+Hence $\dim A^3\le8-6=2<3$, a contradiction.
+
+If $k=2$, then $\dim B_2:=\dim(A^2/A^3)=3$.
+From $\dim L=4$ and $A^3\subseteq L$ we get $\dim\ker(\rho:B_2\to\operatorname{Hom}(V,A^3))=2$, so the map $\rho(b,\cdot)$ has rank at most $1$.
+Similarly $\lambda(\cdot,b)$ has rank at most $1$.
+Thus there are $f,h\in B_2^*$ and linear maps $\varphi_0,\psi_0:V\to A^3$ with
+\[
+\rho(b,w)=f(b)\varphi_0(w),\qquad \lambda(u,b)=h(b)\psi_0(u).
+\]
+Associativity gives $T(u,v,w):=\rho(\beta(u,v),w)=\lambda(u,\beta(v,w))$, hence
+\[
+f(\beta(u,v))\varphi_0(w)=h(\beta(v,w))\psi_0(u)
+\]
+for all $u,v,w$.
+Since $\beta$ is onto $B_2$ and $T\ne0$, both scalar bilinear forms $A=f\circ\beta$ and $H=h\circ\beta$ are nonzero.
+Fixing $u_1,v_1$ with $A(u_1,v_1)\ne0$ shows that $\operatorname{im}\varphi_0\subseteq K\psi_0(u_1)$ has dimension at most $1$.
+Fixing $v_2,w_2$ with $H(v_2,w_2)\ne0$ shows that $\operatorname{im}\psi_0$ has dimension at most $1$.
+If these two lines were distinct, the equality would force both sides to be zero for all arguments, which is impossible.
+Hence $\operatorname{im}\varphi_0=\operatorname{im}\psi_0$ is a single line, so $\dim A^3\le1$, a contradiction.
+Thus $k=1$, so $\dim A^3=1$ and $A^4=0$.
+This proves the lemma.
+\end{proof}
+
+We record the structure of these algebras.
+
+\begin{lemma}\label{lem:nilpotent-model}
+Let $K$ be a field and let $A$ be a nilpotent seven-dimensional associative $K$-algebra with $\dim A^2=5$ and $\dim L=\dim R=4$.
+Then $\dim A^3=1$, $A^4=0$, and $A$ is described by a nonzero trilinear form $T$ on a two-dimensional space as in (3.9).
+The annihilators are given by (3.10), and $T$ is a pure tensor $m\otimes n\otimes\ell$ as in (3.12).
+The isomorphism class of $A$ is determined by the orbit of the ordered triple $([m],[n],[\ell])$ under $\mathrm{PGL}_2(K)$.
+\end{lemma}
+
+\begin{proof}
+We now describe the nilpotent algebras with these invariants.
+By Lemma~\ref{lem:graded-dimension} we have $\dim A^3=1$ and $A^4=0$. Write $A=V\oplus B\oplus Kw$ with $V$ a two-dimensional complement of $A^2$, $B:=A^2/Kw$, and $w$ spanning $A^3\subseteq\operatorname{Ann}(A)$.
+Multiplication gives an isomorphism $\beta:V\otimes V\to B$, because both spaces have dimension $4$.
+Products involving two elements of $B$ lie in $A^4=0$, and products involving $w$ vanish because $w\in\operatorname{Ann}(A)$.
+Associativity is the equality of the two maps $V\times B\to Kw$ and $B\times V\to Kw$ induced by a single trilinear form
+\[
+T\in(V^*)^{\otimes3},\qquad T(u,v,w)\,w=u\cdot\beta(v,w)=\beta(u,v)\cdot w.
+\tag{3.9}
+\]
+Conversely any nonzero trilinear form $T$ defines an associative algebra in this way.
+It is nilpotent with powers $(7,5,1,0)$.
+Isomorphisms are induced by $\mathrm{GL}(V)$ acting on $T$ up to a nonzero scalar.
+
+The annihilators in this model are
+\[
+L=\langle w\rangle\oplus\{b\in B:\rho(b,V)=0\},\qquad
+R=\langle w\rangle\oplus\{b\in B:\lambda(V,b)=0\},
+\tag{3.10}
+\]
+where $\rho(b,u)=T(\cdot,\cdot,u)$ on $b\in B\cong V\otimes V$ and $\lambda(u,b)=T(u,\cdot,\cdot)$.
+No nonzero element of $V$ lies in $L$ or $R$, because $\beta$ is an isomorphism.
+Thus $\dim L=1+\dim\ker(B\to\operatorname{Hom}(V,K))$ and similarly for $R$.
+The condition $\dim L,\dim R\ge4$ gives
+\[
+\dim\operatorname{span}\{T(\cdot,v,w):v,w\in V\}\le1,\qquad
+\dim\operatorname{span}\{T(u,v,\cdot):u,v\in V\}\le1.
+\tag{3.11}
+\]
+A nonzero trilinear form on a two-dimensional space that satisfies (3.11) is a pure tensor
+\[
+T(u,v,w)=m(u)n(v)\ell(w),\qquad m,n,\ell\in V^*\setminus\{0\}.
+\tag{3.12}
+\]
+Indeed, the first condition in (3.11) gives $T(u,v,w)=m(u)C(v,w)$ for a bilinear form $C$.
+The second condition gives $T(u,v,w)=B(u,v)\ell(w)$.
+Comparing the two expressions and fixing a vector $u_0$ with $m(u_0)\ne0$ and a vector $w_0$ with $\ell(w_0)\ne0$ gives $C(v,w)=n(v)\ell(w)$ for a suitable $n$, so (3.12) holds.
+Conversely every pure tensor has both contraction ranks equal to $1$, so $\dim L=\dim R=4$.
+
+An isomorphism inducing $g\in\mathrm{GL}(V)$ sends $T$ to $c\,T\circ(g\times g\times g)$ for some $c\in K^\times$.
+Hence the isomorphism class is determined by the ordered triple of projective points $([m],[n],[\ell])$ in $\mathbf P(V^*)\cong\mathbf P^1$ modulo $\mathrm{PGL}_2(K)$.
+For any two ordered triples of distinct points of $\mathbf P^1(K)$ there is a unique element of $\mathrm{PGL}_2(K)$ that sends one to the other. It also sends any ordered pair of distinct points to any other pair, and any point to any other point.
+Thus the orbit is determined by the equality pattern of the three points.
+There are five patterns: all equal; exactly two equal in one of three positions; all distinct.
+This yields exactly five classes over every field:
+\[
+N_{\mathrm{all}},\quad N_{mn},\quad N_{ml},\quad N_{nl},\quad N_{\mathrm{dist}}.
+\tag{3.13}
+\]
+They all have powers $(7,5,1,0)$ and $\dim L=\dim R=4$.
+Moreover $\dim\operatorname{Ann}(A)=4$ for $N_{\mathrm{all}}$ and $\dim\operatorname{Ann}(A)=3$ for the other four.
+Indeed, $L=\langle w\rangle\oplus\ker(m\otimes n)$ and $R=\langle w\rangle\oplus\ker(n\otimes\ell)$ inside $B\cong V\otimes V$.
+The two functionals $m\otimes n$ and $n\otimes\ell$ are proportional if and only if $[m]=[n]=[\ell]$.
+The five classes are mutually non-isomorphic because the equality pattern is invariant.
+This proves the lemma.
+\end{proof}
+
+We write $N_{\mathrm{all}}$, $N_{mn}$, $N_{ml}$, $N_{nl}$ and $N_{\mathrm{dist}}$ for the five classes of Lemma~\ref{lem:nilpotent-model} determined by the equality pattern of $([m],[n],[\ell])$.
+
+\begin{theorem}\label{thm:nilpotent}
+Let $K$ be a field and let $A$ be a nilpotent seven-dimensional associative $K$-algebra with $\dim A^2=5$ in the decomposition class.
+Then $A$ is isomorphic to exactly one of the five algebras $N_{\mathrm{all}}$, $N_{mn}$, $N_{ml}$, $N_{nl}$ and $N_{\mathrm{dist}}$ of (3.13).
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:nilpotent-model} the isomorphism classes correspond to the orbits of ordered triples $([m],[n],[\ell])$ under $\mathrm{PGL}_2(K)$.
+The equality pattern of the three points is invariant under this action, and it separates the five orbits.
+The same lemma gives $\dim L=\dim R=4$ for all five classes.
+This proves the theorem.
+\end{proof}
+
+Combining Theorems~\ref{thm:nonnilpotent} and \ref{thm:nilpotent}, the decomposition class has exactly $8+5=13$ isomorphism classes over every field.
+
+\section{The multiplication kernels}\label{sec:kernels}
+
+Let $A$ be in the decomposition class, with decompositions (1.1).
+Multiplication factors through
+\[
+\beta:X_1\otimes Y_1\longrightarrow A^2,\qquad \beta(x\otimes y)=xy.
+\tag{4.1}
+\]
+Because $X_0A=AY_0=0$, the map $\beta$ is onto, $\dim(X_1\otimes Y_1)=9$ and $\dim A^2=5$, so $\dim\ker\beta=4$.
+We choose bases of $X_1$ and $Y_1$ and identify $X_1\otimes Y_1$ with $M_3(K)$.
+Write $\mathcal K_\beta:=\ker\beta\le M_3(K)$.
+In the same bases, $A\otimes A$ identifies with $M_7(K)$ so that $A\otimes A=(X_1\otimes Y_1)\oplus U$, where $U:=\ker\mu_A\cap(X_1\otimes Y_1)^\perp$ has dimension $40$.
+Then
+\[
+\begin{aligned}
+\ker\mu_A=\{M\in M_7(K):\text{ the top-left }3\times3\text{ block}\\
+\text{of }M\text{ lies in }\mathcal K_\beta\}.
+\end{aligned}
+\tag{4.2}
+\]
+Set
+\[
+\begin{aligned}
+V_{\mathcal K}:=\{M\in M_7(K):\text{ the top-left }3\times3\text{ block}\\
+\text{of }M\text{ lies in }\mathcal K\}.
+\end{aligned}
+\]
+for a four-dimensional subspace $\mathcal K\le M_3(K)$.
+Then $V_{\mathcal K}$ has dimension $44$, and $m(A)=m(\mathcal K_\beta)$ with
+\[
+\begin{aligned}
+m(\mathcal K):=\max\{\dim_{\mathrm{aff}}S:S\subseteq V_{\mathcal K}\text{ affine and}\\
+\operatorname{rank}(M)\ge3\ \forall M\in S\}.
+\end{aligned}
+\tag{4.3}
+\]
+
+We define the normal forms for the kernels:
+\[
+\mathcal K_A=\left\{\begin{pmatrix}0&0&0\\0&a&b\\0&c&d\end{pmatrix}\right\},\quad
+\mathcal K_{A'}=\left\{\begin{pmatrix}0&0&a\\0&0&b\\0&c&d\end{pmatrix}\right\},\quad
+\mathcal K_B=\left\{\begin{pmatrix}0&b&c\\d&0&0\\g&0&0\end{pmatrix}\right\},
+\]
+\[
+\mathcal K_C=\left\{\begin{pmatrix}0&a&0\\a&b&c\\0&d&0\end{pmatrix}\right\},
+\]
+with all parameters in $K$.
+We write $\mathcal K_{A''}:=\mathcal K_{A'}^T$.
+We note that every matrix in these four spaces is singular of rank at most $2$.
+
+\begin{theorem}\label{thm:kernels}
+Let $K$ be a field and let $A$ be a seven-dimensional associative $K$-algebra with $\dim A^2=5$ in the decomposition class.
+Then the kernel $\mathcal K_\beta$ is left-right equivalent to one of the four spaces $\mathcal K_A$, $\mathcal K_{A'}$, $\mathcal K_B$ and $\mathcal K_C$, or to $\mathcal K_{A''}$.
+More precisely, the classes give the following normal forms.
+The class $R_2$ gives $\mathcal K_A$; $R_{3a}$ gives $\mathcal K_B$; $R_{3b}$ gives $\mathcal K_{A'}$; $R_{3c}$ gives $\mathcal K_{A''}$; $R_{3d}$ gives $\mathcal K_C$; the classes $R_{4i},R_{4p},R_6$ give $\mathcal K_B$; and the five nilpotent classes give $\mathcal K_C$.
+\end{theorem}
+
+\begin{proof}
+We compute the kernel of multiplication on $X_1\otimes Y_1$ for each class, using the basis order of the displayed tables.
+The kernel is spanned by the products $x\otimes y$ that evaluate to zero, and the five nonzero products give a basis of $A^2$ in each case.
+
+For $R_2$, take $X_1=\langle e,y_1,y_2\rangle$ and $Y_1=\langle e,x_1,x_2\rangle$.
+The nonzero products are $e\cdot e$, $e\cdot x_1$, $e\cdot x_2$, $y_1\cdot e$ and $y_2\cdot e$, which are linearly independent.
+The zero products are the bottom-right $2\times2$ block, hence the kernel is $\mathcal K_A$.
+
+For $R_{3a}$, take $X_1=\langle e_1,e_2,y\rangle$ and $Y_1=\langle e_1,e_2,x\rangle$.
+The nonzero products are $e_1^2$, $e_1x$, $e_2^2$, $ye_1$ and $yx$, which are linearly independent.
+The kernel is supported on the positions $(1,2),(2,1),(2,3),(3,2)$.
+Permuting the rows by $(2,1,3)$ and the columns by $(2,1,3)$ sends these positions to the support of $\mathcal K_B$.
+Hence the kernel is left-right equivalent to $\mathcal K_B$.
+
+For $R_{3b}$, take $X_1=\langle e,y_1,y_2\rangle$ and $Y_1=\langle e,x,y_0\rangle$, where $y_0$ is any element of $R\setminus Y_0$.
+The nonzero products are $e^2$, $ex$, $y_1e$, $y_1x$ and $y_2e$, which are linearly independent.
+The zero products are the positions $(1,3),(2,3),(3,2),(3,3)$, hence the kernel is $\mathcal K_{A'}$.
+The same computation with the reversed multiplication gives $\mathcal K_{A''}=\mathcal K_{A'}^T$ for $R_{3c}$.
+
+For $R_{3d}$, take $X_1=\langle e,\varepsilon,y\rangle$ and $Y_1=\langle e,\varepsilon,x\rangle$.
+The nonzero products are $e^2,e\varepsilon,\varepsilon e,ex,ye,yx$.
+The products $e\varepsilon$ and $\varepsilon e$ both equal $\varepsilon$, so the relation $e\otimes\varepsilon-\varepsilon\otimes e$ lies in the kernel.
+The kernel is spanned by $E_{12}-E_{21},E_{22},E_{23},E_{32}$.
+The diagonal matrix $P=\operatorname{diag}(1,-1,1)$ sends $E_{12}-E_{21}$ to $E_{12}+E_{21}$ and preserves the other three basis elements up to sign, so the kernel is equivalent to $\mathcal K_C$.
+
+For $R_{4i}$ and $R_{4p}$, take $X_1=\langle e,u_1,u_3\rangle$ and $Y_1=\langle e,u_2,x\rangle$ for $R_{4i}$, and the analogous bases for $R_{4p}$.
+The kernel is supported on the positions $(1,3),(2,3),(3,1),(3,2)$.
+Permuting the rows and columns by $(3,1,2)$ sends these positions to the support of $\mathcal K_B$.
+Hence the kernel is equivalent to $\mathcal K_B$.
+
+For $R_6$, take $X_1=\langle e,x,y\rangle$ and $Y_1=\langle e,x,y\rangle$.
+The nonzero products are $e^2,ex,ey,xe,ye$ and the products $x^2,xy,yx,y^2$; the kernel is $\mathcal K_B$.
+
+For every nilpotent class, take $X_1=\langle x,y,x^2\rangle$ and $Y_1=\langle x,y,x^2,xy\rangle$.
+The kernel is the four-dimensional space spanned by
+\[
+E_{23},\quad E_{31}-E_{13},\quad E_{32}-E_{13},\quad E_{33},
+\]
+with the coefficients adjusted as follows.
+For $N_{\mathrm{all}}$ and $N_{ml}$ the relation is $-E_{13}+E_{31}$ and the other three basis elements are $E_{23},E_{32},E_{33}$.
+For $N_{mn}$ and $N_{nl}$ the relation is $-E_{13}+E_{32}$ and the other three are $E_{23},E_{31},E_{33}$.
+For $N_{\mathrm{dist}}$ the two relations are $-E_{13}+E_{31}$ and $-E_{13}+E_{32}$, together with $E_{23},E_{33}$.
+In all three patterns we use the row permutation $(1,3,2)$ and the column permutation $(1,3,2)$. A diagonal sign change $\operatorname{diag}(1,-1,1)$ on the rows then sends the kernel to $\mathcal K_C$.
+For $N_{\mathrm{dist}}$ one also uses the column operation $C_1\mapsto -C_1-C_3$.
+All these maps are invertible, so the kernel is equivalent to $\mathcal K_C$.
+
+This proves the theorem.
+\end{proof}
+
+We note that the choices in the proof do not affect the result.
+When $\dim L=\dim R=4$, the annihilators $X_0=L$ and $Y_0=R$ are forced, and changing complements applies a left-right change to $\mathcal K_\beta$ by Lemma~\ref{lem:left-right}.
+When $\dim L=5$ or $\dim R=5$ (classes $R_{3b}$ and $R_{3c}$), every hyperplane of the five-dimensional annihilator gives the same normal form $\mathcal K_{A'}$ or $\mathcal K_{A''}$ by the computation above.
+Hence the normal form is intrinsic.
+
+\section{Lower bounds}\label{sec:lower}
+
+We construct affine subspaces of $V_{\mathcal K}$ on which every matrix has rank at least three in this section.
+We use $3\times3$ minors whose determinant is a nonzero constant on the affine subspace.
+We use the fact that a constant equal to $-1$ is nonzero in every field, including characteristic two.
+
+\begin{lemma}\label{lem:lower-A}
+Let $\mathcal K_A$ be as above.
+Then $V_{\mathcal K_A}$ contains an affine space of dimension $41$ on which every matrix has rank at least three.
+\end{lemma}
+
+\begin{proof}
+Let $S_A$ be the set of matrices $M\in V_{\mathcal K_A}$ with $M_{14}=1$, $M_{22}=1$ and $M_{41}=1$.
+These are three independent affine coordinate equations in the $44$-dimensional coordinate space $V_{\mathcal K_A}$, so $\dim_{\mathrm{aff}}S_A=41$.
+On rows $(1,2,4)$ and columns $(1,2,4)$ the submatrix is
+\[
+\begin{pmatrix}
+M_{11}&M_{12}&M_{14}\\
+M_{21}&M_{22}&M_{24}\\
+M_{41}&M_{42}&M_{44}
+\end{pmatrix}
+=
+\begin{pmatrix}
+0&0&1\\
+0&1&M_{24}\\
+1&M_{42}&M_{44}
+\end{pmatrix}.
+\]
+Its determinant is $-M_{14}M_{22}M_{41}=-1\ne0$.
+Thus every $M\in S_A$ has rank at least three.
+This proves the lemma.
+\end{proof}
+
+We give the analogous construction for the second singular form.
+
+\begin{lemma}\label{lem:lower-Ap}
+Let $\mathcal K_{A'}$ be as above.
+Then $V_{\mathcal K_{A'}}$ contains an affine space of dimension $41$ on which every matrix has rank at least three.
+Also $m(\mathcal K_{A''})=m(\mathcal K_{A'})$.
+\end{lemma}
+
+\begin{proof}
+Let $S_{A'}$ be the set of matrices $M\in V_{\mathcal K_{A'}}$ with $M_{14}=1$, $M_{32}=1$ and $M_{41}=1$.
+These are three independent affine coordinate equations in the $44$-dimensional coordinate space $V_{\mathcal K_{A'}}$, so $\dim_{\mathrm{aff}}S_{A'}=41$.
+On rows $(1,3,4)$ and columns $(1,2,4)$ the submatrix is
+\[
+\begin{pmatrix}
+M_{11}&M_{12}&M_{14}\\
+M_{31}&M_{32}&M_{34}\\
+M_{41}&M_{42}&M_{44}
+\end{pmatrix}
+=
+\begin{pmatrix}
+0&0&1\\
+0&1&M_{34}\\
+1&M_{42}&M_{44}
+\end{pmatrix}.
+\]
+Its determinant is $-M_{14}M_{32}M_{41}=-1\ne0$.
+Thus every $M\in S_{A'}$ has rank at least three.
+The equality $m(\mathcal K_{A''})=m(\mathcal K_{A'})$ follows from Lemma~\ref{lem:left-right}, because $\mathcal K_{A''}=\mathcal K_{A'}^T$.
+This proves the lemma.
+\end{proof}
+
+We next construct the lower bound for the Type B kernel.
+
+\begin{lemma}\label{lem:lower-B}
+Let $\mathcal K_B$ be as above.
+Then $V_{\mathcal K_B}$ contains an affine space of dimension $40$ on which every matrix has rank at least three.
+\end{lemma}
+
+\begin{proof}
+Let $S_B$ be the set of matrices $M\in V_{\mathcal K_B}$ with $M_{12}=1$, $M_{21}=1$, $M_{24}=0$ and $M_{34}=1$.
+These are four independent affine coordinate equations in the $44$-dimensional coordinate space $V_{\mathcal K_B}$, so $\dim_{\mathrm{aff}}S_B=40$.
+On rows $(1,2,3)$ and columns $(1,2,4)$ the submatrix is
+\[
+\begin{pmatrix}
+0&1&M_{14}\\
+1&0&0\\
+M_{31}&0&1
+\end{pmatrix}.
+\]
+Its determinant is $-1\ne0$.
+Thus every $M\in S_B$ has rank at least three.
+This proves the lemma.
+\end{proof}
+
+We construct the lower bound for the Type C kernel.
+
+\begin{lemma}\label{lem:lower-C}
+Let $\mathcal K_C$ be as above.
+Then $V_{\mathcal K_C}$ contains an affine space of dimension $41$ on which every matrix has rank at least three.
+\end{lemma}
+
+\begin{proof}
+Write the top-left block of $M\in V_{\mathcal K_C}$ as
+\[
+A(a,b,c,d)=\begin{pmatrix}0&a&0\\a&b&c\\0&d&0\end{pmatrix}.
+\]
+Let $S_C$ be the set of matrices $M\in V_{\mathcal K_C}$ with $a=1$, $d=0$ and $M_{34}=1$.
+These are three independent affine coordinate equations in $V_{\mathcal K_C}$, so $\dim_{\mathrm{aff}}S_C=41$.
+On rows $(1,2,3)$ and columns $(1,2,4)$ the submatrix is
+\[
+\begin{pmatrix}
+0&1&M_{14}\\
+1&M_{22}&M_{24}\\
+0&0&1
+\end{pmatrix}.
+\]
+Its determinant is $-a^2M_{34}+adM_{14}=-1\ne0$.
+Thus every $M\in S_C$ has rank at least three.
+This proves the lemma.
+\end{proof}
+
+\section{Upper bounds}\label{sec:upper}
+
+We now prove that the affine dimensions in Lemmas~\ref{lem:lower-A} to \ref{lem:lower-C} are maximal.
+We start with the sparse point lemma for coordinate spaces.
+
+\begin{lemma}\label{lem:sparse}
+Let $A$ be a seven-dimensional associative $K$-algebra with $\dim A^2=5$.
+Let $\mathcal K\le M_3(K)$ be a four-dimensional subspace such that $V_{\mathcal K}\subseteq M_7(K)$ is a coordinate subspace.
+Every affine subspace $S\subseteq V_{\mathcal K}$ of codimension $c$ contains a matrix with at most $c$ nonzero entries.
+\end{lemma}
+
+\begin{proof}
+Identify $V\cong K^n$ with its coordinates.
+Write $S=\{x:Ax=b\}$ with $\operatorname{rank}A=c$, and put $A$ in reduced row echelon form.
+Setting all free variables equal to zero gives a solution supported on the $c$ pivot positions.
+This solution is a matrix with at most $c$ nonzero entries.
+Such a matrix has rank at most $c$.
+In particular, if $c\le2$, then $S$ contains a matrix of rank at most two and hence a matrix in $R_{\le2}(A)$.
+This proves the lemma.
+\end{proof}
+
+We note that the spaces $V_{\mathcal K_A}$ and $V_{\mathcal K_{A'}}$ are coordinate subspaces of dimension $44$. For $\mathcal K_A$ the first five entries in the first row and column of the top-left block are zero. For $\mathcal K_{A'}$ the five positions $(1,1),(1,2),(2,1),(2,2),(3,1)$ are zero.
+Hence Lemma~\ref{lem:sparse} with $c\le2$ gives the upper bound $m\le41$ for both spaces.
+Together with Lemmas~\ref{lem:lower-A} and \ref{lem:lower-Ap} and the transpose invariance, this proves the following theorem.
+
+\begin{theorem}\label{thm:typeA}
+Let $K$ be a field.
+Then
+\[
+m(\mathcal K_A)=41,\qquad m(\mathcal K_{A'})=41,\qquad m(\mathcal K_{A''})=41.
+\]
+\end{theorem}
+
+\begin{proof}
+The lower bounds are Lemmas~\ref{lem:lower-A} and \ref{lem:lower-Ap}.
+Lemma~\ref{lem:sparse} gives $m\le44-3=41$ for the coordinate spaces $\mathcal K_A$ and $\mathcal K_{A'}$.
+The transpose invariance gives the same value for $\mathcal K_{A''}$.
+This proves the theorem.
+\end{proof}
+
+We next treat $\mathcal K_B$.
+Here $V_{\mathcal K_B}=\operatorname{span}\{E_{ij}:(i,j)\in\Omega_B\}$ where
+\[
+Z_B=\{(1,1),(2,2),(2,3),(3,2),(3,3)\},\qquad
+\Omega_B=\{1,\dots,7\}^2\setminus Z_B,\qquad |\Omega_B|=44.
+\]
+We need a counting lemma on the allowed positions.
+
+\begin{lemma}\label{lem:reciprocal}
+Let $r_1,r_2,r_3$ be distinct rows and $c_1,c_2,c_3$ distinct columns such that all three diagonal positions $(r_t,c_t)$ lie in $\Omega_B$.
+Then there exist distinct $a,b\in\{1,2,3\}$ such that both $(r_a,c_b)\in\Omega_B$ and $(r_b,c_a)\in\Omega_B$.
+\end{lemma}
+
+\begin{proof}
+Call a row or column external if its index is in $\{4,5,6,7\}$.
+Every position with an external row or an external column lies in $\Omega_B$.
+Inside the top-left $3\times3$ grid the only allowed positions are
+\[
+(1,2),\quad(1,3),\quad(2,1),\quad(3,1).
+\tag{6.1}
+\]
+Thus a matching of allowed internal diagonal positions has size at most two.
+Suppose that no reciprocal pair is allowed.
+Then an index cannot have both its row and its column external. With any other index $s$, the positions $(r_a,c_s)$ and $(r_s,c_a)$ would both have an external row or column and would be allowed.
+Also there cannot be two external rows, because the reciprocal positions between them would be allowed; similarly there is at most one external column.
+We now distribute the external rows and columns.
+
+If none is external, all three diagonal positions lie in (6.1), which is impossible for a matching of size three.
+
+Suppose exactly one row $r_a$ is external and no column is external.
+Since row $r_a$ is external, $(r_a,c_s)\in\Omega_B$ for all $s$.
+The absence of a reciprocal pair forces $(r_s,c_a)\in Z_B$ for the two other, internal, rows $r_s$.
+In $Z_B$ the only two rows sharing a forbidden column are rows $2$ and $3$, with common forbidden columns $2$ and $3$.
+Thus $\{r_s:s\ne a\}=\{2,3\}$ and $c_a\in\{2,3\}$.
+By (6.1), an allowed internal diagonal in row $2$ or $3$ must have column $1$.
+Hence the other two columns both equal $1$, contradicting the distinct columns.
+The case of one external column and no external row is symmetric.
+
+Suppose finally that one row $r_a$ and one column $c_b$ are external.
+By the first observation, $a\ne b$.
+Let $c$ be the third index.
+Then $r_b,r_c$ are internal rows, $c_a,c_c$ are internal columns, and $(r_c,c_c)$ is an allowed internal diagonal.
+Since row $r_a$ is external, $(r_a,c_b)$ and $(r_a,c_c)$ lie in $\Omega_B$; the absence of a reciprocal pair gives $(r_b,c_a),(r_c,c_a)\in Z_B$.
+Since column $c_b$ is external, $(r_c,c_b)\in\Omega_B$; hence $(r_b,c_c)\in Z_B$.
+From (6.1), if $r_c=1$, then $c_c\in\{2,3\}$ and $r_b\in\{2,3\}$.
+From $(r_b,c_a)\in Z_B$ we get $c_a\in\{2,3\}$; since $c_a\ne c_c$, the column $c_a$ is the other element of $\{2,3\}$, but $(1,c_a)\notin Z_B$, contradicting $(r_c,c_a)\in Z_B$.
+If $r_c\in\{2,3\}$, then $c_c=1$.
+If $r_b=1$, then $(r_b,c_a)\in Z_B$ forces $c_a=1=c_c$, contradicting distinct columns.
+If $r_b\in\{2,3\}$, then $(r_b,c_c)=(r_b,1)\in\Omega_B$, contradicting $(r_b,c_c)\in Z_B$.
+All cases are impossible.
+This proves the lemma.
+\end{proof}
+
+We now prove the upper bound for the Type B kernel.
+
+\begin{theorem}\label{thm:typeB}
+Let $K$ be a field.
+Then
+\[
+m(\mathcal K_B)=40.
+\]
+\end{theorem}
+
+\begin{proof}
+The lower bound is Lemma~\ref{lem:lower-B}.
+For the upper bound, suppose that $S=\pi^{-1}(b)\subseteq V_{\mathcal K_B}$ has codimension $3$, with $\pi:V_{\mathcal K_B}\to K^3$ onto, $b\ne0$, and $b\notin\pi(R_{\le2}(A))$.
+By Lemma~\ref{lem:affine-fibre} we may assume $b\ne0$ and $b\notin\pi(X)$, where $X$ is the set of rank at most two matrices in $V_{\mathcal K_B}$.
+Put $v_{ij}:=\pi(E_{ij})\in K^3$ for $(i,j)\in\Omega_B$.
+
+For row $i$ put $W_i:=\operatorname{span}\{v_{ij}:(i,j)\in\Omega_B\}$.
+Any vector in $W_i$ is $\pi(M)$ for a matrix supported on row $i$, which has rank at most one, so $b\notin W_i$.
+Any vector in $W_i+W_k$ is $\pi(M)$ for a matrix supported on rows $i,k$, which has rank at most two, so
+\[
+b\notin W_i+W_k\qquad\text{for all }i,k.
+\tag{6.2}
+\]
+In particular $\dim(W_i+W_k)\le2$ as a proper subspace of $K^3$.
+If some $\dim W_i=2$, then $W_i+W_k$ contains $W_i$ and has dimension at most $2$, so $W_k\subseteq W_i$ for every $k$.
+Then $\pi(V_{\mathcal K_B})=\sum_k W_k=W_i$ has dimension $2$, contradicting the fact that the map is onto.
+Hence
+\[
+\dim W_i\le1\quad\text{for all }i.
+\tag{6.3}
+\]
+The same argument with columns, since matrices supported on at most two columns have rank at most two, gives
+\[
+\dim U_j\le1\quad\text{for all }j,
+\tag{6.4}
+\]
+where $U_j:=\operatorname{span}\{v_{ij}:(i,j)\in\Omega_B\}$.
+
+Since $\pi(V_{\mathcal K_B})=\sum_i W_i=K^3$ and each $\dim W_i\le1$, there are three distinct rows $r_1,r_2,r_3$ such that the lines $L_t:=W_{r_t}$ are independent and span $K^3$.
+Choose columns $c_t$ with $(r_t,c_t)\in\Omega_B$ and $v_t:=v_{r_t,c_t}\ne0$.
+Then $v_t$ spans $L_t$, and $v_1,v_2,v_3$ is a basis of $K^3$.
+The columns $c_t$ are distinct: if $c_a=c_b=c$, then both $v_a,v_b$ lie in $U_c$, which has dimension at most one by (6.4), contradicting independence.
+
+Write
+\[
+b=\lambda_1v_1+\lambda_2v_2+\lambda_3v_3.
+\tag{6.5}
+\]
+All $\lambda_t$ are nonzero: if, say, $\lambda_3=0$, then $b\in W_{r_1}+W_{r_2}$, contradicting (6.2).
+For $s\ne t$, if $(r_t,c_s)\in\Omega_B$, then
+\[
+v_{r_t,c_s}\in W_{r_t}\cap U_{c_s}=L_t\cap L_s=\{0\},
+\tag{6.6}
+\]
+because $v_s\in U_{c_s}\setminus\{0\}$ and $\dim U_{c_s}\le1$ give $U_{c_s}=L_s$.
+
+By Lemma~\ref{lem:reciprocal} choose distinct $a,b$ with both reciprocal cross positions allowed.
+Define $M\in V_{\mathcal K_B}$ supported on the selected $3\times3$ rows and columns by
+\[
+M_{r_t,c_t}=\lambda_t\quad(t=1,2,3),\qquad
+M_{r_a,c_b}=1,\qquad M_{r_b,c_a}=\lambda_a\lambda_b,
+\]
+and all other entries zero.
+All nonzero positions are allowed in $\Omega_B$, so $M\in V_{\mathcal K_B}$.
+Its $3\times3$ submatrix is, up to ordering,
+\[
+\begin{pmatrix}
+\lambda_a&1&0\\
+\lambda_a\lambda_b&\lambda_b&0\\
+0&0&\lambda_c
+\end{pmatrix},
+\]
+with determinant $\lambda_c(\lambda_a\lambda_b-\lambda_a\lambda_b)=0$ in every characteristic.
+Thus $\operatorname{rank}M\le2$ and $M\in X$.
+On the other hand, by (6.6) both reciprocal cross positions map to zero, so
+\[
+\pi(M)=\lambda_1v_1+\lambda_2v_2+\lambda_3v_3=b
+\]
+by (6.5).
+This contradicts $b\notin\pi(X)$.
+Therefore the codimension is at least $4$, so $m(\mathcal K_B)\le44-4=40$.
+With Lemma~\ref{lem:lower-B} this proves the theorem.
+\end{proof}
+
+We now treat $\mathcal K_C$.
+For $M\in V_{\mathcal K_C}$ write
+\[
+M=\begin{pmatrix}A(a,b,c,d)&B\\ C&D\end{pmatrix},\qquad
+A(a,b,c,d)=\begin{pmatrix}0&a&0\\a&b&c\\0&d&0\end{pmatrix},
+\tag{6.7}
+\]
+where $B\in M_{3\times4}$, $C\in M_{4\times3}$ and $D\in M_{4\times4}$ are the $40$ border coordinates.
+
+\begin{theorem}\label{thm:typeC}
+Let $K$ be a field.
+Then
+\[
+m(\mathcal K_C)=41.
+\]
+\end{theorem}
+
+\begin{proof}
+The lower bound is Lemma~\ref{lem:lower-C}.
+For the upper bound, suppose that $S=\pi^{-1}(b)\subseteq V_{\mathcal K_C}$ has codimension $2$, with $\pi:V_{\mathcal K_C}\to K^2$ onto.
+By Lemma~\ref{lem:affine-fibre} we may assume $b\ne0$ and $b\notin\pi(X)$, where $X$ is the set of rank at most two matrices in $V_{\mathcal K_C}$.
+Let $Q\subseteq K^2$ be the span of the images under $\pi$ of the $40$ border coordinate directions.
+
+We first show that $\dim Q\le1$.
+For an external row $i\in\{4,5,6,7\}$ let $R_i:=\operatorname{span}\{\pi(E_{ij}):1\le j\le7\}$.
+Matrices supported on one external row have rank at most one, and matrices supported on two external rows have rank at most two.
+Hence $b\notin R_i$ and $b\notin R_i+R_k$, so $\dim R_i\le1$ and $\dim(R_i+R_k)\le1$, because all these are proper subspaces of $K^2$ and $b\ne0$.
+Thus all $R_i$ lie in one line.
+For a top row $i\in\{1,2,3\}$ let $O_i:=\operatorname{span}\{\pi(E_{ij}):4\le j\le7\}$.
+We set the top-left parameters to zero. A matrix supported on border entries of row $i$ and an external row $k$ is then supported on at most two rows. It has rank at most two.
+Hence $\dim(O_i+R_k)\le1$.
+Also $O_i+O_{i'}$ is supported on two top rows with top-left block zero, hence has rank at most two, so $\dim(O_i+O_{i'})\le1$.
+It follows that all $O_i$ and $R_k$ lie in one common line, so $\dim Q\le1$.
+
+If $Q=0$, then $\pi$ vanishes on all border coordinates.
+Then the restriction of $\pi$ to $(a,b,c,d)\in K^4$ is onto.
+Every matrix $A(a,b,c,d)$ has rank at most two, so $b\in\pi(X)$, a contradiction.
+Hence $Q$ is a line.
+
+Let $g:K^2\to K$ be a nonzero linear form with $\ker g=Q$.
+Then $g\circ\pi$ vanishes on border coordinates.
+Write
+\[
+g(\pi(A(a,b,c,d)))=\lambda_a a+\lambda_b b+\lambda_c c+\lambda_d d,\qquad \beta:=g(b).
+\]
+Since $\pi$ is onto, the restriction $\ell_g:=g\circ\pi|_{\mathcal K_C}$ is nonzero.
+
+The rank at most one elements of $\mathcal K_C$ are exactly those with
+\[
+a=0,\qquad cd=0.
+\tag{6.8}
+\]
+Indeed, $\det\begin{pmatrix}0&a\\a&b\end{pmatrix}=-a^2$, so over a field rank at most one forces $a=0$.
+Then $A=\begin{pmatrix}0&0&0\\0&b&c\\0&d&0\end{pmatrix}$ and its remaining $2\times2$ block $\begin{pmatrix}b&c\\d&0\end{pmatrix}$ has rank at most one if and only if $-cd=0$.
+
+If there is $(a,b,c,d)$ satisfying (6.8) and $\ell_g(a,b,c,d)=\beta$, then $A(a,b,c,d)$ has rank at most one, so $b-\pi(A)\in\ker g=Q$.
+Choose a border direction $s$ with $\pi(E_s)\ne0$ spanning $Q$; then $b-\pi(A)=t\pi(E_s)$ for some $t\in K$.
+The matrix $M:=A+tE_s\in V_{\mathcal K_C}$ satisfies $\operatorname{rank}M\le\operatorname{rank}A+\operatorname{rank}E_s\le2$ and $\pi(M)=b$, a contradiction.
+Therefore no such tuple exists.
+If $(\lambda_b,\lambda_c,\lambda_d)\ne0$, we can solve $\ell_g=\beta$ with $a=0$ and $cd=0$: if $\lambda_b\ne0$ take $c=d=0$; if $\lambda_b=0,\lambda_c\ne0$ take $d=0$; if $\lambda_b=\lambda_c=0,\lambda_d\ne0$ take $c=0$.
+Hence necessarily $\lambda_b=\lambda_c=\lambda_d=0$ and $\lambda_a\ne0$.
+If $\beta=0$, then $(0,0,0,0)$ gives a contradiction; thus $\beta\ne0$.
+Replacing $g$ by $\lambda_a^{-1}g$, we may assume
+\[
+g(\pi(A(a,b,c,d)))=a,\qquad g(b)=a_0\ne0.
+\tag{6.9}
+\]
+
+Choose a linear form $f:K^2\to K$ independent of $g$, and put $\phi:=f\circ\pi$.
+Since $\ker g=Q$ and $f\notin Kg$, the form $f$ is nonzero on $Q$.
+Hence $\phi$ is nonzero on the border coordinates.
+Let $\alpha_{ij}:=\phi(E_{ij})$ for border directions.
+We claim that, with $a=a_0$ fixed, the values $\phi(M)$ as $M$ runs over rank at most two matrices in $V_{\mathcal K_C}$ with top coefficient $a=a_0$ attain every element of $K$.
+
+Write $B_{ij}$ ($1\le i\le3$, $4\le j\le7$), $C_{ij}$ ($4\le i\le7$, $1\le j\le3$) and $D_{ij}$ ($4\le i,j\le7$) for the border entries, and put $A_0:=A(a_0,0,0,0)$.
+First, suppose that $\alpha_{ij}\ne0$ for some $B_{ij}$ with $i\in\{1,2\}$ or some $C_{ij}$ with $j\in\{1,2\}$. In the first case $A_0+tE_{ij}$ is supported on rows $1,2$. In the second case it is supported on columns $1,2$.
+Hence it has rank at most two, and $\phi(A_0+tE_{ij})=\phi(A_0)+t\alpha_{ij}$ runs through $K$.
+Thus we may assume that all these $\alpha_{ij}=0$.
+
+Next, if $\alpha_{ij}\ne0$ for some $i,j\ge4$, set
+\[
+B_{1,j}=t,\qquad C_{i,2}=a_0,\qquad D_{i,j}=t
+\]
+and all other border entries zero, with top block $A_0$.
+Then row $i$ equals row $1$: both have top part $(0,a_0,0)$ and border entry $t$ at column $j$.
+Hence the matrix has rank at most two.
+By the vanishing from the first step, $\alpha_{1,j}=\alpha_{i,2}=0$, so the value is $\phi(A_0)+t\alpha_{ij}$, which runs through $K$.
+Hence we may assume that all these $\alpha_{ij}=0$ too.
+
+Only $B_{3,j}$ and $C_{i,3}$ can remain nonzero.
+If $\alpha_{3,j}\ne0$, take $d_0=1$ and set the top block to $A(a_0,0,0,d_0)$, $B_{1,j}=t$, $B_{3,j}=(d_0/a_0)t$, and all other entries zero.
+Then row $3$ is $(d_0/a_0)$ times row $1$, so the matrix has rank at most two.
+Since $\alpha_{1,j}=0$, the value is $\phi(A)+t\alpha_{3,j}$, which runs through $K$.
+Otherwise, since $\phi$ is nonzero on the border, some $\alpha_{i,3}\ne0$ with $i\ge4$.
+Take $c_0=1$ and set the top block to $A(a_0,0,c_0,0)$, $C_{i,1}=ta_0$, $C_{i,2}=0$, $C_{i,3}=tc_0$, and all other entries zero.
+Then row $i$ is $t$ times row $2$, so the matrix has rank at most two.
+Since $\alpha_{i,1}=\alpha_{i,2}=0$, the value is $\phi(A)+tc_0\alpha_{i,3}$, which runs through $K$.
+This proves the claim.
+
+Now choose a rank at most two matrix $M\in V_{\mathcal K_C}$ with top coefficient $a=a_0$ and $\phi(M)=f(b)$.
+By (6.9), $g(\pi(M))=a=a_0=g(b)$; also $f(\pi(M))=\phi(M)=f(b)$.
+Since $f,g$ are linearly independent coordinates on $K^2$, this gives $\pi(M)=b$, contradicting $b\notin\pi(X)$.
+Hence the codimension is at least $3$.
+Codimension $1$ is also impossible. Every element of the coordinate basis of $V_{\mathcal K_C}$ has rank at most two. If $\pi:V_{\mathcal K_C}\to K$ is onto and $b\ne0$, some basis element $E$ has $\pi(E)=\lambda\ne0$. Then $\lambda^{-1}E\in X$ maps to $b$.
+Together with Lemma~\ref{lem:lower-C} this gives $m(\mathcal K_C)=41$.
+This proves the theorem.
+\end{proof}
+
+\section{Exact values and the 13 classes}\label{sec:main}
+
+We now combine the results.
+For each of the 13 classes, Theorem~\ref{thm:kernels} identifies the kernel with one of the normal forms, and Theorems~\ref{thm:typeA}, \ref{thm:typeB} and \ref{thm:typeC} give its value of $m$.
+
+\begin{theorem}\label{thm:main}
+Let $K$ be a field.
+For the 13 isomorphism classes of seven-dimensional associative $K$-algebras with $\dim A^2=5$ in the decomposition class:
+\[
+\begin{aligned}
+m(A)=41\quad\text{for}\quad & R_2,\ R_{3b},\ R_{3c},\ R_{3d},\\
+& N_{\mathrm{all}},\ N_{mn},\ N_{ml},\ N_{nl},\ N_{\mathrm{dist}},
+\end{aligned}
+\]
+and
+\[
+m(A)=40
+\quad\text{for}\quad
+R_{3a},\ R_{4i},\ R_{4p},\ R_6.
+\]
+Thus nine classes have $m(A)=41$, four classes have $m(A)=40$, and none of the 13 has $m(A)=42$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:kernels}, the kernel of each class is left-right equivalent to one of $\mathcal K_A$, $\mathcal K_{A'}$, $\mathcal K_{A''}$, $\mathcal K_B$ and $\mathcal K_C$.
+By Lemma~\ref{lem:left-right}, $m(A)=m(\mathcal K)$ for the corresponding normal form.
+Theorem~\ref{thm:typeA} gives $m=41$ for $\mathcal K_A$, $\mathcal K_{A'}$ and $\mathcal K_{A''}$.
+Theorem~\ref{thm:typeB} gives $m=40$ for $\mathcal K_B$.
+Theorem~\ref{thm:typeC} gives $m=41$ for $\mathcal K_C$.
+Reading the table of Theorem~\ref{thm:kernels} gives the stated values.
+This proves the theorem.
+\end{proof}
+
+We record that these values do not depend on the choices in Definition~\ref{def:decomposition}.
+
+\begin{proposition}\label{prop:independence}
+The value $m(A)$ and the normal form of the kernel do not depend on the choice of the decompositions (1.1).
+\end{proposition}
+
+\begin{proof}
+When $\dim L=\dim R=4$, the subspaces $X_0=L$ and $Y_0=R$ are forced.
+Changing the complements $X_1$ and $Y_1$ changes the bases of the two tensor factors, which is a left-right change by Lemma~\ref{lem:left-right}.
+When one annihilator has dimension $5$ (classes $R_{3b}$ and $R_{3c}$), every $4$-subspace of it gives the same normal form by the computation in the proof of Theorem~\ref{thm:kernels}.
+This proves the proposition.
+\end{proof}
+
+We state the scope of the result.
+We determine $m(A)$ exactly for the 13 classes of the decomposition class.
+We do not classify the algebras outside this class, where the annihilators have dimension less than $4$.
+We also do not determine $m(A)$ for those algebras beyond the general affine rank bound $m(A)\le43$.
+
+\section{Exact certificates and reproduction}\label{sec:checks}
+
+This section lists the exact certificates for the finite computations and the reproduction command.
+We use the first checker to verify the classification of the 13 classes over $\mathbb F_2$, $\mathbb F_3$ and $\mathbb F_5$.
+We check associativity on all basis triples, $\dim A^2=5$, the annihilator dimensions, and the rank profiles of the kernels of the three normal forms.
+The second checker checks the affine constructions of Section~\ref{sec:lower} with symbolic determinant identities over the integers.
+It checks the counting Lemma~\ref{lem:reciprocal} on all $5248$ allowed diagonal triples.
+It checks the rank at most one locus (6.8) and the tuning templates of Section~\ref{sec:upper} over $\mathbb F_2$ and $\mathbb F_3$.
+It also builds the kernel for all 13 classes over $\mathbb F_2$ and $\mathbb F_3$ and matches its rank profile to the stated normal form.
+We use Python 3 with SymPy for the checkers.
+
+\begin{remark}\label{rem:certificates}
+The finite computations of this paper are checked by two standalone exact checkers.
+They print \texttt{ALL P21 CHECKS PASSED} and \texttt{ALL P25 CHECKS PASSED}, and they exit with code zero.
+Their data and their files are published with the paper in the program repository.
+\end{remark}
+
+We carried out this work within the algebraic zero-product-determined program.
+We thank the Open Math Model platform for supporting the exploration of the proof.
+
+\begin{thebibliography}{99}
+
+\bibitem[Adrabi(2026)]{AdrabiMinimalNonunital}
+A. Adrabi:
+Minimal non-unital matrix counterexamples and the $R_n$-filtration in zero product determined algebras.
+Program paper v2 (2026). % ours: earlier paper of the program series
+
+\bibitem[Bre\v{s}ar(2021)]{Bresar2021}
+M. Bre\v{s}ar:
+\emph{Zero Product Determined Algebras}.
+Frontiers in Mathematics, Birkh\"auser/Springer, Cham (2021).
+DOI 10.1007/978-3-030-80242-4.
+
+\bibitem[Rubei(2024)]{Rubei2024}
+E. Rubei:
+Affine subspaces of matrices with rank in a range.
+Electron. J. Linear Algebra (2024).
+arXiv:2405.04694v3, Theorem 9.
+
+\end{thebibliography}
+
+\end{document}

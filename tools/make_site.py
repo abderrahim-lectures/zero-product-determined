@@ -47,7 +47,7 @@ METHODS = (
     r"path are kept in the ledger; the algebraic literature is searched across the local "
     r"library, papergraph and the literature services; finite statements are tested in Lean; "
     r"every paper treats one question and publishes its verification path. This page reports "
-    r"the known algebraic background, the six program papers and the open register."
+    r"the known algebraic background, the eight program papers and the open register."
 )
 
 DEFS = [
@@ -150,7 +150,7 @@ REFERENCES = [
      "cite": "Exact certificate and Lean checker for <em>zpd-nonunital-matrix</em>.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-nonunital-matrix/README.md",
      "simple": "Multiplication table, matrix counterexample and rank lemma, verified by a standalone Lean 4 checker."},
-    {"key": "ZpdNullstellensatz", "label": "zpd-nullstellensatz-m2 v2 (PDF)",
+    {"key": "ZpdNullstellensatz", "label": "zpd-nullstellensatz-m2 v3 (PDF)",
      "cite": "A. Adrabi, <em>The Degree-Three Multilinear Nullstellensatz for Matrix Algebras and the Sharp Bound N(2)=4</em>, program paper v2 (2026).",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/pdf/zpd-nullstellensatz-m2-v2.pdf",
      "simple": "The program paper proving the degree-three multilinear Nullstellensatz for M_2(F) and every M_d(F), and N(2)=4."},
@@ -186,6 +186,30 @@ REFERENCES = [
      "cite": "Exact certificate and standalone checker for <em>zpd-truncated-cycle</em>.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-truncated-cycle/README.md",
      "simple": "Witness, block-matrix identities, exact ranks and zero-pair span dimensions over F_2, F_3 and Q, verified by Python 3 + SymPy + NumPy and gcc checkers."},
+    {"key": "ZpdAffineRankDim7", "label": "zpd-affine-rank-dim7 v1 (PDF)",
+     "cite": "A. Adrabi, <em>Affine Rank Avoidance in Seven-Dimensional Algebras with Dim A^2 = 5</em>, program paper v1 (2026).",
+     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/pdf/zpd-affine-rank-dim7-v1.pdf",
+     "simple": "The program paper classifying the 13 decomposition classes of seven-dimensional algebras with dim A^2 = 5 and computing m(A) for each class."},
+    {"key": "ZpdAffineRankDim7Src", "label": "zpd-affine-rank-dim7 source",
+     "cite": "A. Adrabi, <em>Affine Rank Avoidance in Seven-Dimensional Algebras with Dim A^2 = 5</em>, LaTeX source.",
+     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/paper/zpd-affine-rank-dim7/zpd-affine-rank-dim7.tex",
+     "simple": "The LaTeX source of the seventh program paper."},
+    {"key": "ZpdAffineRankDim7Check", "label": "check zpd-affine-rank-dim7",
+     "cite": "Exact certificate and standalone checkers for <em>zpd-affine-rank-dim7</em>.",
+     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-affine-rank-dim7/README.md",
+     "simple": "The 13-class census, kernel rank profiles, symbolic minor identities and combinatorial certificates, verified by Python 3 + SymPy checkers."},
+    {"key": "ZpdNullstellensatzM3D5", "label": "zpd-nullstellensatz-m3-d5 v1 (PDF)",
+     "cite": "A. Adrabi, <em>Degree-Five Multilinear Polynomials on M_3(F): Identities and Support Inclusion</em>, program paper v1 (2026).",
+     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/pdf/zpd-nullstellensatz-m3-d5-v1.pdf",
+     "simple": "The program paper proving PI_{3,5}=0 and support inclusion for degree-five multilinear polynomials on M_3(F) over every field."},
+    {"key": "ZpdNullstellensatzM3D5Src", "label": "zpd-nullstellensatz-m3-d5 source",
+     "cite": "A. Adrabi, <em>Degree-Five Multilinear Polynomials on M_3(F): Identities and Support Inclusion</em>, LaTeX source.",
+     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/paper/zpd-nullstellensatz-m3-d5/zpd-nullstellensatz-m3-d5.tex",
+     "simple": "The LaTeX source of the eighth program paper."},
+    {"key": "ZpdNullstellensatzM3D5Check", "label": "check zpd-nullstellensatz-m3-d5",
+     "cite": "Exact certificate and standalone checker for <em>zpd-nullstellensatz-m3-d5</em>.",
+     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-nullstellensatz-m3-d5/README.md",
+     "simple": "The isolating tuple, chain equations and relabelled tuples checked on all 120 words, with Python 3 standard library only."},
 ]
 
 SIMPLE_PROVED = [
@@ -217,6 +241,9 @@ SIMPLE_PROVED = [
     "**Affine-rank bound and sharp minimum (zpd-minimal-nonunital, Theorems 3.2, 3.4, 4.2).** If $n_0(A)\\ge k$ then $\\dim A^2\\ge\\binom{k+1}{2}-1$; the sharp matrix-space bound is $w^2-\\binom{k+1}{2}+1$; and if $A^3=0$ then $\\dim A\\ge(k^2+3k-2)/2$, with equality attained [[ZpdMinimalNonunital,ZpdMinimalNonunitalCheck]].",
     "**Minimum dimension eight in the class $A^3=0$ (zpd-minimal-nonunital, Corollary 4.3 and Theorem 4.8).** The minimal dimension of an algebra $A$ with $A^3=0$ and $M_2(A)$ not zpd is $8$, attained by $A_3$. Over every field, $7\\le d_{\\min}(K)\\le8$ [[ZpdMinimalNonunital,ZpdMinimalNonunitalCheck]].",
     "**The truncated oriented cycle algebra is zpd and not 2-zpd (zpd-truncated-cycle, Corollary 5.2).** For every $q\\ge2$ and every field $F$, the algebra $B_q$ of dimension $q(q+1)$ is zero product determined and is not two-sided zero product determined. The functional $\\Phi_q$ vanishes on every two-sided zero pair (Theorem 4.4), the tensor $t_q$ lies in $\\ker T_{B_q}$ with $\\Phi_q(t_q)=1$ (Proposition 5.1), $\\operatorname{rank}T_{B_q}=(q+1)(2q-1)$ and $\\dim\\ker m_{B_q}=n^2-n$ (Propositions 6.1 and 6.2), and $\\dim W_0(B_q)=\\dim\\ker T_{B_q}-1$ for $q=2,\\dots,6$ over $\\mathbb F_2$, $\\mathbb F_3$ and $\\mathbb Q$ (Theorem 7.1) [[ZpdTruncatedCycle,ZpdTruncatedCycleCheck]].",
+    "**Degree-two and degree-four results are formalized in Lean (zpd-nullstellensatz-m2).** `lean-omm/Research/Zpd/MultilinearNullstellensatzM2Deg4.lean` (114 declarations) proves the degree-two theorem, $\\operatorname{PI}_{2,4}=F s_4$ with the $23\\times23$ integer certificate, the degree-four witness pair, Proposition 4.5 and $N(2)=4$; the build and the 114-declaration axiom audit are clean [[ZpdNullstellensatz]].",
+    "**Exact affine rank avoidance for the decomposition class (zpd-affine-rank-dim7, Theorem 9.1).** Let $A$ be a seven-dimensional associative algebra with $\\dim A^2=5$ in the decomposition class. There are exactly $13$ isomorphism classes over every field: $8$ non-nilpotent classes ($R_2$, $R_{3a}$, $R_{3b}$, $R_{3c}$, $R_{3d}$, $R_{4i}$, $R_{4p}$, $R_6$) and $5$ nilpotent classes ($N_{\\mathrm{all}}$, $N_{mn}$, $N_{ml}$, $N_{nl}$, $N_{\\mathrm{dist}}$). Every kernel is left-right equivalent to one of $\\mathcal K_A$, $\\mathcal K_{A'}$, $\\mathcal K_{A''}$, $\\mathcal K_B$ or $\\mathcal K_C$. The exact values are $m(A)=41$ for the nine classes $R_2$, $R_{3b}$, $R_{3c}$, $R_{3d}$, $N_{\\mathrm{all}}$, $N_{mn}$, $N_{ml}$, $N_{nl}$, $N_{\\mathrm{dist}}$ and $m(A)=40$ for the four classes $R_{3a}$, $R_{4i}$, $R_{4p}$, $R_6$; none attains $42$ [[ZpdAffineRankDim7,ZpdAffineRankDim7Check]].",
+    "**Degree-five identities and support inclusion for $M_3(F)$ (zpd-nullstellensatz-m3-d5, Theorem 3.1).** Over every field, $\\operatorname{PI}_{3,5}=0$, and $Z_{M_3(F)}(f)\\subseteq Z_{M_3(F)}(g)$ implies $\\operatorname{supp}(g)\\subseteq\\operatorname{supp}(f)$ for $f,g\\in P_5$. The isolating tuple $T=(E_{00},E_{01},E_{11},E_{12},E_{22})$ gives $f(T_\\pi)=f(\\pi)E_{02}$ for every relabelling. Also $Z(0)\\subseteq Z(g)$ implies $g=0$, and a polynomial supported in one word is a scalar multiple of any $g$ whose zero set contains its zero set. All $42$ declarations are formalized in `lean-omm/Research/Zpd/MultilinearNullstellensatzDeg5.lean` [[ZpdNullstellensatzM3D5,ZpdNullstellensatzM3D5Check]].",
 ]
 
 SIMPLE_REFUTED = [
@@ -238,8 +265,8 @@ SIMPLE_REFUTED = [
 ]
 
 SIMPLE_OPEN = [
-    "**Target ZPD-A01.** Is there an infinite-dimensional unital zpd algebra over a field that is not generated by idempotents? The book conjectures that one exists and calls it a major problem; the finite-dimensional case cannot provide one [[Bresar2021]]. The target node is `q_inf_zpd` on the axiom path, which now has 147 nodes: 70 proved, 57 cited, 18 open and 2 refuted. The 2026-12-23 correction and Lean formalization do not depend on the target, so the distance to closing it is unchanged: the target still needs a candidate infinite-dimensional unital algebra that is zpd with no generating set of idempotents, or a proof that no such algebra exists.",
-    "**ZPD-A02.** Which Lie algebras are zero product determined? Finite-dimensional semisimple complex Lie algebras and all Lie algebras of dimension less than four are known cases; the general problem is largely open [[Bresar2021]].",
+    "**Target ZPD-A01.** Is there an infinite-dimensional unital zpd algebra over a field that is not generated by idempotents? The book conjectures that one exists and calls it a major problem; the finite-dimensional case cannot provide one [[Bresar2021]]. The target node is `q_inf_zpd` on the axiom path, which now has 174 nodes: 97 proved, 57 cited, 18 open and 2 refuted. The 2026-12-23 papers and Lean formalizations do not depend on the target, so the distance to closing it is unchanged: the target still needs a candidate infinite-dimensional unital algebra that is zpd with no generating set of idempotents, or a proof that no such algebra exists.",
+    "**ZPD-A02.** Which Lie algebras are zero product determined? Finite-dimensional semisimple complex Lie algebras and all Lie algebras of dimension less than four are known cases; the general problem is largely open [[Bresar2021]]. The seven-dimensional nilpotent complex census (report p24) records 87 zpd and 32 non-zpd among 119 isolated classes, three zpd and three non-zpd one-parameter families, and 25 zpd and 6 non-zpd among 31 decomposable classes; this report is not verified locally because Singular is absent.",
     "**ZPD-A04.** For which algebras does zJpd equal zpd? The equivalence is open for infinite-dimensional unital algebras over a field of characteristic not two; it fails in characteristic two and in the nonunital class, as the program papers show [[JiaXiao2026,Bresar2021,ZpdChar2]].",
     "**ZPD-A05.** Is every unital zJpd algebra over a field of characteristic not 2 generated by idempotents? Finite dimension is settled by Jia–Xiao (2026); the infinite-dimensional case is open, and in characteristic two the question fails because every commutative algebra is zJpd [[JiaXiao2026,Bresar2021,ZpdChar2]].",
     "**ZPD-A06.** What is a structural description of zLpd algebras? Idempotent generation does not imply zLpd (Example 3.13); Jia–Xiao ask for a description through generators modulo $Z(A)$ [[Bresar2021,JiaXiao2026]].",
@@ -300,6 +327,12 @@ TIMELINE = [
      "The fifth program paper computes the $R_n$-filtration for matrix algebras, proves the affine-rank bound $\\dim A^2\\ge\\binom{k+1}{2}-1$, the sharp minimum $(k^2+3k-2)/2$ in the class $A^3=0$, the minimal dimension $8$ there, and $7\\le d_{\\min}(K)\\le8$ for every field. It is merged with a Python 3 and gcc exact checker [[ZpdMinimalNonunital,ZpdMinimalNonunitalSrc,ZpdMinimalNonunitalCheck]]."),
     ("2026-12-23", "zpd-truncated-cycle v1",
      "The sixth program paper proves that the truncated oriented $q$-cycle algebra $B_q$ is zpd and not 2-zpd for every $q\\ge2$ and every field $F$, with the explicit functional $\\Phi_q$, the witness $t_q$ and the exact ranks over $\\mathbb F_2$, $\\mathbb F_3$ and $\\mathbb Q$ for $q=2,\\dots,6$. It is merged with a Python 3 + SymPy + NumPy and gcc exact checker [[ZpdTruncatedCycle,ZpdTruncatedCycleSrc,ZpdTruncatedCycleCheck]]."),
+    ("2026-12-23", "zpd-affine-rank-dim7 v1",
+     "The seventh program paper classifies the 13 decomposition classes of seven-dimensional algebras with $\\dim A^2=5$, computes the five kernel normal forms, and proves $m(A)=41$ for nine classes and $m(A)=40$ for four classes. It is merged with Python 3 + SymPy exact checkers [[ZpdAffineRankDim7,ZpdAffineRankDim7Src,ZpdAffineRankDim7Check]]."),
+    ("2026-12-23", "zpd-nullstellensatz-m3-d5 v1",
+     "The eighth program paper proves $\\operatorname{PI}_{3,5}=0$ and support inclusion for degree-five multilinear polynomials on $M_3(F)$ over every field, with the isolating tuple and the exact checker. All results are formalized in Lean (42 declarations, clean axiom audit) [[ZpdNullstellensatzM3D5,ZpdNullstellensatzM3D5Src,ZpdNullstellensatzM3D5Check]]."),
+    ("2026-12-23", "Degree-two and degree-four results formalized in Lean",
+     "The degree-two theorem, $\\operatorname{PI}_{2,4}=F s_4$, the degree-four witness pair, Proposition 4.5 and $N(2)=4$ of `zpd-nullstellensatz-m2` are formalized in `lean/Research/Zpd/MultilinearNullstellensatzM2Deg4.lean` (114 declarations, clean axiom audit) [[ZpdNullstellensatz]]."),
 ]
 
 CONJECTURES = [
@@ -335,7 +368,7 @@ PROGRESS_ROWS = [
 ]
 
 RANGES = [
-    ("Axiom path", "147 nodes: 70 proved, 57 cited, 18 open and 2 refuted", "The map of definitions, results and questions"),
+    ("Axiom path", "174 nodes: 97 proved, 57 cited, 18 open and 2 refuted", "The map of definitions, results and questions"),
     ("Local library", "Book and 23 zpd-related texts searched; 13 registered sources", "Full-text basis for the register"),
     ("Papergraph", "Hybrid-master search returned 10 algebraic works; web MCP timed out", "Citation graph and local PDFs"),
     ("AlphaXiv", "11 recent works including the 2026 zJpd paper and Munn algebras lead", "Post-2021 leads"),
@@ -348,7 +381,7 @@ MILESTONES = [
     "Book located in the central library and registered in papergraph (id 544575).",
     "Algebraic scope fixed: Part I and the algebraic applications; Banach theory excluded.",
     "20 algebraic open questions entered in the register (`ZPD-A01`–`ZPD-A20`).",
-    "Axiom path built with 147 nodes: 70 proved, 57 cited, 18 open and 2 refuted.",
+    "Axiom path built with 174 nodes: 97 proved, 57 cited, 18 open and 2 refuted.",
     "Public repository and program site launched; the first paper directions are ordered easiest-first.",
     "Six candidate directions opened as issues #1710–#1715; OMM chats are running on the new directions.",
     "Two program papers merged (`zpd-char2-nonunital` v1 and `zpd-lie-h2` v1), each with an exact Lean certificate and checker in `checks/`.",
@@ -358,6 +391,9 @@ MILESTONES = [
     "Fifth program paper merged (`zpd-minimal-nonunital` v2) with its exact Python/gcc checkers; the filtration formula, affine-rank bound and the minimal dimension eight are proved for every field.",
     "Sixth program paper merged (`zpd-truncated-cycle` v1) with its exact Python/SymPy/NumPy and gcc checker; the truncated oriented cycle algebra is zpd and not 2-zpd for every q and every field.",
     "Fourth paper extended (`zpd-nullstellensatz-m2` v3): the block-embedding lemma is corrected, and the all-size degree-three and degree-four results are formalized in Lean (85 declarations, clean axiom audit).",
+    "Seventh program paper merged (`zpd-affine-rank-dim7` v1): the decomposition class of seven-dimensional algebras with dim A^2 = 5 has 13 classes, five kernel normal forms, and exact values m(A) = 41 or 40.",
+    "Eighth program paper merged (`zpd-nullstellensatz-m3-d5` v1): PI_{3,5}=0, support inclusion and support zero/one statements for M_3(F), formalized in Lean (42 declarations).",
+    "Degree-two and degree-four results of `zpd-nullstellensatz-m2` formalized in Lean (114 declarations, clean axiom audit).",
 ]
 
 RECENT_REPORTS = [
@@ -629,7 +665,7 @@ def main():
     <a class="btn" href="https://github.com/abderrahim-lectures/zero-product-determined" target="_blank" rel="noopener">Source on GitHub</a>
   </div>
   <ul class="status-list">
-    <li><strong>The algebraic program is open.</strong> 20 algebraic questions are registered; six program papers are published.</li>
+    <li><strong>The algebraic program is open.</strong> 20 algebraic questions are registered; eight program papers are published.</li>
     <li><strong>{n_papers}</strong> program papers.</li>
     <li><strong>{n_nodes}</strong> nodes in the axiom path.</li>
     <li><strong>{n_open}</strong> open nodes.</li>
@@ -708,7 +744,7 @@ def main():
   <p class="sec-sub">The algebraic foundation is formalized over Mathlib, and the program papers publish exact Lean certificates that run with the Lean toolchain alone.</p>
   <ul class="bullet-list">
     <li><strong>Foundation.</strong> <code>lean-omm/Research/Zpd/Foundation.lean</code> holds the zpd definitions and the kernel criterion over Mathlib, built with Lean 4.36.0, Mathlib v4.36.0 and TauCeti v4.36.0. The file <code>lean-omm/README.md</code> names the toolchain and the single build command.</li>
-    <li><strong>Published checkers.</strong> <code>checks/zpd-char2-nonunital/</code>, <code>checks/zpd-lie-h2/</code> and <code>checks/zpd-nonunital-matrix/</code> hold standalone Lean checks for the first three papers. <code>checks/zpd-nullstellensatz-m2/</code> holds the Python 3 + SymPy checker for the fourth, and <code>checks/zpd-minimal-nonunital/</code> holds the Python 3 + gcc checker for the fifth, and <code>checks/zpd-truncated-cycle/</code> holds the Python 3 + SymPy + NumPy and gcc checker for the sixth. Each directory carries its checker, <code>certificate.tsv</code>, <code>SHA256SUMS</code> and one reproduction command.</li>
+    <li><strong>Published checkers.</strong> <code>checks/zpd-char2-nonunital/</code>, <code>checks/zpd-lie-h2/</code> and <code>checks/zpd-nonunital-matrix/</code> hold standalone Lean checks for the first three papers. <code>checks/zpd-nullstellensatz-m2/</code> holds the Python 3 + SymPy checker for the fourth, and <code>checks/zpd-minimal-nonunital/</code> holds the Python 3 + gcc checker for the fifth, and <code>checks/zpd-truncated-cycle/</code> holds the Python 3 + SymPy + NumPy and gcc checker for the sixth, <code>checks/zpd-affine-rank-dim7/</code> holds the Python 3 + SymPy checkers for the seventh, and <code>checks/zpd-nullstellensatz-m3-d5/</code> holds the Python 3 checker for the eighth. Each directory carries its checker, <code>certificate.tsv</code> where applicable, <code>SHA256SUMS</code> and one reproduction command.</li>
     <li><strong>Archive files.</strong> The standalone certificate files are archives outside the Lean library; the Lean README marks them as such. The library itself stays complete and builds. The characteristic-two results of <code>zpd-char2-nonunital</code> are formalized in <code>lean-omm/Research/Zpd/Foundation.lean</code>. The all-size degree-three results, <code>PI_(d,4)=0</code> for <code>d &gt;= 3</code> and the non-lifting witness of <code>zpd-nullstellensatz-m2</code> v3 are formalized in <code>lean-omm/Research/Zpd/MultilinearNullstellensatzAllD.lean</code> (85 declarations).</li>
     <li><strong>Coverage.</strong> The axiom path currently has {n_lean} nodes with a Lean check and {n_open} open nodes. <code>ledger/projects/zero-product-determined/lean-coverage.md</code> lists the gaps.</li>
   </ul>

@@ -1,0 +1,9 @@
+# Search skipped: elicit (no Elicit MCP tool is connected in this session)
+$ENV{'TEXINPUTS'} = '../../../cls:' . ($ENV{'TEXINPUTS'} // '');
+$pdf_mode = 1;
+$pdflatex = 'pdflatex -interaction=nonstopmode -halt-on-error %O %S';
+$bibtex_use = 0;
+@default_files = ('zpd-affine-rank-dim7.tex');
+$clean_ext = 'aux log out toc bbl blg bcf run.xml';
+$out_dir = 'build';
+$jobname = 'zpd-affine-rank-dim7-v1';

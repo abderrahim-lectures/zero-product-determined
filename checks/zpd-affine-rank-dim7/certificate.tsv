@@ -1,0 +1,14 @@
+class	normal_form	m(A)
+R2	K_A	41
+R3a	K_B	40
+R3b	K_A'	41
+R3c	K_A''	41
+R3d	K_C	41
+R4i	K_B	40
+R4p	K_B	40
+R6	K_B	40
+N_all	K_C	41
+N_mn	K_C	41
+N_ml	K_C	41
+N_nl	K_C	41
+N_dist	K_C	41

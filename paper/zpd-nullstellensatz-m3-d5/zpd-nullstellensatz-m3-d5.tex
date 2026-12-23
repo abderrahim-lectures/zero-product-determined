@@ -1,0 +1,328 @@
+\documentclass[]{interact}
+% Version: v1 (2026-12-23) — degree-five multilinear polynomials on M_3(F): PI_{3,5}=0 and support inclusion
+% Search skipped: elicit (no Elicit MCP tool is connected in this session; the prior-art sweep is recorded in the program search log)
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={Degree-Five Multilinear Polynomials on M_3(F): Identities and Support Inclusion},pdfauthor={Abderrahim Adrabi}}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/23}
+
+\begin{document}
+\title{Degree-Five Multilinear Polynomials on $M_3(F)$: Identities and Support Inclusion}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Faculty of Educational Sciences, Mohammed V University in Rabat, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\enlargethispage{1\baselineskip}
+
+\begin{abstract}
+Let $F$ be a field and let $M_3(F)$ be the algebra of $3\times3$ matrices over $F$.
+Let $P_5(F)$ be the space of multilinear noncommutative polynomials of degree five in five variables.
+Let $w_\sigma$ for $\sigma\in S_5$ be the word basis, and let $Z(f)$ be the set of tuples in $M_3(F)^5$ where $f$ vanishes.
+We prove that for every $\pi\in S_5$ the relabelled tuple $T_\pi$ of the isolating tuple $T=(E_{00},E_{01},E_{11},E_{12},E_{22})$ satisfies $w_\pi(T_\pi)=E_{02}$ and $w_\sigma(T_\pi)=0$ for $\sigma\ne\pi$.
+We prove that the space $\operatorname{PI}_{3,5}$ of degree-five polynomial identities of $M_3(F)$ is zero over every field.
+We prove that $Z(f)\subseteq Z(g)$ implies $\operatorname{supp}(g)\subseteq\operatorname{supp}(f)$ (support inclusion).
+It follows that $Z(0)\subseteq Z(g)$ implies $g=0$, and that if $f$ is supported in one word and $Z(f)\subseteq Z(g)$, then $g$ is a scalar multiple of $f$.
+All statements hold over every field, including characteristic two and characteristic three.
+\end{abstract}
+
+\begin{keywords}
+multilinear Nullstellensatz; polynomial identity; matrix algebra
+\end{keywords}
+
+\begin{amscode}
+16R10; 16S50
+\end{amscode}
+
+\section{Introduction}
+
+The study of multilinear polynomials on matrix algebras belongs to the theory of polynomial identities and to the theory of zero product determined algebras \citep[Section 1]{BajukBresarFagundesIoppolo2024}.
+We recall the setting from Bajuk, Bre\v{s}ar, Fagundes and Ioppolo \citep[Section 1]{BajukBresarFagundesIoppolo2024}.
+
+Let $F$ be a field and let $d\ge2$ and $m\ge1$ be integers.
+Let $P_m(F)$ be the vector space of multilinear noncommutative polynomials of degree $m$ in variables $x_1,\dots,x_m$ over $F$.
+The space $P_m(F)$ has dimension $m!$ and the word basis $w_\sigma=x_{\sigma(1)}\cdots x_{\sigma(m)}$ for $\sigma\in S_m$ \citep[Section 1]{BajukBresarFagundesIoppolo2024}.
+For $f=\sum_{\sigma\in S_m}\alpha_\sigma w_\sigma$ we write $\operatorname{supp}(f)=\{\sigma\in S_m:\alpha_\sigma\ne0\}$.
+For a tuple $A=(A_1,\dots,A_m)$ of matrices in $M_d(F)^m$ we write $f(A)$ for the value of $f$ at $A$.
+We set
+\[
+Z_{M_d(F)}(f)=\{A\in M_d(F)^m:f(A)=0\}
+\]
+and
+\[
+W_{M_d(F)}(f)=\{g\in P_m(F):Z_{M_d(F)}(f)\subseteq Z_{M_d(F)}(g)\}.
+\]
+
+We recall the notion of a polynomial identity of $M_d(F)$.
+
+\begin{definition}[{\cite[Section 2]{BajukBresarFagundesIoppolo2024}}]\label{def:pi}
+The space of polynomial identities of $M_d(F)$ in degree $m$ is
+\[
+\operatorname{PI}_{d,m}=\{h\in P_m(F):Z_{M_d(F)}(h)=M_d(F)^m\}.
+\]
+\end{definition}
+
+We recall the multilinear Nullstellensatz of Bajuk, Bre\v{s}ar, Fagundes and Ioppolo.
+
+\begin{definition}[{\cite[Section 4]{BajukBresarFagundesIoppolo2024}}]\label{def:nullstellensatz}
+Let $d\ge2$ and $m\ge1$.
+The multilinear Nullstellensatz at degree $m$ for $M_d(F)$ is the statement that for all $f,g\in P_m(F)$,
+\[
+Z_{M_d(F)}(f)\subseteq Z_{M_d(F)}(g)
+\quad\Longrightarrow\quad
+g=\lambda f+h
+\]
+for some $\lambda\in F$ and some $h\in\operatorname{PI}_{d,m}$.
+\end{definition}
+
+Bajuk, Bre\v{s}ar, Fagundes and Ioppolo prove the statement for $m<2d-3$ \citep[Theorem 4.5]{BajukBresarFagundesIoppolo2024}.
+In an earlier paper of the program we proved $\operatorname{PI}_{d,3}=0$ for every $d\ge2$, $\operatorname{PI}_{3,4}=0$, and the sharp bound $N(2)=4$ for $M_2(F)$ \citep[Theorems 5.3, 4.4 and Lemma 6.1]{AdrabiNullstellensatzM2}.
+For $d=3$ at degree five the space $\operatorname{PI}_{3,5}$ and the support of $W_{M_3(F)}(f)$ were not known.
+
+We study the following question.
+For multilinear polynomials $f,g\in P_5(F)$ on $M_3(F)$ over a field $F$, which polynomials are identities, and how are the zero sets related?
+
+This paper is part of the series Zero Product Determined Algebras: the algebraic program; it studies degree-five multilinear polynomials on $M_3(F)$. % claim-ok: series statement about this paper
+Section~\ref{sec:isolating} constructs the isolating tuple and proves its evaluation property for every relabelling (Proposition~\ref{prop:isolating}).
+Section~\ref{sec:support} proves support inclusion (Theorem~\ref{thm:support-inclusion}), the vanishing of $\operatorname{PI}_{3,5}$ (Corollary~\ref{cor:pi35}), and the statements for support zero and support one (Theorems~\ref{thm:support-zero} and \ref{thm:support-one}).
+Section~\ref{sec:checks} lists the exact certificates and the reproduction command.
+
+\section{Matrix units and the isolating tuple}\label{sec:isolating}
+
+Throughout this section $F$ is a field.
+For $0\le i,j\le2$ let $E_{ij}\in M_3(F)$ be the matrix unit with entry $1$ at position $(i,j)$ and all other entries zero.
+We recall the product rule for matrix units.
+
+\begin{lemma}\label{lem:unit-product}
+Let $i,j,k,l\in\{0,1,2\}$.
+Then
+\[
+E_{ij}E_{kl}=\begin{cases}E_{il},&j=k,\\ 0,&j\ne k.\end{cases}
+\]
+Also $E_{02}\ne0$, and for $a\in F$ the equality $aE_{ij}=0$ implies $a=0$.
+\end{lemma}
+
+\begin{proof}
+The entry $(r,s)$ of $E_{ij}E_{kl}$ is the sum of $E_{ij}(r,t)E_{kl}(t,s)$ over $t\in\{0,1,2\}$.
+The first factor is nonzero only for $r=i$ and $t=j$, and the second factor is nonzero only for $t=k$ and $s=l$.
+Hence the product equals $E_{il}$ when $j=k$ and zero otherwise.
+The entry $(0,2)$ of $E_{02}$ is $1$, so $E_{02}\ne0$.
+The entry $(i,j)$ of $aE_{ij}$ is $a$, so $aE_{ij}=0$ implies $a=0$.
+This proves the lemma.
+\end{proof}
+
+We define two index sequences and the isolating tuple.
+Set
+\[
+T_0=E_{00},\qquad T_1=E_{01},\qquad T_2=E_{11},\qquad T_3=E_{12},\qquad T_4=E_{22},
+\]
+and write $a=(0,0,1,1,2)$ and $b=(0,1,1,2,2)$, so that $T_k=E_{a_kb_k}$ for $0\le k\le4$.
+Let $T=(T_0,T_1,T_2,T_3,T_4)\in M_3(F)^5$.
+For a permutation $\sigma\in S_5$ the word value $w_\sigma(T)$ is the product $T_{\sigma(0)}T_{\sigma(1)}T_{\sigma(2)}T_{\sigma(3)}T_{\sigma(4)}$.
+We first determine when this product is nonzero.
+
+\begin{lemma}\label{lem:chain}
+Let $\sigma\in S_5$.
+The five-fold product $T_{\sigma(0)}T_{\sigma(1)}T_{\sigma(2)}T_{\sigma(3)}T_{\sigma(4)}$ is nonzero if and only if
+\[
+b_{\sigma(0)}=a_{\sigma(1)},\qquad
+b_{\sigma(1)}=a_{\sigma(2)},\qquad
+b_{\sigma(2)}=a_{\sigma(3)},\qquad
+b_{\sigma(3)}=a_{\sigma(4)}.
+\]
+These equations hold for exactly one permutation, namely the identity permutation.
+\end{lemma}
+
+\begin{proof}
+By repeated application of Lemma~\ref{lem:unit-product}, the product of five matrix units $E_{p_0q_0}E_{p_1q_1}\cdots E_{p_4q_4}$ equals $E_{p_0q_4}$ when $q_r=p_{r+1}$ for $0\le r\le3$, and it equals zero otherwise.
+With $(p_r,q_r)=(a_{\sigma(r)},b_{\sigma(r)})$ this gives the stated conditions.
+
+We now find the solutions of the conditions.
+The only index $k\in\{0,1,2,3,4\}$ with $a_k=2$ is $k=4$.
+If $\sigma(4)\ne4$, then the successor of $\sigma(4)$ in the permutation is some $s$ with $a_s\ne2$, so the corresponding equality fails.
+Thus the conditions force $\sigma(4)=4$.
+The only index $k$ with $b_k=2$ is $k=3$, and the predecessor of $4$ must have $b$-value $a_4=2$.
+The predecessor is not $4$, so it equals $3$.
+Thus $\sigma(3)=3$.
+The predecessor of $3$ must have $b$-value $a_3=1$.
+The indices $0$ and $1$ are now the only unused indices besides $2$, and the values are $b_0=0$, $b_1=1$, and $b_2=1$.
+We consider the predecessor of $3$.
+If it were $1$, then the predecessor of $1$ must have $b$-value $a_1=0$, so it would be $0$.
+Then the remaining index $2$ would be at position $0$, and its successor at position $1$ would need $a$-value $b_2=1$, but $a_1=0$.
+Thus the predecessor of $3$ is $2$.
+The predecessor of $2$ must have $b$-value $a_2=1$, so it is $1$.
+The remaining position $0$ holds $0$.
+Hence $\sigma=01234$ in one-line notation, the identity permutation.
+At the identity permutation the four equations read $b_0=a_1=0$, $b_1=a_2=1$, $b_2=a_3=1$, and $b_3=a_4=2$, so they hold.
+This proves the lemma.
+\end{proof}
+
+We now obtain the value of every word at $T$, and at every relabelling of $T$.
+
+\begin{proposition}\label{prop:isolating}
+Let $\sigma\in S_5$.
+Then
+\[
+w_\sigma(T)=\begin{cases}E_{02},&\sigma=1,\\ 0,&\sigma\ne1.\end{cases}
+\]
+For $\pi\in S_5$ define the relabelled tuple $T_\pi\in M_3(F)^5$ by $(T_\pi)_i=T_{\pi^{-1}(i)}$ for $0\le i\le4$.
+Then
+\[
+w_\sigma(T_\pi)=\begin{cases}E_{02},&\sigma=\pi,\\ 0,&\sigma\ne\pi,\end{cases}
+\]
+and for every $f\in P_5(F)$ we have $f(T_\pi)=f(\pi)E_{02}$.
+\end{proposition}
+
+\begin{proof}
+At the identity permutation the product is
+\[
+T_0T_1T_2T_3T_4=E_{00}E_{01}E_{11}E_{12}E_{22}=E_{02}
+\]
+by Lemma~\ref{lem:unit-product}.
+By Lemma~\ref{lem:chain} every other word $w_\sigma(T)$ is zero.
+This proves the first statement.
+
+For the relabelled tuple, the word $w_\sigma(T_\pi)$ is the product of the five matrices $T_{\pi^{-1}(\sigma(0))},\dots,T_{\pi^{-1}(\sigma(4))}$.
+By the first statement and Lemma~\ref{lem:chain}, this product equals $E_{02}$ exactly when $\pi^{-1}\circ\sigma$ is the identity permutation, that is, when $\sigma=\pi$.
+It equals zero otherwise.
+Finally, $f(T_\pi)=\sum_\sigma f(\sigma)w_\sigma(T_\pi)=f(\pi)E_{02}$.
+This proves the proposition.
+\end{proof}
+
+\section{Support inclusion and polynomial identities}\label{sec:support}
+
+Throughout this section $F$ is a field.
+We compare the zero sets of two degree-five multilinear polynomials on $M_3(F)$.
+
+\begin{theorem}\label{thm:support-inclusion}
+Let $f,g\in P_5(F)$ and suppose that $Z_{M_3(F)}(f)\subseteq Z_{M_3(F)}(g)$.
+Let $\sigma\in S_5$ and suppose that $f(\sigma)=0$.
+Then $g(\sigma)=0$.
+Equivalently, $\operatorname{supp}(g)\subseteq\operatorname{supp}(f)$.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:isolating} we have $f(T_\sigma)=f(\sigma)E_{02}=0$.
+Hence $T_\sigma\in Z_{M_3(F)}(f)$.
+The inclusion $Z_{M_3(F)}(f)\subseteq Z_{M_3(F)}(g)$ gives $g(T_\sigma)=0$.
+By Proposition~\ref{prop:isolating} again, $g(T_\sigma)=g(\sigma)E_{02}$.
+Thus $g(\sigma)E_{02}=0$.
+Lemma~\ref{lem:unit-product} gives $g(\sigma)=0$.
+Since this holds for every $\sigma$ with $f(\sigma)=0$, the support of $g$ is contained in the support of $f$.
+This proves the theorem.
+\end{proof}
+
+We obtain the vanishing of the degree-five polynomial identities of $M_3(F)$.
+
+\begin{corollary}\label{cor:pi35}
+Let $F$ be a field.
+Then $\operatorname{PI}_{3,5}=0$.
+Equivalently, no nonzero multilinear polynomial of degree five in five variables vanishes on all tuples of $M_3(F)$.
+\end{corollary}
+
+\begin{proof}
+Let $g\in\operatorname{PI}_{3,5}$.
+Then $Z_{M_3(F)}(g)=M_3(F)^5$, and in particular $Z_{M_3(F)}(0)\subseteq Z_{M_3(F)}(g)$.
+Theorem~\ref{thm:support-inclusion} with $f=0$ gives $\operatorname{supp}(g)\subseteq\operatorname{supp}(0)=\emptyset$.
+Hence $g=0$.
+This proves the corollary.
+\end{proof}
+
+We record the statement for the zero polynomial.
+
+\begin{theorem}\label{thm:support-zero}
+Let $g\in P_5(F)$ and suppose that $Z_{M_3(F)}(0)\subseteq Z_{M_3(F)}(g)$.
+Then $g=0$.
+\end{theorem}
+
+\begin{proof}
+Since $f=0$ has $f(\sigma)=0$ for every $\sigma\in S_5$, Theorem~\ref{thm:support-inclusion} gives $g(\sigma)=0$ for every $\sigma$.
+Hence $g=0$.
+This proves the theorem.
+\end{proof}
+
+We record the statement for a polynomial supported in one word.
+
+\begin{theorem}\label{thm:support-one}
+Let $f,g\in P_5(F)$ and let $\sigma_0\in S_5$.
+Suppose that $f(\sigma)=0$ for every $\sigma\ne\sigma_0$, and suppose that $Z_{M_3(F)}(f)\subseteq Z_{M_3(F)}(g)$.
+Then there is $\lambda\in F$ such that $g=\lambda f$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:support-inclusion} we have $g(\sigma)=0$ for every $\sigma$ with $f(\sigma)=0$.
+Since $f(\sigma)=0$ for every $\sigma\ne\sigma_0$, we get $g(\sigma)=0$ for every $\sigma\ne\sigma_0$.
+If $f(\sigma_0)=0$, then $f=0$ and Theorem~\ref{thm:support-zero} gives $g=0$, so $\lambda=0$ works.
+If $f(\sigma_0)\ne0$, set $\lambda=g(\sigma_0)/f(\sigma_0)$.
+Then $g(\sigma_0)=\lambda f(\sigma_0)$, and both $g$ and $\lambda f$ vanish at every other permutation.
+Hence $g=\lambda f$.
+This proves the theorem.
+\end{proof}
+
+We record the scope of the result.
+The argument uses only the five word values at the isolating tuple and its relabellings. % claim-ok: summary of the proof above
+The argument does not settle the general degree-five zero-set inclusion problem. % claim-ok: scope statement about this paper
+The question whether $Z_{M_3(F)}(f)\subseteq Z_{M_3(F)}(g)$ implies $g=\lambda f+h$ for all $f,g\in P_5(F)$, with $\lambda\in F$ and $h\in\operatorname{PI}_{3,5}$, remains open.
+
+\section{Exact certificates and reproduction}\label{sec:checks}
+
+This section lists the exact certificate for the finite evaluations and the reproduction command.
+The test checks all $120$ word values at the tuple $T$ over the integers. % claim-ok: description of the published checker
+It checks that the identity word gives $E_{02}$ and that every other word gives zero. % claim-ok: description of the published checker
+It checks the chain conditions of Lemma~\ref{lem:chain} for all $120$ permutations. % claim-ok: description of the published checker
+It checks the relabelled tuple $T_\pi$ of Proposition~\ref{prop:isolating} for all $120$ permutations $\pi$, on all $120$ words. % claim-ok: description of the published checker
+The test uses Python 3 with the standard library only. % claim-ok: description of the published checker
+
+\begin{remark}\label{rem:certificates}
+The finite evaluations of Proposition~\ref{prop:isolating} are checked by one standalone exact checker.
+The checker prints \texttt{ALL P26 CHECKS PASSED} and exits with code zero.
+Its data and its files are published with the paper in the program repository.
+\end{remark}
+
+\section*{Acknowledgments}
+
+We carried out this work within the algebraic zero-product-determined program.
+We thank the Open Math Model platform for supporting the exploration of the proof.
+
+\begin{thebibliography}{99}
+
+\bibitem[Adrabi(2026)]{AdrabiNullstellensatzM2}
+A. Adrabi:
+The degree-three multilinear Nullstellensatz for matrix algebras and the sharp bound $N(2)=4$.
+Program paper v3 (2026). % ours: earlier paper of the program series
+
+\bibitem[Bajuk, Bre\v{s}ar, Fagundes and Ioppolo(2024)]{BajukBresarFagundesIoppolo2024}
+\v{Z}. Bajuk, M. Bre\v{s}ar, P. Fagundes, A. Ioppolo:
+f-zpd algebras and a multilinear Nullstellensatz.
+J. Algebra \textbf{647}, 584--618 (2024).
+DOI 10.1016/j.jalgebra.2024.02.035.
+
+\end{thebibliography}
+
+\end{document}
