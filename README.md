@@ -91,7 +91,14 @@ The six directions opened as issues #1710–#1715 are:
 - **ZPD-A07** #1714: finite-dimensional two-sided zero-product determined algebras. Partly settled by `zpd-truncated-cycle` v1: $B_q$ is zpd and not 2-zpd for every $q\ge2$; the general classification is open.
 - **ZPD-A02/A03** #1715: four-dimensional Lie algebras, a zpd census and the H² comparison. #1715 is closed by `zpd-lie-h2` v1.
 
-The site shows the status of the 147 axiom-path nodes, the directions, the search coverage, and the milestones as bullet lists.
+Recent OMM reports (2026-12-23):
+
+- **P25, ZPD-A09.** The exact checker passes for the 13 decomposition classes: $m(A)=41$ for 9 classes and $m(A)=40$ for the other 4, and no class attains 42.
+- **P26, ZPD-A13.** The report gives a Lean formalization of $\operatorname{PI}_{3,5}=0$ and support inclusion for $M_3(F)$: 42 declarations with a clean axiom audit.
+- **P23, ZPD-A13.** The report gives a Lean formalization of the degree-two and degree-four $M_2(F)$ results and $N(2)=4$: 114 declarations with a clean axiom audit.
+- **P24, ZPD-A02/A03.** The report records the seven-dimensional nilpotent complex Lie census: 112 zpd and 38 non-zpd among 150 finite classes, with three zpd and three non-zpd one-parameter families, and $H^2>0$ for every class.
+
+The site shows the status of the 147 axiom-path nodes, the recent OMM reports, the directions, the search coverage, and the milestones as bullet lists.
 
 ## Interactive axiom path
 

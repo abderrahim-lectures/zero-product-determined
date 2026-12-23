@@ -360,6 +360,13 @@ MILESTONES = [
     "Fourth paper extended (`zpd-nullstellensatz-m2` v3): the block-embedding lemma is corrected, and the all-size degree-three and degree-four results are formalized in Lean (85 declarations, clean axiom audit).",
 ]
 
+RECENT_REPORTS = [
+    "**P25, ZPD-A09.** The exact checker passes for the 13 decomposition classes: $m(A)=41$ for 9 classes and $m(A)=40$ for the other 4, and no class attains 42.",
+    "**P26, ZPD-A13.** The report gives a Lean formalization of $\\operatorname{PI}_{3,5}=0$ and support inclusion for $M_3(F)$: 42 declarations with a clean axiom audit.",
+    "**P23, ZPD-A13.** The report gives a Lean formalization of the degree-two and degree-four $M_2(F)$ results and $N(2)=4$: 114 declarations with a clean axiom audit.",
+    "**P24, ZPD-A02/A03.** The report records the seven-dimensional nilpotent complex Lie census: 112 zpd and 38 non-zpd among 150 finite classes, with three zpd and three non-zpd one-parameter families, and $H^2>0$ for every class.",
+]
+
 BIBTEX = """@misc{AdrabiZPDProgram,
   author = {Adrabi, Abderrahim},
   title = {Zero Product Determined Algebras: the algebraic program},
@@ -514,7 +521,7 @@ def main():
     n_refuted = by_status.get("refuted", 0)
     n_papers = len(list((REPO / "paper").glob("**/*.tex")))
 
-    texts = [IDEA, FORMAL, METHODS] + SIMPLE_PROVED + SIMPLE_REFUTED + SIMPLE_OPEN + MILESTONES
+    texts = [IDEA, FORMAL, METHODS] + SIMPLE_PROVED + SIMPLE_REFUTED + SIMPLE_OPEN + MILESTONES + RECENT_REPORTS
     texts += [t[1] + " " + t[2] for t in TIMELINE]
     texts += [c[0] + " " + c[3] for c in CONJECTURES]
     texts += [d[0] + " " + d[1] for d in DEFS]
@@ -536,6 +543,7 @@ def main():
     )
 
     defs_html = table(["Symbol", "Meaning"], [(render_mixed(a, cache), render_mixed(b, cache)) for a, b in DEFS], cls="tbl defs")
+    reports_html = '<ul class="progress-list">' + "".join(f"<li>{render_mixed(t, cache)}</li>" for t in RECENT_REPORTS) + "</ul>"
     progress_items = []
     for a, b, c, d in PROGRESS_ROWS:
         progress_items.append(
@@ -670,6 +678,8 @@ def main():
   <h2>Progress</h2>
   <p class="sec-sub">Where the algebraic directions stand and what the literature search covered. The lists give the status of the {n_nodes} axiom-path nodes.</p>
   {status_html}
+  <h3>Recent OMM reports</h3>
+  {reports_html}
   <h3>Directions</h3>
   {progress_html}
   <h3>Search coverage</h3>
