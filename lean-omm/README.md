@@ -6,4 +6,4 @@ This public folder mirrors the files needed by the programme axiom path. The axi
 
 Toolchain: Lean `leanprover/lean4:v4.36.0`, Mathlib `v4.36.0`, TauCeti `v4.36.0`.
 
-The paper results of `zpd-char2-nonunital` and `zpd-lie-h2` are not formalized yet; the gaps are recorded in the research ledger under `ledger/projects/<paper>/formalization-debt.md`. The paper folders carry a Lean README that states the same status.
+The standalone files under `checks/` are archives outside this Lean library; each one runs with Lean 4.36.0 alone and is listed in `checks/README.md`. The paper results of `zpd-char2-nonunital`, `zpd-lie-h2` and `zpd-nonunital-matrix` are not formalized in the library yet; the gaps are recorded in the research ledger under `ledger/projects/<paper>/formalization-debt.md`. The paper folders carry a Lean README that states the same status.

@@ -1,0 +1,9 @@
+associative
+idempotent
+nonassociative
+nonunital
+unital
+unitization
+zero-product balanced
+zero product determined
+zpd
