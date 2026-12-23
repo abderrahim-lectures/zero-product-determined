@@ -1,6 +1,6 @@
 {
  "project": "zero-product-determined",
- "title": "Zero Product Determined Algebras Programme (algebraic aspect)",
+ "title": "Zero Product Determined Algebras Program (algebraic aspect)",
  "repo_url": "https://github.com/abderrahim-lectures/zero-product-determined",
  "nodes": [
   {
@@ -897,7 +897,7 @@
    "refs": [
     "BajukBresarFagundesIoppolo2024"
    ],
-   "task": "Characterise the multilinear polynomials f for which M_d(F) is f-zpd. Positive: x1x2, [x1,x2], x1∘x2, Lie and Jordan monomials, cyclic polynomials, the generalized commutator. Negative: the central-polynomial construction at degree m_2 + 1 = 5 for d = 2 (Proposition 2.3). Exact tests support positivity for most degree ≤ 4 polynomials; the sparse degree-3 candidates were rejected by exact zeros. Proving all degree ≤ 4 f are M_2-f-zpd remains open."
+   "task": "Characterize the multilinear polynomials f for which M_d(F) is f-zpd. Positive: x1x2, [x1,x2], x1∘x2, Lie and Jordan monomials, cyclic polynomials, the generalized commutator. Negative: the central-polynomial construction at degree m_2 + 1 = 5 for d = 2 (Proposition 2.3). Exact tests support positivity for most degree ≤ 4 polynomials; the sparse degree-3 candidates were rejected by exact zeros. Proving all degree ≤ 4 f are M_2-f-zpd remains open."
   },
   {
    "id": "q_nullstellensatz_n",
