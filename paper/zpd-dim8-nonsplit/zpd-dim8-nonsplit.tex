@@ -1,5 +1,5 @@
 \documentclass[]{interact}
-% Version: v1 (2026-12-23) — eight-dimensional zpd algebras with non-split semisimple quotient
+% Version: v2 (2026-12-23) — add the semisimple quotient lemma
 % Search skipped: elicit (no Elicit MCP tool is connected in this session; the prior-art sweep is recorded in the program search log)
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -28,7 +28,7 @@
 
 \allowdisplaybreaks
 \raggedbottom
-\newcommand{\paperversion}{1}
+\newcommand{\paperversion}{2}
 \newcommand{\releaseDate}{2026/12/23}
 
 \begin{document}
@@ -152,6 +152,24 @@ We also recall the nilpotence of the radical.
 \begin{proposition}[{\cite[Proposition 3.1.9]{DrozdKirichenko1994}}]\label{thm:radical-nilpotent}
 The radical $R$ of an algebra $A$ is a nilpotent ideal containing all nilpotent right and left ideals.
 \end{proposition}
+
+We next record that the quotient by the radical is semisimple.
+
+\begin{lemma}\label{lem:quotient-semisimple}
+Let $A$ be a finite-dimensional associative $F$-algebra and let $J=\operatorname{rad}A$.
+Then $A/J$ is semisimple.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{thm:radical-nilpotent}, $J$ is nilpotent and contains every nilpotent right or left ideal.
+Let $K$ be the radical of $A/J$ and let $L$ be its preimage in $A$.
+By Proposition~\ref{thm:radical-nilpotent} again, $K$ is nilpotent.
+So $K^m=0$ for some $m\ge1$, and hence $L^m\subseteq J$.
+Since $J^n=0$ for some $n\ge1$, we get $L^{mn}=0$.
+Thus $L$ is a nilpotent ideal of $A$, so $L\subseteq J$.
+Therefore $K=0$, and $A/J$ is semisimple.
+This proves the lemma.
+\end{proof}
 
 
 
@@ -379,7 +397,7 @@ We assume throughout that $A/J$ is not isomorphic to $F^k$ for any $k\ge1$.
 Suppose first that $A$ is zpd.
 By Theorem~\ref{thm:quotient-zpd}, the algebra $S=A/J$ is zpd.
 Every simple factor of $S$ is a quotient of $S$, so it is also zpd.
-By Theorem~\ref{thm:wedderburn-artin}, we can write
+By Lemma~\ref{lem:quotient-semisimple} and Theorem~\ref{thm:wedderburn-artin}, we can write
 \[
 S\cong\prod_i M_{n_i}(D_i),
 \]
