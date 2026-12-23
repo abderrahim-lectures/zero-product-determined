@@ -841,16 +841,17 @@
    "id": "q_nonunital_matrix",
    "kind": "conjecture",
    "name": "ZPD-A09: nonunital matrix algebras",
-   "statement": "Is every nonunital matrix algebra zero-product determined?",
-   "status": "open",
+   "statement": "Is every nonunital matrix algebra zero-product determined? No: for every field and every n ≥ 2, the algebra A of dimension (n² + 5n + 2)/2 with A³ = 0 has M_n(A) zero-product balanced and not zpd.",
+   "status": "refuted",
    "depends_on": [
     "def_zpd",
-    "def_zero_product_balanced"
+    "def_zero_product_balanced",
+    "res_nonunital_matrix_counterexample"
    ],
    "refs": [
     "GardellaThiel2023"
    ],
-   "task": "Prove or refute M_n(A) zpd for every nonunital algebra A."
+   "task": "Refuted by the paper zpd-nonunital-matrix. Remaining: find the minimal dimension of A and characterise when M_n(A) is zpd; the same paper shows ideal closure fails."
   },
   {
    "id": "q_ring_tensor",
@@ -1182,6 +1183,102 @@
    "depends_on": [
     "res_l4_h2_zero",
     "def_lie_zpd"
+   ]
+  },
+  {
+   "id": "res_rank_criterion",
+   "kind": "theorem",
+   "name": "Matrix-unit criterion for nonunital matrix algebras (Theorem 2.1)",
+   "statement": "For an associative algebra A over a field F and n ≥ 2, dim_F(ker m_{M_n(A)} / Z_2(M_n(A))) = n²(dim_F ker m_A − dim_F R_n(A)), where R_n(A) is spanned by the kernel elements of tensor rank at most n.",
+   "status": "proved",
+   "depends_on": [
+    "def_zpd",
+    "prop_zpd_criterion"
+   ],
+   "refs": [
+    "Bresar2021"
+   ]
+  },
+  {
+   "id": "res_failure_certificate",
+   "kind": "corollary",
+   "name": "Constructive failure certificate (Corollary 2.2)",
+   "statement": "If R_n(A) is strictly contained in ker m_A, an explicit bilinear functional vanishes on all zero products of M_n(A) but does not factor through multiplication.",
+   "status": "proved",
+   "depends_on": [
+    "res_rank_criterion"
+   ]
+  },
+  {
+   "id": "res_rank_lemma",
+   "kind": "lemma",
+   "name": "Rank bound for K_0 (Lemma 3.2)",
+   "statement": "For T in K_0 = F I_d + n_+ with d = n + 1, if rank(T) ≤ n then T lies in n_+ and the (1,1)-entry of T is zero.",
+   "status": "proved",
+   "depends_on": [
+    "def_zpd"
+   ]
+  },
+  {
+   "id": "res_nonunital_matrix_counterexample",
+   "kind": "theorem",
+   "name": "Nonunital matrix algebra that is not zpd (Theorem 3.3)",
+   "statement": "For every field F and every n ≥ 2, the algebra A of dimension (n² + 5n + 2)/2 with A³ = 0 has M_n(A) not zero product determined.",
+   "status": "proved",
+   "depends_on": [
+    "def_zpd",
+    "res_rank_lemma"
+   ],
+   "refs": [
+    "GardellaThiel2023"
+   ]
+  },
+  {
+   "id": "res_dimension",
+   "kind": "corollary",
+   "name": "Dimension of the counterexample algebra (Corollary 3.4)",
+   "statement": "The algebra A of Theorem 3.3 has dimension d + d(d+1)/2 − 1 = (n² + 5n + 2)/2 with d = n + 1.",
+   "status": "proved",
+   "depends_on": [
+    "res_nonunital_matrix_counterexample"
+   ]
+  },
+  {
+   "id": "res_tensor_rank",
+   "kind": "corollary",
+   "name": "Tensor-rank form of the failure (Corollary 3.5)",
+   "statement": "For the algebra A of Theorem 3.3, R_n(A) = Z_2(A) and dim_F(ker m_A / Z_2(A)) = 1.",
+   "status": "proved",
+   "depends_on": [
+    "res_rank_lemma",
+    "res_rank_criterion"
+   ]
+  },
+  {
+   "id": "res_balanced_not_zpd",
+   "kind": "corollary",
+   "name": "Zero-product balanced and not zpd (Corollary 3.6)",
+   "statement": "For every field F and every n ≥ 2, the algebra M_n(A) of Theorem 3.3 is zero-product balanced and not zero product determined.",
+   "status": "proved",
+   "depends_on": [
+    "def_zero_product_balanced",
+    "res_nonunital_matrix_counterexample"
+   ],
+   "refs": [
+    "GardellaThiel2023"
+   ]
+  },
+  {
+   "id": "res_ideal_closure",
+   "kind": "corollary",
+   "name": "Failure of ideal closure (Corollary 4.1)",
+   "statement": "For every field F and every n ≥ 2, M_n(A#) is a unital zpd algebra and M_n(A) is a two-sided ideal of it that is not zpd.",
+   "status": "proved",
+   "depends_on": [
+    "res_nonunital_matrix_counterexample"
+   ],
+   "refs": [
+    "Bresar2021"
    ]
   }
  ],
