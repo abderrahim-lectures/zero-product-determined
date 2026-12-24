@@ -9,6 +9,9 @@ set_option linter.unusedSectionVars false
 
 namespace ZpdPapers
 
+lemma nat_pos_of_two_le {m : ℕ} (h : 2 ≤ m) : 0 < m :=
+  lt_of_lt_of_le Nat.zero_lt_two h
+
 /-! ## The R_n filtration and generation number -/
 
 section Filtration
@@ -31,7 +34,7 @@ lemma Rn_mono {m n : ℕ} (h : m ≤ n) : Rn (K := K) (A := A) m ≤ Rn (K := K)
 lemma tmul_mem_Rn_one {x y : A} (hxy : x * y = 0) :
     x ⊗ₜ[K] y ∈ Rn (K := K) (A := A) 1 := by
   have h : x ⊗ₜ[K] y = ∑ j : Fin 1, (fun _ : Fin 1 => x) j ⊗ₜ[K] (fun _ : Fin 1 => y) j := by
-    simp
+    simp only [Fin.sum_univ_one]
   rw [h]
   refine Submodule.subset_span ⟨1, le_rfl, fun _ => x, fun _ => y, ?_, rfl⟩
   simpa using hxy
@@ -52,7 +55,7 @@ lemma Rn_le_ker (n : ℕ) :
   change tensorMul (mulBilin (K := K) (A := A)) (∑ j : Fin m, a j ⊗ₜ[K] b j) = 0
   calc tensorMul (mulBilin (K := K) (A := A)) (∑ j : Fin m, a j ⊗ₜ[K] b j)
       = ∑ j : Fin m, tensorMul (mulBilin (K := K) (A := A)) (a j ⊗ₜ[K] b j) := by
-        simp
+        simp only [map_sum]
     _ = ∑ j : Fin m, a j * b j := by
         simp [tensorMul_tmul, mulBilin]
     _ = 0 := hprod
@@ -63,12 +66,16 @@ lemma Z2Algebra_eq_Rn_one :
   · exact Z2Algebra_le_Rn 1 le_rfl
   · rw [Rn, Submodule.span_le]
     rintro t ⟨m, hm, a, b, hprod, rfl⟩
-    have hm' : m = 0 ∨ m = 1 := by omega
+    have hm' : m = 0 ∨ m = 1 := by
+      rcases Nat.eq_zero_or_pos m with h0 | hpos
+      · exact Or.inl h0
+      · exact Or.inr (le_antisymm hm (Nat.succ_le_of_lt hpos))
     rcases hm' with rfl | rfl
     · simp only [Fin.sum_univ_zero, map_zero]
       exact Submodule.zero_mem _
     · have h0 : a 0 * b 0 = 0 := by simpa using hprod
-      have ht : ∑ j : Fin 1, a j ⊗ₜ[K] b j = a 0 ⊗ₜ[K] b 0 := by simp
+      have ht : ∑ j : Fin 1, a j ⊗ₜ[K] b j = a 0 ⊗ₜ[K] b 0 := by
+        simp only [Fin.sum_univ_one]
       rw [ht]
       exact tmul_mem_Z2 (μ := mulBilin (K := K) (A := A)) h0
 
@@ -150,7 +157,7 @@ def K0Submodule : Submodule K (Matrix (Fin d) (Fin d) K) where
   zero_mem' := by
     refine ⟨0, 0, ?_, ?_⟩
     · intro i j hij; simp
-    · simp
+    · rw [zero_smul, zero_add]
   add_mem' := by
     rintro T S ⟨lamT, U, hU, rfl⟩ ⟨lamS, V, hV, rfl⟩
     refine ⟨lamT + lamS, U + V, ?_, ?_⟩

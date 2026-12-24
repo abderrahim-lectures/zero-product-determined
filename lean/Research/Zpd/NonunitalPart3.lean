@@ -91,15 +91,14 @@ lemma sum_castSucc_outer_add_last (n : ℕ) :
         intro hcon
         exact Fin.castSucc_ne_last j hcon.1.symm
       have hl : (if Fin.last n = Fin.last n ∧ Fin.last n = Fin.last n then
-          (1 : K) else 0) = 1 := by simp
-      rw [hsum, hl]
-      simp
+          (1 : K) else 0) = 1 := by rw [if_pos ⟨rfl, rfl⟩]
+      rw [hsum, hl, zero_add]
     · intro j0
       have hsum : (∑ j : Fin n,
           (if Fin.castSucc j0 = Fin.castSucc j ∧ Fin.castSucc j0 = Fin.castSucc j then
             (1 : K) else 0)) = 1 := by
         rw [Fintype.sum_eq_single j0]
-        · simp
+        · rw [if_pos ⟨rfl, rfl⟩]
         · intro j hj
           have hne : Fin.castSucc j0 ≠ Fin.castSucc j := by
             intro h
@@ -110,8 +109,7 @@ lemma sum_castSucc_outer_add_last (n : ℕ) :
           (1 : K) else 0) = 0 := by
         rw [if_neg]
         intro hcon; exact Fin.castSucc_ne_last j0 hcon.1
-      rw [hsum, hl]
-      simp
+      rw [hsum, hl, add_zero]
   · rw [if_neg hik]
     have hsum0 : (∑ j : Fin n,
         (if i = Fin.castSucc j ∧ k = Fin.castSucc j then (1 : K) else 0)) = 0 := by
@@ -124,8 +122,7 @@ lemma sum_castSucc_outer_add_last (n : ℕ) :
       rw [if_neg]
       intro hcon
       exact hik (hcon.1.trans hcon.2.symm)
-    rw [hsum0, hlast0]
-    simp
+    rw [hsum0, hlast0, zero_add]
 
 /-- The quotient identity `∑_{j<n} e_j e_jᵀ = - e_n e_nᵀ` in `P = M_d/K_0`. -/
 lemma mk_sum_castSucc_eq_neg_last (n : ℕ) :
@@ -149,7 +146,7 @@ lemma mk_sum_castSucc_eq_neg_last (n : ℕ) :
   have h1mem : (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) K) ∈ K0Submodule K (n + 1) := by
     refine ⟨1, 0, ?_, ?_⟩
     · intro i j h; simp
-    · simp
+    · simp only [one_smul, add_zero]
   have hmk1 : Submodule.Quotient.mk (p := K0Submodule K (n + 1))
       (1 : Matrix (Fin (n + 1)) (Fin (n + 1)) K) = 0 :=
     (Submodule.Quotient.mk_eq_zero (K0Submodule K (n + 1))).mpr h1mem
@@ -171,29 +168,29 @@ noncomputable def counterPhi (n : ℕ) (hn : 2 ≤ n) :
       Matrix (Fin n) (Fin n) (CounterAlgebra K (n + 1)) →ₗ[K] K :=
   LinearMap.mk₂ K
     (fun X Y => ∑ j : Fin n,
-      alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (X ⟨0, by omega⟩ j) *
-      alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (Y j ⟨0, by omega⟩))
+      alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (X ⟨0, by exact nat_pos_of_two_le hn⟩ j) *
+      alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (Y j ⟨0, by exact nat_pos_of_two_le hn⟩))
     (by
       intro X X' Y
       rw [show (∑ j : Fin n,
-          alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ ((X + X') ⟨0, by omega⟩ j) *
-          alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (Y j ⟨0, by omega⟩)) =
+          alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ ((X + X') ⟨0, by exact nat_pos_of_two_le hn⟩ j) *
+          alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (Y j ⟨0, by exact nat_pos_of_two_le hn⟩)) =
           (∑ j : Fin n,
-            alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (X ⟨0, by omega⟩ j) *
-            alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (Y j ⟨0, by omega⟩)) +
+            alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (X ⟨0, by exact nat_pos_of_two_le hn⟩ j) *
+            alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (Y j ⟨0, by exact nat_pos_of_two_le hn⟩)) +
           (∑ j : Fin n,
-            alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (X' ⟨0, by omega⟩ j) *
-            alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (Y j ⟨0, by omega⟩)) by
+            alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (X' ⟨0, by exact nat_pos_of_two_le hn⟩ j) *
+            alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (Y j ⟨0, by exact nat_pos_of_two_le hn⟩)) by
         simp only [Matrix.add_apply, map_add, add_mul]
         rw [Finset.sum_add_distrib]])
     (by
       intro c X Y
       rw [show (∑ j : Fin n,
-          alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ ((c • X) ⟨0, by omega⟩ j) *
-          alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (Y j ⟨0, by omega⟩)) =
+          alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ ((c • X) ⟨0, by exact nat_pos_of_two_le hn⟩ j) *
+          alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (Y j ⟨0, by exact nat_pos_of_two_le hn⟩)) =
           c * (∑ j : Fin n,
-            alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (X ⟨0, by omega⟩ j) *
-            alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (Y j ⟨0, by omega⟩)) by
+            alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (X ⟨0, by exact nat_pos_of_two_le hn⟩ j) *
+            alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (Y j ⟨0, by exact nat_pos_of_two_le hn⟩)) by
         simp only [Matrix.smul_apply, map_smul, smul_eq_mul]
         rw [Finset.mul_sum]
         exact Finset.sum_congr rfl (fun j _ => mul_assoc c _ _)]
@@ -201,24 +198,24 @@ noncomputable def counterPhi (n : ℕ) (hn : 2 ≤ n) :
     (by
       intro X Y Y'
       rw [show (∑ j : Fin n,
-          alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (X ⟨0, by omega⟩ j) *
-          alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ ((Y + Y') j ⟨0, by omega⟩)) =
+          alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (X ⟨0, by exact nat_pos_of_two_le hn⟩ j) *
+          alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ ((Y + Y') j ⟨0, by exact nat_pos_of_two_le hn⟩)) =
           (∑ j : Fin n,
-            alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (X ⟨0, by omega⟩ j) *
-            alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (Y j ⟨0, by omega⟩)) +
+            alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (X ⟨0, by exact nat_pos_of_two_le hn⟩ j) *
+            alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (Y j ⟨0, by exact nat_pos_of_two_le hn⟩)) +
           (∑ j : Fin n,
-            alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (X ⟨0, by omega⟩ j) *
-            alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (Y' j ⟨0, by omega⟩)) by
+            alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (X ⟨0, by exact nat_pos_of_two_le hn⟩ j) *
+            alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (Y' j ⟨0, by exact nat_pos_of_two_le hn⟩)) by
         simp only [Matrix.add_apply, map_add, mul_add]
         rw [Finset.sum_add_distrib]])
     (by
       intro c X Y
       rw [show (∑ j : Fin n,
-          alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (X ⟨0, by omega⟩ j) *
-          alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ ((c • Y) j ⟨0, by omega⟩)) =
+          alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (X ⟨0, by exact nat_pos_of_two_le hn⟩ j) *
+          alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ ((c • Y) j ⟨0, by exact nat_pos_of_two_le hn⟩)) =
           c * (∑ j : Fin n,
-            alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (X ⟨0, by omega⟩ j) *
-            alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (Y j ⟨0, by omega⟩)) by
+            alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (X ⟨0, by exact nat_pos_of_two_le hn⟩ j) *
+            alphaAt K (n + 1) ⟨0, Nat.succ_pos n⟩ (Y j ⟨0, by exact nat_pos_of_two_le hn⟩)) by
         simp only [Matrix.smul_apply, map_smul, smul_eq_mul]
         rw [Finset.mul_sum]
         apply Finset.sum_congr rfl
@@ -229,13 +226,13 @@ noncomputable def counterPhi (n : ℕ) (hn : 2 ≤ n) :
 @[simp] lemma counterPhi_apply (n : ℕ) (hn : 2 ≤ n)
     (X Y : Matrix (Fin n) (Fin n) (CounterAlgebra K (n + 1))) :
     counterPhi K n hn X Y = ∑ j : Fin n,
-      (X ⟨0, by omega⟩ j).1 ⟨0, Nat.succ_pos n⟩ *
-      (Y j ⟨0, by omega⟩).1 ⟨0, Nat.succ_pos n⟩ := rfl
+      (X ⟨0, by exact nat_pos_of_two_le hn⟩ j).1 ⟨0, Nat.succ_pos n⟩ *
+      (Y j ⟨0, by exact nat_pos_of_two_le hn⟩).1 ⟨0, Nat.succ_pos n⟩ := rfl
 
 lemma counterPhi_eq_zero_of_mul_eq_zero (n : ℕ) (hn : 2 ≤ n)
     {X Y : Matrix (Fin n) (Fin n) (CounterAlgebra K (n + 1))}
     (hXY : X * Y = 0) : counterPhi K n hn X Y = 0 := by
-  let i0 : Fin n := ⟨0, by omega⟩
+  let i0 : Fin n := ⟨0, by exact nat_pos_of_two_le hn⟩
   let d := n + 1
   let i00 : Fin d := ⟨0, Nat.succ_pos n⟩
   have hentry : (X * Y) i0 i0 = 0 := by simp [hXY]

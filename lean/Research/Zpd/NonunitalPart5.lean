@@ -84,7 +84,7 @@ lemma matrix_adjoin_idempotents_eq_top (n : ℕ) (hn : 2 ≤ n) :
     apply Algebra.subset_adjoin
     change IsIdempotentElem (Matrix.single i i (1 : B))
     rw [IsIdempotentElem, Matrix.single_mul_single_same]
-    simp
+    simp only [mul_one]
   have hoff : ∀ (i j : Fin n) (a : B), i ≠ j →
       Matrix.single i j a ∈ R := by
     intro i j a hij
@@ -100,7 +100,8 @@ lemma matrix_adjoin_idempotents_eq_top (n : ℕ) (hn : 2 ≤ n) :
   have hdiag : ∀ (i : Fin n) (a : B), Matrix.single i i a ∈ R := by
     intro i a
     have hcard : 1 < Fintype.card (Fin n) := by
-      rw [Fintype.card_fin]; omega
+      rw [Fintype.card_fin]
+      exact lt_of_lt_of_le (by norm_num : (1 : ℕ) < 2) hn
     obtain ⟨k, hki⟩ := Fintype.exists_ne_of_one_lt_card hcard i
     have hik : i ≠ k := Ne.symm hki
     have h1 := hoff i k a hik
@@ -109,7 +110,7 @@ lemma matrix_adjoin_idempotents_eq_top (n : ℕ) (hn : 2 ≤ n) :
     have hEq : Matrix.single i k a * Matrix.single k i (1 : B) =
         Matrix.single i i a := by
       rw [Matrix.single_mul_single_same]
-      simp
+      simp only [mul_one]
     rwa [hEq] at hmul
   have htop : R = ⊤ := by
     apply le_antisymm le_top

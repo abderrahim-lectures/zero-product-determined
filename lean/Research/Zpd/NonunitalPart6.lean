@@ -149,7 +149,8 @@ lemma gt38_elementary (hn : 2 ≤ n) (i j k l p q : Fin n) (a b c : A) :
     by_cases hlp : l = p
     · subst p
       have hcard : 1 < Fintype.card (Fin n) := by
-        rw [Fintype.card_fin]; omega
+        rw [Fintype.card_fin]
+        exact lt_of_lt_of_le (by norm_num : (1 : ℕ) < 2) hn
       obtain ⟨r, hrl⟩ := Fintype.exists_ne_of_one_lt_card hcard l
       let T1 := Matrix.single i l (a * b) ⊗ₜ[K] Matrix.single l q c
       let T2 := Matrix.single i j a ⊗ₜ[K] Matrix.single j q (b * c)

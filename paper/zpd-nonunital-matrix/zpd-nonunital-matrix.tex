@@ -1,5 +1,5 @@
 \documentclass[]{interact}
-% Version: v1 (2026-12-22) — initial draft: nonunital matrix algebras and ideal closure
+% Version: v2 (2026-12-24) — corrected the choice of z in Corollary cor:failure-certificate after the Lean formalization (P46)
 % Search skipped: elicit (no Elicit MCP tool is connected in this session; the prior-art sweep is recorded in the program search log)
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -30,8 +30,8 @@
 
 \allowdisplaybreaks
 \raggedbottom
-\newcommand{\paperversion}{1}
-\newcommand{\releaseDate}{2026/12/22}
+\newcommand{\paperversion}{2}
+\newcommand{\releaseDate}{2026/12/24}
 
 \begin{document}
 \title{Nonunital Matrix Algebras and Ideal Closure in Zero Product Determined Algebras}
@@ -215,7 +215,7 @@ The proof also gives an explicit functional when the condition fails.
 
 \begin{corollary}\label{cor:failure-certificate}
 Suppose that $R_n(A)\subsetneq\ker m_A$.
-Choose $z=\sum_{r=1}^n a_r\otimes b_r\in\ker m_A$ and a linear functional $\lambda:A\otimes_F A\to F$ such that $\lambda(R_n(A))=0$ and $\lambda(z)\ne0$.
+Choose $z=\sum_{r=1}^m a_r\otimes b_r\in\ker m_A$ with $z\notin R_n(A)$ and a linear functional $\lambda:A\otimes_F A\to F$ such that $\lambda(R_n(A))=0$ and $\lambda(z)\ne0$.
 Define $\varphi:M_n(A)\times M_n(A)\to F$ on matrix units by
 \[
 \varphi\bigl(E_{ij}(a),E_{kl}(b)\bigr)=\delta_{jk}\lambda(a\otimes b).

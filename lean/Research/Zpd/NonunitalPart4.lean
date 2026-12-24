@@ -82,19 +82,19 @@ lemma neg_basisElem_last_mul_self (n : ℕ) :
 noncomputable def testX (n : ℕ) (hn : 2 ≤ n) :
     Matrix (Fin n) (Fin n) (CounterAlgebra K (n + 1)) :=
   Matrix.of fun i j =>
-    if i = (⟨0, by omega⟩ : Fin n) then basisElem K (n + 1) (Fin.castSucc j) else 0
+    if i = (⟨0, by exact nat_pos_of_two_le hn⟩ : Fin n) then basisElem K (n + 1) (Fin.castSucc j) else 0
 
 /-- First column matrix `Y` from the proof of Theorem `thm:counterexample`. -/
 noncomputable def testY (n : ℕ) (hn : 2 ≤ n) :
     Matrix (Fin n) (Fin n) (CounterAlgebra K (n + 1)) :=
   Matrix.of fun i j =>
-    if j = (⟨0, by omega⟩ : Fin n) then basisElem K (n + 1) (Fin.castSucc i) else 0
+    if j = (⟨0, by exact nat_pos_of_two_le hn⟩ : Fin n) then basisElem K (n + 1) (Fin.castSucc i) else 0
 
 /-- The matrix `X'` supported at `(1,1)` with value `-e_d`. -/
 noncomputable def testX' (n : ℕ) (hn : 2 ≤ n) :
     Matrix (Fin n) (Fin n) (CounterAlgebra K (n + 1)) :=
   Matrix.of fun i j =>
-    if i = (⟨0, by omega⟩ : Fin n) ∧ j = (⟨0, by omega⟩ : Fin n) then
+    if i = (⟨0, by exact nat_pos_of_two_le hn⟩ : Fin n) ∧ j = (⟨0, by exact nat_pos_of_two_le hn⟩ : Fin n) then
       - basisElem K (n + 1) (Fin.last n)
     else 0
 
@@ -102,13 +102,13 @@ noncomputable def testX' (n : ℕ) (hn : 2 ≤ n) :
 noncomputable def testY' (n : ℕ) (hn : 2 ≤ n) :
     Matrix (Fin n) (Fin n) (CounterAlgebra K (n + 1)) :=
   Matrix.of fun i j =>
-    if i = (⟨0, by omega⟩ : Fin n) ∧ j = (⟨0, by omega⟩ : Fin n) then
+    if i = (⟨0, by exact nat_pos_of_two_le hn⟩ : Fin n) ∧ j = (⟨0, by exact nat_pos_of_two_le hn⟩ : Fin n) then
       basisElem K (n + 1) (Fin.last n)
     else 0
 
 lemma testX_mul_testY_eq (n : ℕ) (hn : 2 ≤ n) :
     testX K n hn * testY K n hn = testX' K n hn * testY' K n hn := by
-  let i0 : Fin n := ⟨0, by omega⟩
+  let i0 : Fin n := ⟨0, by exact nat_pos_of_two_le hn⟩
   apply Matrix.ext
   intro i k
   rw [Matrix.mul_apply, Matrix.mul_apply]
@@ -140,8 +140,8 @@ lemma testX_mul_testY_eq (n : ℕ) (hn : 2 ≤ n) :
                 exact (neg_basisElem_last_mul_self K n).symm
               · intro j _ hj
                 have hx : testX' K n hn i0 j = 0 := by
-                  have hc : ¬ (i0 = (⟨0, by omega⟩ : Fin n) ∧
-                      j = (⟨0, by omega⟩ : Fin n)) := by
+                  have hc : ¬ (i0 = (⟨0, by exact nat_pos_of_two_le hn⟩ : Fin n) ∧
+                      j = (⟨0, by exact nat_pos_of_two_le hn⟩ : Fin n)) := by
                     intro h; exact hj h.2
                   simp [testX', hc]
                 rw [hx, zero_mul]
@@ -151,7 +151,7 @@ lemma testX_mul_testY_eq (n : ℕ) (hn : 2 ≤ n) :
             apply Finset.sum_eq_zero
             intro j _
             have hy : testY K n hn j k = 0 := by
-              have hc : ¬ (k = (⟨0, by omega⟩ : Fin n)) := by
+              have hc : ¬ (k = (⟨0, by exact nat_pos_of_two_le hn⟩ : Fin n)) := by
                 intro h; exact hk h
               simp [testY, hc]
             rw [hy, mul_zero]
@@ -160,8 +160,8 @@ lemma testX_mul_testY_eq (n : ℕ) (hn : 2 ≤ n) :
             apply Finset.sum_eq_zero
             intro j _
             have hy : testY' K n hn j k = 0 := by
-              have hc : ¬ (j = (⟨0, by omega⟩ : Fin n) ∧
-                  k = (⟨0, by omega⟩ : Fin n)) := by
+              have hc : ¬ (j = (⟨0, by exact nat_pos_of_two_le hn⟩ : Fin n) ∧
+                  k = (⟨0, by exact nat_pos_of_two_le hn⟩ : Fin n)) := by
                 intro h; exact hk h.2
               simp [testY', hc]
             rw [hy, mul_zero]
@@ -170,7 +170,7 @@ lemma testX_mul_testY_eq (n : ℕ) (hn : 2 ≤ n) :
           apply Finset.sum_eq_zero
           intro j _
           have hx : testX K n hn i j = 0 := by
-            have hc : ¬ (i = (⟨0, by omega⟩ : Fin n)) := by
+            have hc : ¬ (i = (⟨0, by exact nat_pos_of_two_le hn⟩ : Fin n)) := by
               intro h; exact hi h
             simp [testX, hc]
           rw [hx, zero_mul]
@@ -179,25 +179,25 @@ lemma testX_mul_testY_eq (n : ℕ) (hn : 2 ≤ n) :
           apply Finset.sum_eq_zero
           intro j _
           have hx : testX' K n hn i j = 0 := by
-            have hc : ¬ (i = (⟨0, by omega⟩ : Fin n) ∧
-                j = (⟨0, by omega⟩ : Fin n)) := by
+            have hc : ¬ (i = (⟨0, by exact nat_pos_of_two_le hn⟩ : Fin n) ∧
+                j = (⟨0, by exact nat_pos_of_two_le hn⟩ : Fin n)) := by
               intro h; exact hi h.1
             simp [testX', hc]
           rw [hx, zero_mul]
 
 lemma counterPhi_testXY (n : ℕ) (hn : 2 ≤ n) :
     counterPhi K n hn (testX K n hn) (testY K n hn) = 1 := by
-  let i0 : Fin n := ⟨0, by omega⟩
+  let i0 : Fin n := ⟨0, by exact nat_pos_of_two_le hn⟩
   let i00 : Fin (n + 1) := ⟨0, Nat.succ_pos n⟩
   rw [counterPhi_apply]
   have hterm : ∀ j : Fin n,
-      (testX K n hn ⟨0, by omega⟩ j).1 ⟨0, Nat.succ_pos n⟩ *
-        (testY K n hn j ⟨0, by omega⟩).1 ⟨0, Nat.succ_pos n⟩ =
+      (testX K n hn ⟨0, by exact nat_pos_of_two_le hn⟩ j).1 ⟨0, Nat.succ_pos n⟩ *
+        (testY K n hn j ⟨0, by exact nat_pos_of_two_le hn⟩).1 ⟨0, Nat.succ_pos n⟩ =
       if j = i0 then (1 : K) else 0 := by
     intro j
-    have hX : testX K n hn ⟨0, by omega⟩ j =
+    have hX : testX K n hn ⟨0, by exact nat_pos_of_two_le hn⟩ j =
         basisElem K (n + 1) (Fin.castSucc j) := by simp [testX, i0]
-    have hY : testY K n hn j ⟨0, by omega⟩ =
+    have hY : testY K n hn j ⟨0, by exact nat_pos_of_two_le hn⟩ =
         basisElem K (n + 1) (Fin.castSucc j) := by simp [testY, i0]
     have hα : (basisElem K (n + 1) (Fin.castSucc j)).1 ⟨0, Nat.succ_pos n⟩ =
         if j = i0 then (1 : K) else 0 := by
@@ -207,7 +207,7 @@ lemma counterPhi_testXY (n : ℕ) (hn : 2 ≤ n) :
       by_cases hj : j = i0
       · subst j
         rw [if_pos]
-        · simp
+        · simp [i00, i0]
         · apply Fin.ext
           simp [i00, i0]
       · rw [if_neg]
@@ -222,18 +222,18 @@ lemma counterPhi_testXY (n : ℕ) (hn : 2 ≤ n) :
     by_cases hj : j = i0 <;> simp [hj]
   rw [Finset.sum_congr rfl (fun j _ => hterm j)]
   rw [Fintype.sum_eq_single i0]
-  · simp
+  · rw [if_pos rfl]
   · intro j hj
     simp [hj]
 
 lemma counterPhi_testX'Y' (n : ℕ) (hn : 2 ≤ n) :
     counterPhi K n hn (testX' K n hn) (testY' K n hn) = 0 := by
-  let i0 : Fin n := ⟨0, by omega⟩
+  let i0 : Fin n := ⟨0, by exact nat_pos_of_two_le hn⟩
   let i00 : Fin (n + 1) := ⟨0, Nat.succ_pos n⟩
   rw [counterPhi_apply]
   have hterm : ∀ j : Fin n,
-      (testX' K n hn ⟨0, by omega⟩ j).1 ⟨0, Nat.succ_pos n⟩ *
-        (testY' K n hn j ⟨0, by omega⟩).1 ⟨0, Nat.succ_pos n⟩ = 0 := by
+      (testX' K n hn ⟨0, by exact nat_pos_of_two_le hn⟩ j).1 ⟨0, Nat.succ_pos n⟩ *
+        (testY' K n hn j ⟨0, by exact nat_pos_of_two_le hn⟩).1 ⟨0, Nat.succ_pos n⟩ = 0 := by
     intro j
     by_cases hj : j = i0
     · subst j
@@ -241,10 +241,10 @@ lemma counterPhi_testX'Y' (n : ℕ) (hn : 2 ≤ n) :
         intro h
         have hv := congrArg Fin.val h
         simp [i00] at hv
-        omega
-      have hX' : testX' K n hn ⟨0, by omega⟩ i0 =
+        exact absurd hv (Nat.ne_of_gt (nat_pos_of_two_le hn))
+      have hX' : testX' K n hn ⟨0, by exact nat_pos_of_two_le hn⟩ i0 =
           - basisElem K (n + 1) (Fin.last n) := by simp [testX', i0]
-      have hY' : testY' K n hn i0 ⟨0, by omega⟩ =
+      have hY' : testY' K n hn i0 ⟨0, by exact nat_pos_of_two_le hn⟩ =
           basisElem K (n + 1) (Fin.last n) := by simp [testY', i0]
       have hα0 : alphaAt K (n + 1) i00 (basisElem K (n + 1) (Fin.last n)) = 0 := by
         change alphaAt K (n + 1) i00 (basisElem K (n + 1) (Fin.last n)) = 0
@@ -253,23 +253,22 @@ lemma counterPhi_testX'Y' (n : ℕ) (hn : 2 ≤ n) :
       rw [hX', hY']
       change alphaAt K (n + 1) i00 (- basisElem K (n + 1) (Fin.last n)) *
           alphaAt K (n + 1) i00 (basisElem K (n + 1) (Fin.last n)) = 0
-      rw [map_neg, hα0]
-      simp
-    · have hX' : testX' K n hn ⟨0, by omega⟩ j = 0 := by
+      rw [map_neg, hα0, neg_zero, zero_mul]
+    · have hX' : testX' K n hn ⟨0, by exact nat_pos_of_two_le hn⟩ j = 0 := by
         simp [testX', i0, hj]
       rw [hX']
       change alphaAt K (n + 1) i00 (0 : CounterAlgebra K (n + 1)) *
-          alphaAt K (n + 1) i00 (testY' K n hn j ⟨0, by omega⟩) = 0
+          alphaAt K (n + 1) i00 (testY' K n hn j ⟨0, by exact nat_pos_of_two_le hn⟩) = 0
       rw [map_zero, zero_mul]
   rw [Finset.sum_congr rfl (fun j _ => hterm j)]
-  simp
+  simp only [Finset.sum_const_zero]
 
 /-- Theorem `thm:counterexample` of the first paper: `M_n(A)` is not zpd. -/
 theorem thm_counterexample (n : ℕ) (hn : 2 ≤ n) :
     ¬ IsZPDAlgebra (K := K)
       (A := Matrix (Fin n) (Fin n) (CounterAlgebra K (n + 1))) := by
   intro hz
-  let i0 : Fin n := ⟨0, by omega⟩
+  let i0 : Fin n := ⟨0, by exact nat_pos_of_two_le hn⟩
   obtain ⟨tau, htau⟩ := hz (counterPhi K n hn)
     (fun X Y hXY => counterPhi_eq_zero_of_mul_eq_zero K n hn hXY)
   have h1 := htau (testX K n hn) (testY K n hn)

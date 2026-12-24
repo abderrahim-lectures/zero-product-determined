@@ -12,3 +12,10 @@ thm:diagonal	Diagonal form of the identity on direct sums of cyclic groups	Exact
 cor:finite	Finite, finitely generated and bounded-exponent rings are commutative	Exhaustive counts on six finite abelian groups
 prop:general-reduction	[R,R] lies in T(R) intersect the ideals nR	Proof only
 prop:finite-census	204,961 tables, 2,321 associative rings, 11 solutions, all commutative	Six exhaustive enumeration counts in the checker
+lem:tensor-null	Torsion-null lemma: if u is in K(S) then u tensor z = z tensor u = 0	Exact order certificate for each generator of T_{p,k,r} and explicit quotient v with p^e v = x_i
+thm:Tpqr-balanced	Every ring T_{p,k,r} satisfies the balanced tensor identity	Products lie in K(T_{p,k,r}); checked on the complete product tables for small models and on basis tables
+thm:Tpqr-square	For T = T_{p,k,r}, T^2 = [T,T] = I(T) = K(T) = X isomorphic to (Z/p^k)^r	Exact product, commutator, ideal and K-type checks for (k,r) = (1,1), (2,1), (1,2)
+cor:Tpqr-nonisomorphic	For fixed p the rings T_{p,k,r} are pairwise non-isomorphic	Different square invariants: Z/p, Z/p^2 and (Z/p)^2
+prop:Up-coupled	U_p is a reduced p-primary torsion solution with U_p^2 = K(U_p) isomorphic to (Z/p)^2 and I(U_p) isomorphic to Z/p	All products and commutators on the p^2 pairs of V for p = 2,3,5
+thm:Tsrc-ranks	The rings calT_{s,r,c} have K = (Z/p)^s, square = (Z/p)^r and commutator ideal = (Z/p)^c	Exact product tables and ranks for (s,r,c) = (2,1,1), (2,2,1), (2,2,2), (3,2,1), (3,3,2) and p = 2,3,5
+thm:reduced-classification	Solutions with R^2 inside K(T) come from Z-bilinear maps (T/K(T))^2 -> K(T)	Proof only

@@ -5,4 +5,4 @@ $bibtex_use = 0;
 @default_files = ('zpd-nonunital-matrix.tex');
 $clean_ext = 'aux log out toc bbl blg bcf run.xml';
 $out_dir = 'build';
-$jobname = 'zpd-nonunital-matrix-v1';
+$jobname = 'zpd-nonunital-matrix-v2';

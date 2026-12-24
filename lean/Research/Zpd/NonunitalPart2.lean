@@ -58,7 +58,8 @@ theorem lemma_rank {T : Matrix (Fin d) (Fin d) K}
         exact pow_ne_zero d hlam
       have hrank : (lam • (1 : Matrix (Fin d) (Fin d) K) + U).rank = d := by
         rw [Matrix.rank_of_det_ne_zero hdet0, Fintype.card_fin]
-      omega
+      rw [hrank] at hr
+      exact (not_le_of_gt (Nat.sub_lt hdpos (by norm_num : 0 < 1))) hr
 
 /-- Diagonal entries of a matrix in `K_0` of rank at most `d - 1` vanish. -/
 lemma lemma_rank_diag {T : Matrix (Fin d) (Fin d) K}

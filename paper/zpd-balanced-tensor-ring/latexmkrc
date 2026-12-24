@@ -6,4 +6,4 @@ $bibtex_use = 0;
 @default_files = ('zpd-balanced-tensor-ring.tex');
 $clean_ext = 'aux log out toc bbl blg bcf run.xml';
 $out_dir = 'build';
-$jobname = 'zpd-balanced-tensor-ring-v2';
+$jobname = 'zpd-balanced-tensor-ring-v3';
