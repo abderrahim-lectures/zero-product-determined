@@ -22,6 +22,8 @@ The program Lean foundation lives in the research repository at `lean/Research/Z
 
 `lean/Research/Zpd/InfiniteUnital.lean` (namespace `Zpd.InfiniteUnital`, with subnamespace `ZpdRF` for `R_F`) and `lean/Research/Zpd/PaperInfiniteUnital.lean` (namespace `Zpd.PaperInfiniteUnital`) formalize `zpd-infinite-unital`: all 7 theorem, lemma and corollary items are proved in Lean 4 over `[RCLike F]` (covering `ℝ` and `ℂ`), namely `lem:a01-cutoff`, `lem:a01-annihilator`, `lem:a01-unitization`, `lem:a01-idempotents`, `thm:a01-main`, `cor:a01-not-generated` and `cor:a01-infinite-dim`. The modules build with `lake build Research.Zpd.PaperInfiniteUnital` at Lean 4.37.0 and Mathlib v4.37.0 (exit 0, no `sorry`); the OMM audit covers 193 explicit declarations, all axiom sets inside `{propext, Classical.choice, Quot.sound}`, no `sorryAx`. The local copy adds `open Research.Zpd` in place of the OMM project's `open Zpd`.
 
+`lean/Research/Zpd/ZadBase.lean` through `ZadSubmodule.lean` (eighteen core modules) and `PaperZadModules.lean` (paper wrapper, namespace `Zpd.PaperZadModules`) formalize `zpd-zad-modules`: 15 of the 25 theorem, proposition and corollary items are proved in full, 5 are partial and 5 are not formalized. The OMM audit covers 914 explicit declarations with every axiom set inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`; the local build `lake build Research.Zpd.PaperZadModules` exits 0, and the local token scan and 914-declaration axiom audit are clean. The local copy adds `open Research.Zpd`; `ZadPath.lean` imports `Research.Zpd.TruncatedCycle`, which was also copied into the local library with its `Zpd.` prefixes changed to `Research.Zpd.`.
+
 
 This public folder mirrors the Lean modules for the program papers under `lean/Research/Zpd/`.
 
@@ -111,4 +113,23 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/PaperNullstellensatzM2.lean`
 - `Research/Zpd/PaperNullstellensatzM3Deg5.lean`
 - `Research/Zpd/PaperTruncatedCycle.lean`
+- `Research/Zpd/PaperZadModules.lean`
 - `Research/Zpd/TruncatedCycle.lean`
+- `Research/Zpd/ZadBase.lean`
+- `Research/Zpd/ZadCalculus.lean`
+- `Research/Zpd/ZadClosure.lean`
+- `Research/Zpd/ZadConcrete.lean`
+- `Research/Zpd/ZadCyclic.lean`
+- `Research/Zpd/ZadGen.lean`
+- `Research/Zpd/ZadLocal.lean`
+- `Research/Zpd/ZadLoopArrow.lean`
+- `Research/Zpd/ZadMunn.lean`
+- `Research/Zpd/ZadN2Minimal.lean`
+- `Research/Zpd/ZadNonunital.lean`
+- `Research/Zpd/ZadPath.lean`
+- `Research/Zpd/ZadProd.lean`
+- `Research/Zpd/ZadQuotient.lean`
+- `Research/Zpd/ZadSimple.lean`
+- `Research/Zpd/ZadSubmodule.lean`
+- `Research/Zpd/ZadT2.lean`
+- `Research/Zpd/ZadTruncated.lean`
