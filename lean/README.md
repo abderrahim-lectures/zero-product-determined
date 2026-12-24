@@ -14,6 +14,8 @@ The program Lean foundation lives in the research repository at `lean/Research/Z
 
 `lean/Research/Zpd/MultilinearNullstellensatzM3Deg4.lean` (namespace `Research.Zpd`, 204 declarations) holds the degree-four results of `zpd-nullstellensatz-m3-d4`: the isolating tuple `evalP4d_chainT`, support inclusion `support_inclusion_P4`, the 17-template certificate `checkAllTpl_true` with `template_Q_field` and `template_P_field`, the pair relations `template_pair_relation` and `pair_relation_adj`, the support lemmas `rigidity_of_connected_idx`, `disconnected_support_subset_translate`, `M1_rigidity`, `M2_rigidity` and `M3_rigidity`, the main theorem `P4d_three_nullstellensatz` with `P4d_three_nullstellensatz_ZP4d`, and the consequences `W_M3_eq_span`, `W_M3_eq_line`, `PI34_eq_bot` and `P4d_three_separator`. It builds with `lake build Research.Zpd.MultilinearNullstellensatzM3Deg4` at Lean 4.37.0 and Mathlib v4.37.0 (exit 0, no `sorry`), and all 204 declarations use only `propext`, `Classical.choice` and `Quot.sound`.
 
+`lean/Research/Zpd/PaperNullstellensatzM3Deg4.lean` (namespace `Zpd.PaperM3D4`, 7 declarations) is the paper wrapper for `zpd-nullstellensatz-m3-d4` v1, and `lean/Research/Zpd/PaperNullstellensatzM2.lean` (namespace `Zpd.PaperM2`) is the paper wrapper for `zpd-nullstellensatz-m2`. `PaperNullstellensatzM3Deg4.lean` adds `paper_lem_scalar_cancel`, the recalled `paper_cor_recall_n4` (wrapping `Zpd.PaperM2.paper_cor_all_d_n4`), the threshold predicate `N_ge_five`, the evaluation bridge lemmas `wordEvalPm_four` and `evalPm4_eq_evalP4d`, `paper_cor_n3_lower_degree_four` and `paper_cor_n3_lower`, so all 4/4 theorem, proposition and corollary items of the paper are proved together with the supporting scalar-cancellation lemma. Both modules build with `lake build Research.Zpd.PaperNullstellensatzM3Deg4 Research.Zpd.PaperNullstellensatzM2` at Lean 4.37.0 and Mathlib v4.37.0 (exit 0, no `sorry`); the local `#print axioms` audit of the seven wrapper declarations lies inside `{propext, Classical.choice, Quot.sound}` with no `sorryAx`.
+
 `lean/Research/Zpd/BalancedTensorRing.lean` (namespace `Zpd.BalancedTensorRing`) holds items (1)–(13) of `zpd-balanced-tensor-ring`: tensor annihilation, the ring $R=(\mathbb Q/\mathbb Z)\oplus(\mathbb F_2)^2$, `thm_noncommutative_solution`, the family $R_{p,D}$, the tensor square and zero-product determination `prop_zpd`, `bilinear_consequence`, `prop_quotients`, `thm_field_algebras`, `cor_field_rings`, `thm_torsion_free`, the diagonal theorem and its finite, finitely generated and bounded-exponent corollaries, and `prop_general_reduction`. `lean/Research/Zpd/BalancedTensorRingCensus.lean` (namespace `Zpd.BalancedTensorRing.FiniteCensus`) holds item (14), `prop_finite_census`, with the exact six finite-ring counts proved in the Lean kernel by `rfl` with `maxHeartbeats 0`. Both modules import `Mathlib`, contain 601 explicit declarations, build with `lake build Research.Zpd.BalancedTensorRing Research.Zpd.BalancedTensorRingCensus` at Lean 4.37.0 and Mathlib v4.37.0 (exit 0, no `sorry`), and every axiom set lies inside `{propext, Classical.choice, Quot.sound}` with no `sorryAx`.
 
 `lean/Research/Zpd/NonunitalBase.lean`, `NonunitalPart2.lean` through `NonunitalPart7.lean`, `NonunitalPapers.lean` (namespace `ZpdPapers`) and `PaperNonunitalMatrix.lean` (namespace `Zpd.PaperNonunitalMatrix`) hold all 12 numbered results of `zpd-nonunital-matrix` v2: `paper_prop_tensor`, `paper_cor_217_a`, `paper_cor_217_b`, `paper_thm_gt38`, `paper_thm_rank_criterion`, `paper_cor_failure_certificate`, `paper_lem_rank`, `paper_thm_counterexample`, `paper_cor_dimension`, `paper_cor_tensor_rank`, `paper_cor_balanced_not_zpd` and `paper_cor_ideal_closure`. They import `Research.Zpd.Foundation`, contain 236 explicit declarations, build with `lake build Research.Zpd.NonunitalPapers Research.Zpd.PaperNonunitalMatrix` at Lean 4.37.0 and Mathlib v4.37.0 (exit 0, no `sorry`), and every axiom set lies inside `{propext, Classical.choice, Quot.sound}` with no `sorryAx`.
@@ -23,6 +25,9 @@ The program Lean foundation lives in the research repository at `lean/Research/Z
 `lean/Research/Zpd/InfiniteUnital.lean` (namespace `Zpd.InfiniteUnital`, with subnamespace `ZpdRF` for `R_F`) and `lean/Research/Zpd/PaperInfiniteUnital.lean` (namespace `Zpd.PaperInfiniteUnital`) formalize `zpd-infinite-unital`: all 7 theorem, lemma and corollary items are proved in Lean 4 over `[RCLike F]` (covering `ℝ` and `ℂ`), namely `lem:a01-cutoff`, `lem:a01-annihilator`, `lem:a01-unitization`, `lem:a01-idempotents`, `thm:a01-main`, `cor:a01-not-generated` and `cor:a01-infinite-dim`. The modules build with `lake build Research.Zpd.PaperInfiniteUnital` at Lean 4.37.0 and Mathlib v4.37.0 (exit 0, no `sorry`); the OMM audit covers 193 explicit declarations, all axiom sets inside `{propext, Classical.choice, Quot.sound}`, no `sorryAx`. The local copy adds `open Research.Zpd` in place of the OMM project's `open Zpd`.
 
 `lean/Research/Zpd/ZadBase.lean` through `ZadSubmodule.lean` (eighteen core modules) and `PaperZadModules.lean` (paper wrapper, namespace `Zpd.PaperZadModules`) formalize `zpd-zad-modules`: 15 of the 25 theorem, proposition and corollary items are proved in full, 5 are partial and 5 are not formalized. The OMM audit covers 914 explicit declarations with every axiom set inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`; the local build `lake build Research.Zpd.PaperZadModules` exits 0, and the local token scan and 914-declaration axiom audit are clean. The local copy adds `open Research.Zpd`; `ZadPath.lean` imports `Research.Zpd.TruncatedCycle`, which was also copied into the local library with its `Zpd.` prefixes changed to `Research.Zpd.`.
+
+
+`lean/Research/Zpd/MunnBase.lean` through `MunnAII.lean` (twenty-four supporting modules) and `PaperMunnAlgebras.lean` (paper wrapper, namespace `Zpd.PaperMunnAlgebras`, 28 `paper_*` declarations) formalize `zpd-munn-algebras` v1: 26 of the 30 theorem, proposition and corollary items are proved in full over an arbitrary field `F`, and 4 are not yet formalized (`lem:rank-one-block`, `thm:semisimple`, `cor:minimal-counterexample` and the unconditional `cor:amplified-dual-criterion`). The modules define the Munn product, the sandwich map `F_P`, the tensor lift and the zero-product and balanced spans; prove the reduction, defect and kernel formulas, the Smith normal form over `AdjoinRoot (X^k)`, the truncated-polynomial criteria, the split-basic `A(I,I)` counterexample, amplification and dual-number counterexamples, directed-union transfer and the amplified colimit. The local build `lake build Research.Zpd.PaperMunnAlgebras` exits 0 at Lean 4.37.0 and Mathlib v4.37.0 (no `sorry`), and the local `#print axioms` audit of the 28 wrapper declarations lies inside `{propext, Classical.choice, Quot.sound}` with no `sorryAx`. The local copy adds `open Research.Zpd`, rewrites the OMM-unqualified `Zpd.*` Foundation names to `Research.Zpd.*`, and records seven `-- explicit-proof-exempt: concrete 8-coordinate computation in A(I,I)` lines in `MunnAII.lean`. The exact checkers are under `checks/zpd-munn-algebras/`.
 
 
 This public folder mirrors the Lean modules for the program papers under `lean/Research/Zpd/`.
@@ -92,6 +97,30 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/MultilinearNullstellensatzDeg5.lean`
 - `Research/Zpd/MultilinearNullstellensatzM2Deg4.lean`
 - `Research/Zpd/MultilinearNullstellensatzM3Deg4.lean`
+- `Research/Zpd/MunnAII.lean`
+- `Research/Zpd/MunnAlgebraLemmas.lean`
+- `Research/Zpd/MunnAmplification.lean`
+- `Research/Zpd/MunnBCore.lean`
+- `Research/Zpd/MunnBFieldExtension.lean`
+- `Research/Zpd/MunnBHyperbolic.lean`
+- `Research/Zpd/MunnBIdempotent.lean`
+- `Research/Zpd/MunnBScalarForm.lean`
+- `Research/Zpd/MunnBSingleEntry.lean`
+- `Research/Zpd/MunnBStructural.lean`
+- `Research/Zpd/MunnBase.lean`
+- `Research/Zpd/MunnBilinear.lean`
+- `Research/Zpd/MunnBlockH.lean`
+- `Research/Zpd/MunnDecomp.lean`
+- `Research/Zpd/MunnKernel.lean`
+- `Research/Zpd/MunnMatrixGen.lean`
+- `Research/Zpd/MunnReduction.lean`
+- `Research/Zpd/MunnReductionProof.lean`
+- `Research/Zpd/MunnSmith.lean`
+- `Research/Zpd/MunnTensorLemmas.lean`
+- `Research/Zpd/MunnTruncated.lean`
+- `Research/Zpd/MunnTruncatedPaper.lean`
+- `Research/Zpd/MunnWitness.lean`
+- `Research/Zpd/MunnZpb.lean`
 - `Research/Zpd/NonunitalBase.lean`
 - `Research/Zpd/NonunitalPapers.lean`
 - `Research/Zpd/NonunitalPart2.lean`
@@ -109,8 +138,10 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/PaperFzpdM2.lean`
 - `Research/Zpd/PaperInfiniteUnital.lean`
 - `Research/Zpd/PaperMinimalNonunital.lean`
+- `Research/Zpd/PaperMunnAlgebras.lean`
 - `Research/Zpd/PaperNonunitalMatrix.lean`
 - `Research/Zpd/PaperNullstellensatzM2.lean`
+- `Research/Zpd/PaperNullstellensatzM3Deg4.lean`
 - `Research/Zpd/PaperNullstellensatzM3Deg5.lean`
 - `Research/Zpd/PaperTruncatedCycle.lean`
 - `Research/Zpd/PaperZadModules.lean`

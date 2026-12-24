@@ -2,6 +2,8 @@ import Research.Zpd.MultilinearNullstellensatz
 import Research.Zpd.MultilinearNullstellensatzAllD
 import Research.Zpd.MultilinearNullstellensatzM2Deg4
 
+open Research.Zpd
+
 /-!
 # Paper wrapper: `zpd-nullstellensatz-m2.tex`
 
@@ -77,8 +79,9 @@ theorem paper_prop_constraints {F : Type*} [Field F] (f g : P3 F)
   have hβ : coeff3 F g = lam • coeff3 F f := by
     rw [hg, map_smul]
   have hcomb : lam • coeff3 F f + (-1 : F) • coeff3 F g = 0 := by
-    rw [hβ, smul_smul]
-    simp
+    rw [hβ, smul_smul, ← add_smul]
+    have hzero : lam + (-1 : F) * lam = 0 := by ring
+    rw [hzero, zero_smul]
   have h := hind lam (-1) hcomb
   exact absurd h.2 (by norm_num)
 
