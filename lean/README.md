@@ -18,7 +18,9 @@ The program Lean foundation lives in the research repository at `lean/Research/Z
 
 `lean/Research/Zpd/NonunitalBase.lean`, `NonunitalPart2.lean` through `NonunitalPart7.lean`, `NonunitalPapers.lean` (namespace `ZpdPapers`) and `PaperNonunitalMatrix.lean` (namespace `Zpd.PaperNonunitalMatrix`) hold all 12 numbered results of `zpd-nonunital-matrix` v2: `paper_prop_tensor`, `paper_cor_217_a`, `paper_cor_217_b`, `paper_thm_gt38`, `paper_thm_rank_criterion`, `paper_cor_failure_certificate`, `paper_lem_rank`, `paper_thm_counterexample`, `paper_cor_dimension`, `paper_cor_tensor_rank`, `paper_cor_balanced_not_zpd` and `paper_cor_ideal_closure`. They import `Research.Zpd.Foundation`, contain 236 explicit declarations, build with `lake build Research.Zpd.NonunitalPapers Research.Zpd.PaperNonunitalMatrix` at Lean 4.37.0 and Mathlib v4.37.0 (exit 0, no `sorry`), and every axiom set lies inside `{propext, Classical.choice, Quot.sound}` with no `sorryAx`.
 
-`lean/Research/Zpd/PaperMinimalNonunital.lean` (namespace `Zpd.PaperMinimalNonunital`) and the sixteen supporting `MinimalNonunital*.lean` modules formalize `zpd-minimal-nonunital`: all 16 theorem, proposition and corollary items are proved unconditionally, including `lem:peirce`, `lem:peirce-defect`, `lem:nilpotent-corners` and `lem:no-idempotent`. The modules build with `lake build Research.Zpd.PaperMinimalNonunital` at Lean 4.37.0 and Mathlib v4.37.0 (exit 0, no `sorry`); the OMM audit covers 608 explicit declarations, all axiom sets inside `{propext, Classical.choice, Quot.sound}`, no `sorryAx`.
+`lean/Research/Zpd/PaperMinimalNonunital.lean` (namespace `Zpd.PaperMinimalNonunital`) and the sixteen supporting `MinimalNonunital*.lean` modules formalize `zpd-minimal-nonunital`: all 16 theorem, proposition and corollary items are proved unconditionally, including `lem:peirce`, `lem:peirce-defect`, `lem:nilpotent-corners` and `lem:no-idempotent`. The wrapper builds with `lake build Research.Zpd.PaperMinimalNonunital` and the eight final modules with `lake build Research.Zpd.MinimalNonunitalNoIdempotent Research.Zpd.MinimalNonunitalGeneralBoundsAssembly` at Lean 4.37.0 and Mathlib v4.37.0 (exit 0, no `sorry`); the OMM audit covers 608 explicit declarations, all axiom sets inside `{propext, Classical.choice, Quot.sound}`, no `sorryAx`. The local copy adds `open Research.Zpd` in place of the OMM project's `open Zpd`.
+
+`lean/Research/Zpd/InfiniteUnital.lean` (namespace `Zpd.InfiniteUnital`, with subnamespace `ZpdRF` for `R_F`) and `lean/Research/Zpd/PaperInfiniteUnital.lean` (namespace `Zpd.PaperInfiniteUnital`) formalize `zpd-infinite-unital`: all 7 theorem, lemma and corollary items are proved in Lean 4 over `[RCLike F]` (covering `ℝ` and `ℂ`), namely `lem:a01-cutoff`, `lem:a01-annihilator`, `lem:a01-unitization`, `lem:a01-idempotents`, `thm:a01-main`, `cor:a01-not-generated` and `cor:a01-infinite-dim`. The modules build with `lake build Research.Zpd.PaperInfiniteUnital` at Lean 4.37.0 and Mathlib v4.37.0 (exit 0, no `sorry`); the OMM audit covers 193 explicit declarations, all axiom sets inside `{propext, Classical.choice, Quot.sound}`, no `sorryAx`. The local copy adds `open Research.Zpd` in place of the OMM project's `open Zpd`.
 
 
 This public folder mirrors the Lean modules for the program papers under `lean/Research/Zpd/`.
@@ -64,6 +66,7 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/FzpdM2Computation.lean`
 - `Research/Zpd/FzpdM2Statements.lean`
 - `Research/Zpd/GeneratedByIdempotents.lean`
+- `Research/Zpd/InfiniteUnital.lean`
 - `Research/Zpd/LieH2.lean`
 - `Research/Zpd/MatrixIdempotentGenerated.lean`
 - `Research/Zpd/MinimalNonunitalAffineRank.lean`
@@ -102,6 +105,7 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/PaperChar2.lean`
 - `Research/Zpd/PaperDim8NonSplit.lean`
 - `Research/Zpd/PaperFzpdM2.lean`
+- `Research/Zpd/PaperInfiniteUnital.lean`
 - `Research/Zpd/PaperMinimalNonunital.lean`
 - `Research/Zpd/PaperNonunitalMatrix.lean`
 - `Research/Zpd/PaperNullstellensatzM2.lean`
