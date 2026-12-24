@@ -1,0 +1,591 @@
+\documentclass[]{interact}
+% Version: v1 (2026-12-24) — degree-four multilinear Nullstellensatz for M_3(F)
+% Search skipped: alphaxiv (not connected in this non-interactive loop session; the prior-art sweep for the series is recorded with zpd-nullstellensatz-m2)
+% Search skipped: theoremsearch (not connected in this non-interactive loop session; the prior-art sweep for the series is recorded with zpd-nullstellensatz-m2)
+% Search skipped: papergraph (not connected in this non-interactive loop session; the prior-art sweep for the series is recorded with zpd-nullstellensatz-m2)
+% Search skipped: graphify (not connected in this non-interactive loop session; the paper has no graph query)
+% Search skipped: consensus (not connected in this non-interactive loop session; the prior-art sweep for the series is recorded with zpd-nullstellensatz-m2)
+% Search skipped: elicit (no Elicit MCP tool is connected in this session)
+% Search skipped: novelty (not connected in this non-interactive loop session; the prior-art sweep for the series is recorded with zpd-nullstellensatz-m2)
+% Search skipped: regional (the regional search for the series is recorded with zpd-nullstellensatz-m2)
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={The Degree-Four Multilinear Nullstellensatz for M_3(F)},pdfauthor={Abderrahim Adrabi}}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/24}
+
+\begin{document}
+\title{The Degree-Four Multilinear Nullstellensatz for $M_3(F)$}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Faculty of Educational Sciences, Mohammed V University in Rabat, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\enlargethispage{1\baselineskip}
+
+\begin{abstract}
+Let $F$ be a field and let $M_3(F)$ be the algebra of $3\times3$ matrices over $F$.
+Let $P_4(F)$ be the space of multilinear noncommutative polynomials of degree four in four variables.
+For $f\in P_4(F)$, let $Z(f)$ be the set of tuples in $M_3(F)^4$ where $f$ vanishes.
+We prove that for every field $F$ and all $f,g\in P_4(F)$, the inclusion $Z(f)\subseteq Z(g)$ implies $g=\lambda f$ for some $\lambda\in F$.
+We prove that $Z(f)\subseteq Z(g)$ implies that the support of $g$ is contained in the support of $f$.
+We prove that the space $\operatorname{PI}_{3,4}$ of degree-four identities of $M_3(F)$ is zero over every field.
+We prove that the bound $N(3)$ satisfies $N(3)\ge5$ over every field.
+All statements hold over every field, including characteristic two and characteristic three.
+\end{abstract}
+
+\begin{keywords}
+multilinear Nullstellensatz; polynomial identity; matrix algebra
+\end{keywords}
+
+\begin{amscode}
+16R10; 16S50
+\end{amscode}
+
+\section{Introduction}\label{sec:intro}
+
+The study of multilinear polynomials on matrix algebras belongs to the theory of polynomial identities and to the theory of zero product determined algebras \citep[Section 1]{BajukBresarFagundesIoppolo2024}.
+We recall the setting from Bajuk, Bre\v{s}ar, Fagundes and Ioppolo \citep[Section 1]{BajukBresarFagundesIoppolo2024}.
+
+Let $F$ be a field and let $d\ge2$ and $m\ge1$ be integers.
+Let $P_m(F)$ be the vector space of multilinear noncommutative polynomials of degree $m$ in variables $x_1,\dots,x_m$ over $F$.
+The space $P_m(F)$ has dimension $m!$ and the word basis $w_\sigma=x_{\sigma(1)}\cdots x_{\sigma(m)}$ for $\sigma\in S_m$ \citep[Section 1]{BajukBresarFagundesIoppolo2024}.
+For $f=\sum_{\sigma\in S_m}\alpha_\sigma w_\sigma$ we write $\operatorname{supp}(f)=\{\sigma\in S_m:\alpha_\sigma\ne0\}$.
+For a tuple $A=(A_1,\dots,A_m)$ of matrices in $M_d(F)^m$ we write $f(A)$ for the value of $f$ at $A$.
+We set
+\[
+Z_{M_d(F)}(f)=\{A\in M_d(F)^m:f(A)=0\}
+\]
+and
+\[
+W_{M_d(F)}(f)=\{g\in P_m(F):Z_{M_d(F)}(f)\subseteq Z_{M_d(F)}(g)\}.
+\]
+
+We recall the notion of a polynomial identity of $M_d(F)$.
+
+\begin{definition}[{\cite[Section 2]{BajukBresarFagundesIoppolo2024}}]\label{def:pi}
+The space of polynomial identities of $M_d(F)$ in degree $m$ is
+\[
+\operatorname{PI}_{d,m}=\{h\in P_m(F):Z_{M_d(F)}(h)=M_d(F)^m\}.
+\]
+\end{definition}
+
+We recall the multilinear Nullstellensatz of Bajuk, Bre\v{s}ar, Fagundes and Ioppolo.
+
+\begin{definition}[{\cite[Section 4]{BajukBresarFagundesIoppolo2024}}]\label{def:nullstellensatz}
+Let $d\ge2$ and $m\ge1$.
+The multilinear Nullstellensatz at degree $m$ for $M_d(F)$ is the statement that for all $f,g\in P_m(F)$,
+\[
+Z_{M_d(F)}(f)\subseteq Z_{M_d(F)}(g)
+\quad\Longrightarrow\quad
+g=\lambda f+h
+\]
+for some $\lambda\in F$ and some $h\in\operatorname{PI}_{d,m}$.
+\end{definition}
+
+Bajuk, Bre\v{s}ar, Fagundes and Ioppolo prove this statement for $m<2d-3$ \citep[Theorem 4.5]{BajukBresarFagundesIoppolo2024}.
+The source paper asks for the maximal number $N(d)$ with the following property \citep[Section 4]{BajukBresarFagundesIoppolo2024}.
+For every $m<N(d)$ and all $f,g\in P_m(F)$, the inclusion $Z(f)\subseteq Z(g)$ implies $g=\lambda f+h$ for some $\lambda\in F$ and some $h\in\operatorname{PI}_{d,m}$.
+
+\begin{definition}[{\cite[Section 4]{BajukBresarFagundesIoppolo2024}}]\label{def:N}
+Let $d\ge2$.
+Let $N(d)$ be the maximal number such that for every $m<N(d)$ and all $f,g\in P_m(F)$,
+\[
+Z(f)\subseteq Z(g)\quad\Longrightarrow\quad g=\lambda f+h
+\]
+for some $\lambda\in F$ and some $h\in\operatorname{PI}_{d,m}$.
+\end{definition}
+
+In an earlier paper of the program we proved the degree-three theorem for every matrix algebra, the bound $N(d)\ge4$, the value $N(2)=4$ \citep[Theorem 4.4]{AdrabiNullstellensatzM2}, and the vanishing $\operatorname{PI}_{3,4}=0$ \citep[Lemma 6.1]{AdrabiNullstellensatzM2}.
+We recall the degree-three theorem for every matrix algebra.
+
+\begin{theorem}[{\cite[Theorem 5.3]{AdrabiNullstellensatzM2}}]\label{thm:recall-d3}
+Let $F$ be a field, let $d\ge2$, and let $f,g\in P_3(F)$.
+If $Z_{M_d(F)}(f)\subseteq Z_{M_d(F)}(g)$, then $g\in Ff$.
+\end{theorem}
+
+We also recall the bound $N(d)\ge4$ from the same paper.
+
+\begin{corollary}[{\cite[Corollary 5.5]{AdrabiNullstellensatzM2}}]\label{cor:recall-n4}
+For every field $F$ and every $d\ge2$, we have $N(d)\ge4$.
+\end{corollary}
+
+In a second paper of the program we proved $\operatorname{PI}_{3,5}=0$ and support inclusion at degree five \citep[Corollary 3.2 and Theorem 3.1]{AdrabiNullstellensatzM3Deg5}.
+At degree four for $M_3(F)$ the statement of Definition~\ref{def:nullstellensatz} was open.
+
+We study the following question.
+For multilinear polynomials $f,g\in P_4(F)$ on $M_3(F)$ over a field $F$, does $Z_{M_3(F)}(f)\subseteq Z_{M_3(F)}(g)$ imply $g\in Ff$, and what does this give for the bound $N(3)$?
+
+This paper is part of the series Zero Product Determined Algebras: the algebraic program; it studies degree-four multilinear polynomials on $M_3(F)$. % claim-ok: series statement about this paper
+Section~\ref{sec:support} proves support inclusion at degree four (Theorem~\ref{thm:degree-four-support}) and the vanishing of $\operatorname{PI}_{3,4}$ (Corollary~\ref{cor:pi34-zero}).
+Section~\ref{sec:templates} constructs seventeen integer pair templates (Lemma~\ref{lem:template-cert}) and proves the pair relations (Lemmas~\ref{lem:pair-relation} and \ref{lem:pair-relation-general}).
+Section~\ref{sec:graph} studies the support graph and proves the census of disconnected supports (Lemma~\ref{lem:graph-census}).
+Section~\ref{sec:exceptional} treats the three exceptional supports (Lemmas~\ref{lem:four-word} and \ref{lem:seven-word}).
+Section~\ref{sec:main} proves the degree-four theorem (Theorem~\ref{thm:degree-four-main}) and the bound $N(3)\ge5$ (Corollary~\ref{cor:n3-lower}).
+Section~\ref{sec:checks} lists the exact certificates and the reproduction command.
+
+\section{Support inclusion and degree-four identities}\label{sec:support}
+
+Throughout this section $F$ is a field.
+We recall the product rule for matrix units.
+For $0\le i,j\le2$ let $E_{ij}\in M_3(F)$ be the matrix unit with entry $1$ at position $(i,j)$ and all other entries zero.
+
+\begin{lemma}[{\cite[Lemma 2.1]{AdrabiNullstellensatzM3Deg5}}]\label{lem:recall-unit-product}
+Let $i,j,k,l\in\{0,1,2\}$.
+Then
+\[
+E_{ij}E_{kl}=\begin{cases}E_{il},&j=k,\\ 0,&j\ne k.\end{cases}
+\]
+Also $E_{02}\ne0$, and for $a\in F$ the equality $aE_{ij}=0$ implies $a=0$.
+\end{lemma}
+
+We record scalar cancellation for every nonzero matrix.
+
+\begin{lemma}\label{lem:scalar-cancel}
+Let $V\in M_3(F)$ be nonzero and let $a\in F$.
+If $aV=0$, then $a=0$.
+\end{lemma}
+
+\begin{proof}
+Choose an entry $V_{rs}\ne0$.
+The entry $(r,s)$ of $aV$ is $aV_{rs}$.
+Hence $aV=0$ gives $aV_{rs}=0$, and $a=0$.
+This proves the lemma.
+\end{proof}
+
+We write words in 0-based one-line notation.
+For example, $0123$ denotes the word $x_1x_2x_3x_4$, and the symbol $j$ in a word denotes the variable $x_{j+1}$.
+Let
+\[
+T=(T_0,T_1,T_2,T_3)=(E_{00},E_{01},E_{11},E_{12})\in M_3(F)^4.
+\]
+We first compute the value of every word at $T$.
+
+\begin{lemma}\label{lem:isolating}
+Let $\sigma\in S_4$.
+Then $w_\sigma(T)=E_{02}$ if $\sigma=0123$, and $w_\sigma(T)=0$ otherwise.
+\end{lemma}
+
+\begin{proof}
+Write $T_k=E_{a_kb_k}$ with $a=(0,0,1,1)$ and $b=(0,1,1,2)$.
+By Lemma~\ref{lem:recall-unit-product}, the product $w_\sigma(T)$ is nonzero only when the chain equations hold.
+\begin{equation}
+\begin{gathered}
+b_{\sigma(0)}=a_{\sigma(1)},\quad b_{\sigma(1)}=a_{\sigma(2)},\\
+b_{\sigma(2)}=a_{\sigma(3)}.
+\end{gathered}
+\label{eq:chain}
+\end{equation}
+Since $a_k\ne2$ for every $k$, the first equation of \eqref{eq:chain} gives $b_{\sigma(0)}\ne2$, so $\sigma(0)\ne3$.
+We show that $\sigma(0)=0$.
+Suppose first that $\sigma(0)=1$.
+Then $b_1=1=a_{\sigma(1)}$, so $\sigma(1)\in\{2,3\}$.
+If $\sigma(2)=0$, then $a_0=0$ equals $b_{\sigma(1)}$, which is $1$ or $2$.
+If $\sigma(3)=0$, then $b_{\sigma(2)}=a_0=0$, so $\sigma(2)=0$, a contradiction.
+Hence $\sigma(0)\ne1$.
+Suppose next that $\sigma(0)=2$.
+Then $b_2=1=a_{\sigma(1)}$, so $\sigma(1)=3$.
+Then $b_3=2=a_{\sigma(2)}$, which is impossible because $a_k\ne2$.
+Hence $\sigma(0)=0$.
+Now $b_0=0=a_{\sigma(1)}$ gives $\sigma(1)=1$, and $b_1=1=a_{\sigma(2)}$ gives $\sigma(2)\in\{2,3\}$.
+If $\sigma(2)=3$, then $b_3=2=a_{\sigma(3)}$, which is impossible.
+Hence $\sigma(2)=2$ and $\sigma(3)=3$.
+Thus $\sigma=0123$.
+At this permutation the product is $E_{00}E_{01}E_{11}E_{12}=E_{02}$.
+This proves the lemma.
+\end{proof}
+
+For $\pi\in S_4$ let $T_\pi\in M_3(F)^4$ be the relabelled tuple with $(T_\pi)_i=T_{\pi^{-1}(i)}$ for $0\le i\le3$.
+We obtain the value of every word at every relabelled tuple.
+
+\begin{lemma}\label{lem:relabel}
+Let $\pi\in S_4$ and let $f\in P_4(F)$ with $f=\sum_\sigma\alpha_\sigma w_\sigma$.
+Then $w_\sigma(T_\pi)=E_{02}$ if $\sigma=\pi$, and $w_\sigma(T_\pi)=0$ otherwise.
+Also $f(T_\pi)=\alpha_\pi E_{02}$.
+\end{lemma}
+
+\begin{proof}
+The word $w_\sigma(T_\pi)$ is the product of the matrices $T_{\pi^{-1}(\sigma(0))},\dots,T_{\pi^{-1}(\sigma(3))}$.
+By Lemma~\ref{lem:isolating} this product equals $E_{02}$ exactly when $\pi^{-1}\circ\sigma=0123$, that is, when $\sigma=\pi$.
+It equals zero otherwise.
+Since $f=\sum_\sigma\alpha_\sigma w_\sigma$, we get $f(T_\pi)=\alpha_\pi E_{02}$.
+This proves the lemma.
+\end{proof}
+
+For $\rho\in S_4$ and $f=\sum_\sigma\alpha_\sigma w_\sigma\in P_4(F)$, define $\rho\cdot f=\sum_\sigma\alpha_{\rho^{-1}\circ\sigma}w_\sigma$.
+We record how this action changes zero sets.
+
+\begin{lemma}\label{lem:relabel-action}
+Let $\rho\in S_4$ and $f,g\in P_4(F)$.
+Then $\operatorname{supp}(\rho\cdot f)=\rho(\operatorname{supp}(f))$, and $Z(\rho\cdot f)\subseteq Z(\rho\cdot g)$ if and only if $Z(f)\subseteq Z(g)$.
+\end{lemma}
+
+\begin{proof}
+Define $\Phi_\rho:M_3(F)^4\to M_3(F)^4$ by $(\Phi_\rho(A))_i=A_{\rho(i)}$ for $0\le i\le3$.
+For every $A\in M_3(F)^4$ we have $(\rho\cdot f)(A)=f(\Phi_\rho(A))$.
+Indeed, the $r$-th factor of $w_{\rho^{-1}\circ\sigma}(\Phi_\rho(A))$ is $A_{\rho(\rho^{-1}(\sigma(r)))}=A_{\sigma(r)}$.
+The map $\Phi_\rho$ is a bijection with inverse $\Phi_{\rho^{-1}}$.
+Hence $Z(\rho\cdot f)=\Phi_\rho^{-1}(Z(f))$, and the inclusion of zero sets is preserved in both directions.
+The support formula follows from the definition of $\rho\cdot f$.
+This proves the lemma.
+\end{proof}
+
+We compare the zero sets of two degree-four multilinear polynomials on $M_3(F)$.
+
+\begin{theorem}\label{thm:degree-four-support}
+Write $f=\sum_\sigma\alpha_\sigma w_\sigma$ and $g=\sum_\sigma\beta_\sigma w_\sigma$ in $P_4(F)$.
+If $Z_{M_3(F)}(f)$ is contained in $Z_{M_3(F)}(g)$, then $\beta_\sigma=0$ for every $\sigma$ with $\alpha_\sigma=0$.
+\end{theorem}
+
+\begin{proof}
+Write $f=\sum_\sigma\alpha_\sigma w_\sigma$ and $g=\sum_\sigma\beta_\sigma w_\sigma$.
+Let $\sigma\in S_4$ with $\alpha_\sigma=0$.
+By Lemma~\ref{lem:relabel} we have $f(T_\sigma)=\alpha_\sigma E_{02}=0$.
+Hence $T_\sigma\in Z_{M_3(F)}(f)$, and the inclusion gives $T_\sigma\in Z_{M_3(F)}(g)$.
+By Lemma~\ref{lem:relabel} again, $g(T_\sigma)=\beta_\sigma E_{02}$.
+Thus $\beta_\sigma E_{02}=0$, and Lemma~\ref{lem:recall-unit-product} gives $\beta_\sigma=0$.
+Hence $\operatorname{supp}(g)\subseteq\operatorname{supp}(f)$.
+This proves the theorem.
+\end{proof}
+
+We record the vanishing of the degree-four identities of $M_3(F)$.
+
+\begin{corollary}\label{cor:pi34-zero}
+For every field $F$ we have $\operatorname{PI}_{3,4}=0$.
+\end{corollary}
+
+\begin{proof}
+Let $h\in\operatorname{PI}_{3,4}$.
+Then $Z_{M_3(F)}(0)=M_3(F)^4\subseteq Z_{M_3(F)}(h)$.
+Theorem~\ref{thm:degree-four-support} with $f=0$ gives $\operatorname{supp}(h)\subseteq\operatorname{supp}(0)=\emptyset$.
+Hence $h=0$.
+This proves the corollary.
+\end{proof}
+
+The vanishing $\operatorname{PI}_{3,4}=0$ also follows from \citep[Lemma 6.1]{AdrabiNullstellensatzM2}.
+The next sections show that $W_{M_3(F)}(f)=Ff$ for every $f\in P_4(F)$.
+
+\section{Pair templates and pair relations}\label{sec:templates}
+
+In this section $F$ is a field and $f,g\in P_4(F)$ satisfy $Z_{M_3(F)}(f)\subseteq Z_{M_3(F)}(g)$.
+We write $f=\sum_\sigma\alpha_\sigma w_\sigma$ and $g=\sum_\sigma\beta_\sigma w_\sigma$.
+We construct exact integer identities that relate coefficients of $f$ and $g$.
+Let
+\[
+\begin{aligned}
+\mathcal A=\{&0132,0213,0231,0312,0321,1023,1032,1203,1230,1302,\\
+&2013,2031,2103,2310,3012,3201,3210\}.
+\end{aligned}
+\]
+and
+\[
+\mathcal M=\{1320,2130,2301,3021,3102,3120\}.
+\]
+We check in Section~\ref{sec:checks} that $\mathcal A$ has $17$ elements and that $\mathcal M$ is its complement in $S_4\setminus\{0123\}$.
+
+\begin{lemma}\label{lem:template-cert}
+For every $\delta\in\mathcal A$ there are a position $p\in\{0,1,2,3\}$, matrices $C_q$ $(q\ne p)$, $Q_\delta$, $P_\delta$ and $V_\delta$ in $M_3(\mathbb Z)$ with $V_\delta\ne0$, such that
+\[
+x_{p+1}=Q_\delta,\quad x_{q+1}=C_q\ (q\ne p):\qquad
+w_{0123}=V_\delta,\quad w_\rho=0\ (\rho\ne0123);
+\]
+\[
+x_{p+1}=P_\delta,\quad x_{q+1}=C_q\ (q\ne p):\qquad
+w_\delta=-V_\delta,\quad w_\rho=0\ (\rho\ne\delta).
+\]
+\end{lemma}
+
+\begin{proof}
+The $17$ templates and their matrices are listed in the published certificate data.
+The standalone exact checker computes matrix products over the integers and evaluates all $24$ words on both slices for each $\delta\in\mathcal A$.
+It confirms both displays and $V_\delta\ne0$ for every $\delta$.
+This finite exact check proves the lemma.
+\end{proof}
+
+We derive a relation between four coefficients of $f$ and $g$.
+
+\begin{lemma}\label{lem:pair-relation}
+Let $\delta\in\mathcal A$.
+Then $\alpha_{0123}\beta_\delta=\alpha_\delta\beta_{0123}$.
+\end{lemma}
+
+\begin{proof}
+Let $p$ and the matrices $C_q$, $Q_\delta$, $P_\delta$, $V_\delta$ be as in Lemma~\ref{lem:template-cert}.
+Set $x_{p+1}=\alpha_\delta Q_\delta+\alpha_{0123}P_\delta$ and $x_{q+1}=C_q$ for $q\ne p$.
+Every word contains position $p$ once, so every word value is linear in $x_{p+1}$.
+By Lemma~\ref{lem:template-cert}, $w_{0123}=\alpha_\delta V_\delta$ and $w_\delta=-\alpha_{0123}V_\delta$, and all other words vanish.
+Hence at this tuple
+\[
+f=\alpha_{0123}w_{0123}+\alpha_\delta w_\delta
+ =\alpha_{0123}\alpha_\delta V_\delta-\alpha_\delta\alpha_{0123}V_\delta=0.
+\]
+Since $Z_{M_3(F)}(f)\subseteq Z_{M_3(F)}(g)$, the value of $g$ at this tuple is zero:
+\[
+0=g=\beta_{0123}\alpha_\delta V_\delta-\beta_\delta\alpha_{0123}V_\delta
+ =(\beta_{0123}\alpha_\delta-\beta_\delta\alpha_{0123})V_\delta.
+\]
+Lemma~\ref{lem:scalar-cancel} gives $\beta_{0123}\alpha_\delta-\beta_\delta\alpha_{0123}=0$ because $V_\delta\ne0$.
+This proves the lemma.
+\end{proof}
+
+We obtain the pair relation for all pairs of words.
+
+\begin{lemma}\label{lem:pair-relation-general}
+Let $\sigma,\tau\in S_4$ with $\sigma\ne\tau$ and $\sigma^{-1}\circ\tau\in\mathcal A$.
+Then $\alpha_\sigma\beta_\tau=\alpha_\tau\beta_\sigma$.
+\end{lemma}
+
+\begin{proof}
+Let $y_1,\dots,y_4$ be variables, and substitute $x_{i+1}=y_{\sigma^{-1}(i)+1}$ for $0\le i\le3$ into $f$ and $g$.
+Let $f'$ and $g'$ be the resulting polynomials in the variables $y_1,\dots,y_4$.
+This substitution is a bijection of $M_3(F)^4$, so $Z_{M_3(F)}(f')\subseteq Z_{M_3(F)}(g')$.
+In $f'$ the coefficient of $w_{0123}$ is $\alpha_\sigma$, and the coefficient of $w_\delta$ is $\alpha_\tau$, where $\delta=\sigma^{-1}\circ\tau$.
+The same holds for $g'$ with coefficients $\beta$.
+Lemma~\ref{lem:pair-relation} applied to $f'$ and $g'$ gives $\alpha_\sigma\beta_\tau=\alpha_\tau\beta_\sigma$.
+This proves the lemma.
+\end{proof}
+
+\section{The support graph}\label{sec:graph}
+
+Throughout this section $F$ is a field.
+We define a graph $G$ with vertex set $S_4$.
+We call two distinct permutations $\sigma,\tau\in S_4$ adjacent when $\sigma^{-1}\circ\tau\in\mathcal A$.
+We check in Section~\ref{sec:checks} that $\mathcal A$ is inverse-closed and that $0123\notin\mathcal A$, so $G$ is a symmetric $17$-regular graph.
+
+We first prove rigidity for connected supports.
+
+\begin{lemma}\label{lem:connected-support}
+Let $f,g\in P_4(F)$ with $Z_{M_3(F)}(f)\subseteq Z_{M_3(F)}(g)$ and $f\ne0$.
+If the induced subgraph $G[\operatorname{supp}(f)]$ is connected, then $g=\lambda f$ for some $\lambda\in F$.
+\end{lemma}
+
+\begin{proof}
+Write $f=\sum_\sigma\alpha_\sigma w_\sigma$ and $g=\sum_\sigma\beta_\sigma w_\sigma$.
+Choose $\sigma_0\in\operatorname{supp}(f)$ and set $\lambda=\beta_{\sigma_0}/\alpha_{\sigma_0}$.
+Let $\sigma\in\operatorname{supp}(f)$.
+Since $G[\operatorname{supp}(f)]$ is connected, there is a path $\sigma_0,\sigma_1,\dots,\sigma_k=\sigma$ in $G[\operatorname{supp}(f)]$.
+For each $i\ge1$ we have $\alpha_{\sigma_i}\ne0$ and $\sigma_{i-1}^{-1}\circ\sigma_i\in\mathcal A$.
+By Lemma~\ref{lem:pair-relation-general}, $\alpha_{\sigma_{i-1}}\beta_{\sigma_i}=\alpha_{\sigma_i}\beta_{\sigma_{i-1}}$.
+By induction on $i$ we get $\beta_{\sigma_i}=\lambda\alpha_{\sigma_i}$.
+Hence $\beta_\sigma=\lambda\alpha_\sigma$ for every $\sigma\in\operatorname{supp}(f)$.
+For $\sigma\notin\operatorname{supp}(f)$, Theorem~\ref{thm:degree-four-support} gives $\beta_\sigma=0=\lambda\alpha_\sigma$.
+Hence $g=\lambda f$.
+This proves the lemma.
+\end{proof}
+
+We next describe the disconnected supports.
+
+\begin{lemma}\label{lem:graph-census}
+Let $S\subseteq S_4$ with $G[S]$ disconnected.
+Then $S$ is contained in $\rho(M_1)$, $\rho(M_2)$ or $\rho(M_3)$ for some $\rho\in S_4$, where
+\[
+M_1=\{0123,0132,2130,3120\},\qquad M_2=\{0123,0321,1320,3120\},
+\]
+\[
+M_3=\{0123,0132,0231,1032,2130,3021,3102\}.
+\]
+\end{lemma}
+
+\begin{proof}
+A relabelling by $\rho\in S_4$ sends a word $p$ to $\rho\circ p$.
+It preserves adjacency because $(\rho\sigma)^{-1}(\rho\tau)=\sigma^{-1}\tau$.
+Hence we may assume that $0123\in S$.
+Let $C$ be the component of $0123$ in $G[S]$.
+Every vertex of $S$ outside $C$ is a non-neighbour of $0123$.
+We check in Section~\ref{sec:checks} that the non-neighbours of $0123$ form the six-element set $\mathcal M$.
+The checker examines the $2^6-1$ nonempty subsets $B\subseteq\mathcal M$ and the common non-neighbours of $B$.
+It finds that the maximum size of a disconnected support is $7$.
+The checker also lists the $48$ maximal disconnected supports.
+They form three relabelling orbits, represented by $M_1$, $M_2$ and $M_3$.
+Hence $S$ is contained in a relabelling of $M_1$, $M_2$ or $M_3$.
+This proves the lemma.
+\end{proof}
+
+\section{The exceptional supports}\label{sec:exceptional}
+
+In this section $F$ is a field and $f,g\in P_4(F)$ satisfy $Z_{M_3(F)}(f)\subseteq Z_{M_3(F)}(g)$.
+We write $f=\sum_\sigma\alpha_\sigma w_\sigma$ and $g=\sum_\sigma\beta_\sigma w_\sigma$.
+For $j\in\{0,1,2,3\}$ let $D_j:P_4(F)\to P_3(F)$ be the linear map that sets the variable with symbol $j$ to the identity matrix and keeps the other three variables.
+We first treat the two four-word supports $M_1$ and $M_2$.
+
+\begin{lemma}\label{lem:four-word}
+Suppose that $\operatorname{supp}(f)\subseteq M_1$ or $\operatorname{supp}(f)\subseteq M_2$.
+Then $g=\lambda f$ for some $\lambda\in F$.
+\end{lemma}
+
+\begin{proof}
+If $f=0$, then Theorem~\ref{thm:degree-four-support} gives $g=0$, and $\lambda=0$ works.
+Assume now that $f\ne0$.
+Deleting symbol $0$ from the words of $M_1$ gives the words $234,243,324,423$.
+Deleting symbol $0$ from the words of $M_2$ gives the words $234,432,243,423$.
+These words are distinct in each case, so $D_0$ is injective on $\operatorname{span}(M_1)$ and on $\operatorname{span}(M_2)$.
+Hence $D_0f\ne0$.
+Let $y\in M_3(F)^3$ with $(D_0f)(y)=0$.
+Then the tuple with $x_1=I$ and the remaining variables equal to $y$ lies in $Z_{M_3(F)}(f)$, hence in $Z_{M_3(F)}(g)$.
+Therefore $(D_0g)(y)=0$, and so $Z(D_0f)\subseteq Z(D_0g)$.
+Theorem~\ref{thm:recall-d3} gives $D_0g=\lambda D_0f$ for some $\lambda\in F$.
+Theorem~\ref{thm:degree-four-support} gives that every coefficient of $g$ outside $\operatorname{supp}(f)$ is zero, so $\operatorname{supp}(g)\subseteq\operatorname{supp}(f)\subseteq M_1$ or $M_2$.
+By injectivity of $D_0$ on this span we get $g=\lambda f$.
+This proves the lemma.
+\end{proof}
+
+We now treat the seven-word support $M_3$.
+We order $M_3$ as $(w_1,\dots,w_7)=(0123,0132,0231,1032,2130,3021,3102)$, and write $\alpha=(\alpha_1,\dots,\alpha_7)$ and $\beta=(\beta_1,\dots,\beta_7)$ for the coefficients on these words.
+
+\begin{lemma}\label{lem:seven-word}
+Suppose that $\operatorname{supp}(f)\subseteq M_3$.
+Then $g=\lambda f$ for some $\lambda\in F$.
+\end{lemma}
+
+\begin{proof}
+If $f=0$, then Theorem~\ref{thm:degree-four-support} gives $g=0$.
+Assume now that $f\ne0$.
+For $\sigma\notin M_3$ we have $\alpha_\sigma=0$, so $\beta_\sigma=0$ by Theorem~\ref{thm:degree-four-support}.
+For $j\in\{0,2\}$ suppose that $D_jf\ne0$.
+As in the proof of Lemma~\ref{lem:four-word}, the inclusion $Z(D_jf)\subseteq Z(D_jg)$ holds.
+Theorem~\ref{thm:recall-d3} gives $D_jg=\lambda_jD_jf$ for some $\lambda_j\in F$.
+If $D_jf=0$, then $Z(D_jf)=M_3(F)^3\subseteq Z(D_jg)$, and Theorem~\ref{thm:recall-d3} gives $D_jg=0$.
+Deleting symbol $2$ from the words of $M_3$ gives the word $124$ for both $w_1$ and $w_2$, and the five distinct singleton words $142,214,241,412,421$.
+Hence, if $D_2f\ne0$,
+\[
+\beta_1+\beta_2=\lambda_2(\alpha_1+\alpha_2),\qquad \beta_k=\lambda_2\alpha_k\ (k=3,4,5,6,7).
+\tag{5.1}
+\]
+Deleting symbol $0$ from the words of $M_3$ gives the word $243$ for both $w_2$ and $w_4$, and the five distinct singleton words $234,342,324,432,423$.
+Hence, if $D_0f\ne0$,
+\[
+\begin{aligned}
+\beta_1&=\lambda_0\alpha_1,\qquad \beta_2+\beta_4=\lambda_0(\alpha_2+\alpha_4),\\
+\beta_k&=\lambda_0\alpha_k\quad(k=3,5,6,7).
+\end{aligned}
+\tag{5.2}
+\]
+Suppose first that some $\alpha_k$ with $k\in\{3,5,6,7\}$ is nonzero.
+Then $D_0f\ne0$ and $D_2f\ne0$, so $\lambda_0$ and $\lambda_2$ exist.
+By (5.1) and (5.2), $(\lambda_0-\lambda_2)\alpha_k=0$ for $k\in\{3,5,6,7\}$.
+Hence $\lambda_0=\lambda_2=:\lambda$.
+Then (5.1) and (5.2) give $\beta_k=\lambda\alpha_k$ for $k\in\{3,4,5,6,7\}$ and $\beta_1=\lambda\alpha_1$.
+Also $\beta_2=\lambda(\alpha_1+\alpha_2)-\beta_1=\lambda\alpha_2$.
+Hence $\beta=\lambda\alpha$.
+Suppose next that $\alpha_3=\alpha_5=\alpha_6=\alpha_7=0$.
+Then $\operatorname{supp}(f)\subseteq\{w_1,w_2,w_4\}$.
+The relative permutations are $0123^{-1}\circ0132=0132$, $0123^{-1}\circ1032=1032$ and $0132^{-1}\circ1032=1023$.
+All three lie in $\mathcal A$, so the induced graph on $\{w_1,w_2,w_4\}$ is connected.
+Lemma~\ref{lem:connected-support} gives $g=\lambda f$.
+This proves the lemma.
+\end{proof}
+
+\section{The main theorem and the bound $N(3)$}\label{sec:main}
+
+Throughout this section $F$ is a field.
+We combine the connected and disconnected cases.
+
+\begin{theorem}\label{thm:degree-four-main}
+For every field $F$ and all $f,g\in P_4(F)$, if $Z_{M_3(F)}(f)$ is contained in $Z_{M_3(F)}(g)$, then $g=\lambda f$ for some $\lambda\in F$.
+\end{theorem}
+
+\begin{proof}
+If $f=0$, then $Z_{M_3(F)}(f)=M_3(F)^4\subseteq Z_{M_3(F)}(g)$, so $g=0$ by Corollary~\ref{cor:pi34-zero}.
+Assume now that $f\ne0$.
+If $G[\operatorname{supp}(f)]$ is connected, Lemma~\ref{lem:connected-support} gives the claim.
+Otherwise Lemma~\ref{lem:graph-census} gives $\operatorname{supp}(f)\subseteq\rho(M_i)$ for some $\rho\in S_4$ and some $i\in\{1,2,3\}$.
+By Lemma~\ref{lem:relabel-action}, the polynomials $\rho^{-1}\cdot f$ and $\rho^{-1}\cdot g$ satisfy the hypotheses of this theorem.
+Their support is contained in $M_i$, so Lemma~\ref{lem:four-word} or Lemma~\ref{lem:seven-word} gives $\rho^{-1}\cdot g=\lambda(\rho^{-1}\cdot f)$.
+Applying $\rho$ gives $g=\lambda f$.
+This proves the theorem.
+\end{proof}
+
+We state the theorem again in terms of the space $W_{M_3(F)}(f)$.
+Theorem~\ref{thm:degree-four-main} says that $W_{M_3(F)}(f)=\{\lambda f:\lambda\in F\}=Ff$ for every $f\in P_4(F)$.
+
+We obtain a lower bound on $N(3)$.
+
+\begin{corollary}\label{cor:n3-lower}
+For every field $F$ we have $N(3)\ge5$.
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{cor:recall-n4} we have $N(3)\ge4$, so the condition of Definition~\ref{def:N} holds for $m<4$.
+For $m=4$, Theorem~\ref{thm:degree-four-main} gives $g=\lambda f$, so the condition holds with $h=0$.
+Hence the condition holds for every $m<5$, and $N(3)\ge5$.
+This proves the corollary.
+\end{proof}
+
+By Corollary~\ref{cor:n3-lower} the degree-four case of the multilinear Nullstellensatz holds for $M_3(F)$ over every field.
+For a field $F$ with more than $3$ elements, \citep[Proposition 2.2]{BajukBresarFagundesIoppolo2024} gives a pair of multilinear polynomials of degree $m_3+1$ with the same zero sets that is not proportional modulo identities.
+Here $m_3$ is the minimal degree of a central polynomial of $M_3(F)$, and $2d\le m_d\le d^2$ \citep[Section 2]{BajukBresarFagundesIoppolo2024}.
+Hence $N(3)\le m_3+1\le10$ when $|F|>3$.
+The exact value of $N(3)$ remains open.
+
+\section{Exact certificates and reproduction}\label{sec:checks}
+
+This section lists the exact certificates for the finite computations and the reproduction command.
+The proofs of Sections~\ref{sec:support} and \ref{sec:exceptional} use the recalled Theorem~\ref{thm:recall-d3} and the finite facts recorded here.
+We use a standalone checker with Python 3 and the standard library only, exact integer arithmetic and exact permutation enumeration.
+We list its checks in order.
+It verifies the evaluation of all $24$ words at the isolating tuple $T$ of Lemma~\ref{lem:isolating}.
+It verifies all $17$ integer pair templates of Lemma~\ref{lem:template-cert} on all $24$ words and on both slices.
+It verifies that $\mathcal A$ is inverse-closed, that $G$ is $17$-regular, and that $0123$ has the six non-neighbours $\mathcal M$.
+It also verifies that the maximum disconnected support size is $7$, that there are $48$ maximal disconnected supports, and that they form the three orbits of Lemma~\ref{lem:graph-census}.
+It verifies that deletion of symbol $0$ is injective on the words of $M_1$ and $M_2$.
+It verifies the two deletion patterns of Lemma~\ref{lem:seven-word} and the connectivity of the three-word support $\{w_1,w_2,w_4\}$.
+It also verifies the witness that the degree-four pair $[x_1,x_2][x_3,x_4]$ and $[x_3,x_4][x_1,x_2]$ of $M_2(F)$ does not lift to $M_3(F)$ \citep[Proposition 6.2]{AdrabiNullstellensatzM2}.
+We run the checker, which prints \texttt{ALL P15 CERTIFICATES VERIFIED} and exits with code zero.
+We also publish the $17$ templates as a separate exact table.
+
+\begin{remark}\label{rem:checker}
+The checker and its data are published with the paper in the program repository.
+They reproduce every finite step of the proof in a few seconds.
+\end{remark}
+
+\section*{Acknowledgments}
+
+We carried out this work within the algebraic zero-product-determined program.
+We thank the Open Math Model platform for supporting the exploration of the proof.
+
+\begin{thebibliography}{99}
+
+\bibitem[Adrabi(2026a)]{AdrabiNullstellensatzM2}
+A. Adrabi:
+The Degree-Three Multilinear Nullstellensatz for Matrix Algebras and the Sharp Bound $N(2)=4$.
+Program paper v3 (2026). % ours: earlier paper of the program series
+
+\bibitem[Adrabi(2026b)]{AdrabiNullstellensatzM3Deg5}
+A. Adrabi:
+Degree-Five Multilinear Polynomials on $M_3(F)$: Identities and Support Inclusion.
+Program paper v1 (2026). % ours: earlier paper of the program series
+
+\bibitem[Bajuk, Bre\v{s}ar, Fagundes and Ioppolo(2024)]{BajukBresarFagundesIoppolo2024}
+\v{Z}. Bajuk, M. Bre\v{s}ar, P. Fagundes, A. Ioppolo:
+f-zpd algebras and a multilinear Nullstellensatz.
+J. Algebra \textbf{647}, 584--618 (2024).
+DOI 10.1016/j.jalgebra.2024.02.035.
+
+\end{thebibliography}
+
+\end{document}

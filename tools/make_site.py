@@ -47,7 +47,7 @@ METHODS = (
     r"ledger; the algebraic literature is searched across the local library, papergraph and "
     r"the literature services; finite statements are tested in Lean; every paper treats one "
     r"question and publishes its proof and exact checkers. This page reports the known "
-    r"algebraic background, the fifteen program papers and the open register."
+    r"algebraic background, the sixteen program papers and the open register."
 )
 
 DEFS = [
@@ -229,9 +229,18 @@ REFERENCES = [
      "cite": "Exact certificate and standalone checker for <em>Affine Rank Avoidance for the Monomial Algebra $K[t]/(t^5)\\oplus N_2$ in Characteristic Two</em>.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-affine-rank-monomial/README.md",
      "simple": "Covering, coset, SAT and spanning certificates for the monomial algebra, verified by Python 3 and an exact SAT solver."},
+    {"key": "ZpdNullstellensatzM3D4", "label": "The Degree-Four Multilinear Nullstellensatz for $M_3(F)$",
+     "cite": "A. Adrabi, <em>The Degree-Four Multilinear Nullstellensatz for $M_3(F)$</em>, program paper v1 (2026).",
+     "url": "",
+     "simple": "The program paper proving that for every field F and all f,g in P_4(F), Z(f) contained in Z(g) implies g=lambda f, with support inclusion, PI_{3,4}=0 and N(3)>=5."},
+    {"key": "ZpdNullstellensatzM3D4Check", "label": "Check: The Degree-Four Multilinear Nullstellensatz for $M_3(F)$",
+     "cite": "Exact certificate and standalone checker for <em>The Degree-Four Multilinear Nullstellensatz for $M_3(F)$</em>.",
+     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-nullstellensatz-m3-d4/README.md",
+     "simple": "Isolating tuple, 17 integer pair templates, support graph census and contraction certificates, verified by Python 3 with the standard library only."},
 ]
 
 SIMPLE_PROVED = [
+    "**The degree-four multilinear Nullstellensatz for $M_3(F)$ (*The Degree-Four Multilinear Nullstellensatz for $M_3(F)$* v1, Theorem 6.1).** For every field $F$ and all $f,g\\in P_4(F)$, if $Z(f)$ is contained in $Z(g)$ on $M_3(F)^4$, then $g=\\lambda f$ for some $\\lambda\\in F$. The proof uses 17 exact integer pair templates, a support graph on $S_4$ with 48 maximal disconnected supports in three orbits, and two contractions to the recalled degree-three theorem. It proves support inclusion at degree four and $\\operatorname{PI}_{3,4}=0$, and gives $N(3)\\ge5$ over every field (with $N(3)\\le10$ for $|F|>3$) [[ZpdNullstellensatzM3D4,ZpdNullstellensatzM3D4Check]].",
     "**Exact affine rank value for the monomial algebra (*Affine Rank Avoidance for the Monomial Algebra $K[t]/(t^5)\oplus N_2$ in Characteristic Two* v1, Theorem 6.1).** For A=K[t]/(t^5) plus N_2 over a field K of characteristic 2, m_K(A)=40 when K is F_2 and m_K(A)=41 otherwise. The lower bounds use an affine 40-flat with constant minor -1 and an affine 41-flat with minor e(1+e); the upper bound 41 uses a codimension-two criterion and an 11-subspace covering certificate; the F_2 case uses exact scans, 31 Boolean UNSAT certificates and a 155^2 spanning certificate [[ZpdAffineRankMonomial,ZpdAffineRankMonomialCheck]].",
     "**Reduced $p$-primary torsion solutions (*Noncommutative Rings Satisfying the Balanced Tensor Identity* v3, Section 5).** For every prime $p$ and $k,r\\ge1$ the rings $T_{p,k,r}$ are reduced $p$-primary torsion solutions satisfying the balanced tensor identity, with $T_{p,k,r}^2=[T_{p,k,r},T_{p,k,r}]=I(T_{p,k,r})=K(T_{p,k,r})\\cong(\\mathbb Z/p^k)^r$, and they are pairwise non-isomorphic for fixed $p$. The ring $U_p$ has square $K(U_p)\\cong(\\mathbb Z/p)^2$ and commutator ideal $I(U_p)\\cong\\mathbb Z/p$. For $1\\le c\\le r\\le s$ the rings $\\mathcal T_{s,r,c}$ have $K\\cong(\\mathbb Z/p)^s$, square $\\cong(\\mathbb Z/p)^r$ and commutator ideal $\\cong(\\mathbb Z/p)^c$. Every solution on a $p$-primary torsion group with $R^2\\subseteq K(R)$ comes from a $\\mathbb Z$-bilinear map $(T/K(T))^2\\to K(T)$ [[ZpdBalancedTensorRing,ZpdBalancedTensorRingCheck]].",
     "**Tensor commutators for balanced tensor rings (*Noncommutative Rings Satisfying the Balanced Tensor Identity* v2, Section 4).** For every ring $R$ satisfying the balanced tensor identity, $A\\otimes_{\\mathbb Z}I(R)=0$ with $A=R/T(R)$, $R\\otimes I(R)\\cong T(R)\\otimes I(R)$, and $a\\otimes[b,c]=0$ in $R\\otimes_{\\mathbb Z}R$. The abstract group $R\\otimes I(R)$ can be nonzero: the non-torsion ring $R_p^{\\mathrm{tf}}$ and the reduced-torsion ring $R_p$ are exact counterexamples, and it vanishes exactly when at every prime $p$ one of $T_p(R)$ or $I_p(R)$ is divisible [[ZpdBalancedTensorRing,ZpdBalancedTensorRingCheck]].",
@@ -252,7 +261,7 @@ SIMPLE_PROVED = [
     "**Model algebra $A_5$ (*Affine Rank Avoidance for the Model Algebra $A_5$*).** The seven-dimensional model algebra $A_5$ satisfies $m(A_5)=40$ over every field [[ZpdAffineRankA5,ZpdAffineRankA5Check]].",
     "**Model algebras $A_3$ and $A_4$ (*Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$* v3).** Over every field $m(A_4)=40$ and $m_K(A_3)=40$; the rank-one pair dichotomy repairs the $s=1$ slice elimination for $K_3$ and $K_4$, and the rational-hit theorem settles the finite fields $|K|\\ge5$ [[ZpdAffineRankA4,ZpdAffineRankA4Check]].",
     "**Nilpotent $(1,1)$ algebra $N_{11}$ (*Affine Rank Avoidance for the Nilpotent (1,1) Algebra $N_{11}$ over $\mathbb F_2$*).** The exact value $m_{\mathbb F_2}(N_{11})=40$, with the kernel normal form, the lower $40$-flat and the four border-image exclusions [[ZpdAffineRankN11,ZpdAffineRankN11Check]].",
-    "**Lean formalizations.** Characteristic-two results in `Foundation.lean` (39 declarations); all-size degree-three and degree-four results in `MultilinearNullstellensatzAllD.lean` (85); degree-two/four $M_2$ results in `MultilinearNullstellensatzM2Deg4.lean` (114); degree-five $M_3$ results in `MultilinearNullstellensatzDeg5.lean` (42); the 14 results of *Noncommutative Rings Satisfying the Balanced Tensor Identity* in `BalancedTensorRing.lean` and `BalancedTensorRingCensus.lean` (601 declarations, including the finite-ring census proved by `rfl`); and all 12 results of *Nonunital Matrix Algebras and Ideal Closure in Zero Product Determined Algebras* in `NonunitalBase.lean`, `NonunitalPart2.lean`–`NonunitalPart7.lean`, `NonunitalPapers.lean` and `PaperNonunitalMatrix.lean` (236 declarations) [[ZpdChar2,ZpdNullstellensatz,ZpdNullstellensatzM3D5,ZpdBalancedTensorRing,ZpdNonunitalMatrix]].",
+    "**Lean formalizations.** Characteristic-two results in `Foundation.lean` (39 declarations); all-size degree-three and degree-four results in `MultilinearNullstellensatzAllD.lean` (85); degree-two/four $M_2$ results in `MultilinearNullstellensatzM2Deg4.lean` (114); degree-five $M_3$ results in `MultilinearNullstellensatzDeg5.lean` (42); degree-four $M_3$ results in `MultilinearNullstellensatzM3Deg4.lean` (204); the 14 results of *Noncommutative Rings Satisfying the Balanced Tensor Identity* in `BalancedTensorRing.lean` and `BalancedTensorRingCensus.lean` (601 declarations, including the finite-ring census proved by `rfl`); and all 12 results of *Nonunital Matrix Algebras and Ideal Closure in Zero Product Determined Algebras* in `NonunitalBase.lean`, `NonunitalPart2.lean`–`NonunitalPart7.lean`, `NonunitalPapers.lean` and `PaperNonunitalMatrix.lean` (236 declarations) [[ZpdChar2,ZpdNullstellensatz,ZpdNullstellensatzM3D5,ZpdBalancedTensorRing,ZpdNonunitalMatrix]].",
 ]
 
 SIMPLE_REFUTED = [
@@ -267,9 +276,10 @@ SIMPLE_REFUTED = [
 ]
 
 SIMPLE_OPEN = [
-    "**Target ZPD-A01 (infinite-dimensional unital zpd algebra).** What is needed: a unital zpd algebra with no nontrivial idempotents, or a proof that none exists. The program graph has 270 nodes: 194 proved, 57 cited, 17 open and 2 refuted. The new papers do not depend on the target, so its distance is unchanged.",
+    "**Target ZPD-A01 (infinite-dimensional unital zpd algebra).** What is needed: a unital zpd algebra with no nontrivial idempotents, or a proof that none exists. The program graph has 281 nodes: 205 proved, 57 cited, 17 open and 2 refuted. The new papers do not depend on the target, so its distance is unchanged.",
     "**ZPD-A10 follow-up.** Question 6.4 is answered positively by *Noncommutative Rings Satisfying the Balanced Tensor Identity*: the ring $(\\mathbb Q/\\mathbb Z)\\oplus(\\mathbb F_2)^2$ satisfies the identity. Paper v3 constructs pairwise non-isomorphic reduced $p$-primary torsion solutions $T_{p,k,r}$, shows that the square and the commutator ideal vary independently, and classifies the solutions with $R^2\\subseteq K(R)$. What is needed: the intrinsic classification of reduced $p$-primary torsion solutions with $R^2\\not\\subseteq K(R)$, and the classification of all noncommutative solutions.",
     "**ZPD-A12 (f-zpd classification).** Degree three is now settled over every field. Paper v3 proves the quartic trace condition, the reduction for nonzero coefficient sum to the $81$-dimensional core lemma, the $\mathbb F_2$ trace theorem and its extension, and the squarefree-determinant and regular-zero partial positivity theorems over algebraically closed fields. What is needed: the trace conjecture and core lemma over arbitrary fields, the existence of a regular zero, a structural classification of the quartic negative locus over $\mathbb F_3$ and $\mathbb F_4$ (981,225,500 and 488,696,076,899 projective orbits), and the general classification for all $d$ and $m$.",
+    "**ZPD-A13 (sharp bound N(d)).** $N(2)=4$ is settled by *The Degree-Three Multilinear Nullstellensatz for Matrix Algebras* v3, and $N(d)\\ge4$ holds for every $d\\ge2$. Paper *The Degree-Four Multilinear Nullstellensatz for $M_3(F)$* v1 proves that the degree-four case holds for $M_3(F)$ over every field, so $N(3)\\ge5$; for $|F|>3$ the source construction gives $N(3)\\le10$. Paper *Degree-Five Multilinear Polynomials on $M_3(F)$* v1 proves $\\operatorname{PI}_{3,5}=0$ and support inclusion. What is needed: the exact $N(3)$ between 5 and the upper bound, the degree-five implication (Q), and $N(d)$ for $d\\ge4$.",
     "**ZPD-A09 follow-up (seven-dimensional model algebras).** $m(A_4)=40$ and $m_K(A_3)=40$ over every field, $m(A_5)=40$, and the characteristic-two value for $K[t]/(t^5)\\oplus N_2$ ($40$ over $\\mathbb F_2$ and $41$ otherwise) are settled. What is needed: the exact values outside the decomposition class.",
     "**ZPD-A07 (two-sided zpd classification).** The split-basic, non-split and nine-dimensional strata are classified in the reports. What is needed: an all-field structural classification of 2-zpd algebras in arbitrary finite dimension.",
     "**ZPD-A02, ZPD-A13 and the other open questions.** Lie zpd classification, the exact $N(d)$ for $d\\ge3$, the degree-five implication Q, and the remaining questions ZPD-A04 to ZPD-A20 stay open; the register records each known partial result.",
@@ -350,6 +360,8 @@ TIMELINE = [
      "The paper *Noncommutative Rings Satisfying the Balanced Tensor Identity* is extended to v3. For every prime $p$ and $k,r\\ge1$ the rings $T_{p,k,r}$ are reduced $p$-primary torsion solutions with $T^2=[T,T]=I(T)=K(T)\\cong(\\mathbb Z/p^k)^r$, and they are pairwise non-isomorphic for fixed $p$. A coupled ring $U_p$ and the family $\\mathcal T_{s,r,c}$ separate the square and the commutator ideal. Every solution on a $p$-primary torsion group with $R^2\\subseteq K(R)$ comes from a $\\mathbb Z$-bilinear map $(T/K(T))^2\\to K(T)$ [[ZpdBalancedTensorRing,ZpdBalancedTensorRingCheck]]."),
     ("2026-12-24", "Affine rank avoidance for the monomial algebra K[t]/(t^5) plus N_2",
      "The fifteenth program paper computes m_K(A) for A=K[t]/(t^5) plus N_2 over a field of characteristic 2. It proves m_K(A)=40 for K=F_2 and m_K(A)=41 otherwise, with explicit lower flats, a codimension-two covering certificate and three exact stratum exclusions over F_2 [[ZpdAffineRankMonomial,ZpdAffineRankMonomialCheck]]."),
+    ("2026-12-24", "The Degree-Four Multilinear Nullstellensatz for $M_3(F)$",
+     "The sixteenth program paper proves that for every field $F$ and all $f,g\\in P_4(F)$, the inclusion $Z(f)\\subseteq Z(g)$ on $M_3(F)^4$ implies $g=\\lambda f$. The proof uses 17 exact integer pair templates, a support graph census (48 maximal disconnected supports in three orbits) and two contractions to the recalled degree-three theorem. It proves $\\operatorname{PI}_{3,4}=0$, support inclusion at degree four, and $N(3)\\ge5$ over every field, with $N(3)\\le10$ for $|F|>3$. All results are formalized in Lean (204 declarations, clean axiom audit) [[ZpdNullstellensatzM3D4,ZpdNullstellensatzM3D4Check]]."),
 ]
 TIMELINE.sort(key=lambda item: item[0])
 
@@ -369,6 +381,7 @@ PAPERS = [
     ('Affine Rank Avoidance for the Nilpotent $(1,1)$ Algebra $N_{11}$ over $\\mathbb F_2$', '', 'zpd-affine-rank-n11-v1.pdf'),
     ('Noncommutative Rings Satisfying the Balanced Tensor Identity', '', 'zpd-balanced-tensor-ring-v3.pdf'),
     ('Affine Rank Avoidance for the Monomial Algebra $K[t]/(t^5)\\oplus N_2$ in Characteristic Two', '', 'zpd-affine-rank-monomial-v1.pdf'),
+    ('The Degree-Four Multilinear Nullstellensatz for $M_3(F)$', '', 'zpd-nullstellensatz-m3-d4-v1.pdf'),
 ]
 
 CONJECTURES = [
@@ -407,7 +420,7 @@ TRIAL_LOG = [
     "**P12, ZPD-A09.** Dimension-seven equality case partial; superseded by P17.",
     "**P13, ZPD-A07.** Truncated oriented cycle algebra; paper *The Truncated Oriented Cycle Algebra*.",
     "**P14, ZPD-A02.** Six-dimensional nilpotent Lie census partial; superseded by P19.",
-    "**P15, ZPD-A13.** $M_3(F)$ degree-four Nullstellensatz; recorded with $N(3)$ bounds.",
+    "**P15, ZPD-A13.** $M_3(F)$ degree-four Nullstellensatz; paper *The Degree-Four Multilinear Nullstellensatz for $M_3(F)$*; all results formalized in Lean (204 declarations).",
     "**P16, ZPD-A13.** All-size degree-three/four Lean formalization (`MultilinearNullstellensatzAllD.lean`).",
     "**P17, ZPD-A09.** Equality-case classification in $M_3(K)$; recorded.",
     "**P18, ZPD-A07.** Seven-dimensional 2-zpd census; recorded.",
