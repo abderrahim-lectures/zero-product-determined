@@ -18,7 +18,7 @@ The program Lean foundation lives in the research repository at `lean/Research/Z
 
 `lean/Research/Zpd/NonunitalBase.lean`, `NonunitalPart2.lean` through `NonunitalPart7.lean`, `NonunitalPapers.lean` (namespace `ZpdPapers`) and `PaperNonunitalMatrix.lean` (namespace `Zpd.PaperNonunitalMatrix`) hold all 12 numbered results of `zpd-nonunital-matrix` v2: `paper_prop_tensor`, `paper_cor_217_a`, `paper_cor_217_b`, `paper_thm_gt38`, `paper_thm_rank_criterion`, `paper_cor_failure_certificate`, `paper_lem_rank`, `paper_thm_counterexample`, `paper_cor_dimension`, `paper_cor_tensor_rank`, `paper_cor_balanced_not_zpd` and `paper_cor_ideal_closure`. They import `Research.Zpd.Foundation`, contain 236 explicit declarations, build with `lake build Research.Zpd.NonunitalPapers Research.Zpd.PaperNonunitalMatrix` at Lean 4.37.0 and Mathlib v4.37.0 (exit 0, no `sorry`), and every axiom set lies inside `{propext, Classical.choice, Quot.sound}` with no `sorryAx`.
 
-`lean/Research/Zpd/PaperMinimalNonunital.lean` (namespace `Zpd.PaperMinimalNonunital`) and `MinimalNonunitalFiltration.lean`, `MinimalNonunitalGenRank.lean`, `MinimalNonunitalExamples.lean`, `MinimalNonunitalSmallAlgebras.lean`, `MinimalNonunitalMatrixSpace.lean`, `MinimalNonunitalAffineRank.lean`, `MinimalNonunitalF.lean` and `MinimalNonunitalItem10.lean` formalize `zpd-minimal-nonunital`: 14 of the 16 theorem, proposition and corollary items are proved in full, `thm:general-bounds` and `thm:dmin-eight` are partial (conditional on the dimension-7 structure statement), and `lem:peirce`, `lem:peirce-defect`, `lem:nilpotent-corners` and `lem:no-idempotent` remain partial or open. The nine new modules build with `lake build Research.Zpd.PaperMinimalNonunital` at Lean 4.37.0 and Mathlib v4.37.0 (exit 0, no `sorry`); the OMM audit covers 449 explicit declarations, all axiom sets inside `{propext, Classical.choice, Quot.sound}`, no `sorryAx`.
+`lean/Research/Zpd/PaperMinimalNonunital.lean` (namespace `Zpd.PaperMinimalNonunital`) and the sixteen supporting `MinimalNonunital*.lean` modules formalize `zpd-minimal-nonunital`: all 16 theorem, proposition and corollary items are proved unconditionally, including `lem:peirce`, `lem:peirce-defect`, `lem:nilpotent-corners` and `lem:no-idempotent`. The modules build with `lake build Research.Zpd.PaperMinimalNonunital` at Lean 4.37.0 and Mathlib v4.37.0 (exit 0, no `sorry`); the OMM audit covers 608 explicit declarations, all axiom sets inside `{propext, Classical.choice, Quot.sound}`, no `sorryAx`.
 
 
 This public folder mirrors the Lean modules for the program papers under `lean/Research/Zpd/`.
@@ -67,12 +67,20 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/LieH2.lean`
 - `Research/Zpd/MatrixIdempotentGenerated.lean`
 - `Research/Zpd/MinimalNonunitalAffineRank.lean`
+- `Research/Zpd/MinimalNonunitalCornerBridge.lean`
+- `Research/Zpd/MinimalNonunitalCornersR4.lean`
 - `Research/Zpd/MinimalNonunitalExamples.lean`
 - `Research/Zpd/MinimalNonunitalF.lean`
 - `Research/Zpd/MinimalNonunitalFiltration.lean`
 - `Research/Zpd/MinimalNonunitalGenRank.lean`
+- `Research/Zpd/MinimalNonunitalGeneralBoundsAssembly.lean`
 - `Research/Zpd/MinimalNonunitalItem10.lean`
 - `Research/Zpd/MinimalNonunitalMatrixSpace.lean`
+- `Research/Zpd/MinimalNonunitalNilpotentCorners.lean`
+- `Research/Zpd/MinimalNonunitalNilpotentCriterion.lean`
+- `Research/Zpd/MinimalNonunitalNoIdempotent.lean`
+- `Research/Zpd/MinimalNonunitalPeirceDefect2.lean`
+- `Research/Zpd/MinimalNonunitalRubeiTensor.lean`
 - `Research/Zpd/MinimalNonunitalSmallAlgebras.lean`
 - `Research/Zpd/MultilinearNullstellensatz.lean`
 - `Research/Zpd/MultilinearNullstellensatzAllD.lean`

@@ -471,7 +471,6 @@ theorem n4_Rn_one_ne_ker :
   have hf0 : f w = 0 := hfZ w hwZ2
   have hf1 : f w = 1 := by
     simp only [f, w, map_sub, hf_tmul, eN_coeff]
-    -- explicit-proof-exempt: numeric Fin 4 coefficient check
     norm_num
   rw [hf1] at hf0
   exact one_ne_zero hf0
