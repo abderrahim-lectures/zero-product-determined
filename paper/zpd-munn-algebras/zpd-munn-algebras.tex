@@ -1,0 +1,1285 @@
+% Search skipped: elicit (no Elicit MCP server is connected in this session)
+\documentclass[]{interact}
+% Version: v1 (2026-12-24) — zero product determined Munn algebras
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={Zero Product Determined Munn Algebras},pdfauthor={Abderrahim Adrabi}}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/24}
+
+\begin{document}
+\title{Zero Product Determined Munn Algebras}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Faculty of Educational Sciences, Mohammed V University in Rabat, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\enlargethispage{1\baselineskip}
+
+\begin{abstract}
+Let $F$ be a field, let $B$ be a unital associative $F$-algebra, and let $P\in M_n(B)$ be a matrix.
+The Munn algebra $M(B,P)$ is the vector space $M_n(B)$ with product $X*Y=XPY$.
+We study when $M(B,P)$ is zero product determined or zero-product balanced.
+We prove that $M(B,P)$ is zero product determined exactly when the kernel of the linearization of the map $F_P(x,y)=xPy$ equals the span of its zero-product tensors.
+We prove that $M(B,P)$ is zero-product balanced exactly when $T(F_P)$ is contained in $Z_2(F_P)$.
+We prove that the image of the sandwich map is the ideal $I(P)$ and that the image of the Munn product is $M_n(I(P))$. We prove $\dim\ker\widetilde F_P=d_V^2-d$ and $\dim\ker\mu_A=d_A^2-n^2d$.
+We prove $\dim Z_2(A)=d_A^2-n^2(d_V^2-\dim Z_2(F_P))$ and $\dim T(A)=d_A^2-n^2(d_V^2-\dim T(F_P))$. We prove that their difference from $\dim\ker\mu_A$ is $n^2\delta(B,P)$.
+We prove that zero product determination and zero-product balancedness depend only on the left-right orbit of the sandwich matrix.
+We prove that every Munn algebra whose coefficient algebra is a field is zero product determined and zero-product balanced.
+We prove that an invertible sandwich matrix and a sandwich matrix left-right equivalent to $\operatorname{diag}(I_r,0)$ with $r\ge2$ give zero product determined Munn algebras.
+We prove that a single-entry sandwich matrix reduces the criterion to the map $m_p(a,b)=apb$.
+We prove that for a coefficient field extension $K/F$ exactly the rank-one matrices fail when $[K:F]>1$.
+We classify the zero product determined and zero-product balanced Munn algebras over every finite-dimensional semisimple coefficient algebra, with the defect formula.
+We prove an explicit non-split counterexample over $\mathbb F_2$ with exact dimensions.
+We prove that every matrix over $R_k=F[t]/(t^k)$ is left-right equivalent to $\operatorname{diag}(t^{a_1},\dots,t^{a_n})$ with $0\le a_1\le\cdots\le a_n\le k$. We prove that the multiset of exponents is unique.
+We prove that the space of admissible bilinear forms is the sum of monomial forms of degree below $d$ and the coefficient forms for degrees at least $d$. We prove that its dimension is $c+\binom d2$.
+We prove that the defect is $\binom d2$ and that the Munn algebra is zero product determined exactly when $d\le1$.
+We prove that the algebra is zero-product balanced exactly when $d\le1$, or $d\ge2$ with $a_1\ge1$ and $d\le a_1$.
+We prove that the split-basic algebra $A(I,I)$ is zero product determined while its single-entry Munn algebras with $P=ce_iE_{jk}$ fail with defect one.
+We prove that $M(M_r(A),P)$ is isomorphic to $M(A,\widehat P)$ and that the reduced kernel, the zero-product space and the defect scale by $r^2$.
+For a non-zero-product determined unital algebra $A$ and $r\ge2$, we prove that $B=M_r(A)$ is zero product determined while $M(B,P)$ is not.
+We give explicit nonsemisimple counterexamples, including exact dimensions for $M_2(F[\varepsilon]/(\varepsilon^2))$.
+For every Munn algebra over $M_2(F[\varepsilon]/(\varepsilon^2))$ we prove that it is zero product determined exactly when the dual Smith type is not $(1,0)$, with failing defect $4$.
+We prove that if every $B_\alpha$ is zero product determined then their directed union is. We prove that if every $M(B_\alpha,P_\alpha)$ is zero product determined then $M(B,P)$ is.
+We show that the algebra of eventually constant functions on any infinite set has every Munn algebra zero product determined.
+We construct an infinite-dimensional simple algebra that has every Munn algebra zero product determined.
+\end{abstract}
+
+\begin{keywords}
+zero product determined algebra; zero-product balanced algebra; Munn algebra
+\end{keywords}
+
+\begin{amscode}
+16S50; 16N60
+\end{amscode}
+
+\section{Introduction}\label{sec:intro}
+
+We start by recalling the notions studied in this paper.
+Bre\v{s}ar defines a zero product determined algebra in Definition 1.1 of his book \citep[Definition 1.1]{Bresar2021}.
+A unital algebra that is generated by idempotents is zero product determined \citep[Theorem 2.15]{Bresar2021}.
+Gardella and Thiel define zero-product balanced algebras and prove that every zero product determined algebra is zero-product balanced \citep[Proposition 2.10]{GardellaThiel2023}.
+They also prove that the converse holds when the algebra has a factorization property, which includes every unital algebra \citep[Proposition 2.11]{GardellaThiel2023}.
+Yu, Luo and Li define the Rees matrix ring \citep[Definition 1.1]{YuLuoLi2024} and the Munn algebra over a field with a sandwich matrix \citep[Definition 1.2]{YuLuoLi2024}.
+They prove that a rectangular Munn algebra over a field is zero product determined in characteristic not $2$ or $3$. This holds when the sandwich matrix has rank at least $2$ \citep[Theorem 3.3]{YuLuoLi2024}.
+
+This paper is part of the series Zero Product Determined Algebras: the algebraic program; it studies the Munn algebra problem ZPD-A08. % claim-ok: series statement about this paper
+We ask which Munn algebras $M(B,P)$ are zero product determined and which are zero-product balanced.
+We answer this question through an exact reduction, a set of structural reductions, a classification over truncated polynomial rings, two counterexample families, and two positive infinite-dimensional classes.
+We keep all fields and all characteristics during the proof.
+
+We describe the structure of the paper.
+Section~\ref{sec:prelim} recalls the definitions and cited results that we use, and it contains no new results.
+Section~\ref{sec:tensor} proves the tensor criterion, the reduction to one bilinear map, the defect formulas and a witness lifting lemma.
+Section~\ref{sec:structural} proves the structural reductions for fields and for matrix algebras.
+Section~\ref{sec:semisimple} treats coefficient field extensions and semisimple coefficient algebras.
+Section~\ref{sec:truncated} gives the complete criterion for the truncated polynomial ring $F[t]/(t^k)$.
+Section~\ref{sec:splitbasic} gives a split-basic counterexample.
+Section~\ref{sec:counterexamples} proves the amplification theorem, the counterexamples and the two positive infinite-dimensional classes.
+Section~\ref{sec:checks} describes the exact finite checks and the reproduction command.
+
+\section{Preliminaries}\label{sec:prelim}
+
+This section recalls the definitions and the cited results used in the paper.
+This section contains no new results.
+We recall the Munn algebra from Yu, Luo and Li.
+
+\begin{definition}[{\cite[Definition 1.2]{YuLuoLi2024}}]\label{def:recall-munn}
+Let $R$ be an algebra over a field $F$, let $I$ and $\Lambda$ be nonempty sets, and let $P=(P_{\lambda i})_{\lambda\in\Lambda,i\in I}$ be a $\Lambda\times I$ matrix over $R$.
+In $\mathfrak M(R,I,\Lambda,P)$ we define modular multiplication as the usual pointwise matrix multiplication.
+Then $\mathfrak M(R,I,\Lambda,P)$ is an $F$-algebra.
+We call $\mathfrak M(R,I,\Lambda,P)$ a Munn algebra over $R$ with sandwich matrix $P$.
+\end{definition}
+
+We work with the square case $I=\Lambda=\{1,\dots,n\}$ of Definition~\ref{def:recall-munn}.
+For a unital algebra $B$ and $P\in M_n(B)$ we write $M(B,P)$ for this algebra.
+We identify the vector space $M(B,P)$ with $M_n(B)$ and its product is $X*Y=XPY$.
+
+We recall the zero product determined property from Yu, Luo and Li.
+
+\begin{definition}[{\cite[Definition 3.1]{YuLuoLi2024}}]\label{def:recall-zpd}
+An algebra $A$ over a field $F$ is zero product determined if every bilinear functional $\varphi:A\times A\to F$ with $\varphi(x,y)=0$ whenever $xy=0$ has the form $\varphi(x,y)=\tau(xy)$ for a linear functional $\tau$ on $A$.
+\end{definition}
+
+We recall the zero-product balanced property from Gardella and Thiel.
+
+\begin{definition}[{\cite[Definition 2.6]{GardellaThiel2023}}]\label{def:recall-zpb}
+Let $K$ be a commutative unital ring and let $A$ be a $K$-algebra.
+Let $Z_2(A)$ be the $K$-linear span of the tensors $x\otimes y$ with $xy=0$.
+We say that $A$ is zero-product balanced if $ab\otimes c-a\otimes bc\in Z_2(A)$ for all $a,b,c\in A$.
+\end{definition}
+
+We recall that zero product determination implies zero-product balancedness.
+
+\begin{proposition}[{\cite[Proposition 2.10]{GardellaThiel2023}}]\label{prop:recall-zpd-zpb}
+Every zero product determined algebra is zero-product balanced.
+\end{proposition}
+
+We recall that idempotents generate zero product determined algebras.
+
+\begin{theorem}[{\cite[Theorem 2.15]{Bresar2021}}]\label{thm:recall-idempotent}
+If a unital algebra $A$ is generated by idempotents, then $A$ is zero product determined.
+\end{theorem}
+
+We recall that a cube-zero algebra is zero-product balanced.
+
+\begin{example}[{\cite[Example 2.7]{GardellaThiel2023}}]\label{ex:recall-cube-zpb}
+Let $A$ be an algebra such that $A^3=\{0\}$, that is, $abc=0$ for all $a,b,c\in A$.
+Then $A$ is zero-product balanced.
+\end{example}
+
+We also recall the nonunital separation example of Gardella and Thiel.
+
+\begin{example}[{\cite[Example 2.17]{GardellaThiel2023}}]\label{ex:recall-gt-nonunital}
+Let $K$ be a field, let $N_3=xK[x]/\langle x^3\rangle$, and let $D$ be a unital $K$-algebra without zero divisors with $\dim_KD\ge2$.
+Set $A=D\otimes_KN_3$.
+Then $A$ is zero-product balanced and $A$ is not zero product determined.
+\end{example}
+
+We now set up the notation used in the rest of the paper.
+Let $F$ be a field and let $B$ be a unital associative $F$-algebra.
+For a bilinear form or a linear map we sometimes write the same letter for its linearization on $C\otimes_FC$.
+We put $V=B^n$ for the set of row vectors of length $n$ over $B$.
+For $P\in M_n(B)$ we define
+\[
+F_P:V\times V\to B,\qquad F_P(x,y)=\sum_{j,k=1}^n x_jp_{jk}y_k.
+\]
+We write $\widetilde F_P:V\otimes_FV\to B$ for its linearization.
+We write $Z_2(F_P)=\operatorname{span}_F\{x\otimes y\in V\otimes_FV:F_P(x,y)=0\}$.
+For an algebra $C$ we write $\mu_C:C\otimes_FC\to C$ for the linearization of the product of $C$.
+We write $Z_2(C)=\operatorname{span}_F\{x\otimes y:xy=0\}$.
+We define $T(C)=\operatorname{span}_F\{(x*y)\otimes z-x\otimes(y*z):x,y,z\in C\}$.
+We put $I(P)$ for the two-sided ideal of $B$ generated by the entries of $P$.
+When $B$ is finite-dimensional we put $m=\dim_FB$, $d_V=nm$, $d_A=n^2m$, and
+\[
+\delta(B,P)=\dim_F\ker\widetilde F_P-\dim_FZ_2(F_P).
+\]
+We call $\delta(B,P)$ the defect of $P$ over $B$.
+
+\section{Tensor criteria and the reduction}\label{sec:tensor}
+
+This section reduces zero product determination and zero-product balancedness of $M(B,P)$ to properties of the single bilinear map $F_P$.
+It also gives the exact dimension formulas and a lemma that lifts a defect tensor to the Munn algebra.
+We first express zero product determination through kernels of multiplication maps.
+
+We recall the tensor criterion of Bre\v{s}ar.
+
+\begin{proposition}[{\cite[Proposition 1.3]{Bresar2021}}]\label{prop:recall-tensor-criterion}
+Let $A$ be a nonassociative algebra over a field $F$.
+The following conditions are equivalent:
+\begin{enumerate}[label=(\roman*)]
+\item $A$ is zpd.
+\item If a bilinear functional $\varphi:A\times A\to F$ satisfies $\varphi(x,y)=0$ for $xy=0$, then $\sum_i\varphi(x_i,y_i)=0$ for $\sum_ix_iy_i=0$.
+\item If $\sum_iz_iw_i=0$, then $\sum_iz_i\otimes w_i$ lies in $\operatorname{span}\{x\otimes y\in A\otimes A:xy=0\}$.
+\item For every vector space $X$ over $F$ and every bilinear map $\varphi:A\times A\to X$ with $\varphi(x,y)=0$ for $xy=0$, there is a linear map $T:A\to X$ with $\varphi(x,y)=T(xy)$ for all $x,y\in A$.
+\end{enumerate}
+\end{proposition}
+
+Condition (iii) of Proposition~\ref{prop:recall-tensor-criterion} is the equality $\ker\mu_C=Z_2(C)$ for an associative algebra $C$.
+
+We next reduce the zero product determined property of $M(B,P)$ to the map $F_P$.
+
+\begin{theorem}\label{thm:reduction}
+Let $F$ be a field, let $B$ be a unital associative $F$-algebra, let $n\ge1$ and let $P\in M_n(B)$.
+Then $M(B,P)$ is zero product determined if and only if
+\[
+\ker\widetilde F_P=Z_2(F_P).
+\]
+\end{theorem}
+
+\begin{proof}
+Write an element of $A=M_n(B)=M(B,P)$ as $X=(x_{ij})$.
+Let $R_i$ be the subspace of matrices supported in row $i$, and let $C_l$ be the subspace supported in column $l$.
+Then $A=\bigoplus_{i=1}^nR_i=\bigoplus_{l=1}^nC_l$.
+For $X\in R_i$ and $Y\in C_l$, the product $X*Y=XPY$ has only the $(i,l)$-entry, and
+\[
+(X*Y)_{il}=\sum_{j,k=1}^n x_{ij}p_{jk}y_{kl}
+=F_P\big((x_{i1},\dots,x_{in}),(y_{1l},\dots,y_{nl})\big).
+\]
+Assume first that $A$ is zero product determined.
+Let $\psi:V\times V\to F$ be bilinear and vanish whenever $F_P(x,y)=0$.
+Define $\varphi:A\times A\to F$ by $\varphi(X,Y)=\psi(\operatorname{row}_1X,\operatorname{col}_1Y)$.
+If $X*Y=0$, then its $(1,1)$-entry is $F_P(\operatorname{row}_1X,\operatorname{col}_1Y)=0$, so $\varphi(X,Y)=0$.
+By assumption there is a linear $\tau:A\to F$ with $\varphi=\tau\circ\mu_A$.
+Take $x,y\in V$, let $X$ be supported in row $1$ with row $1$ equal to $x$, and let $Y$ be supported in column $1$ with column $1$ equal to $y$.
+Then $X*Y=F_P(x,y)E_{11}$, and for $\tau_{11}(b)=\tau(bE_{11})$ we get
+\[
+\psi(x,y)=\tau(F_P(x,y)E_{11})=\tau_{11}(F_P(x,y)).
+\]
+Hence every such $\psi$ factors through $F_P$, so $\ker\widetilde F_P\subseteq Z_2(F_P)$.
+The reverse inclusion is automatic.
+
+Assume now that $\ker\widetilde F_P=Z_2(F_P)$, and let $\varphi:A\times A\to F$ vanish on all zero products.
+For a pair $(i,l)$ define the bilinear form
+\[
+\psi_{il}(x,y)=\varphi\Big(\sum_{j=1}^n x_jE_{ij},\ \sum_{k=1}^n y_kE_{kl}\Big).
+\]
+If $F_P(x,y)=0$, then the two matrices have product $F_P(x,y)E_{il}=0$, so $\psi_{il}(x,y)=0$.
+By assumption there is a linear $\tau_{il}:B\to F$ with $\psi_{il}=\tau_{il}\circ F_P$.
+For arbitrary $X,Y$ we write $X=\sum_iX^{(i)}$ and $Y=\sum_lY_{(l)}$ with $X^{(i)}\in R_i$ and $Y_{(l)}\in C_l$.
+Then
+\[
+\varphi(X,Y)=\sum_{i,l}\psi_{il}(\operatorname{row}_iX,\operatorname{col}_lY)
+=\sum_{i,l}\tau_{il}\big((XPY)_{il}\big)=\tau(XPY),
+\]
+where $\tau(Z)=\sum_{i,l}\tau_{il}(z_{il})$ is linear on $A$.
+Thus $A$ is zero product determined.
+\end{proof}
+
+We prove the analogous reduction for zero-product balancedness.
+
+\begin{theorem}\label{thm:zpb-reduction}
+Let $F$, $B$, $n$ and $P$ be as in Theorem~\ref{thm:reduction}.
+Put
+\[
+T(F_P)=\operatorname{span}_F\{(uPY)\otimes v-u\otimes(YPv):u,v\in V,\ Y\in M_n(B)\}.
+\]
+Then $M(B,P)$ is zero-product balanced if and only if $T(F_P)\subseteq Z_2(F_P)$.
+\end{theorem}
+
+\begin{proof}
+Every bilinear form on $A$ has a unique decomposition
+\[
+\varphi(X,Y)=\sum_{i,l}\psi_{il}(\operatorname{row}_iX,\operatorname{col}_lY)
+\]
+with bilinear forms $\psi_{il}:V\times V\to F$.
+By the proof of Theorem~\ref{thm:reduction}, $\varphi$ vanishes on all zero products of $A$ exactly when each $\psi_{il}$ vanishes on $Z_2(F_P)$.
+Next we expand
+\[
+\varphi(X*Y,Z)=\sum_{i,l}\psi_{il}\big((\operatorname{row}_iX)PY,\operatorname{col}_lZ\big)
+\]
+and
+\[
+\varphi(X,Y*Z)=\sum_{i,l}\psi_{il}\big(\operatorname{row}_iX,\ YP(\operatorname{col}_lZ)\big).
+\]
+Thus $\varphi$ is balanced exactly when every $\psi_{il}$ satisfies
+\[
+\psi_{il}(uPY,v)=\psi_{il}(u,YPv)\qquad(u,v\in V,\ Y\in M_n(B)).
+\]
+Every bilinear form on $A$ that vanishes on zero products is balanced if and only if every bilinear form on $V$ vanishing on $Z_2(F_P)$ satisfies this identity.
+By double annihilator this happens exactly when the tensors $(uPY)\otimes v-u\otimes(YPv)$ lie in $Z_2(F_P)$ for all $u,v,Y$.
+That is the inclusion $T(F_P)\subseteq Z_2(F_P)$.
+Finally $F_P(uPY,v)=uPYPv=F_P(u,YPv)$, so $T(F_P)\subseteq\ker\widetilde F_P$.
+If zero product determination holds, then $\ker\widetilde F_P=Z_2(F_P)$, and the inclusion follows.
+\end{proof}
+
+We record the exact dimensions when $B$ is finite-dimensional.
+
+\begin{theorem}\label{thm:kernel-formulas}
+Let $B$ be a finite-dimensional associative $F$-algebra with unit, let $m=\dim_FB$, let $n\ge1$, and let $P\in M_n(B)$.
+Let $A=M(B,P)$, let $I=I(P)$ and let $d=\dim_FI$.
+Then
+\[
+\operatorname{im}\widetilde F_P=I,\quad \operatorname{im}\mu_A=M_n(I),\quad
+\dim\ker\widetilde F_P=d_V^2-d,\quad \dim\ker\mu_A=d_A^2-n^2d.
+\]
+\end{theorem}
+
+\begin{proof}
+The image of $\widetilde F_P$ is spanned by the products $x_jp_{jk}y_k$.
+Since $B$ is unital, this span is the two-sided ideal $I$ generated by the entries of $P$.
+By the row and column decompositions of $A$, the map $\mu_A$ restricts on each summand $R_i\otimes C_l$ to $\widetilde F_P$ followed by multiplication by $E_{il}$.
+Hence $\ker\mu_A$ is a direct sum of $n^2$ copies of $\ker\widetilde F_P$, and the two kernel formulas follow.
+\end{proof}
+
+We record the corresponding formulas for the zero-product and balanced spaces.
+
+\begin{theorem}\label{thm:defect-formulas}
+Let $B$, $m$, $n$, $P$, $A$, $I$ and $d$ be as in Theorem~\ref{thm:kernel-formulas}.
+Then
+\[
+\dim Z_2(A)=d_A^2-n^2\big(d_V^2-\dim Z_2(F_P)\big),
+\]
+\[
+\dim T(A)=d_A^2-n^2\big(d_V^2-\dim T(F_P)\big),
+\qquad
+\dim\ker\mu_A-\dim Z_2(A)=n^2\delta(B,P).
+\]
+\end{theorem}
+
+\begin{proof}
+A bilinear form on $A$ vanishing on zero products has the form $\sum_{i,l}\psi_{il}$ with $\psi_{il}$ vanishing on $Z_2(F_P)$.
+Its space has dimension $n^2(d_V^2-\dim Z_2(F_P))$.
+Its annihilator in $A\otimes A$ is $Z_2(A)$, so the first displayed formula follows.
+The same computation with balanced forms gives the formula for $\dim T(A)$.
+Subtracting the two formulas and using Theorem~\ref{thm:kernel-formulas} gives the defect identity.
+Proposition~\ref{prop:recall-tensor-criterion}(iii) then gives that $M(B,P)$ is zero product determined exactly when $\delta(B,P)=0$.
+\end{proof}
+
+We next lift a defect tensor from the reduced map to the Munn algebra.
+
+\begin{lemma}\label{lem:witness-lifting}
+Let $F$, $B$, $n$ and $P$ be as in Theorem~\ref{thm:reduction}.
+Suppose that $T\in\ker\widetilde F_P\setminus Z_2(F_P)$.
+Write $T=\sum_{r=1}^s x^{(r)}\otimes y^{(r)}$ with $x^{(r)},y^{(r)}\in V$.
+Choose a bilinear form $\psi:V\times V\to F$ vanishing on $Z_2(F_P)$ with $\psi(T)\ne0$.
+Let $X^{(r)}$ be the matrix with row $1$ equal to $x^{(r)}$ and other rows zero.
+Let $Y^{(r)}$ be the matrix with column $1$ equal to $y^{(r)}$ and other columns zero.
+Then
+\[
+W=\sum_{r=1}^sX^{(r)}\otimes Y^{(r)}\in\ker\mu_A\setminus Z_2(A).
+\]
+\end{lemma}
+
+\begin{proof}
+By the proof of Theorem~\ref{thm:reduction}, $X^{(r)}*Y^{(r)}=F_P(x^{(r)},y^{(r)})E_{11}$.
+Thus $\mu_A(W)=\widetilde F_P(T)E_{11}=0$, so $W\in\ker\mu_A$.
+Put $\Phi(X,Y)=\psi(\operatorname{row}_1X,\operatorname{col}_1Y)$.
+The form $\Phi$ vanishes on a zero product $X*Y=0$ because $(X*Y)_{11}=F_P(\operatorname{row}_1X,\operatorname{col}_1Y)$.
+Also $\Phi(W)=\psi(T)\ne0$.
+If $W=\sum_tU_t\otimes V_t$ with $U_t*V_t=0$, then $\Phi(W)=\sum_t\Phi(U_t,V_t)=0$, a contradiction.
+Hence $W\notin Z_2(A)$.
+\end{proof}
+
+We record the case of the zero sandwich matrix.
+
+\begin{remark}\label{rem:zero-sandwich}
+If $P=0$, then all products in $M(B,P)$ are zero, so $M(B,P)$ is zero product determined and zero-product balanced.
+Moreover $F_P=0$, so $\ker\widetilde F_P=Z_2(F_P)=V\otimes_FV$.
+\end{remark}
+
+\section{Structural reductions}\label{sec:structural}
+
+This section proves that zero product determination of $M(B,P)$ depends only on the left-right orbit of $P$, and it reduces several classes of sandwich matrices to simple forms.
+We first record a scalar-matrix lemma in every characteristic.
+
+\begin{lemma}\label{lem:scalar-matrix}
+Let $F$ be a field, let $r\ge1$ and let $C\in M_r(F)$.
+If $a^Tb=0$ implies $a^TCb=0$ for all $a,b\in F^r$, then $C=\lambda I_r$ for some $\lambda\in F$.
+\end{lemma}
+
+\begin{proof}
+For $r=1$ every matrix is a scalar multiple of $I_1$.
+Assume that $r\ge2$.
+Take $a=e_i$ and $b=e_j$ with $i\ne j$.
+Then $a^Tb=0$, so $C_{ij}=a^TCb=0$.
+Hence $C$ is diagonal.
+For $i\ne j$ take $a=e_i+e_j$.
+If $\operatorname{char}F\ne2$, take $b=e_i-e_j$; if $\operatorname{char}F=2$, take $b=e_i+e_j$.
+In both cases $a^Tb=0$.
+Then $0=a^TCb=C_{ii}-C_{jj}$ when $\operatorname{char}F\ne2$, and $0=C_{ii}+C_{jj}=C_{ii}-C_{jj}$ when $\operatorname{char}F=2$.
+Thus all diagonal entries are equal.
+\end{proof}
+
+We next treat a scalar bilinear form of arbitrary rank.
+
+\begin{lemma}\label{lem:scalar-form}
+Let $F$ be a field, let $n\ge1$ and let $P\in M_n(F)$.
+Let $b_P:F^n\times F^n\to F$ be the bilinear form $b_P(x,y)=x^TPy$.
+Then $\ker\widetilde b_P=Z_2(b_P)$.
+\end{lemma}
+
+\begin{proof}
+If $P=0$, then both spaces equal $F^n\otimes_FF^n$.
+Assume that $P\ne0$ and let $r=\operatorname{rank}P\ge1$.
+Invertible row and column operations put $P$ into the form $D_r=\operatorname{diag}(I_r,0)$.
+The induced invertible changes of variables preserve kernels and spans of zero-pair tensors, so we may assume that $P=D_r$.
+Then $b_P(x,y)=\sum_{i=1}^r x_iy_i$.
+The linearization $\widetilde b_P$ is the nonzero linear form $\sum_{i=1}^re_i\otimes e_i$, so its kernel has codimension $1$.
+All basis tensors $e_i\otimes e_j$ except the diagonal pairs with $i=j\le r$ are zero pairs and lie in $Z_2(b_P)$.
+For distinct $i,j\le r$ we add two zero-pair tensors.
+If $\operatorname{char}F\ne2$, the tensors $(e_i+e_j)\otimes(e_i-e_j)$ and $(e_i-e_j)\otimes(e_i+e_j)$ are zero pairs, and their sum is $2(e_i\otimes e_i-e_j\otimes e_j)$.
+If $\operatorname{char}F=2$, the tensor $(e_i+e_j)\otimes(e_i+e_j)$ is a zero pair, and subtracting $e_i\otimes e_j$ and $e_j\otimes e_i$ gives $e_i\otimes e_i+e_j\otimes e_j$.
+In both cases $e_i\otimes e_i-e_j\otimes e_j\in Z_2(b_P)$.
+These tensors span the kernel of $\widetilde b_P$.
+Since $Z_2(b_P)\subseteq\ker\widetilde b_P$ always, equality follows.
+\end{proof}
+
+We deduce the field-coefficient case in every characteristic.
+
+\begin{corollary}\label{cor:field-case}
+Let $F$ be a field, let $n\ge1$ and let $P\in M_n(F)$.
+Then the Munn algebra $M(F,P)$ is zero product determined and zero-product balanced.
+\end{corollary}
+
+\begin{proof}
+If $P=0$, Remark~\ref{rem:zero-sandwich} applies.
+Assume that $P\ne0$ and let $U,V\in GL_n(F)$ with $UPV=D_r=\operatorname{diag}(I_r,0)$ for $r=\operatorname{rank}P\ge1$.
+Then $F_P(x,y)=b_{D_r}((xU),Vy)$ up to the change of variables given by $U$ and $V$.
+Lemma~\ref{lem:scalar-form} gives $\ker\widetilde F_P=Z_2(F_P)$.
+Theorem~\ref{thm:reduction} gives zero product determination, and Proposition~\ref{prop:recall-zpd-zpb} gives zero-product balancedness.
+\end{proof}
+
+We next show that $M(B,P)$ depends up to isomorphism only on the left-right orbit of $P$.
+
+\begin{proposition}\label{prop:lr-equivalence}
+Let $U,V\in GL_n(B)$ and let $P'=UPV$.
+Then $\Phi:M(B,P')\to M(B,P)$, defined by $\Phi(X)=VXU$, is an $F$-algebra isomorphism.
+Hence zero product determination and zero-product balancedness depend only on the orbit of $P$ under $GL_n(B)\times GL_n(B)$.
+\end{proposition}
+
+\begin{proof}
+For $X,Y\in M(B,P')$ we have
+\[
+\Phi(X*_{P'}Y)=V(XUPVY)U=(VXU)P(VYU)=\Phi(X)*_P\Phi(Y).
+\]
+The map $\Phi$ is bijective with inverse $Z\mapsto V^{-1}ZU^{-1}$.
+An algebra isomorphism transports bilinear forms that vanish on zero products, so it preserves zero product determination and zero-product balancedness.
+\end{proof}
+
+We prove the hyperbolic form lemma that drives the amplification argument.
+
+\begin{lemma}\label{lem:hyperbolic}
+Let $B$ be a unital associative $F$-algebra and let $r\ge2$.
+Then the map $q_r:B^r\times B^r\to B$, $q_r(x,y)=\sum_{i=1}^rx_iy_i$, satisfies $\ker\widetilde q_r=Z_2(q_r)$.
+\end{lemma}
+
+\begin{proof}
+Let $\beta:B^r\times B^r\to F$ be bilinear and vanish whenever $q_r(x,y)=0$.
+Write $\beta(x,y)=\sum_{s,t=1}^r\beta_{st}(x_s,y_t)$.
+For $s\ne t$, take $x=ae_s$ and $y=be_t$.
+Then $q_r(x,y)=0$, so $\beta_{st}(a,b)=0$.
+Hence only the diagonal blocks remain.
+For $r\ge2$ suppose that $ab+cd=0$.
+Take $x=ae_1+ce_2$ and $y=be_1+de_2$.
+Then $q_r(x,y)=ab+cd=0$, so
+\[
+\beta_{11}(a,b)+\beta_{22}(c,d)=0.
+\]
+Taking $(c,d)=(ab,-1_B)$ gives $\beta_{11}(a,b)=\beta_{22}(ab,1_B)$.
+Taking $(a,b)=(u,-v)$ and $(c,d)=(u,v)$ gives $\beta_{22}(u,v)=\beta_{11}(u,v)$ in every characteristic.
+Put $\tau(z)=\beta_{11}(z,1_B)$; then $\beta_{11}(a,b)=\tau(ab)$.
+The same argument on each coordinate pair $(1,t)$ gives $\beta_{tt}(c,d)=\tau(cd)$.
+Thus $\beta(x,y)=\tau(q_r(x,y))$.
+Hence $\ker\widetilde q_r=Z_2(q_r)$.
+\end{proof}
+
+We combine the hyperbolic lemma with left-right equivalence.
+
+\begin{theorem}\label{thm:amplification-invertible}
+Let $B$ be a unital associative $F$-algebra and let $n\ge2$.
+\begin{enumerate}[label=(\roman*)]
+\item The matrix algebra $M_n(B)=M(B,I_n)$ is zero product determined and zero-product balanced.
+\item If $P\in M_n(B)$ is invertible in $M_n(B)$, then $M(B,P)$ is zero product determined and zero-product balanced.
+\item If $P$ is left-right equivalent over $GL_n(B)$ to $\operatorname{diag}(I_r,0)$ with $r\ge2$, then $M(B,P)$ is zero product determined.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), the map $F_{I_n}$ is $q_n$, so Lemma~\ref{lem:hyperbolic} and Theorem~\ref{thm:reduction} give zero product determination.
+The balanced property follows from Proposition~\ref{prop:recall-zpd-zpb}.
+For (ii), the map $\Phi(X)=PX$ satisfies $\Phi(X*Y)=PXPY=\Phi(X)\Phi(Y)$ in $M_n(B)$, and it is bijective.
+Thus $M(B,P)$ is isomorphic to the matrix algebra of (i).
+For (iii), Proposition~\ref{prop:lr-equivalence} reduces to $P=\operatorname{diag}(I_r,0)$.
+Then $F_P(x,y)=q_r(x',y')$ where $x',y'$ are the first $r$ coordinates, and the remaining coordinates are invisible.
+The off-blocks lie in $Z_2(F_P)$ and in $\ker\widetilde F_P$.
+Hence Lemma~\ref{lem:hyperbolic} and Theorem~\ref{thm:reduction} give the conclusion.
+\end{proof}
+
+We now treat sandwich matrices with one entry.
+
+\begin{theorem}\label{thm:single-entry}
+Let $B$ be a unital associative $F$-algebra, let $n\ge1$, and let $P=pE_{j_0k_0}$ for some $p\in B$.
+Define $m_p:B\otimes_FB\to B$ by $m_p(a\otimes b)=apb$.
+Then $M(B,P)$ is zero product determined if and only if
+\[
+\ker m_p=\operatorname{span}_F\{a\otimes b:apb=0\}.
+\]
+If $P=E_{j_0k_0}$ is a matrix unit, then $M(B,P)$ is zero product determined if and only if $B$ is zero product determined, and $M(B,P)$ is zero-product balanced if and only if $B$ is zero-product balanced.
+\end{theorem}
+
+\begin{proof}
+Left and right multiplication by permutation matrices reduces to $(j_0,k_0)=(1,1)$.
+Then $F_P(x,y)=x_1py_1$.
+The blocks $(r,s)\ne(1,1)$ of $V\otimes_FV$ are killed by $F_P$ and lie in $Z_2(F_P)$, because one can take a tensor factor supported in a coordinate different from $1$.
+A tensor $x\otimes y$ decomposes as $x_1\otimes y_1$ plus off-block terms, and the off-block terms lie in $Z_2(F_P)$ whenever $F_P(x,y)=0$.
+Thus $\ker\widetilde F_P$ is the sum of the off-blocks and $\ker m_p$, and $Z_2(F_P)$ is the sum of the off-blocks and the zero-product span of $m_p$.
+Theorem~\ref{thm:reduction} gives the criterion.
+
+Assume now that $p=1_B$.
+If $B$ is zero product determined, then $B$ is zero-product balanced by Proposition~\ref{prop:recall-zpd-zpb}, so the criterion for $B$ holds and $M(B,P)$ is zero product determined.
+It is then zero-product balanced by Proposition~\ref{prop:recall-zpd-zpb}.
+Conversely assume that $M(B,E_{11})$ is zero-product balanced.
+Let $a,b,c\in B$ and put $X=aE_{11}$, $Y=bE_{11}$ and $Z=cE_{11}$.
+Then $X*Y=abE_{11}$ and $Y*Z=bcE_{11}$, so
+\[
+(X*Y)\otimes Z-X\otimes(Y*Z)
+=(abE_{11})\otimes(cE_{11})-(aE_{11})\otimes(bcE_{11})\in Z_2(M(B,E_{11})).
+\]
+Apply to this tensor the $F$-linear map $A\otimes_FA\to B\otimes_FB$ that extracts the coefficient of $E_{11}\otimes E_{11}$.
+For a zero product $U*V=0$ its $(1,1)$-entry is $u_{11}v_{11}$, so this coefficient $u_{11}\otimes v_{11}$ lies in $Z_2(B)$.
+Hence $ab\otimes c-a\otimes bc\in Z_2(B)$ for all $a,b,c\in B$.
+Thus $B$ is zero-product balanced.
+\end{proof}
+
+We next record the base-field dependence.
+
+\begin{theorem}\label{thm:field-extension}
+Let $K/F$ be a field extension, let $n\ge1$, and let $P\in M_n(K)$, regarded as a Munn algebra over the $F$-algebra $K$.
+Then $M(K,P)$ is zero product determined if and only if
+\[
+\operatorname{rank}_K P=0,\quad\text{or}\quad \operatorname{rank}_K P\ge2,
+\]
+\[
+\text{or}\quad \big(\operatorname{rank}_K P=1\ \text{and}\ [K:F]=1\big).
+\]
+If $[K:F]>1$, then exactly the rank-one matrices fail zero product determination and zero-product balancedness.
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{prop:lr-equivalence} over $B=K$ replaces $P$ by $\operatorname{diag}(I_r,0)$ with $r=\operatorname{rank}_KP$.
+If $r=0$, then $P=0$ and Remark~\ref{rem:zero-sandwich} applies.
+If $r\ge2$, then $F_P=q_r$ on the active coordinates and zero on the inactive ones.
+Lemma~\ref{lem:hyperbolic} for the $F$-algebra $K$ and Theorem~\ref{thm:reduction} give zero product determination.
+If $r=1$, then $F_P(a,b)=ab$ is the multiplication map of $K$.
+The only zero products in the field $K$ are trivial, so $Z_2(F_P)=0$.
+If $K=F$, Corollary~\ref{cor:field-case} gives the result.
+If $[K:F]>1$, choose $\lambda\in K\setminus F$.
+Then $1\otimes\lambda-\lambda\otimes1$ is nonzero in $K\otimes_FK$ and is killed by $\widetilde F_P$.
+Hence $\ker\widetilde F_P\ne Z_2(F_P)$ and $M(K,P)$ is not zero product determined.
+For the balanced property at $r=1$, the tensor $\lambda e_1\otimes e_1-e_1\otimes\lambda e_1$ lies in $T(F_P)$ and its projection onto the first coordinate block is $\lambda\otimes1-1\otimes\lambda\ne0$, so it is not in $Z_2(F_P)$.
+Theorem~\ref{thm:zpb-reduction} gives the failure.
+\end{proof}
+
+We now record when a full matrix algebra is zero product determined.
+
+\begin{lemma}\label{lem:idempotent-generation}
+Let $A$ be a unital associative $F$-algebra and let $r\ge2$.
+Then $M_r(A)$ is generated by idempotents, and therefore $M_r(A)$ is zero product determined.
+\end{lemma}
+
+\begin{proof}
+Let $E_{ij}$ be the matrix units of $M_r(A)$.
+Each $E_{ii}$ is an idempotent.
+For $i\ne j$ and $a\in A$, we have $E_{ii}(aE_{ij})=aE_{ij}$, $(aE_{ij})E_{ii}=0$ and $(aE_{ij})^2=0$.
+Hence $E_{ii}+aE_{ij}$ is an idempotent.
+The difference $(E_{ii}+aE_{ij})-E_{ii}$ gives $aE_{ij}$, and multiplying by $E_{ji}$ gives $aE_{ii}$.
+Hence all matrix units and all scalar entries are generated by idempotents.
+Theorem~\ref{thm:recall-idempotent} gives zero product determination.
+\end{proof}
+
+We compute the defect of a rank-one block over a division algebra.
+
+\begin{lemma}\label{lem:rank-one-block}
+Let $D$ be a finite-dimensional division $F$-algebra with $d=\dim_FD$, let $k\ge1$, let $B=M_k(D)$, let $n\ge1$, and let $P\in M_n(B)$.
+Let $\widehat P\in M_{nk}(D)$ be the block matrix of $P$.
+Then
+\[
+\delta(B,P)=\begin{cases}k^2d(d-1),&\operatorname{rank}_D\widehat P=1,\\ 0,&\operatorname{rank}_D\widehat P=0\ \text{or}\ \operatorname{rank}_D\widehat P\ge2.\end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+The block identification gives an $F$-algebra isomorphism $M_n(M_k(D))\cong M_{nk}(D)$. It sends the product $X*Y=XPY$ to the product $\widehat X\widehat P\widehat Y$.
+Let $N=nk$ and put $\delta=\delta(D,\widehat P)$.
+For rank $0$, Remark~\ref{rem:zero-sandwich} gives $\delta=0$.
+For rank at least $2$, Lemma~\ref{lem:hyperbolic} and Theorem~\ref{thm:reduction} give $\delta=0$.
+Assume that $\operatorname{rank}_D\widehat P=1$.
+Left-right equivalence over $GL_N(D)$ reduces $\widehat P$ to $D_1=\operatorname{diag}(1_D,0,\dots,0)$.
+Let $Q=D_1$, let $U=\{x\in D^N:x_1=0\}$ and let $W=\{y\in D^N:y_1=0\}$.
+Because $D$ is a division ring, $x_1y_1=0$ exactly when $x_1=0$ or $y_1=0$.
+Hence $Z_2(F_Q)=U\otimes_FV'+V'\otimes_FW$, where $V'=D^N$.
+Both $U$ and $W$ have codimension $d$ in $V'$, so
+\[
+\dim Z_2(F_Q)=2(Nd-d)(Nd)-(Nd-d)^2=N^2d^2-d^2,
+\]
+while the image of $\widetilde F_Q$ is $D$ and $\dim\ker\widetilde F_Q=N^2d^2-d$.
+Thus $\delta(D,D_1)=d(d-1)$.
+The same algebra $M(B,P)\cong M(D,\widehat P)$ gives, by Theorem~\ref{thm:defect-formulas}, $n^2\delta(B,P)=N^2\delta(D,\widehat P)=n^2k^2d(d-1)$.
+Hence $\delta(B,P)=k^2d(d-1)$.
+\end{proof}
+
+\section{Coefficient field extensions and semisimple coefficient algebras}\label{sec:semisimple}
+
+This section classifies zero product determined Munn algebras over every finite-dimensional semisimple coefficient algebra.
+We first prove the classification and its defect formula.
+
+\begin{theorem}\label{thm:semisimple}
+Let $B\cong\prod_{i=1}^sM_{k_i}(D_i)$ be a finite-dimensional semisimple $F$-algebra, with division $F$-algebras $D_i$ and $d_i=\dim_FD_i$.
+Let $n\ge1$, let $P\in M_n(B)$ and let $\widehat P_i\in M_{nk_i}(D_i)$ be the block matrix of the $i$-th component of $P$.
+Then the following statements hold.
+\begin{enumerate}[label=(\roman*)]
+\item $B$ is zero product determined exactly when every index $i$ with $k_i=1$ satisfies $D_i=F$.
+\item $\displaystyle\delta(B,P)=\sum_{i:\,\operatorname{rank}_{D_i}\widehat P_i=1}k_i^2d_i(d_i-1)$.
+\item $M(B,P)$ is zero product determined if and only if for every $i$,
+\[
+\operatorname{rank}_{D_i}\widehat P_i\in\{0\}\ \text{or}\ \ge2,
+\]
+\[
+\text{or}\quad\big(\operatorname{rank}_{D_i}\widehat P_i=1\ \text{and}\ D_i=F\big).
+\]
+\item The same criterion as in (iii) holds for zero-product balancedness.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), write $B=\prod_iB_i$ with $B_i=M_{k_i}(D_i)$.
+A finite direct product $A_1\times A_2$ is zero product determined if and only if both factors are.
+Indeed every bilinear form on the product splits into four blocks, a zero product $(x_1,0)(0,y_2)=0$ kills the cross blocks, and the diagonal blocks give the forms on the factors.
+For $k_i\ge2$, Lemma~\ref{lem:idempotent-generation} gives that $B_i$ is zero product determined.
+For $k_i=1$, the factor is the division algebra $D_i$.
+Its zero products are only trivial, so every $F$-bilinear form on $D_i$ qualifies.
+The forms $\tau(ab)$ form a space of dimension at most $d_i$, while all bilinear forms form a space of dimension $d_i^2$.
+Thus $D_i$ is zero product determined exactly when $d_i=1$, that is, $D_i=F$.
+
+For (ii) and (iii), the direct product decomposition gives $M(B,P)\cong\prod_iM(B_i,P_i)$ as $F$-algebras.
+The defect $\dim\ker\mu-\dim Z_2$ is additive for finite direct products. The tensor square splits into four blocks, the cross blocks lie in both the kernel and $Z_2$, and the diagonal blocks are the defects of the factors.
+Theorem~\ref{thm:defect-formulas} then gives $n^2\delta(B,P)=\sum_in^2\delta(B_i,P_i)$.
+Hence $\delta$ is additive.
+For the factor $B_i$, the block identification turns $M(B_i,P_i)$ into $M(D_i,\widehat P_i)$.
+Lemma~\ref{lem:rank-one-block} gives $\delta(B_i,P_i)=k_i^2d_i(d_i-1)$ when $\operatorname{rank}\widehat P_i=1$, and zero otherwise.
+Summing over $i$ proves (ii).
+The criterion (iii) follows from Theorem~\ref{thm:reduction} and $\delta(B,P)=0$.
+
+For (iv), the pass cases are zero product determined, so they are zero-product balanced by Proposition~\ref{prop:recall-zpd-zpb}.
+Suppose that some component has $\operatorname{rank}_{D_i}\widehat P_i=1$ with $D_i\ne F$.
+Choose $\omega\in D_i\setminus F$ and reduce $\widehat P_i$ to $D_1$.
+On $V'=D_i^N$ take $u=v=e_1$ and $Y=\omega E_{11}$.
+Then $(uD_1Y)\otimes v-u\otimes(YD_1v)=\omega e_1\otimes e_1-e_1\otimes\omega e_1\in T(F_{D_1})$.
+The bilinear form $\psi(x,y)=f(x_1)g(y_1)$ with $f(1)=1$, $f(\omega)=0$, $g(1)=0$, $g(\omega)=1$ vanishes on $Z_2(F_{D_1})$ and takes the value $-1$ on this tensor.
+Hence $T(F_{D_1})\not\subseteq Z_2(F_{D_1})$, and Theorem~\ref{thm:zpb-reduction} shows that $M(D_i,\widehat P_i)$ is not zero-product balanced.
+An algebra isomorphism and the direct product decomposition then show that $M(B,P)$ is not zero-product balanced.
+\end{proof}
+
+We record an explicit non-split counterexample.
+
+\begin{corollary}\label{cor:minimal-counterexample}
+Let $F=\mathbb F_2$, let $D=\mathbb F_4=\mathbb F_2[\omega]/(\omega^2+\omega+1)$, let $B=M_2(D)$ and let $n=2$.
+Let $p=E_{11}^{(2)}\in B$ and let $P=pE_{11}^{(2)}\in M_2(B)$.
+Then $B$ is zero product determined, $M(B,P)$ is not zero product determined and not zero-product balanced, and
+\[
+\dim\ker\widetilde F_P=248,\quad \dim Z_2(F_P)=240,\quad \delta(B,P)=8,
+\]
+\[
+\begin{aligned}
+\dim_FM(B,P)&=32,\quad \dim\ker\mu_A=992,\quad \dim Z_2(A)=960,\\
+\dim\ker\mu_A-\dim Z_2(A)&=32.
+\end{aligned}
+\]
+The tensor $T=(a,0)\otimes(b,0)-(b,0)\otimes(a,0)$ with $a=E_{11}^{(2)}$ and $b=\omega E_{11}^{(2)}$ lies in $\ker\widetilde F_P\setminus Z_2(F_P)$.
+It is separated by $\psi(x,y)=f((x_1)_{11})g((y_1)_{11})$.
+The lifted witness $W=X\otimes Y-Y\otimes X$ with $X=aE_{11}^{(2)}$ and $Y=bE_{11}^{(2)}$ lies in $\ker\mu_A\setminus Z_2(A)$.
+\end{corollary}
+
+\begin{proof}
+The coefficient algebra $B=M_2(D)$ is zero product determined by Lemma~\ref{lem:idempotent-generation}.
+Here $k=2$, $d=[D:F]=2$, $n=2$ and $\widehat P=E_{11}$ has $D$-rank $1$.
+Lemma~\ref{lem:rank-one-block} gives $\delta(B,P)=k^2d(d-1)=8$.
+The dimension formulas of Theorems~\ref{thm:kernel-formulas} and~\ref{thm:defect-formulas} give the displayed values, because $\dim_FB=8$ and $I(P)=B$.
+For the witness, the product $F_P(x,y)$ depends only on the first coordinates, and $F_P((a,0),(b,0))=apb=b=F_P((b,0),(a,0))$.
+Thus $T\in\ker\widetilde F_P$.
+The form $\psi$ vanishes on zero pairs of $F_P$. Indeed $F_P(x,y)=x_1E_{11}y_1$ has entry $(1,1)$ equal to $(x_1)_{11}(y_1)_{11}$, and this product is zero in the division ring $D$ only if one factor is zero.
+Since $f(1)=1$, $f(\omega)=0$, $g(1)=0$, $g(\omega)=1$, we have $\psi(T)=1$, so $T\notin Z_2(F_P)$.
+Lemma~\ref{lem:witness-lifting} gives the lifted witness.
+The failure of zero-product balancedness follows from the proof of Theorem~\ref{thm:semisimple}.
+The same dimensions occur over $\mathbb F_3$ with $D=\mathbb F_9$.
+\end{proof}
+
+We record the scope of the counterexample.
+
+\begin{remark}\label{rem:semisimple-scope}
+A zero product determined coefficient algebra need not have all its Munn algebras zero product determined.
+The smallest dimension of an algebra with this failure in the finite-dimensional semisimple class is $8$.
+\end{remark}
+
+\section{Truncated polynomial coefficient algebras}\label{sec:truncated}
+
+This section classifies zero product determined and zero-product balanced Munn algebras for the truncated polynomial ring $R_k=F[t]/(t^k)$ with an arbitrary sandwich matrix.
+We begin with the Smith normal form over $R_k$.
+
+\begin{proposition}\label{prop:smith}
+Let $F$ be a field, let $k\ge1$ and let $R_k=F[t]/(t^k)$.
+Every matrix $P\in M_n(R_k)$ admits $U,V\in GL_n(R_k)$ with
+\[
+UPV=\operatorname{diag}(t^{a_1},\dots,t^{a_n}),
+\]
+where $0\le a_1\le\cdots\le a_n\le k$, and $a_i=k$ means a zero entry.
+The multiset $(a_1,\dots,a_n)$ is uniquely determined.
+\end{proposition}
+
+\begin{proof}
+If $P=0$, take all $a_i=k$.
+Otherwise let $a$ be the least valuation of an entry of $P$.
+Multiply a row with an entry of minimal valuation by the inverse of the unit part of that entry.
+Permute it to position $(1,1)$; the pivot is $t^a$.
+Every other entry is divisible by $t^a$ in $R_k$.
+Adding suitable multiples of row $1$ to the other rows clears the first column, and adding suitable multiples of column $1$ clears the first row.
+The lower-right block stays inside $(t^a)$, and we recurse on it.
+All operations use only units of $R_k$, so the characteristic is arbitrary.
+The resulting exponents are nondecreasing.
+For uniqueness, the ideal generated by the $s\times s$ minors is $t^{a_1+\cdots+a_s}$ for every $s$; hence the multiset is determined by the determinantal ideals.
+\end{proof}
+
+By Proposition~\ref{prop:lr-equivalence} we may assume that $P=\operatorname{diag}(t^{a_1},\dots,t^{a_n})$ with $0\le a_1\le\cdots\le a_n\le k$.
+Let $a=a_1$.
+If $a=k$, then $P=0$ and $M(R_k,P)$ is zero product determined by Remark~\ref{rem:zero-sandwich}.
+Assume from now on that $a<k$.
+Put $c=k-a>0$.
+For an index $i$ with $a_i<k$ put $e_i=a_i-a$, so $e_1=0$.
+Let $l$ be the number of indices with $a_i<k$.
+Define the gap
+\[
+d=\begin{cases}c=k-a,&l=1,\\ a_2-a_1,&l\ge2.\end{cases}
+\]
+
+We next describe the admissible bilinear forms.
+
+Let $V=R_k^n$.
+Define $Q:V\times V\to R_c$, where $R_c=R_k/(t^c)$, by
+\[
+Q(x,y)=x_1y_1+\sum_{i=2}^lt^{e_i}x_iy_i\pmod{t^c}.
+\]
+Since $F_P=t^aQ$ and multiplication by $t^a$ gives an injective linear map $R_c\to R_k$, we have $F_P(x,y)=0$ if and only if $Q(x,y)=0$.
+The image of $\widetilde F_P$ is the ideal $(t^a)$ of dimension $c$, and the space
+\[
+U_F=\{\tau\circ F_P:\tau\in R_k^*\}
+\]
+equals $\{\lambda\circ Q:\lambda\in R_c^*\}$ and has dimension $c$.
+Let
+\[
+W=\{\psi:V\times V\to F\text{ bilinear}:Q(x,y)=0\Rightarrow\psi(x,y)=0\}.
+\]
+Then $W=Z_2(F_P)^\perp$ in $(V\otimes_FV)^*$, so $\delta(R_k,P)=\dim W-c$.
+For $x_i=\sum_{p\ge0}x_{i,p}t^p$ define the coefficient forms
+\[
+\beta_s(x,y)=[t^s]Q(x,y)\qquad(0\le s<c).
+\]
+
+We compute the space $W$ for the exponents of Proposition~\ref{prop:smith}.
+
+\begin{theorem}\label{thm:admissible-forms}
+With the notation above,
+\[
+W=\operatorname{span}_F\{x_{1,p}y_{1,q}:p,q\ge0,\ p+q<d\}
++\operatorname{span}_F\{\beta_s:d\le s<c\}.
+\]
+The sum is direct, and
+\[
+\dim W=\frac{d(d+1)}2+(c-d)=c+\binom d2.
+\]
+\end{theorem}
+
+\begin{proof}
+First, the coordinates of $x_i,y_i$ of degree at least $c-e_i$ for $i\ge2$ and of degree at least $c$ for $i=1$ do not occur in $Q$.
+If all active coordinates of $y$ have this property, then $Q(x,y)=0$ for all $x$, so $\psi(x,y)=0$ for all $x$.
+Hence all coefficients of $\psi$ involving such a coordinate vanish.
+Similarly in the first variable.
+
+Take $x$ supported in coordinate $i$ and $y$ supported in coordinate $j\ne i$.
+Then every product $x_ky_k$ has a zero factor, so $Q(x,y)=0$ identically in the coordinates of $x_i,y_j$.
+Hence all coefficients of $x_iy_j$ with $i\ne j$ vanish, and $\psi(x,y)=\sum_i\psi_i(x_i,y_i)$.
+
+If $x$ and $y$ are supported in coordinate $1$, then $Q=x_1y_1\pmod{t^c}$.
+A pair $(t^p,t^q)$ with $p+q\ge c$ is a zero pair, so the coefficient of $x_{1,p}y_{1,q}$ vanishes for $p+q\ge c$.
+For $i\ge2$, the pair $(t^p,t^q)$ with $e_i+p+q\ge c$ is a zero pair, so the coefficients with $p+q\ge c-e_i$ vanish.
+
+Fix $i\ge2$ and $w\in R_{c-e_i}$.
+Take $x_1=1$, $y_1=-t^{e_i}w$, and choose $x_i,y_i$ with $x_iy_i=w\pmod{t^{c-e_i}}$.
+Then $Q(x,y)=0$.
+Varying the factorization of $w$ shows that $\psi_i(x_i,y_i)$ depends only on $x_iy_i\bmod t^{c-e_i}$.
+By linearity it is a linear functional $\lambda_i$ on $R_{c-e_i}$:
+\[
+\psi_i(x_i,y_i)=\sum_{u=0}^{c-e_i-1}\mu_{i,u}[t^u](x_iy_i).
+\]
+
+Assume now that $l\ge2$, so $e_2=d$.
+For every pair $x_1,y_1$ with $x_1y_1=z\pmod{t^c}$ and $z\in(t^d)/(t^c)$, choose $x_2=1$ and $y_2=-t^{-d}z$ so that $Q(x,y)=0$.
+Varying the factorization of $z$ shows that $\psi_1(x_1,y_1)$ depends only on $z$, and by linearity it equals $L(z)$ for a linear functional $L$ on $(t^d)/(t^c)$:
+\[
+L(z)=\sum_{s=d}^{c-1}\lambda_s[t^s]z.
+\]
+For $p+q=s\ge d$ this gives the coefficient $\lambda_s$ on the anti-diagonal $p+q=s$.
+For $p+q<d$ the coefficients $\alpha_{p,q}$ of $x_{1,p}y_{1,q}$ are unrestricted.
+The zero pair $(x_1=1,y_1=-t^{e_i}w)$ with $x_iy_i=w$ gives
+\[
+\psi_1(1,-t^{e_i}w)+\psi_i(x_i,y_i)=0,
+\]
+hence $\mu_{i,u}=\lambda_{u+e_i}$ for $0\le u<c-e_i$.
+Therefore
+\[
+\psi(x,y)=\sum_{p+q<d}\alpha_{p,q}x_{1,p}y_{1,q}+\sum_{s=d}^{c-1}\lambda_s\beta_s(x,y).
+\]
+If $l=1$, there is no index $i\ge2$; then $d=c$, the second sum is empty, and the formula still holds.
+
+The two displayed sums are linearly independent because the first involves only coordinate $1$ monomials of total degree $<d$, while $\beta_s$ has total degree $s\ge d$ in the active coordinates.
+The number of monomials with $p+q<d$ is $d(d+1)/2$.
+Hence $\dim W=d(d+1)/2+(c-d)=c+\binom d2$.
+\end{proof}
+
+We obtain the defect and the zero product determined criterion.
+
+\begin{theorem}\label{thm:truncated-criterion}
+Let $F$ be a field, let $k\ge1$, let $n\ge1$ and let $P\in M_n(R_k)$.
+Let $0\le a_1\le\cdots\le a_n\le k$ be the Smith exponents of $P$, with zeros giving $a_i=k$.
+Put $a=a_1$ and
+\[
+d=\begin{cases}k-a,&n=1\ \text{or}\ a_2=k,\\ a_2-a,&a_2<k.\end{cases}
+\]
+If $a=k$, then $\delta(R_k,P)=0$ and $M(R_k,P)$ is zero product determined and zero-product balanced.
+If $a<k$, then:
+\begin{enumerate}[label=(\roman*)]
+\item $\delta(R_k,P)=\binom d2$.
+\item $\dim\ker\widetilde F_P=n^2k^2-(k-a)$ and $\dim Z_2(F_P)=\dim\ker\widetilde F_P-\binom d2$.
+\item $M(R_k,P)$ is zero product determined if and only if $d\le1$.
+\item $\dim\ker\mu_A-\dim Z_2(A)=n^2\binom d2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:admissible-forms}, $\dim W=c+\binom d2$ and $\dim U_F=c$.
+Hence $\delta(R_k,P)=\dim W-\dim U_F=\binom d2$.
+The image of $\widetilde F_P$ is $(t^a)$ of dimension $c=k-a$, so $\dim\ker\widetilde F_P=n^2k^2-c$ and $\dim Z_2(F_P)=\dim\ker\widetilde F_P-\delta$.
+The lifted formula follows from Theorems~\ref{thm:kernel-formulas} and~\ref{thm:defect-formulas}.
+The criterion follows from $\binom d2=0$ if and only if $d\le1$.
+\end{proof}
+
+We next give the zero-product balanced criterion.
+
+\begin{theorem}\label{thm:truncated-zpb}
+Keep the hypotheses of Theorem~\ref{thm:truncated-criterion} with $a<k$.
+If $d\le1$, then $M(R_k,P)$ is zero-product balanced.
+If $d\ge2$, then $M(R_k,P)$ is zero-product balanced if and only if
+\[
+a_1\ge1\quad\text{and}\quad d\le a_1.
+\]
+Equivalently, for $d\ge2$ the criterion is $2a_1\ge k$ when $l=1$, and $2a_1\ge a_2$ when $l\ge2$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:zpb-reduction}, $M(R_k,P)$ is zero-product balanced if and only if every $\psi\in W$ satisfies
+\[
+\psi(uPY,v)=\psi(u,YPv)\qquad(u,v\in V,\ Y\in M_n(R_k)).
+\]
+Every $\beta_s$ satisfies this identity because it is a coefficient of $F_P$.
+Thus only the monomial part of Theorem~\ref{thm:admissible-forms} can fail the identity.
+
+Fix $p,q$ with $p+q<d$ and test the form $\psi=x_{1,p}y_{1,q}$ on the diagonal form $P=\operatorname{diag}(t^{a_1},\dots,t^{a_n})$, with $a_i=k$ for zero entries.
+We have
+\[
+(uPY)_1=\sum_{j=1}^nu_jt^{a_j}Y_{j1},\qquad (YPv)_1=\sum_{l=1}^nY_{1l}t^{a_l}v_l.
+\]
+Take $Y$ with only the entry $Y_{j1}=y$ nonzero for some $j\ge2$.
+Then $(YPv)_1=0$, so the identity requires $[t^p](u_jt^{a_j}y)[t^q](v_1)=0$ for all $u_j,y,v_1$.
+This holds exactly when $p<a_j$.
+Similarly, taking $Y$ with only $Y_{1l}=y$ nonzero for $l\ge2$ gives $q<a_l$.
+Both conditions are automatic for $p,q$ in the range $p+q<d$, because $d\le a_j$ for every $j\ge2$.
+
+It remains to take $Y$ with only $Y_{11}=y$ nonzero.
+Then the identity becomes
+\[
+[t^p](u_1t^{a_1}y)[t^q](v_1)=[t^p](u_1)[t^q](yt^{a_1}v_1)
+\]
+for all $u_1,v_1,y\in R_k$.
+If $a_1=0$, this identity holds exactly when $p=q=0$.
+Indeed, for $p=q=0$ both sides equal $u_{1,0}y_0v_{1,0}$.
+If $p>0$, take $u_1=1$, $v_1=t^q$ and $y=t^p$; then the left side is $1$ and the right side is $0$.
+If $p=0$ and $q>0$, take $u_1=1$, $v_1=t^{q-1}$ and $y=t$; then the left side is $0$ and the right side is $1$.
+If $a_1>0$, both sides vanish identically exactly when $p<a_1$ and $q<a_1$.
+Indeed, if $p<a_1$ then $u_1t^{a_1}y$ is divisible by $t^{a_1}$ and its $t^p$-coefficient is zero; if $q<a_1$ then $yt^{a_1}v_1$ is divisible by $t^{a_1}$ and its $t^q$-coefficient is zero.
+Conversely, if $p\ge a_1$, take $u_1=t^{p-a_1}$, $v_1=t^q$ and $y=1$; then the left side is $1$ and the right side is $0$.
+If $q\ge a_1$, take $u_1=1$, $v_1=t^{q-a_1}$ and $y=1$; then the left side is $0$ and the right side is $1$.
+
+If $d\le1$, the range $p+q<d$ contains at most the monomial $x_{1,0}y_{1,0}$, which equals $\beta_0$, so the algebra is zero-product balanced.
+If $a_1=0$ and $d\ge2$, the monomial $x_{1,1}y_{1,0}$ lies in the range and fails the identity, so the algebra is not zero-product balanced.
+If $a_1>0$ and $d\ge2$, every monomial in the range is balanced exactly when the largest index $d-1$ is less than $a_1$, that is, when $d\le a_1$.
+Thus the algebra is zero-product balanced exactly when $d\le a_1$ in this case.
+For $l=1$ we have $d=k-a_1$, so $d\le a_1$ is $2a_1\ge k$.
+For $l\ge2$ we have $d=a_2-a_1$, so $d\le a_1$ is $2a_1\ge a_2$.
+\end{proof}
+
+We record the explicit witnesses for the truncated case.
+
+\begin{remark}\label{rem:truncated-witnesses}
+Assume $d\ge2$.
+For integers $1\le s<d$ and $1\le r\le s$ put
+\[
+T_{s,r}=(t^re_1)\otimes(t^{s-r}e_1)-e_1\otimes(t^se_1),\qquad
+\psi_{s,r}(x,y)=[t^r](x_1)[t^{s-r}](y_1).
+\]
+Then $\widetilde F_P(T_{s,r})=0$.
+The form $\psi_{s,r}$ lies in $W$ by Theorem~\ref{thm:admissible-forms}.
+Moreover $\psi_{s,r}(T_{s,r})=1$, so $T_{s,r}\notin Z_2(F_P)$.
+The tensors $T_{s,r}$ are linearly independent modulo $Z_2(F_P)$, and there are $\binom d2$ of them.
+The simplest witness is
+\[
+T_0=t^{d-1}e_1\otimes e_1-e_1\otimes t^{d-1}e_1,
+\qquad \psi_0(x,y)=[t^{d-1}](x_1)[t^0](y_1).
+\]
+Its lift is $W_0=t^{d-1}E_{11}\otimes E_{11}-E_{11}\otimes t^{d-1}E_{11}\in\ker\mu_A\setminus Z_2(A)$ with $\Phi(X,Y)=[t^{d-1}](X_{11})[t^0](Y_{11})$ and $\Phi(W_0)=1$.
+\end{remark}
+
+We record two consequences for the dual numbers and for a cube-zero separation example.
+
+\begin{remark}\label{rem:dual-example}
+Let $k=2$, so $R_2=F[\varepsilon]/(\varepsilon^2)$.
+Then Theorem~\ref{thm:truncated-criterion} recovers the Smith-type classification of $M(R_2,P)$: every $P$ is equivalent to $\operatorname{diag}(1^u,\varepsilon^v,0^w)$, and the algebra is zero product determined exactly when $(u,v)\ne(1,0)$.
+For $P=\varepsilon E_{11}$ the algebra is zero product determined; for $P=E_{11}$ it is not, with defect one.
+The witness $T_0=\varepsilon e_1\otimes e_1-e_1\otimes\varepsilon e_1$ separates the two cases.
+\end{remark}
+
+We also record a cube-zero separation example for the ring $F[t]/(t^4)$.
+
+\begin{remark}\label{rem:t4-example}
+Let $k=4$ and $P=t^2E_{11}$.
+Then $d=k-a_1=2$, so $\delta=1$ and $M(R_4,P)$ is not zero product determined by Theorem~\ref{thm:truncated-criterion}.
+Since $a_1=2$ and $d=2\le a_1$, Theorem~\ref{thm:truncated-zpb} shows that $M(R_4,P)$ is zero-product balanced.
+This gives a finite prime-field instance of the phenomenon of Example~\ref{ex:recall-gt-nonunital}, where zero-product balancedness holds and zero product determination fails.
+\end{remark}
+
+\section{A split-basic coefficient algebra}\label{sec:splitbasic}
+
+This section exhibits a split-basic coefficient algebra that is zero product determined but has failing single-entry Munn algebras.
+Let $F$ be any field.
+Let $B=A(I,I)$ be the eight-dimensional algebra with basis
+\[
+e_1,e_2,a_1,a_2,b_1,b_2,\gamma,\delta
+\]
+and nonzero products
+\[
+e_i^2=e_i,\quad e_1a_i=a_ie_2=a_i,\quad e_2b_i=b_ie_1=b_i,
+\]
+\[
+a_ib_j=\delta_{ij}\gamma,\quad b_ia_j=\delta_{ij}\delta,
+\]
+\[
+e_1\gamma=\gamma e_1=\gamma,\quad e_2\delta=\delta e_2=\delta.
+\]
+All other products involving radical elements are zero. % claim-ok: definition of the example algebra
+Then $\gamma^2=\gamma\delta=\delta\gamma=\delta^2=0$ and $J^3=0$ for the radical $J$ spanned by $a_i,b_i,\gamma,\delta$.
+We first show that $B$ is zero product determined.
+
+\begin{lemma}\label{lem:aii-zpd}
+For every field $F$, the algebra $B=A(I,I)$ is zero product determined.
+\end{lemma}
+
+\begin{proof}
+The elements $e_1,e_2,e_1+a_i$ and $e_2+b_i$ are idempotents.
+For example, $(e_1+a_i)^2=e_1+e_1a_i+a_ie_1+a_i^2=e_1+a_i$ because $a_ie_1=0$ and $a_i^2=0$.
+Their differences generate $a_i$ and $b_i$.
+Then $a_ib_i=\gamma$ and $b_ia_i=\delta$ generate $\gamma$ and $\delta$.
+Hence $B$ is generated by idempotents.
+Theorem~\ref{thm:recall-idempotent} gives the result.
+\end{proof}
+
+We compute the single-entry Munn algebras of $B$.
+
+\begin{theorem}\label{thm:aii-failure}
+For every field $F$, every $n\ge1$, every $j,k$ and every $c\in F\setminus\{0\}$, let $P=ce_iE_{jk}$ with $i\in\{1,2\}$.
+Then $M(B,P)$ is not zero product determined.
+Its reduced defect is $\delta(B,P)=1$, and its lifted defect is
+\[
+\dim\ker\mu_A-\dim Z_2(A)=n^2.
+\]
+If $P=0$, then $M(B,P)$ is zero product determined.
+If $p=\alpha e_1+\beta e_2$ with $\alpha\beta\ne0$, then $M(B,pE_{jk})$ is zero product determined.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:single-entry} and left-right equivalence it suffices to prove the statement for $P=e_2E_{11}$ and $M(B,P)$ of size $n$.
+Let $m_{e_2}(a,b)=ae_2b$.
+Write
+\[
+a=\alpha_1e_1+\alpha_2e_2+A_1a_1+A_2a_2+C_1b_1+C_2b_2+g\gamma+h\delta,
+\]
+\[
+b=\beta_1e_1+\beta_2e_2+B_1a_1+B_2a_2+D_1b_1+D_2b_2+l\gamma+m\delta.
+\]
+Then
+\[
+ae_2=\alpha_2e_2+A_1a_1+A_2a_2+h\delta,
+\qquad
+e_2b=\beta_2e_2+D_1b_1+D_2b_2+m\delta,
+\]
+and
+\[
+\begin{aligned}
+ae_2b={}&\alpha_2\beta_2e_2+\beta_2(A_1a_1+A_2a_2)+\alpha_2(D_1b_1+D_2b_2)\\
+&+(A_1D_1+A_2D_2)\gamma+(\alpha_2m+h\beta_2)\delta.
+\end{aligned}
+\]
+Suppose that $ae_2b=0$ and $\alpha_2\ne0$.
+The coefficient of $e_2$ gives $\beta_2=0$, and then the coefficient of $\delta$ gives $\alpha_2m=0$.
+If $\alpha_2=0$, the conclusion $\alpha_2m=0$ is immediate.
+Hence the bilinear form $\psi(a,b)=\alpha_2m$ vanishes on all zero pairs.
+Since $m_{e_2}(e_2,\delta)=e_2e_2\delta=\delta=m_{e_2}(\delta,e_2)$, the tensor $T=e_2\otimes\delta-\delta\otimes e_2$ lies in $\ker m_{e_2}$, and $\psi(T)=1$.
+Thus $T\notin Z_2(m_{e_2})$.
+
+We compute $\dim Z_2(m_{e_2})$.
+Let $K_R=\ker(a\mapsto ae_2)=\langle e_1,b_1,b_2,\gamma\rangle$ and $K_L=\ker(b\mapsto e_2b)=\langle e_1,a_1,a_2,\gamma\rangle$; both have dimension $4$.
+A bilinear form vanishing on zero pairs factors through $U=B/K_R\cong\langle e_2,a_1,a_2,\delta\rangle$ and $W=B/K_L\cong\langle e_2,b_1,b_2,\delta\rangle$.
+Write $u=\alpha e_2+A_1a_1+A_2a_2+h\delta$ and $w=\beta e_2+D_1b_1+D_2b_2+m\delta$.
+The equation $uw=0$ is equivalent to
+\[
+\alpha\beta=0,\quad \beta A_i=0,\quad \alpha D_j=0,
+\]
+\[
+A_1D_1+A_2D_2=0,\quad \alpha m+h\beta=0.
+\]
+If $\alpha\ne0$, then $\beta=0$, $D_1=D_2=0$ and $m=0$, so $w=0$.
+Similarly, if $\beta\ne0$, then $u=0$.
+Hence the nonzero zero pairs are exactly those with $\alpha=\beta=0$, $A\cdot D=0$ and $h,m$ arbitrary.
+In the coefficient matrix of a bilinear form on $U\times W$, varying $h$ and $m$ kills some entries. It kills the $h$-row against the last two columns and the $A_i$-rows against the last column.
+The $2\times2$ block $T_{ij}$ on rows $A_i$ and columns $D_j$ satisfies $A^TTD=0$ for all $A\cdot D=0$.
+Lemma~\ref{lem:scalar-matrix} gives $T=cI_2$.
+The remaining free coefficients are the four in the $\alpha$-row, the three in the $\beta$-column outside that row, and $c$, giving dimension $8$.
+Therefore $\dim Z_2(m_{e_2})=64-8=56$.
+The image of $m_{e_2}$ spans $\langle e_2,a_1,a_2,b_1,b_2,\gamma,\delta\rangle$ of dimension $7$, so $\dim\ker m_{e_2}=64-7=57$ and $\delta(m_{e_2})=1$.
+The case $e_1$ is symmetric.
+Scalar multiples $cp$ with $c\ne0$ preserve the defect of the kernel spaces.
+If $p=\alpha e_1+\beta e_2$ with $\alpha\beta\ne0$, then $p$ is a unit of $B$, namely $p(\alpha^{-1}e_1+\beta^{-1}e_2)=1_B$.
+Hence the map $b\mapsto pb$ is bijective and transports $\ker m_p$ and $Z_2(m_p)$ to $\ker\mu_B$ and $Z_2(\mu_B)$.
+Since $B$ is zero product determined by Lemma~\ref{lem:aii-zpd}, the defect is zero.
+
+The reduced defect is therefore one.
+Theorem~\ref{thm:defect-formulas} gives the lifted defect $n^2\delta=n^2$.
+\end{proof}
+
+We record the small exact values for the single-entry maps.
+
+\begin{remark}\label{rem:aii-table}
+Over $\mathbb F_2$ and $\mathbb F_3$, the pairs $(\dim\ker m_p,\dim Z_2(m_p))$ for $B=A(I,I)$ are $(64,64)$ for $p=0$, $(57,56)$ for $p=e_1$ or $p=e_2$, and $(56,56)$ for $p=e_1+e_2$.
+For $P=e_2E_{11}$ in size $n$, the values are $\dim\ker\widetilde F_P=64n^2-7$ and $\dim Z_2(F_P)=64n^2-8$.
+At $n=2$ this gives $249,248$ and lifted dimensions $996,992$; at $n=3$ it gives $569,568$ and lifted dimensions $5121,5112$.
+The lifted witness is $W=e_2E_{11}\otimes\delta E_{11}-\delta E_{11}\otimes e_2E_{11}$, and the separating form is $\Phi(U,V)=\operatorname{coeff}_{e_2}(U_{11})\operatorname{coeff}_{\delta}(V_{11})$.
+\end{remark}
+
+\section{Counterexamples, amplification and infinite dimension}\label{sec:counterexamples}
+
+This section proves the amplification theorem, gives counterexamples to the converse question, and constructs two positive infinite-dimensional classes.
+We first relate Munn algebras under matrix amplification.
+
+\begin{theorem}\label{thm:amplification}
+Let $A$ be a unital associative $F$-algebra and let $r\ge2$.
+Put $B=M_r(A)$ and let $P\in M_n(B)$.
+Let $\widehat P\in M_{nr}(A)$ be the block expansion of $P$.
+The block identification $\Phi:M_n(M_r(A))\to M_{nr}(A)$, $X\mapsto\widehat X$, is an $F$-algebra isomorphism
+\[
+M(B,P)\cong M(A,\widehat P).
+\]
+If $A$ is finite-dimensional, then
+\[
+\begin{aligned}
+\dim\ker\widetilde F_{B,P}&=r^2\dim\ker\widetilde F_{A,\widehat P},\\
+\dim Z_2(F_{B,P})&=r^2\dim Z_2(F_{A,\widehat P}),\qquad
+\delta(B,P)=r^2\delta(A,\widehat P).
+\end{aligned}
+\]
+\end{theorem}
+
+\begin{proof}
+Block multiplication gives $\widehat{XPY}=\widehat X\widehat P\widehat Y$, so $\Phi$ is an algebra isomorphism.
+For the dimensions, the ideal $I_B(P)$ is $M_r(J)$, where $J$ is the two-sided ideal of $A$ generated by the entries of $\widehat P$.
+Hence $\dim I_B(P)=r^2\dim I_A(\widehat P)$.
+Theorem~\ref{thm:kernel-formulas} gives the scaling of the reduced kernel because $d_V$ scales by $r$.
+The same formula applied to the isomorphic algebras $M(B,P)$ and $M(A,\widehat P)$ gives the scaling of $Z_2$, and subtraction gives the scaling of $\delta$.
+\end{proof}
+
+We apply amplification to every non-zero-product determined algebra.
+
+\begin{theorem}\label{thm:non-zpd-counterexample}
+Let $A$ be a unital associative $F$-algebra that is not zero product determined.
+Let $r\ge2$, let $B=M_r(A)$, let $p=E_{11}^{(r)}\in B$, and let $P=pE_{11}^{(n)}\in M_n(B)$.
+Then $B$ is zero product determined and $M(B,P)$ is not zero product determined.
+If $A$ is finite-dimensional, then
+\[
+\delta(B,P)=r^2\big(\dim\ker\mu_A-\dim Z_2(A)\big),
+\]
+and the lifted defect is $n^2r^2(\dim\ker\mu_A-\dim Z_2(A))$.
+\end{theorem}
+
+\begin{proof}
+The algebra $B=M_r(A)$ is zero product determined by Lemma~\ref{lem:idempotent-generation}.
+The block expansion of $P$ is $\widehat P=\operatorname{diag}(1_A,0,\dots,0)\in M_{nr}(A)$.
+Its off-blocks are zero-product blocks, and its active block is the multiplication map of $A$.
+Hence $\delta(A,\widehat P)=\dim\ker\mu_A-\dim Z_2(A)>0$.
+Theorem~\ref{thm:amplification} gives $\delta(B,P)=r^2\delta(A,\widehat P)>0$, so $M(B,P)$ is not zero product determined by Theorem~\ref{thm:reduction}.
+The lifted defect follows from Theorem~\ref{thm:defect-formulas}.
+For an explicit witness, take $T_A=\sum a_s\otimes b_s\in\ker\mu_A\setminus Z_2(A)$ and put $T_B=\sum\iota(a_s)\otimes\iota(b_s)$ with $\iota(a)=aE_{11}\in B$.
+The entry map $\alpha(X)=X_{11}$ satisfies $\alpha(xpy)=\alpha(x)\alpha(y)$, so $m_p(T_B)=\iota(\mu_A(T_A))=0$ and $(\alpha\otimes\alpha)(T_B)\notin Z_2(A)$.
+\end{proof}
+
+We record concrete counterexamples for the dual numbers.
+
+\begin{corollary}\label{cor:dual-counterexample}
+Over every field $F$, let $A=F[\varepsilon]/(\varepsilon^2)$.
+Let $B=M_2(A)$, let $p=E_{11}^{(2)}\in B$ and let $P=pE_{11}^{(2)}\in M_2(B)$.
+Then $B$ is zero product determined of dimension $8$, $M(B,P)$ is not zero product determined, and
+\[
+\delta(B,P)=4,\quad \dim\ker\widetilde F_P=248,\quad \dim Z_2(F_P)=244,
+\]
+\[
+\dim\ker\mu_A=992,\quad
+\dim Z_2(A)=976.
+\]
+\end{corollary}
+
+\begin{proof}
+The algebra $A=F[\varepsilon]/(\varepsilon^2)$ has $\dim\ker\mu_A=2$ and $\dim Z_2(A)=1$.
+Hence $A$ is not zero product determined by Proposition~\ref{prop:recall-tensor-criterion}(iii).
+Theorem~\ref{thm:non-zpd-counterexample} with $r=2$ and $n=2$ gives $\delta(B,P)=4$.
+Since $\dim B=8$, we have $d_V=16$ and $I_B(P)=B$.
+Theorems~\ref{thm:kernel-formulas} and~\ref{thm:defect-formulas} give the displayed values.
+\end{proof}
+
+We next give the closed criterion for the amplified dual numbers.
+
+\begin{corollary}\label{cor:amplified-dual-criterion}
+Let $A=F[\varepsilon]/(\varepsilon^2)$, let $B=M_2(A)$, and let $P\in M_n(B)$.
+Then $M(B,P)$ is zero product determined if and only if the Smith exponents of $\widehat P\in M_{2n}(A)$ do not have type $(1,0)$.
+In the failing case the reduced defect is $4$.
+\end{corollary}
+
+\begin{proof}
+The block expansion is $\widehat P\in M_{2n}(A)$.
+Theorem~\ref{thm:amplification} gives $\delta(B,P)=4\delta(A,\widehat P)$ because $r^2=4$.
+Remark~\ref{rem:dual-example} gives that $\delta(A,\widehat P)$ is one exactly for Smith type $(1,0)$ and zero otherwise.
+Hence the failing defect is $4$.
+\end{proof}
+
+We record two further consequences.
+
+\begin{remark}\label{rem:amplified-more}
+For $A=F[t]/(t^4)$, Theorem~\ref{thm:truncated-criterion} with $n=1$ and $P=1$ gives $\dim\ker\mu_A-\dim Z_2(A)=\binom42=6$.
+Then the construction of Theorem~\ref{thm:non-zpd-counterexample} gives $\delta(B,P)=4\cdot6=24$ for $B=M_2(A)$.
+For $A=F[x]$, the algebra $A$ is not zero product determined because $1\otimes x-x\otimes1\in\ker\mu_A$ and $Z_2(A)=0$.
+Then $B=M_2(F[x])$ is an infinite-dimensional zero product determined algebra that has a failing Munn algebra.
+\end{remark}
+
+We next prove the transfer theorem for directed unions.
+
+\begin{theorem}\label{thm:directed-unions}
+Let $B=\bigcup_\alpha B_\alpha$ be a directed union of unital $F$-subalgebras sharing $1_B$.
+\begin{enumerate}[label=(\roman*)]
+\item If every $B_\alpha$ is zero product determined, then $B$ is zero product determined.
+\item If $P\in M_n(B_{\alpha_0})$ and $M(B_\alpha,P_\alpha)$ is zero product determined for every $\alpha\ge\alpha_0$, where $P_\alpha$ is $P$ viewed in $M_n(B_\alpha)$, then $M(B,P)$ is zero product determined.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), let $\varphi:B\times B\to F$ vanish on zero products.
+Its restriction to each $B_\alpha$ has the form $\tau_\alpha(xy)$.
+Since $B_\alpha$ is unital, $\tau_\alpha(z)=\varphi(z,1_B)$ for $z\in B_\alpha$.
+Hence $\varphi(x,y)=\varphi(xy,1_B)$ on each $B_\alpha$, and therefore on $B$.
+Thus $\tau(z)=\varphi(z,1_B)$ works globally.
+
+For (ii), let $T=\sum_{s=1}^tx^{(s)}\otimes y^{(s)}\in\ker\widetilde F_P\subset V\otimes_FV$.
+Only finitely many coordinates of the $x^{(s)}$, $y^{(s)}$ and entries of $P$ occur.
+Choose $\beta\ge\alpha_0$ containing all of them.
+Since the inclusion $V_\beta\otimes_FV_\beta\to V\otimes_FV$ is injective, $\widetilde F_{P_\beta}(T)=0$.
+By zero product determination at stage $\beta$, we can write $T=\sum_ju^{(j)}\otimes v^{(j)}$ with $u^{(j)},v^{(j)}\in V_\beta$ and $F_{P_\beta}(u^{(j)},v^{(j)})=0$.
+The same zero holds in $B$, so $T\in Z_2(F_P)$.
+Theorem~\ref{thm:reduction} gives zero product determination of $M(B,P)$.
+\end{proof}
+
+We deduce the first positive infinite-dimensional class.
+
+\begin{corollary}\label{cor:eventually-constant}
+Let $I$ be an infinite set and let $F$ be a field.
+Let $B_I^\infty$ be the algebra of functions $f:I\to F$ that are constant outside a finite set, with pointwise operations.
+Then $B_I^\infty$ is an infinite-dimensional zero product determined $F$-algebra, and $M(B_I^\infty,P)$ is zero product determined for every $n\ge1$ and every $P\in M_n(B_I^\infty)$.
+\end{corollary}
+
+\begin{proof}
+For a finite set $S\subset I$ let $B_S$ be the subalgebra of functions constant outside $S$.
+Then $B_S\cong F^{|S|+1}$ is a finite product of copies of $F$.
+Theorem~\ref{thm:semisimple} shows that $M(B_S,Q)$ is zero product determined for every $Q$, because every division component is $F$.
+The algebras $B_S$ form a directed union with union $B_I^\infty$.
+Theorem~\ref{thm:directed-unions}(ii) gives the Munn algebra claim, and Theorem~\ref{thm:directed-unions}(i) gives the algebra claim.
+The algebra $B_I^\infty$ is infinite-dimensional because $I$ is infinite.
+\end{proof}
+
+We construct the second positive infinite-dimensional class.
+
+\begin{theorem}\label{thm:amplified-colimit}
+Let $D$ be a finite-dimensional division $F$-algebra with $d=\dim_FD\ge2$, and let $r\ge2$.
+Let $B_m=M_{r^m}(D)$ with the unital embeddings $A\mapsto\operatorname{diag}(A,\dots,A)$ with $r$ copies, and let $B^{\mathrm{amp}}=\varinjlim_mB_m$.
+Then $B^{\mathrm{amp}}$ is an infinite-dimensional simple zero product determined $F$-algebra, and $M(B^{\mathrm{amp}},P)$ is zero product determined for every $n\ge1$ and every $P\in M_n(B^{\mathrm{amp}})$.
+\end{theorem}
+
+\begin{proof}
+Every $B_m=M_{r^m}(D)$ is simple and is generated by idempotents by Lemma~\ref{lem:idempotent-generation}.
+Hence every $B_m$ is zero product determined by Theorem~\ref{thm:recall-idempotent}.
+The directed union is zero product determined by Theorem~\ref{thm:directed-unions}(i).
+It is simple: a nonzero ideal contains a nonzero element of some $B_m$, and then it contains $B_m$ because $B_m$ is simple; since the embeddings are unital, it contains $1_B$.
+It is infinite-dimensional because $\dim_FB_m=r^{2m}d$ grows without bound.
+
+Let $P\in M_n(B^{\mathrm{amp}})$ and choose $m_0$ with $P$ defined over $B_{m_0}$.
+For $m\ge m_0$ let $\widehat P_m\in M_{nr^m}(D)$ be the block matrix.
+Each entry of $P$ is embedded as $r^{m-m_0}$ diagonal copies of its block at stage $m_0$.
+After permuting rows and columns, $\widehat P_m$ is block diagonal with $r^{m-m_0}$ copies of $\widehat P_{m_0}$.
+Thus $\operatorname{rank}_D\widehat P_m=r^{m-m_0}\operatorname{rank}_D\widehat P_{m_0}$.
+If the initial rank is $0$ or at least $2$, every stage satisfies the criterion of Theorem~\ref{thm:semisimple}.
+If the initial rank is $1$, then for every $m\ge m_0+1$ the rank is at least $r\ge2$, so every stage there satisfies the criterion.
+Theorem~\ref{thm:directed-unions}(ii) gives the conclusion for $M(B^{\mathrm{amp}},P)$.
+\end{proof}
+
+We end the mathematical part with a remark on the balanced tensor ring from another problem.
+
+\begin{remark}\label{rem:p41-ring}
+The noncommutative torsion ring of the balanced tensor problem is not an $F$-algebra for any field $F$.
+Its additive group has elements of all finite orders.
+A field algebra in characteristic $p$ has additive exponent $p$, and a field algebra in characteristic $0$ is torsion-free.
+Hence that ring is not an eligible coefficient algebra in the Munn algebra setting.
+\end{remark}
+
+\section{Exact checks and reproduction}\label{sec:checks}
+
+This section describes the exact finite computations that support the examples and the tables.
+Two standalone checkers accompany the paper. % claim-ok: description of the published exact checkers
+They use Python 3 with the standard library only. % claim-ok: description of the published exact checkers
+They use exact arithmetic over the prime fields $\mathbb F_2$, $\mathbb F_3$ and $\mathbb F_5$. % claim-ok: description of the published exact checkers
+We list their checks in order. % claim-ok: description of the published exact checkers
+The first checker verifies the structure constants and associativity of all test coefficient algebras. % claim-ok: description of the published exact checkers
+It verifies the values of $\dim I$, $\dim\ker\widetilde F_P$, $\dim Z_2(F_P)$, $\dim T(F_P)$, $\dim\ker\mu_A$, $\dim Z_2(A)$ and $\dim T(A)$ for the tested sandwich matrices over $\mathbb F_2$ and $\mathbb F_3$. % claim-ok: description of the published exact checkers
+It verifies the reduction and dimension formulas against direct enumeration of the Munn algebra in three model cases. % claim-ok: description of the published exact checkers
+It verifies that every field-coefficient Munn algebra of size $n=2$ over $\mathbb F_2$ and $\mathbb F_3$ and of size $n=3$ over $\mathbb F_2$ is zero product determined. % claim-ok: description of the published exact checkers
+It verifies the explicit witnesses in $\ker\widetilde F_P\setminus Z_2(F_P)$ and the separating forms for the dual-number, truncated-ring and cube-zero examples. % claim-ok: description of the published exact checkers
+It verifies the base-field examples $F_4/F_2$ and $F_9/F_3$. % claim-ok: description of the published exact checkers
+The second checker verifies the Smith normal form over $\mathbb F_2[t]/(t^3)$ for all $4096$ matrices of size $2$. % claim-ok: description of the published exact checkers
+It verifies all $25$ Smith valuation rows for $k=3$ and $k=4$ and size $n=2$ over both fields, and selected rows for $k=5$ over $\mathbb F_2$. % claim-ok: description of the published exact checkers
+It verifies the witness tensors $T_{s,r}$ and the zero-product balanced criterion on a basis of $W$. % claim-ok: description of the published exact checkers
+It verifies the non-split example $B=M_2(\mathbb F_4)$ over $\mathbb F_2$ and the split-basic example $B=A(I,I)$ over both fields. % claim-ok: description of the published exact checkers
+Each checker prints a final line with the word \texttt{PASSED} and exits with code zero. % claim-ok: description of the published exact checkers
+
+We run both checkers from their published directory and record the output in the repository. % claim-ok: description of the published exact checkers
+The first checker prints \texttt{ALL P50 A08 MUNN ALGEBRAS CHECKS PASSED} in about fifteen seconds. % claim-ok: description of the published exact checkers
+The second checker prints \texttt{ALL P54 A08 MUNN FOLLOWUP CHECKS PASSED} in about fourteen seconds. % claim-ok: description of the published exact checkers
+
+\begin{thebibliography}{99}
+
+\bibitem[Bre\v{s}ar(2021)]{Bresar2021}
+M. Bre\v{s}ar:
+\emph{Zero Product Determined Algebras}.
+Frontiers in Mathematics, Birkh\"auser/Springer, Cham (2021).
+DOI 10.1007/978-3-030-80242-4.
+
+\bibitem[Gardella and Thiel(2023)]{GardellaThiel2023}
+E. Gardella, H. Thiel:
+\emph{Zero-product balanced algebras}.
+Linear Algebra Appl. \textbf{670}, 121--153 (2023).
+arXiv:2210.07891.
+
+\bibitem[Yu, Luo and Li(2024)]{YuLuoLi2024}
+B. Yu, K. Luo, J. Li:
+\emph{Zero product and zero Jordan product determined Munn algebras}.
+Preprint arXiv:2407.00892 (2024).
+
+\end{thebibliography}
+
+\end{document}
