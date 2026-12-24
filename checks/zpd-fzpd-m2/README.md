@@ -28,4 +28,4 @@ The command runs six exact checks and prints `ALL ZPD-FZPD-M2 CHECKS PASSED` wit
 
 The certificate files are `p34/data/v0_f3_classes.json`, `p34/data/v0_f4_classes.json`, `p34/data/f2_lifts_f4.json`, `p34/data/explicit_examples.json`, `p34/data/support3_f3_exact.json`, `p34/data/support4_f3_exact.json` and the files in `p40/data/`.
 
-The certificate files are listed in `SHA256SUMS` together with all scripts in this directory. This check is a standalone archive and is not part of the Lean library in `lean-omm/`.
+The certificate files are listed in `SHA256SUMS` together with all scripts in this directory. This check is a standalone archive and is not part of the Lean library in `lean/`.

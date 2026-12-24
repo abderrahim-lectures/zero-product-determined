@@ -27,4 +27,4 @@ $\mathbb F_2$, $\mathbb F_3$ and $\mathbb F_5$.
 
 The checked statements are listed in `certificate.tsv`.
 The files are listed in `SHA256SUMS`. This check is a standalone archive and
-is not part of the Lean library in `lean-omm/`.
+is not part of the Lean library in `lean/`.

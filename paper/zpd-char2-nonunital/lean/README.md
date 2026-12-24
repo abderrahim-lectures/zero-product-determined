@@ -7,4 +7,4 @@ The declarations are:
 - `isZJPDAlgebra_of_commutative_of_charP_two` and `isZJPDAlgebra_of_commutative_ring_of_charP_two` (Theorem `thm:comm-char2`);
 - `dualNumber_isZJPDAlgebra`, `dualNumber_not_isZPDAlgebra`, `dualNumber_Z2Algebra` and `dualNumber_witness_ker_not_Z2` (Corollary `cor:dual-char2`).
 
-The remaining results of the paper are recorded in `ledger/projects/zpd-char2-nonunital/formalization-debt.md`. The public mirror copies this file at `lean-omm/Research/Zpd/Foundation.lean`.
+The remaining results of the paper are recorded in `ledger/projects/zpd-char2-nonunital/formalization-debt.md`. The public mirror copies this file at `lean/Research/Zpd/Foundation.lean`.

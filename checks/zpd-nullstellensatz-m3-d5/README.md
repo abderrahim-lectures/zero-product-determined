@@ -25,4 +25,4 @@ The word values at $T$ and the permutation signs are listed in
 `certificate.tsv`.
 
 The files are listed in `SHA256SUMS`. This check is a standalone archive and
-is not part of the Lean library in `lean-omm/`.
+is not part of the Lean library in `lean/`.

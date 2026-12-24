@@ -23,4 +23,4 @@ d = 3 over F_2. The general results for every field and every n are proved in
 the paper.
 
 The files are listed in `SHA256SUMS`. This check is a standalone archive and is
-not part of the Lean library in `lean-omm/`.
+not part of the Lean library in `lean/`.

@@ -1,5 +1,5 @@
 \documentclass[]{interact}
-% Version: v2 (2026-12-23) — A_3 s=0 over infinite fields and F_2, F_3, F_4; finite-field reduction
+% Version: v3 (2026-12-24) — rational-hit theorem and m_K(A_3)=40 over every field
 % Search skipped: elicit (no Elicit MCP tool is connected in this session; the prior-art sweep for the series is recorded with zpd-affine-rank-dim7)
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -29,8 +29,8 @@
 
 \allowdisplaybreaks
 \raggedbottom
-\newcommand{\paperversion}{2}
-\newcommand{\releaseDate}{2026/12/23}
+\newcommand{\paperversion}{3}
+\newcommand{\releaseDate}{2026/12/24}
 
 \begin{document}
 \title{Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$}
@@ -54,8 +54,11 @@ It follows that $m(A_4)=40$ over every field.
 For $A_3$ we prove the bounds $40\le m(A_3)\le 41$ over every field.
 We prove that every affine codimension-three subspace of $K_3$ meets rank at most two over every infinite field.
 We prove the same codimension-three statement over $\mathbb F_2$, $\mathbb F_3$ and $\mathbb F_4$ by exact SAT certificates.
-For a finite field $K$ with $|K|\ge5$ we reduce the codimension-three statement to a rational-hit condition on allbad spaces and prove $40\le m_K(A_3)\le 41$.
-It follows that $m_K(A_3)=40$ over every infinite field and over $\mathbb F_2$, $\mathbb F_3$ and $\mathbb F_4$.
+For a finite field $K$ with $|K|\ge5$ we reduce the codimension-three statement to the rational-hit condition that for every three-dimensional allbad subspace $W$ and every marked functional $c$ on $W$, there is a $K$-rational $2$-plane $L$ with $c(W\cap K_L^\perp)=0$.
+We prove this condition by a clean-hyperplane argument and a rank-at-most-two lift lemma.
+In the block case we use two facts: either the row pairs satisfy a fixed linear relation, or all rows lie in one line.
+We obtain $m_K(A_3)=40$ for every field $K$.
+Together with $m(A_4)=40$, this gives the exact values of $m(A_3)$ and $m(A_4)$ over every field.
 \end{abstract}
 
 \begin{keywords}
@@ -155,6 +158,7 @@ Section~\ref{sec:slices} eliminates the slice dimensions two and one.
 Section~\ref{sec:s0} proves the codimension-three statement for $A_4$.
 Section~\ref{sec:a3-infinite} proves the codimension-three statement for $A_3$ over every infinite field.
 Section~\ref{sec:a3-finite} proves it over $\mathbb F_2$, $\mathbb F_3$ and $\mathbb F_4$ and reduces it over finite fields $|K|\ge5$.
+Section~\ref{sec:rational-hit} proves the rational-hit statement over every field with $|K|\ge5$.
 Section~\ref{sec:main} proves the exact values.
 Section~\ref{sec:checks} lists the exact certificates.
 
@@ -1033,13 +1037,211 @@ Hence $m_K(A_3)=40$.
 This proves the proposition.
 \end{proof}
 
-We record the remaining finite-field point.
+The remaining finite-field point, the rational-hit statement for every finite field with $|K|\ge5$, is proved in Section~\ref{sec:rational-hit}.
 
-\begin{remark}\label{rem:a3-finite-open}
-For a generic allbad space $W$ the line map $L\mapsto W\cap K_L^\perp$ is induced by a linear map from $\Lambda^2K^4$ to $W$.
-In that case the hit locus is a hyperplane section of the Klein quadric, and it has a $K$-point over every field.
-For arbitrary allbad $W$ this linearity statement is the remaining open point of the finite-field case.
-\end{remark}
+\section{The rational-hit statement for finite fields}\label{sec:rational-hit}
+
+Throughout this section $K$ is a field with $|K|\ge5$, $K_3$ is the $23$-dimensional kernel block of Definition~\ref{def:kernels}, and $K_3^*=M_{7\times4}(K)/E$ under the trace pairing, where $E=K_3^\perp$. For a $2$-plane $L\le K^4$ we write $K_L=\{A\in K_3:A|_L=0\}$ and $K_L^\perp=(E+K^7\otimes L)/E\le K_3^*$. A $3$-dimensional subspace $W\le K_3^*$ is allbad when $W\cap K_L^\perp\ne\{0\}$ for every $L\in\operatorname{Gr}(2,4)(\bar K)$. A marked functional is a nonzero $c\in W^*$. We prove the rational-hit statement used in Proposition~\ref{prop:a3-finite-reduction}.
+
+We begin with the lift criterion for a rank-at-most-two matrix.
+
+\begin{lemma}\label{lem:lift-rank-two}
+Let $W\le K_3^*$ be allbad, let $c\in W^*$ be marked, and suppose that there is a $K$-rational matrix $A\in K_3$ of rank at most two with
+\[
+\langle w,A\rangle=c(w)\qquad(w\in W).
+\]
+Then $c(W\cap K_L^\perp)=0$ for some $K$-rational $2$-plane $L\le K^4$.
+\end{lemma}
+
+\begin{proof}
+Since $\operatorname{rank}A\le2$, the kernel $\ker(A:K^4\to K^7)$ has dimension at least two and contains a $K$-rational $2$-plane $L$. Then $A\in K_L$. For every $w\in W\cap K_L^\perp$ we have $\langle w,A\rangle=0$ because $w$ annihilates $K_L$. By the assumed identity this equals $c(w)$. Hence $c(W\cap K_L^\perp)=0$.
+\end{proof}
+
+For a linear form $\sigma\in(K^4)^*$ put $H=\ker\sigma$ and
+\[
+V_H=(E+K^7\otimes H)/E\le K_3^*.
+\]
+Call $H$ clean when all four coordinates $\sigma_0,\sigma_1,\sigma_2,\sigma_3$ are nonzero. For $u=(u_0,u_1,u_2,u_3)$ with $u_0u_3\ne0$ the subspace $V_u$ is cut out by the two linear forms
+\[
+\begin{aligned}
+\alpha_u(w)&=u_0^2w_{17}+u_0u_2w_{18}+u_0u_3w_{19}
+             -u_0u_1w_6-u_1^2w_7-u_1u_2w_8-u_1u_3w_9,\\
+\beta_u(w)&=u_0^2w_{20}+u_0u_2w_{21}+u_0u_3w_{22}
+             -u_0u_1w_{10}-u_1^2w_{11}-u_1u_2w_{12}-u_1u_3w_{13}.
+\end{aligned}
+\tag{8.1}
+\]
+Define
+\[
+Z:=\bigcap_{u_0u_3\ne0}V_u
+   =\operatorname{span}\{w_0,w_1,w_2,w_3,w_4,w_5,w_{14},w_{15},w_{16}\},
+   \qquad \dim Z=9. \tag{8.2}
+\]
+
+\begin{lemma}\label{lem:allbad-Z}
+Let $|K|\ge5$ and let $W\le K_3^*$ be an allbad three-dimensional subspace. There is a $K$-rational clean hyperplane $H\le K^4$ with $W\not\subseteq V_H$ unless $W\subseteq Z$.
+\end{lemma}
+
+\begin{proof}
+If $H$ is clean, then $E\cap(K^7\otimes H)=0$: every nonzero linear combination of the five generators of $E$ has a row proportional to one of $e_0,e_1,e_2,e_3$, and none of these vectors lies in $H$. Moreover the five row-evaluation vectors of $E$ are independent, so $\dim V_H=23-2=21$. Direct row reduction gives (8.1) and hence (8.2).
+
+Suppose that $W\subseteq V_\sigma$ for every $\sigma\in(K^*)^4$. Fix $w\in W$. Then $\alpha_\sigma(w)$ and $\beta_\sigma(w)$ have degree at most two in each variable and vanish on $(K^*)^4$. Since $|K^*|\ge4>2$, the grid lemma gives that both polynomials vanish identically on $K^4$. Hence $W\subseteq V_\sigma$ for every $\sigma$ with $\sigma_0\sigma_3\ne0$, which means $W\subseteq Z$ by (8.2). Therefore, if $W\not\subseteq Z$, some $K$-rational clean $H$ has $W\not\subseteq V_H$.
+\end{proof}
+
+We now prove the rational-hit theorem.
+
+\begin{theorem}\label{thm:rational-hit}
+Let $K$ be a field with $|K|\ge5$, let $W\le K_3^*$ be a three-dimensional allbad subspace, and let $c\in W^*$ be marked. Then there is a $K$-rational $2$-plane $L\le K^4$ with $c(W\cap K_L^\perp)=0$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:allbad-Z} there are two cases.
+
+\emph{Case I: $W\not\subseteq Z$.} Choose a $K$-rational clean hyperplane $H$ with $W\not\subseteq V_H$. Since $\operatorname{codim}V_H=2$ and $\dim W=3$, we have $1\le\dim W_H\le2$ for $W_H=W\cap V_H$.
+
+If $\dim W_H=1$, choose $0\ne b\in W_H$. Since $E\cap(K^7\otimes H)=0$, the subspace $V_H$ identifies with $K^7\otimes H$ and $b$ has a unique representative matrix $N$ with rows in $H$. For every $2$-plane $L\le H$ we have $K_L^\perp\subseteq V_H$, so $W\cap K_L^\perp\subseteq Kb$; allbadness forces $W\cap K_L^\perp=Kb$ for every $L\le H$ over $\bar K$. Hence the rows of $N$ lie in every $2$-plane $L\le H$, and intersecting over $L$ gives $N=0$, a contradiction. Therefore $\dim W_H=2$.
+
+Set $U=W_H\le K^7\otimes H$ and choose a basis $w_1,w_2$ of $U$. We view $U$ as a subspace of $K^7\otimes H$ by the identification above; write $\operatorname{row}_i(w)$ for the row vectors in $H$. For a nonzero $\ell\in H^*$ put $L_\ell=\ker\ell\le H$. Then
+\[
+B(L_\ell)=W\cap K_{L_\ell}^\perp
+=U\cap(K^7\otimes L_\ell)
+=\ker\bigl(\rho_\ell:U\to K^7,\ w\mapsto(\ell(\operatorname{row}_i(w)))_{i=1}^7\bigr).
+\]
+Allbadness gives $\operatorname{rank}\rho_\ell\le1$ for every $\ell\in\mathbb P(H^*)(\bar K)$. Put
+$a_i(\ell)=\ell(\operatorname{row}_i(w_1))$ and $b_i(\ell)=\ell(\operatorname{row}_i(w_2))$. All $2\times2$ minors $a_ib_j-a_jb_i$ vanish on $\mathbb P(H^*)(\bar K)$ and hence identically in $K[\ell_0,\ell_1,\ell_2]$. Choose $i_0$ with $(a_{i_0},b_{i_0})\ne(0,0)$. If $a_{i_0},b_{i_0}$ were dependent, the minors would force $w_2=\lambda w_1$, a contradiction; similarly one of them cannot vanish. Thus $a_{i_0},b_{i_0}$ are coprime linear forms, and $a_{i_0}b_j=a_jb_{i_0}$ gives constants $c_j\in K$ with
+\[
+a_j=c_ja_{i_0},\qquad b_j=c_jb_{i_0}\qquad(1\le j\le7).
+\]
+Writing $v_1=\operatorname{row}_{i_0}(w_1)$, $v_2=\operatorname{row}_{i_0}(w_2)$, $c=(c_1,\dots,c_7)$ and $V=\langle v_1,v_2\rangle\le H$, we obtain $U=c\otimes V$ and
+\[
+B(L)=K\cdot\bigl(c\otimes(V\cap L)\bigr) \tag{8.3}
+\]
+for every $2$-plane $L\le H$, with $\dim(V\cap L)\ge1$.
+
+If $c|_U=0$, choose any $K$-rational $2$-plane $L\le H$. Since $W\cap K_L^\perp\subseteq W\cap V_H=U$, we get $c(W\cap K_L^\perp)=0$. If $c|_U\ne0$, define a nonzero $K$-linear functional on $V$ by $f(v)=c([c\otimes v])$. This is well defined: if $c\otimes v\in E$, then $c\otimes v=0$ in $K^7\otimes H$ because $E\cap(K^7\otimes H)=0$. Let $R_0=\ker f$, a $K$-rational line in $V$. The $2$-planes $L\le H$ containing $R_0$ form $\mathbb P(H/R_0)\cong\mathbb P^1$, so there are $|K|+1$ of them over $K$; at most one is $V$. Choose another such $L$. Then $V\cap L=R_0$ and, by (8.3), $B(L)=K\cdot(c\otimes R_0)$, on which $c$ vanishes. This completes Case I.
+
+\emph{Case II: $W\subseteq Z$.} Write a class $z\in Z$ in block coordinates
+\[
+z=(a,b,c),\qquad a,b,c\in K^3,
+\]
+with $a=(w_0,w_1,w_2)$, $b=(w_3,w_4,w_5)$ and $c=(w_{14},w_{15},w_{16})$. A representative matrix has
+\[
+\operatorname{row}_0=(0,a_0,a_1,a_2),\quad
+\operatorname{row}_1=(0,b_0,b_1,b_2),\quad
+\operatorname{row}_4=(c_0,c_1,c_2,0),
+\]
+and all other rows zero. Let $A,B,C:W\to K^3$ be the three block projections.
+
+For $L=\ker u\cap\ker v$ avoiding $e_0,e_3$, direct row reduction gives
+\[
+z\in K_L^\perp\iff
+ \alpha_L\cdot a=0,\quad
+ \alpha_L\cdot b=0,\quad
+ \kappa_L\cdot c=0, \tag{8.4}
+\]
+where
+\[
+\begin{gathered}
+\alpha_L=(v_0u_1-u_0v_1,\ v_0u_2-u_0v_2,\ v_0u_3-u_0v_3),\\
+\kappa_L=(v_3u_0-u_3v_0,\ v_3u_1-u_3v_1,\ v_3u_2-u_3v_2).
+\end{gathered}
+\]
+For $L=\langle e_0,v\rangle$ with $v=(0,v_1,v_2,v_3)$ not parallel to $e_1$,
+\[
+z\in K_L^\perp\iff
+ a\in K(v_1,v_2,v_3),\quad
+ b\in K(v_1,v_2,v_3),\quad
+ (c_1,c_2)\parallel(v_1,v_2). \tag{8.5}
+\]
+For $L=\langle e_3,v\rangle$ with $v=(v_0,v_1,v_2,0)$,
+\[
+z\in K_L^\perp\iff
+ (a_0,a_1)\parallel(v_1,v_2),\quad
+ (b_0,b_1)\parallel(v_1,v_2),\quad
+ c\parallel(v_0,v_1,v_2). \tag{8.6}
+\]
+Here $(x,y)\parallel(0,0)$ means $x=y=0$.
+
+Define the bihomogeneous polynomial
+\[
+D(\alpha,\kappa)=\det
+\begin{pmatrix}
+\alpha A\\
+\alpha B\\
+\kappa C
+\end{pmatrix}.
+\]
+For a plane $L$ avoiding $e_0,e_3$ with $L^\perp=\langle u,v\rangle$ and $p_{ij}=u_iv_j-u_jv_i$, we have $\alpha_L=(-p_{01},-p_{02},-p_{03})$ and $\kappa_L=(p_{03},p_{13},p_{23})$, so $\alpha_{L,3}+\kappa_{L,0}=0$ and $p_{03}=-\alpha_{L,3}$. Conversely, over $\bar K$ every pair $(\alpha,\kappa)$ with $\alpha_3+\kappa_0=0$ and $p_{03}=-\alpha_3\ne0$ is realized by a Plücker vector and a $2$-plane $L$. Allbadness on this dense set gives $D(\alpha_L,\kappa_L)=0$. Fix $\alpha$ with $\alpha_3\ne0$. As a function of $\kappa$, $D(\alpha,\kappa)$ is a homogeneous linear form vanishing on the affine plane $\kappa=(-\alpha_3,\kappa_1,\kappa_2)$; hence all its coefficients vanish. Thus
+\[
+D(\alpha,\kappa)=0\qquad\text{for all }\alpha,\kappa\in K^3. \tag{8.7}
+\]
+
+We also use the following elementary classification.
+
+\begin{claim}\label{lem:rank-one-linear-space}
+Let $V$ be a vector space of dimension at least two and let $S\le V\oplus V$ be a linear subspace such that every $(u,v)\in S$ has $u,v$ dependent. Then either $ru+sv=0$ for all $(u,v)\in S$ for some $(r,s)\ne(0,0)$, or all $u$ and $v$ occurring in $S$ lie in one fixed $1$-dimensional subspace of $V$.
+\end{claim}
+
+\begin{proof}
+Projectivizing in $\mathbb P(V\oplus V)$ places $S$ in the Segre determinantal quadric $\{(u,v):u\wedge v=0\}\cong\mathbb P(V)\times\mathbb P^1$ (for $\dim V=2$; for larger $V$ apply the argument to any two-dimensional quotient containing the data). Its maximal linear subspaces are the two rulings: either a fixed linear relation $ru+sv=0$, including $(r,s)=(1,0)$ or $(0,1)$, or $u,v$ both lying in a fixed line of $V$.
+\end{proof}
+
+Let $Z_3$ be the subspace of classes $(0,0,c)$, so $Z_3$ is the $C$-block. We treat the cases $\dim(W\cap Z_3)$.
+
+\emph{Case II.a: $\dim(W\cap Z_3)=0$.} Then $(A,B):W\to K^6$ is injective. Every marked functional $c$ on $W$ extends to a linear functional $\lambda$ on $K^6$. Choose the six parameters $q_0,\dots,q_5$ representing $\lambda$ and set the other $q_i$ to zero. The corresponding matrix $A_0\in K_3$ has at most rows $0$ and $1$ nonzero, hence rank at most two, and $\langle w,A_0\rangle=c(w)$ for every $w\in W$ because $W\subseteq Z$. Lemma~\ref{lem:lift-rank-two} gives a rational hit.
+
+\emph{Case II.b: $\dim(W\cap Z_3)\ge2$.} Put $U=W\cap Z_3$, of dimension two or three. The $C$-projection is injective on $U$, so $\operatorname{rank}C\ge2$.
+
+If $\operatorname{rank}C=3$, then $C:W\to K^3$ is an isomorphism. Let $c$ be marked and define $\ell\in(K^3)^*$ by $\ell(C(w))=c(w)$. Set $q_{14}=\ell_0$, $q_{15}=\ell_1$, $q_{16}=\ell_2$ and all other $q_i=0$. The matrix has only rows $4$ and $6$ possibly nonzero, namely $\operatorname{row}_4=(\ell_0,\ell_1,\ell_2,0)$ and $\operatorname{row}_6=(0,-\ell_2,0,0)$, so its rank is at most two and $\langle w,A_0\rangle=\ell(C(w))=c(w)$ on $W$. Lemma~\ref{lem:lift-rank-two} applies.
+
+If $\operatorname{rank}C=2$, then $\dim U=2$ and $W=U\oplus Kz$ with $z=(a,b,0)$ and $C(z)=0$. We claim that the first two coordinates of $a$ and $b$ vanish. Put $P_a=(a_0,a_1)$ and $P_b=(b_0,b_1)$ and suppose $(P_a,P_b)\ne(0,0)$. For $L_v=\langle e_3,v\rangle$ with $v=(v_0,v_1,v_2,0)$, formula (8.6) shows that a nonzero multiple of $z$ can lie in $W\cap K_{L_v}^\perp$ only if the direction of $(v_1,v_2)$ agrees with that of $P_a$ (when $P_a\ne0$) and of $P_b$ (when $P_b\ne0$). Thus at most one projective direction $d\in\mathbb P^1$ allows a contribution from $z$. Fix another direction $d$ and write $v=(v_0,v_1,v_2,0)$ with $[v_1:v_2]=d$. As $v_0$ varies, the projective points $[v]$ fill a line $L_d$ in the plane of $[v_0:v_1:v_2]$. Since $C(U)$ is a $2$-plane in $K^3$, all possible $C(u)$ lie on the projective line $\mathbb P(C(U))$. Choose $d$ with $L_d\ne\mathbb P(C(U))$ and choose $[v]\in L_d$ outside $\mathbb P(C(U))$. Any nonzero element of $W\cap K_{L_v}^\perp$ comes from $U$, and formula (8.6) would force $C(u)\parallel v$ for some $0\ne u\in U$, contradicting $[v]\notin\mathbb P(C(U))$. Hence $P_a=P_b=0$, so $z=(0,0,a;0,0,b;0)$.
+
+Now let $c$ be marked. Choose $\ell\in(K^3)^*$ extending $c|_U$ under the identification $u\mapsto C(u)$ on $U$. Since $(a,b)\ne(0,0)$, choose $\lambda,\mu\in K$ with $\lambda a+\mu b=c(z)$. Set
+\[
+\begin{gathered}
+q_{14}=\ell_0,\quad q_{15}=\ell_1,\quad q_{16}=\ell_2,\quad
+q_{10}=0,\quad q_{22}=1,\\
+q_0=-\lambda\ell_2,\quad q_1=0,\quad q_2=\lambda,\quad
+q_3=-\mu\ell_2,\quad q_4=0,\quad q_5=\mu,
+\end{gathered}
+\]
+and all other $q_i=0$. The matrix has
+\[
+\operatorname{row}_0=\lambda\,\operatorname{row}_6,\quad
+\operatorname{row}_1=\mu\,\operatorname{row}_6,\quad
+\operatorname{row}_4=(\ell_0,\ell_1,\ell_2,0),\quad
+\operatorname{row}_6=(0,-\ell_2,0,1),
+\]
+and all other rows zero; it has rank at most two. For $u\in U$ we have $\langle u,A_0\rangle=\ell(C(u))=c(u)$, and since $z$ has only the coordinates $w_2=a$ and $w_5=b$, we get $\langle z,A_0\rangle=q_2a+q_5b=\lambda a+\mu b=c(z)$. Since $W=U\oplus Kz$, Lemma~\ref{lem:lift-rank-two} applies.
+
+\emph{Case II.c: $\dim(W\cap Z_3)=1$.} Write $W\cap Z_3=Kw_z$ with $w_z=(0,0,c^*)$ and $c^*\ne0$. Then $A(w_z)=B(w_z)=0$ and $C(w_z)=c^*\ne0$, so $\operatorname{rank}C\ge1$. We first show that either $A=0$ or $B=\lambda A$ on $W$.
+
+If $\operatorname{rank}C=3$, then for every $\alpha\in(K^3)^*$ equation (8.7) gives $\det(\alpha A,\alpha B,\eta)=0$ for every $\eta\in W^*$. Hence $\alpha A,\alpha B$ are dependent for every $\alpha$. Claim~\ref{lem:rank-one-linear-space} in $V=W^*$ gives either $rA+sB=0$ with $(r,s)\ne(0,0)$, or all rows of $A,B$ lie in one line. The second case gives $\dim\ker(A,B)\ge2$, contradicting $\dim(W\cap Z_3)=1$. Thus $rA+sB=0$.
+
+If $\operatorname{rank}C=2$ and some $\alpha$ makes $\alpha A,\alpha B$ independent, then (8.7) forces $\operatorname{im}(C^*)\subseteq\operatorname{span}(\alpha A,\alpha B)$. On the nonempty open where $\alpha A,\alpha B$ are independent, both lie in $R_C=\operatorname{im}C^*$; by linearity all rows of $A,B$ lie in $R_C$. Together with the rows of $C$ they span a space of dimension at most two in $W^*$, contradicting that the coordinates embed $W$ into the $9$-dimensional space $Z$. Hence $\alpha A,\alpha B$ are always dependent, and Claim~\ref{lem:rank-one-linear-space} gives $rA+sB=0$; again the common-line alternative contradicts $\dim(W\cap Z_3)=1$.
+
+If $\operatorname{rank}C=1$, write $C(w)=\gamma(w)c_0$ with $0\ne\gamma\in W^*$ and $0\ne c_0\in K^3$. Since $c^*\ne0$, we have $\gamma(w_z)\ne0$ and $c_0\parallel c^*$. Choose $\kappa$ with $\kappa(c_0)\ne0$; (8.7) gives $\det(\alpha A,\alpha B,\gamma)=0$ for all $\alpha$. In the quotient $V=W^*/K\gamma$ of dimension two, the images of $\alpha A,\alpha B$ are dependent for all $\alpha$. Claim~\ref{lem:rank-one-linear-space} gives either a relation $r\alpha A+s\alpha B\in K\gamma$ for all $\alpha$, or a common line. The common-line case restricts $(A,B)$ on the $2$-plane $\ker\gamma$ to rank at most one; a nonzero vector in its kernel has $A=B=0$ and $\gamma=0$, hence all blocks vanish, contradicting the embedding of $W$ into $Z$. In the relation case, $rA+sB=\gamma\otimes v_0$ for some $v_0\in K^3$. Evaluating at $w_z$ (where $A=B=0$ and $\gamma\ne0$) gives: if $s\ne0$, then after writing $B=\lambda A+\gamma\otimes v_0'$ we get $v_0=0$ and $B=\lambda A$; if $s=0$, then $A=0$. Thus either $A=0$ or $B=\lambda A$.
+
+\emph{Subcase $A=0$.} Then $W\subseteq Z_2\oplus Z_3$ and $\dim(W\cap Z_3)=\dim\ker B=1$, so $\operatorname{rank}B=2$. We show that $w_z=q_{14}$, that is, $c^*=(c^*_0,0,0)$. If $(c^*_1,c^*_2)\ne(0,0)$, choose an $e_0$-plane $L=\langle e_0,v\rangle$ with $v=(0,v_1,v_2,v_3)$ not parallel to $e_1$, whose direction $[v_1:v_2:v_3]$ lies outside $\mathbb P(\operatorname{im}B)$ and for which $(v_1,v_2)$ is not parallel to $(c^*_1,c^*_2)$. Such a $v$ exists over $\bar K$. In (8.5), $w_z$ cannot contribute because $(c^*_1,c^*_2)$ is not parallel to $(v_1,v_2)$; any other $w\in W\cap K_L^\perp$ would have $0\ne B(w)\in Kv$, so $[v]\in\mathbb P(\operatorname{im}B)$, excluded. Hence $W\cap K_L^\perp=0$, contradicting allbadness. Therefore $(c^*_1,c^*_2)=(0,0)$; rescaling $w_z$ gives $w_z=q_{14}$.
+
+Choose a basis $r_1,r_2$ of $\operatorname{im}B$ and lifts $w_1,w_2\in W$ with $B(w_i)=r_i$ and $w_{14}(w_i)=0$ (adding multiples of $w_z=q_{14}$ changes only the $w_{14}$-coordinate). For a marked functional $c$, write $c_i=c(w_i)$ and $c_z=c(w_z)$. Choose $x\in K^3$ with $r_1\cdot x=c_1$ and $r_2\cdot x=c_2$, and set $q_3=x_0$, $q_4=x_1$, $q_5=x_2$, $q_{14}=c_z$ and all other $q_i=0$. The matrix has only rows $1$ and $4$ possibly nonzero, namely $\operatorname{row}_1=(0,x_0,x_1,x_2)$ and $\operatorname{row}_4=(c_z,0,0,0)$, so rank at most two, and $\langle w_i,A_0\rangle=c_i$, $\langle w_z,A_0\rangle=c_z$, hence $\langle w,A_0\rangle=c(w)$ on $W$. Lemma~\ref{lem:lift-rank-two} applies.
+
+\emph{Subcase $B=\lambda A$.} Then $A(w_z)=B(w_z)=0$; if $A(w)=0$ then $B(w)=\lambda A(w)=0$, so $w\in W\cap Z_3=Kw_z$. Thus $\ker A=Kw_z$ and $\operatorname{rank}A=2$. Put $R=\operatorname{im}A$, a $2$-plane in $K^3$. Choose $v\in\bar K^3$ with $v\notin R$ and $v$ not parallel to $e_1$. For $L=\langle e_0,v\rangle$, formula (8.5) and allbadness give $W\cap K_L^\perp\ne0$. Every $w$ in this intersection has $A(w)\in Kv\cap R=0$, so $w\in\ker A=Kw_z$. Formula (8.5) then forces $(c^*_1,c^*_2)\parallel(v_1,v_2)$. Since $v$ can be varied over at least two directions other than the at most one exceptional direction, this forces $(c^*_1,c^*_2)=(0,0)$, so again $w_z=q_{14}$ after rescaling.
+
+Choose a basis $r_1,r_2$ of $R$ and lifts $w_1,w_2\in W$ with $A(w_i)=r_i$ and $w_{14}(w_i)=0$. For $c$ marked write $c_i=c(w_i)$ and $c_z=c(w_z)$. Choose $x\in K^3$ with $r_1\cdot x=c_1$ and $r_2\cdot x=c_2$, and set $q_0=x_0$, $q_1=x_1$, $q_2=x_2$, $q_{14}=c_z$ and all other $q_i=0$. The matrix has only rows $0$ and $4$ possibly nonzero, $\operatorname{row}_0=(0,x_0,x_1,x_2)$ and $\operatorname{row}_4=(c_z,0,0,0)$, so rank at most two, and $\langle w_i,A_0\rangle=c_i$ and $\langle w_z,A_0\rangle=c_z$. Lemma~\ref{lem:lift-rank-two} gives a rational hit.
+
+This completes both cases and the proof.
+\end{proof}
+
+Combining the rational-hit theorem with the earlier results settles $A_3$ over every field.
+
+\begin{corollary}\label{cor:a3-all-fields}
+For every field $K$ we have $m_K(A_3)=40$.
+\end{corollary}
+
+\begin{proof}
+Let $K$ be a field. For infinite $K$ the value follows from Theorem~\ref{thm:a3-s0-infinite}, and for $K=\mathbb F_2,\mathbb F_3,\mathbb F_4$ from Theorem~\ref{thm:a3-s0-small}. For a finite field $K$ with $|K|\ge5$, Proposition~\ref{prop:a3-finite-reduction} reduces $m_K(A_3)=40$ to the rational-hit statement, which is Theorem~\ref{thm:rational-hit}.
+\end{proof}
 
 \section{The exact values}\label{sec:main}
 
@@ -1103,10 +1305,7 @@ This proves the corollary.
 We can now state the main theorem.
 
 \begin{theorem}\label{thm:main-a4}
-Over every field $K$, $m(A_4)=40$.
-For $A_3$ we have $40\le m_K(A_3)\le41$ over every field $K$.
-Over every infinite field $K$, and over $\mathbb F_2$, $\mathbb F_3$ and $\mathbb F_4$, we have $m_K(A_3)=40$.
-For every finite field $K$ with $|K|\ge5$ we have $40\le m_K(A_3)\le41$.
+Over every field $K$, $m(A_4)=40$ and $m_K(A_3)=40$.
 \end{theorem}
 
 \begin{proof}
@@ -1125,15 +1324,14 @@ By Lemma~\ref{lem:slice-reduction}, Proposition~\ref{prop:no-s2} and Theorem~\re
 For $s=0$ the slice is an affine codimension-three subspace of $K_3$.
 This contradicts Theorem~\ref{thm:a3-s0-infinite} or Theorem~\ref{thm:a3-s0-small}.
 Hence $m_K(A_3)\le40$, and therefore $m_K(A_3)=40$.
-For a finite field $K$ with $|K|\ge5$ the bounds follow from Proposition~\ref{prop:a3-finite-reduction}.
+For a finite field $K$ with $|K|\ge5$, Proposition~\ref{prop:a3-finite-reduction} and Theorem~\ref{thm:rational-hit} give $m_K(A_3)=40$.
 This proves the theorem.
 \end{proof}
 
-We record the open point as a remark.
+We record the earlier slice inference and its repair as a remark.
 
 \begin{remark}\label{rem:open-a3}
-The case $s=0$ for $A_3$ is proved over every infinite field by Theorem~\ref{thm:a3-s0-infinite}, and over $\mathbb F_2$, $\mathbb F_3$ and $\mathbb F_4$ by Theorem~\ref{thm:a3-s0-small}.
-For finite fields $|K|\ge5$, Proposition~\ref{prop:a3-finite-reduction} reduces $m_K(A_3)=40$ to the rational-hit statement for allbad spaces.
+The case $s=0$ for $A_3$ is proved over every infinite field by Theorem~\ref{thm:a3-s0-infinite}, over $\mathbb F_2$, $\mathbb F_3$ and $\mathbb F_4$ by Theorem~\ref{thm:a3-s0-small}, and over finite fields $|K|\ge5$ by Proposition~\ref{prop:a3-finite-reduction} and Theorem~\ref{thm:rational-hit}.
 The proof in the earlier programme inferred $T\subseteq E_\tau$ from the rank-two points of $T$.
 That inference is not valid because $T$ also contains rank-three matrices.
 Theorem~\ref{thm:pair-dichotomy} replaces it for $s=1$.
@@ -1153,10 +1351,13 @@ It checks the nine integral root matrices, the $22$ weights, the derivative tabl
 It audits the projection identity $\pi(K_3^{(\le2)})=Y\setminus E$ over $\mathbb F_2$ and $\mathbb F_3$. % claim-ok: description of the published exact checker
 That script uses Python 3 with SymPy, NumPy and python-sat (cadical195). % claim-ok: description of the published exact checker
 The publication lists the files, their dependencies and the SHA256 sums. % claim-ok: description of the published exact checker
+A third standalone script accompanies the proof of Theorem~\ref{thm:rational-hit}.
+It verifies the kernel block and the rank-one basis, the Smith normal form splitting along a general line, the net-of-quadrics chart, the $\mathbb F_5$ linear-algebra and enumeration checks, the $\mathbb F_5$ boundary spaces, and the incidence and rank-at-most-two lift certificates in characteristics $2,3,5,7$. % claim-ok: description of the published exact checker
+It prints \texttt{ALL P44 CHECKS PASSED}. % claim-ok: description of the published exact checker
 
 \begin{remark}\label{rem:certificates}
 The checks described above are collected in a single reproduction command.
-On success the command prints \texttt{ALL ZPD-AFFINE-RANK-A4 CHECKS PASSED} and returns code zero. % claim-ok: description of the published exact checker
+On success the command prints \texttt{ALL ZPD-AFFINE-RANK-A4 CHECKS PASSED}, the output of the rational-hit script ends with \texttt{ALL P44 CHECKS PASSED}, and the command returns code zero. % claim-ok: description of the published exact checker
 \end{remark}
 
 \begin{thebibliography}{99}

@@ -29,4 +29,4 @@ hyperplane choices for $R_{3b}$ and $R_{3c}$.
 The class table is listed in `certificate.tsv`.
 
 The files are listed in `SHA256SUMS`. This check is a standalone archive and
-is not part of the Lean library in `lean-omm/`.
+is not part of the Lean library in `lean/`.

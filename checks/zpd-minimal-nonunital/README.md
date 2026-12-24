@@ -34,4 +34,4 @@ exhaustive $\mathbb F_2$ normal-form slice, and the strict-upper-triangular
 equality block.
 
 The files are listed in `SHA256SUMS`. This check is a standalone archive and is
-not part of the Lean library in `lean-omm/`.
+not part of the Lean library in `lean/`.

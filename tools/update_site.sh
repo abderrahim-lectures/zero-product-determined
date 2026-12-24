@@ -16,7 +16,7 @@ fi
 
 if [ "${1:-}" = "--push" ]; then
   if [ -n "$(git status --porcelain)" ]; then
-    git add README.md CONTRIBUTORS.md docs tools paper pdf checks lean-omm
+    git add README.md CONTRIBUTORS.md docs tools paper pdf checks lean
     if ! git diff --cached --quiet; then
       git -c user.name="Abderrahim Adrabi" \
           -c user.email="184391033+abderrahim-lectures@users.noreply.github.com" \

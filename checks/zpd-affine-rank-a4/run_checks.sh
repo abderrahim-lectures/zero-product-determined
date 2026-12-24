@@ -9,4 +9,5 @@ if python3 -c 'import pysat' 2>/dev/null; then
 else
   uv run --quiet --with python-sat --with sympy --with numpy python p39_a09_a3_s0_check.py
 fi
+python3 p44_a3_allbad_check.py
 echo "ALL ZPD-AFFINE-RANK-A4 CHECKS PASSED"

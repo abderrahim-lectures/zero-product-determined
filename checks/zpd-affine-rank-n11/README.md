@@ -24,4 +24,4 @@ It runs two checks:
 2. `check_n11_logs.py` verifies the coset count, the high-kill record check, the lower $40$-flat log and the exception inputs.
 
 The certificate files are listed in `SHA256SUMS` together with all scripts in this directory.
-This check is a standalone archive and is not part of the Lean library in `lean-omm/`.
+This check is a standalone archive and is not part of the Lean library in `lean/`.

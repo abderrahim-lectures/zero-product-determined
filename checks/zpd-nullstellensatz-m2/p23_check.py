@@ -2,7 +2,7 @@
 """Exact certificate check for the degree-two and degree-four results of zpd-nullstellensatz-m2.
 
 Verifies, in exact integer arithmetic, the finite data used by
-lean-omm/Research/Zpd/MultilinearNullstellensatzM2Deg4.lean:
+lean/Research/Zpd/MultilinearNullstellensatzM2Deg4.lean:
   * the 24 words `w4` and the sign vector `s4Sign` parsed from the
     module's Lean source agree with itertools.permutations(range(4))
     in lexicographic order and with permutation sign;
@@ -17,7 +17,7 @@ from pathlib import Path
 import sympy as sp
 
 ROOT = Path(__file__).resolve().parents[2]
-LEAN_SRC = ROOT / "lean-omm" / "Research" / "Zpd" / "MultilinearNullstellensatzM2Deg4.lean"
+LEAN_SRC = ROOT / "lean" / "Research" / "Zpd" / "MultilinearNullstellensatzM2Deg4.lean"
 
 perms = list(itertools.permutations(range(4)))
 expected_w4 = [list(p) for p in perms]

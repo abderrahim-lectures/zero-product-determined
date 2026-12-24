@@ -28,4 +28,4 @@ bound $\dim\ker T_{B_q}-1$. The targets and reached ranks are listed in
 `certificate.tsv`.
 
 The files are listed in `SHA256SUMS`. This check is a standalone archive and is
-not part of the Lean library in `lean-omm/`.
+not part of the Lean library in `lean/`.
