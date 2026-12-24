@@ -845,8 +845,9 @@ def main():
     bad = page.count("katex-error") + page.count('<mspace linebreak="newline"></mspace>')
     if bad:
         raise SystemExit(f"make_site: {bad} KaTeX error(s) in docs/index.html")
-    banned = ['class="card', 'class="cell', 'res-card', 'conc-card', 'taskbox', 'leanbox']
-    found = [x for x in banned if x in page]
+    banned = ['class="card', 'class="cell', 'res-card', 'conc-card', 'taskbox', 'leanbox',
+              'axiom path', 'axiom-path', 'recorded nodes', 'open nodes']
+    found = [x for x in banned if x in page.lower()]
     if found:
         raise SystemExit("make_site: banned card/block markup in docs/index.html: " + ", ".join(found))
     import re as _re
