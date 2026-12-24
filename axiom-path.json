@@ -863,7 +863,7 @@
    "refs": [
     "GardellaThiel2023"
    ],
-   "task": "Refuted by the paper zpd-nonunital-matrix. The paper zpd-minimal-nonunital v2 proves d_min(K)=8 for every field, via the generating-number bound R_d(A)=ker m_A for d >= max{2, gen(A)} and gen(A)=dim(A/A^2) for nilpotent algebras. Ideal closure also fails."
+   "task": "Refuted by the paper zpd-nonunital-matrix. The paper zpd-minimal-nonunital v2 proves d_min(K)=8 for every field, via the generating-number bound R_d(A)=ker m_A for d >= max{2, gen(A)} and gen(A)=dim(A/A^2) for nilpotent algebras. Ideal closure also fails. P39 (2026-12-23) proves m_K(A_3)=40 over every infinite field and over F_2, F_3 and F_4, and reduces finite |K|>=5 to the allbad rational-hit statement; paper zpd-affine-rank-a4 v2."
   },
   {
    "id": "q_ring_tensor",
@@ -2928,6 +2928,59 @@
    "status": "proved",
    "depends_on": [
     "res_balanced_tensor_diagonal"
+   ],
+   "refs": []
+  },
+  {
+   "id": "res_a3_group_cert",
+   "kind": "lemma",
+   "name": "Algebraic-group certificate for K_3",
+   "statement": "A split connected solvable group G preserves K_3 and permutes the avoidance loci S_L; the torus weights have the unique collision U=<q_10*,q_16*>; every G-fixed flag is coordinate; the 84 root-stable coordinate flags have a coordinate hit plane L with rank(W|_{K_L})>rank(H|_{K_L}) over every field.",
+   "status": "proved",
+   "depends_on": [],
+   "refs": []
+  },
+  {
+   "id": "res_a3_s0_infinite",
+   "kind": "theorem",
+   "name": "A_3 codimension-three avoidance over infinite fields",
+   "statement": "Over every infinite field K, every affine codimension-three subspace of K_3 contains a matrix of rank at most two; hence m_K(A_3)=40 over every infinite field.",
+   "status": "proved",
+   "depends_on": [
+    "res_a3_group_cert"
+   ],
+   "refs": [
+    "CiapparaWilliamson2020"
+   ]
+  },
+  {
+   "id": "res_a3_s0_small",
+   "kind": "theorem",
+   "name": "A_3 codimension-three avoidance over F_2, F_3 and F_4",
+   "statement": "Over F_2, F_3 and F_4, every affine codimension-three subspace of K_3 contains a matrix of rank at most two; hence m_K(A_3)=40 over these fields.",
+   "status": "proved",
+   "depends_on": [],
+   "refs": []
+  },
+  {
+   "id": "res_a3_caseB",
+   "kind": "lemma",
+   "name": "Case B elimination for A_3",
+   "statement": "Over a field with |K|>=3, an affine codimension-three subspace of K_3 avoiding rank at most two avoids the coordinate space K_{e_0}.",
+   "status": "proved",
+   "depends_on": [],
+   "refs": [
+    "deSeguinsPazzis2011"
+   ]
+  },
+  {
+   "id": "res_a3_finite_reduction",
+   "kind": "proposition",
+   "name": "Finite-field |K|>=5 reduction for A_3",
+   "statement": "For a finite field K with |K|>=5, 40<=m_K(A_3)<=41; any avoiding codim-3 T forces its direction W to be allbad; if every allbad marked pair (W,c) has a K-rational hit plane, then m_K(A_3)=40.",
+   "status": "proved",
+   "depends_on": [
+    "res_a3_caseB"
    ],
    "refs": []
   }

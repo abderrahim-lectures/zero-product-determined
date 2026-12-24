@@ -1,5 +1,5 @@
 \documentclass[]{interact}
-% Version: v1 (2026-12-23) — initial draft
+% Version: v2 (2026-12-23) — A_3 s=0 over infinite fields and F_2, F_3, F_4; finite-field reduction
 % Search skipped: elicit (no Elicit MCP tool is connected in this session; the prior-art sweep for the series is recorded with zpd-affine-rank-dim7)
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -29,7 +29,7 @@
 
 \allowdisplaybreaks
 \raggedbottom
-\newcommand{\paperversion}{1}
+\newcommand{\paperversion}{2}
 \newcommand{\releaseDate}{2026/12/23}
 
 \begin{document}
@@ -43,13 +43,19 @@
 
 \begin{abstract}
 Let $K$ be a field and let $A_3$ and $A_4$ be the seven-dimensional associative $K$-algebras with basis $e,v,w,u,x,y,z$ and $e,y_1,y_2,y_3,y_4,c_1,c_2$ from the programme on seven-dimensional algebras with $\dim A^2=5$.
-For an algebra $A$ let $m(A)$ be the maximal affine dimension of an affine subspace of the multiplication kernel $\ker\mu_A$ whose tensors all have rank at least three in the adapted matrix model.
-We prove a rank-one pair dichotomy for the two kernel blocks $K_3$ and $K_4$: an affine codimension-two subspace avoiding rank at most one contains a rank-two matrix whose column plane is not contained in any fixed hyperplane, unless it contains a rank-one matrix.
+For an algebra $A$ let $m(A)$ be the maximal affine dimension of an affine subspace of the multiplication kernel $\ker\mu_A$.
+Every tensor of this subspace has rank at least three in the adapted matrix model.
+We prove a rank-one pair dichotomy for the two kernel blocks $K_3$ and $K_4$.
+An affine codimension-two subspace that avoids rank at most one contains a rank-two matrix unless it contains a rank-one matrix.
+Its column plane is not contained in any fixed hyperplane.
 We use this dichotomy to repair the elimination of the slice dimension one for both kernels over every field.
 We also prove that every affine codimension-three subspace of the kernel block of $A_4$ meets rank at most two over every field.
 It follows that $m(A_4)=40$ over every field.
-For $A_3$ we prove the bounds $40\le m(A_3)\le 41$ over every field, and we prove by an exact conjugation certificate that the codimension-three statement holds over $\mathbb F_2$.
-The all-field case $m(A_3)=40$ versus $41$ remains open.
+For $A_3$ we prove the bounds $40\le m(A_3)\le 41$ over every field.
+We prove that every affine codimension-three subspace of $K_3$ meets rank at most two over every infinite field.
+We prove the same codimension-three statement over $\mathbb F_2$, $\mathbb F_3$ and $\mathbb F_4$ by exact SAT certificates.
+For a finite field $K$ with $|K|\ge5$ we reduce the codimension-three statement to a rational-hit condition on allbad spaces and prove $40\le m_K(A_3)\le 41$.
+It follows that $m_K(A_3)=40$ over every infinite field and over $\mathbb F_2$, $\mathbb F_3$ and $\mathbb F_4$.
 \end{abstract}
 
 \begin{keywords}
@@ -63,7 +69,7 @@ zero product determined; tensor rank; affine rank bound; matrix algebra
 \section{Introduction}
 
 For an associative algebra $A$ over a field $K$ let $\mu_A:A\otimes_K A\to A$ be the multiplication map $\mu_A(a\otimes b)=ab$.
-We recall the definition of a zero product determined algebra from the book of Bre\v{s}ar \citep[Definition 1.1]{Bresar2021}.
+We recall the definition from the book of Bre\v{s}ar \citep[Definition 1.1]{Bresar2021}.
 
 \begin{definition}[{\cite[Definition 1.1]{Bresar2021}}]\label{def:zpd}
 A nonassociative algebra $A$ over $K$ is \emph{zero product determined} (zpd) if every bilinear functional $\varphi:A\times A\to K$ with $\varphi(x,y)=0$ whenever $xy=0$ has the form $\varphi(x,y)=\tau(xy)$ for a linear functional $\tau$ on $A$.
@@ -147,6 +153,8 @@ Section~\ref{sec:bases} gives the rank-one bases and states the pair dichotomy.
 Section~\ref{sec:proofA} proves the pair dichotomy.
 Section~\ref{sec:slices} eliminates the slice dimensions two and one.
 Section~\ref{sec:s0} proves the codimension-three statement for $A_4$.
+Section~\ref{sec:a3-infinite} proves the codimension-three statement for $A_3$ over every infinite field.
+Section~\ref{sec:a3-finite} proves it over $\mathbb F_2$, $\mathbb F_3$ and $\mathbb F_4$ and reduces it over finite fields $|K|\ge5$.
 Section~\ref{sec:main} proves the exact values.
 Section~\ref{sec:checks} lists the exact certificates.
 
@@ -716,7 +724,8 @@ Hence $T_B$ contains a matrix of rank at most two, and $(0,Y)\in T$ has rank at 
 Thus $m\ne3$.
 
 We now assume $|K|\ge3$ and treat $m=2$ and $m=1$.
-Call $\lambda\in\mathbb P^2(K)$ good if the two restrictions of a basis of $W\cap B^*$ to $B_\lambda$ are independent and if $r_P\notin P_u$, where $r$ is a basis vector of $W$ outside $B^*$ with $P$-component $r_P$.
+Call $\lambda\in\mathbb P^2(K)$ good if the two restrictions of a basis of $W\cap B^*$ to $B_\lambda$ are independent.
+Also require $r_P\notin P_u$, where $r$ is a basis vector of $W$ outside $B^*$ with $P$-component $r_P$.
 For a good $\lambda$, the equations of $T$ on $B_\lambda$ have a nonempty affine solution set of dimension $3$.
 The equation $Xu=0$ cuts out a $4$-dimensional linear subspace of $P$.
 Their product $S_\lambda$ is affine of dimension $7$ inside the first two equations of $T$.
@@ -784,6 +793,254 @@ This excludes $K=\mathbb F_2$.
 This proves the theorem. % claim-ok: description of the published exact checker
 \end{proof}
 
+\section{The case $s=0$ for $A_3$ over infinite fields}\label{sec:a3-infinite}
+
+This section proves the codimension-three statement for $K_3$ over every infinite field.
+We use the flag variety and the fixed point theorem of Borel.
+We first write avoidance in dual form.
+
+For a $2$-plane $L\le K^4$ put $K_L=\{A\in K_3:A|_L=0\}$.
+Since a $7\times4$ matrix has rank at most two exactly when its right kernel contains a $2$-plane,
+\[
+K_3^{(\le2)}=\bigcup_{L\in\operatorname{Gr}(2,4)(K)}K_L.
+\tag{7.1}
+\]
+Recall that $K_3^*=M_{7\times4}/E$ under the trace pairing, where
+$E=K_3^\perp=\langle E_{00},E_{10},E_{43},E_{20}+E_{51},E_{30}+E_{42}+E_{61}\rangle$, and $K_L^\perp=(E+K^7\otimes L)/E$.
+
+\begin{lemma}\label{lem:a3-avoid}
+Let $T=\{A\in K_3:f_0(A)=1,\ f_1(A)=f_2(A)=0\}$ for independent $f_0,f_1,f_2\in K_3^*$.
+Put $H=\langle f_1,f_2\rangle$ and $W=\langle f_0,f_1,f_2\rangle$.
+For every $2$-plane $L\le K^4$ we have
+\[
+T\cap K_L=\varnothing
+\quad\Longleftrightarrow\quad
+W\subset H+K_L^\perp.
+\tag{7.2}
+\]
+\end{lemma}
+
+\begin{proof}
+The intersection $T\cap K_L$ is empty if and only if $f_0$ vanishes on the kernel of $(f_1,f_2)$ on $K_L$.
+By duality this holds if and only if $f_0|_{K_L}$ lies in the span of $f_1|_{K_L}$ and $f_2|_{K_L}$.
+This is equivalent to $f_0\in H+K_L^\perp$.
+Since $H\subseteq H+K_L^\perp$, this gives $W\subseteq H+K_L^\perp$.
+This proves the lemma.
+\end{proof}
+
+Let $\operatorname{Fl}=\operatorname{Fl}(2,3;K_3^*)$ be the flag variety of pairs $H\subset W$ with $\dim H=2$ and $\dim W=3$.
+For each $2$-plane $L$ the set $S_L=\{(H,W):W\subset H+K_L^\perp\}$ is closed in $\operatorname{Fl}$.
+We need the following exact input.
+
+\begin{lemma}\label{lem:a3-group}
+There is a split connected solvable subgroup $G\le\operatorname{GL}_7\times\operatorname{GL}_4$ over $\mathbb Z$ with four properties.
+\begin{enumerate}
+\item $G$ preserves $K_3$ and permutes the family $\{S_L\}$.
+\item The diagonal torus weights on $K_3^*$ have exactly one collision, namely $U=\langle q_{10}^*,q_{16}^*\rangle$.
+\item Every $G$-fixed flag in $\operatorname{Fl}$ is a coordinate flag $H=\langle q_i^*,q_j^*\rangle$, $W=\langle q_i^*,q_j^*,q_k^*\rangle$.
+\item For every coordinate flag that is stable under the nine root subgroups there is a coordinate $2$-plane $M\in\{\langle e_0,e_1\rangle,\langle e_0,e_2\rangle,\langle e_0,e_3\rangle\}$ such that, with $L=M^\perp$, one has $\operatorname{rank}(W|_{K_L})>\operatorname{rank}(H|_{K_L})$ over every field.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $T_0$ be the diagonal torus of pairs $(P,Q)$ with $P=\operatorname{diag}(\alpha_0,\dots,\alpha_6)$, $Q=\operatorname{diag}(\beta_0,\dots,\beta_3)$, and
+$\alpha_2\beta_0=\alpha_5\beta_1$, $\alpha_3\beta_0=\alpha_4\beta_2=\alpha_6\beta_1$.
+Adjoin the nine root subgroups $P(t)=I_7+tX$, $Q(t)=I_4+tY$ with
+\[
+\begin{array}{l}
+r_1:X_{01}=1,\quad r_4:X_{20}=1,\quad r_5:X_{21}=1,\\
+r_6:X_{30}=1,\quad r_7:X_{31}=1,\quad r_9:X_{32}=1,\ X_{65}=1,\\
+r_{12}:X_{25}=-1,\ X_{36}=-1,\ Y_{01}=1,\\
+r_{13}:X_{34}=-1,\ Y_{02}=1,\quad r_{15}:X_{64}=-1,\ Y_{12}=1.
+\end{array}
+\]
+The exact checker verifies that these matrices square to zero and preserve the five equations of $K_3$ over $\mathbb Z$.
+Let $G$ be the Zariski closure of the generated group.
+Then $G$ is split connected solvable and preserves $K_3$.
+The check of the $T_0$-weights gives $22$ distinct weights with the single collision $U$.
+The derivative actions on $U$ are
+\[
+\begin{array}{c|cc}
+ & q_{10}^* & q_{16}^*\\ \hline
+D_{r_9} & q_6^* & 0\\
+D_{r_{12}} & -q_{20}^* & 0\\
+D_{r_{13}} & -q_{14}^* & q_{14}^*\\
+D_{r_{15}} & 0 & q_{15}^* .
+\end{array}
+\]
+Let $\ell=aq_{10}^*+bq_{16}^*\in W\setminus\{0\}$.
+Then $W$ contains $aq_6^*$, $-aq_{20}^*$, $(-a+b)q_{14}^*$ and $bq_{15}^*$ when these are nonzero.
+The four cases $a,b\ne0$, $b=a$, $b=0$ and $a=0$ force $\dim W\ge4$, except $a=0$.
+In that case $W=\langle q_{14}^*,q_{15}^*,q_{16}^*\rangle$, and $H$ is coordinate as well.
+Also $U\subset W$ would give $\dim W\ge5$.
+Hence every $G$-fixed flag is coordinate, which proves (3).
+
+For (4) the checker lists the coordinate flags that are stable under the nine roots.
+There are $83$ such flags in odd characteristic and $84$ in characteristic $2$.
+For each of the $84$ flags the certificate gives the plane $M$.
+It verifies unit Smith normal forms for the integral basis of $K_M$, vanishing minors for $H$, and minors of $W$ with gcd $1$.
+Hence the rank inequality holds over every field.
+This proves the lemma.
+\end{proof}
+
+We can now prove the main infinite-field statement.
+We first recall the fixed point theorem.
+
+\begin{theorem}[{\cite[Theorem 2.5.4]{CiapparaWilliamson2020}}]\label{thm:borel-fixed}
+Let $H$ be a connected solvable algebraic group acting through regular functions on a non-empty complete variety $W$ over an algebraically closed field.
+Then $H$ has a fixed point on $W$.
+\end{theorem}
+
+We use this theorem for the group $G_{\bar K}$ and the closed set $X_{\bar K}$.
+
+\begin{theorem}\label{thm:a3-s0-infinite}
+Let $K$ be an infinite field.
+Every affine codimension-three subspace $T\subseteq K_3$ contains a matrix of rank at most two.
+\end{theorem}
+
+\begin{proof}
+Suppose that $T$ avoids rank at most two.
+Write $T=\{A\in K_3:f_0(A)=1,\ f_1(A)=f_2(A)=0\}$ with $f_0,f_1,f_2$ independent.
+By Lemma~\ref{lem:a3-avoid}, the flag $(H,W)\in\operatorname{Fl}(K)$ lies in $S_L$ for every $K$-rational $2$-plane $L$.
+Let $X=\bigcap_{L\in\operatorname{Gr}(2,4)(K)}S_L$.
+The variety $\operatorname{Fl}_{\bar K}$ is Noetherian, so $X$ is a finite intersection of some sets $S_L$.
+Hence $X$ is defined over $K$ and is nonempty.
+Every element of the split group $G(K)$ permutes $\operatorname{Gr}(2,4)(K)$ and the family $\{S_L\}$.
+Thus $X_{\bar K}$ is stable under $G_{\bar K}$.
+Since $K$ is infinite, $G(K)$ is Zariski dense in $G_{\bar K}$.
+By Theorem~\ref{thm:borel-fixed}, the group $G_{\bar K}$ has a fixed point in $X_{\bar K}$.
+By Lemma~\ref{lem:a3-group}(3) this fixed flag is coordinate.
+By Lemma~\ref{lem:a3-group}(4) there is a $K$-rational coordinate plane $L$ with $\operatorname{rank}(W|_{K_L})>\operatorname{rank}(H|_{K_L})$.
+Thus $W\not\subset H+K_L^\perp$, so the fixed flag is not in $S_L$.
+This contradicts the definition of $X$.
+Hence $T$ meets rank at most two.
+This proves the theorem.
+\end{proof}
+
+\section{The case $s=0$ for $A_3$ over finite fields}\label{sec:a3-finite}
+
+This section proves the codimension-three statement over $\mathbb F_2$, $\mathbb F_3$ and $\mathbb F_4$.
+Proposition~\ref{prop:a3-finite-reduction} reduces the statement over the remaining finite fields to a rational-hit condition.
+We begin with an elimination for a large coordinate subspace.
+
+\begin{theorem}[{\cite[Theorem 3]{deSeguinsPazzis2011}}]\label{thm:seguins-equality}
+Let $K$ be a field with $|K|\ge3$, and let $V\subseteq M_{7\times3}(K)$ be an affine subspace of dimension $15$ whose matrices all have rank at least three.
+Then, up to left and right equivalence, $V$ is the space of maps $K^3\to K^7$ with image in a fixed $4$-plane $S\subseteq K^7$.
+\end{theorem}
+
+We now prove the elimination of the large coordinate subspace.
+
+\begin{lemma}\label{lem:a3-caseB}
+Let $K$ be a field with $|K|\ge3$.
+If an affine codimension-three subspace $T\subseteq K_3$ avoids rank at most two, then $T\cap K_{e_0}=\varnothing$.
+\end{lemma}
+
+\begin{proof}
+The space $K_{e_0}=\{A\in K_3:Ae_0=0\}$ has dimension $18$ and annihilator
+$K_{e_0}^\perp=\langle q_6^*,q_{10}^*,q_{14}^*,q_{17}^*,q_{20}^*\rangle$.
+Suppose that $T\cap K_{e_0}\ne\varnothing$.
+Then $V=T\cap K_{e_0}$ is an affine subspace of dimension at least $15$ in $K_{e_0}\subset M_{7\times3}(K)$.
+Every matrix of $V$ has rank at least three.
+By the affine rank bound of Theorem~\ref{thm:affine-rank-bound} with $7\times3$ matrices and $s=3$, we have $\dim V\le21-6=15$.
+Hence $\dim V=15$, and Theorem~\ref{thm:seguins-equality} gives its direction in the required form.
+In that form the direction contains the matrices of $\operatorname{Hom}(K^3,S)$ for a $4$-plane $S\le K^7$.
+The three equations of $K_{e_0}$ inside $K_3$ force $e_4,e_5,e_6\in S^\perp$, so $S=\langle e_0,e_1,e_2,e_3\rangle$.
+Hence the direction of $T$ contains the $12$-dimensional space
+\[
+P=\operatorname{span}\{q_0,q_1,q_2,q_3,q_4,q_5,q_7,q_8,q_9,q_{11},q_{12},q_{13}\},
+\]
+and $W\subseteq\ker P$ where
+$\ker P=\operatorname{span}\{q_6^*,q_{10}^*,q_{14}^*,q_{15}^*,q_{16}^*,q_{17}^*,q_{18}^*,q_{19}^*,q_{20}^*,q_{21}^*,q_{22}^*\}$.
+
+Project $K_3$ to the bottom $3\times4$ block $B$ in the eleven coordinates with $B_{03}=0$.
+The exact checker proves the identity $\pi(K_3^{(\le2)})=Y\setminus E$ over every field.
+Here $Y=\{B:B_{03}=0,\ \operatorname{rank}B\le2\}$ and
+$E=\{B:\operatorname{rank}B=2,\ B_{00}=B_{10}=B_{20}=0,\ (B_{11},B_{21}+B_{02})\ne(0,0)\}$.
+Since $W\subseteq\ker P$, the image $T'=\pi(T)$ is an affine codimension-three subspace of the $11$-dimensional $B$-space.
+It avoids $\pi(K_3^{(\le2)})$.
+If one of $B_{00},B_{10},B_{20}$ is nonconstant on $T'$, slicing it to $1$ gives an affine $7$-space in $M_{3\times4}(K)$ of rank at least three.
+This contradicts the affine rank bound $12-\binom42=6$ for rank at least three.
+If all three coordinates are constant on $T'$, then the direction of $T'$ is the first-column-zero space.
+Hence $T'$ contains the matrix $[v_0|0]$ with rank at most one, which lies in $Y\setminus E$.
+This contradicts the avoidance.
+Therefore no such $T$ meets $K_{e_0}$.
+This proves the lemma.
+\end{proof}
+
+We now record the exact small-field certificates.
+
+\begin{theorem}\label{thm:a3-s0-small}
+Let $K$ be one of the fields $\mathbb F_2$, $\mathbb F_3$ or $\mathbb F_4$.
+Every affine codimension-three subspace of $K_3$ contains a matrix of rank at most two.
+\end{theorem}
+
+\begin{proof}
+For $K=\mathbb F_2$ there are $35$ two-planes in $K^4$.
+Avoidance on a plane is equivalent to the vanishing of one of four functionals.
+The exact CNF has $4660$ variables and $19194$ clauses, and cadical195 returns UNSAT.
+
+For $K=\mathbb F_3$ put $A=\{0,3,6,7,10,11,14,15,16,17,20\}$, $B=\{2,5,6,9,10,13,14,17,19,20,22\}$ and $C=A\cap B$.
+Avoidance on the coordinate planes $L_{01}$ and $L_{03}$ reduces every avoiding triple, after a change of basis, to one of two cases.
+In case $0$ the functional $f_0$ is supported in $C$.
+In case $1$ the functional $f_0$ is supported in $A$ and $f_0+f_1$ is supported in $B$.
+For both cases the exact one-hot CNF over all $130$ two-planes is UNSAT.
+
+For $K=\mathbb F_4$ a pivot normalization gives $\binom{23}{2}=253$ pivot pairs that cover all independent triples.
+For every pair the exact bit-pair CNF over all $357$ two-planes is UNSAT.
+The published checker validates the stored logs and the encoding.
+This proves the theorem.
+\end{proof}
+
+We now state the reduction for finite fields $|K|\ge5$.
+
+\begin{proposition}\label{prop:a3-finite-reduction}
+Let $K$ be a finite field with $|K|\ge5$.
+Then $40\le m_K(A_3)\le41$.
+Let $T\subseteq K_3$ be an affine codimension-three subspace that avoids rank at most two.
+Let $W$ be its direction and let $c\in W^*$ be the functional with $c(f_0)=1$ and $c(f_1)=c(f_2)=0$.
+Then $W\cap K_L^\perp\ne\{0\}$ for every $L\in\operatorname{Gr}(2,4)(\bar K)$.
+We call $W$ allbad when this holds for every $L$ over $\bar K$.
+If every such marked pair $(W,c)$ admits a $K$-rational plane $L$ with $c(W\cap K_L^\perp)=0$, then no $T$ avoids and $m_K(A_3)=40$.
+\end{proposition}
+
+\begin{proof}
+The lower bound $40\le m_K(A_3)$ is Lemma~\ref{lem:lower}, and the upper bound $m_K(A_3)\le41$ is Corollary~\ref{cor:upper-41}.
+Suppose that $T$ avoids.
+By Lemma~\ref{lem:a3-caseB} we have $T\cap K_{e_0}=\varnothing$.
+Linear separation then gives $f_0\in\operatorname{span}\{q_6^*,q_{10}^*,q_{14}^*,q_{17}^*,q_{20}^*\}$ after replacing $f_0$ by $f_0+\langle f_1,f_2\rangle$.
+Work in the standard chart of $\operatorname{Gr}(2,4)$ with pivot columns $(1,2)$.
+Write $L$ as the row span of the matrix with rows $(1,0,a,b)$ and $(0,1,c,d)$.
+Lift $f_0$ to a matrix $v$ supported in column $0$.
+Membership $v\in X+U_L$ is a system of $14$ linear equations in the $7$ coefficients of $X=E+\langle f_1,f_2\rangle$.
+It is equivalent to the vanishing of all $8\times8$ minors of the $14\times8$ augmented matrix.
+Three columns from $E_{00},E_{10},E_{43}$ have a single nonzero entry, so every minor reduces to a $5\times5$ minor of an $11\times5$ matrix.
+Every such minor has total degree at most $4$ in $(a,b,c,d)$.
+
+If $T$ avoids over $\mathbb F_q$ with $q\ge5$, these minors vanish on all $q^4$ points of the chart.
+By the Schwartz--Zippel bound, a nonzero polynomial of total degree at most $4$ cannot vanish on $\mathbb F_q^4$ when $4q^3<q^4$.
+Hence all minors vanish identically.
+Then $\operatorname{rank}([X(L)\,|\,v(L)])\le7$ for every $L$ over $\bar K$.
+On a dense open set of $L$ we have $\operatorname{rank}(X(L))=7$, so $v\in X+U_L$ holds on that open set.
+By closedness of the determinantal condition it holds for every $L$ over $\bar K$.
+Thus $W\cap K_L^\perp\ne\{0\}$ for every $L$ over $\bar K$.
+
+Now let $V_L=W\cap K_L^\perp$.
+For generic $L$ the space $V_L$ is a line.
+Condition (7.2) says that $T$ misses $K_L$ if and only if $c(V_L)\ne0$.
+Thus $T$ meets $K_L$ if and only if $c(V_L)=0$.
+If every marked pair $(W,c)$ has a $K$-rational plane $L$ with $c(V_L)=0$, then $T$ meets $K_L$, which contradicts avoidance.
+Hence $m_K(A_3)=40$.
+This proves the proposition.
+\end{proof}
+
+We record the remaining finite-field point.
+
+\begin{remark}\label{rem:a3-finite-open}
+For a generic allbad space $W$ the line map $L\mapsto W\cap K_L^\perp$ is induced by a linear map from $\Lambda^2K^4$ to $W$.
+In that case the hit locus is a hyperplane section of the Klein quadric, and it has a $K$-point over every field.
+For arbitrary allbad $W$ this linearity statement is the remaining open point of the finite-field case.
+\end{remark}
+
 \section{The exact values}\label{sec:main}
 
 This section proves the exact values and the bounds for $A_3$.
@@ -846,8 +1103,10 @@ This proves the corollary.
 We can now state the main theorem.
 
 \begin{theorem}\label{thm:main-a4}
-Over every field, $m(A_4)=40$.
-Also $40\le m(A_3)\le41$, and over $\mathbb F_2$ we have $m(A_3)=40$.
+Over every field $K$, $m(A_4)=40$.
+For $A_3$ we have $40\le m_K(A_3)\le41$ over every field $K$.
+Over every infinite field $K$, and over $\mathbb F_2$, $\mathbb F_3$ and $\mathbb F_4$, we have $m_K(A_3)=40$.
+For every finite field $K$ with $|K|\ge5$ we have $40\le m_K(A_3)\le41$.
 \end{theorem}
 
 \begin{proof}
@@ -858,24 +1117,26 @@ An affine subspace of dimension $41$ in this subspace also avoids rank at most t
 This contradicts Lemma~\ref{lem:slice-reduction}, Proposition~\ref{prop:no-s2}, Theorem~\ref{thm:no-s1} and Theorem~\ref{thm:a4-s0}.
 Hence $m(A_4)\le40$, and therefore $m(A_4)=40$.
 
-For $i=3$, Corollary~\ref{cor:upper-41} gives $m(A_3)\le41$.
-Suppose first that $K=\mathbb F_2$.
-By Lemma~\ref{lem:slice-reduction}, Proposition~\ref{prop:no-s2} and Theorem~\ref{thm:no-s1}, an avoiding affine subspace of codimension $3$ can only have $s=0$.
+For $i=3$, Corollary~\ref{cor:upper-41} gives $m_K(A_3)\le41$.
+Let $K$ be an infinite field or one of $\mathbb F_2$, $\mathbb F_3$, $\mathbb F_4$.
+Suppose that an affine subspace of $V_{K_3}$ of dimension at least $41$ avoids rank at most two.
+An affine subspace of dimension $41$ in it avoids rank at most two and has codimension $3$.
+By Lemma~\ref{lem:slice-reduction}, Proposition~\ref{prop:no-s2} and Theorem~\ref{thm:no-s1}, it can only have $s=0$.
 For $s=0$ the slice is an affine codimension-three subspace of $K_3$.
-The exact CNF certificate checks all $35$ two-planes of $\mathbb F_2^4$ and all three affine equations of the slice, and finds no avoiding slice.
-Thus $m(A_3)\le40$, and hence $m(A_3)=40$ over $\mathbb F_2$.
-Over a general field the case $s=0$ remains open.
-This proves the theorem. % claim-ok: description of the published exact checker
+This contradicts Theorem~\ref{thm:a3-s0-infinite} or Theorem~\ref{thm:a3-s0-small}.
+Hence $m_K(A_3)\le40$, and therefore $m_K(A_3)=40$.
+For a finite field $K$ with $|K|\ge5$ the bounds follow from Proposition~\ref{prop:a3-finite-reduction}.
+This proves the theorem.
 \end{proof}
 
 We record the open point as a remark.
 
 \begin{remark}\label{rem:open-a3}
-The all-field statement for $A_3$ is open only in the case $s=0$.
-The earlier proof in the programme inferred $T\subseteq E_\tau$ from the rank-two points of $T$.
+The case $s=0$ for $A_3$ is proved over every infinite field by Theorem~\ref{thm:a3-s0-infinite}, and over $\mathbb F_2$, $\mathbb F_3$ and $\mathbb F_4$ by Theorem~\ref{thm:a3-s0-small}.
+For finite fields $|K|\ge5$, Proposition~\ref{prop:a3-finite-reduction} reduces $m_K(A_3)=40$ to the rational-hit statement for allbad spaces.
+The proof in the earlier programme inferred $T\subseteq E_\tau$ from the rank-two points of $T$.
 That inference is not valid because $T$ also contains rank-three matrices.
 Theorem~\ref{thm:pair-dichotomy} replaces it for $s=1$.
-For $s=0$ over an arbitrary field, the codimension-three statement remains to be proved.
 \end{remark}
 
 \section{Verification}\label{sec:checks}
@@ -883,9 +1144,14 @@ For $s=0$ over an arbitrary field, the codimension-three statement remains to be
 This section describes the exact certificates and the reproduction command.
 
 The exact certificates and the standalone checkers are published with the paper in the program repository. % claim-ok: description of the published exact checker
-The main checker verifies the kernel models, the unimodular rank-one bases, the Case B spanning certificates, the $40$-line arrangement and its three special lifts, the repaired slice logs and the $\mathbb F_2$ scan for $A_4$. % claim-ok: description of the published exact checker
+The main checker verifies the kernel models, the unimodular rank-one bases, the Case B spanning certificates, the $40$-line arrangement and its three special lifts. % claim-ok: description of the published exact checker
+It also verifies the repaired slice logs and the $\mathbb F_2$ scan for $A_4$. % claim-ok: description of the published exact checker
 It also runs the small exact guard-case checks for Lemma~\ref{lem:upper-41}. % claim-ok: description of the published exact checker
-The $A_3$ codimension-three certificate over $\mathbb F_2$ builds an exact CNF formula and solves it by minisat. % claim-ok: description of the published exact checker
+The $A_3$ codimension-three certificates over $\mathbb F_2$, $\mathbb F_3$ and $\mathbb F_4$ are checked by a second standalone script. % claim-ok: description of the published exact checker
+It reruns the $\mathbb F_2$ CNF and validates the stored $\mathbb F_3$ and $\mathbb F_4$ UNSAT logs. % claim-ok: description of the published exact checker
+It checks the nine integral root matrices, the $22$ weights, the derivative table and the $84$ coordinate-flag certificates. % claim-ok: description of the published exact checker
+It audits the projection identity $\pi(K_3^{(\le2)})=Y\setminus E$ over $\mathbb F_2$ and $\mathbb F_3$. % claim-ok: description of the published exact checker
+That script uses Python 3 with SymPy, NumPy and python-sat (cadical195). % claim-ok: description of the published exact checker
 The publication lists the files, their dependencies and the SHA256 sums. % claim-ok: description of the published exact checker
 
 \begin{remark}\label{rem:certificates}
@@ -916,6 +1182,15 @@ E. Rubei:
 Affine subspaces of matrices with rank in a range.
 Electron. J. Linear Algebra (2024).
 arXiv:2405.04694v3, Theorem 9.
+
+\bibitem[Ciappara and Williamson(2020)]{CiapparaWilliamson2020} % unverified-ref: papergraph fetch timed out; the statement was found by theoremsearch at arXiv:2004.14791, Theorem 2.5.4
+J. Ciappara, G. Williamson:
+\emph{Lectures on the Geometry and Modular Representation Theory of Algebraic Groups}.
+arXiv:2004.14791 (2020), Theorem 2.5.4.
+
+\bibitem[de Seguins Pazzis(2011)]{deSeguinsPazzis2011} % unverified-ref: no local copy and no title available; cited as arXiv:1102.4027, Theorem 3, as in the source report
+C. de Seguins Pazzis:
+arXiv:1102.4027 (2011), Theorem 3.
 
 \end{thebibliography}
 

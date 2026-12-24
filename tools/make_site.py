@@ -198,7 +198,7 @@ REFERENCES = [
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-fzpd-m2/README.md",
      "simple": "Python 3 + SymPy + NumPy + gcc + g++ checkers for the uniform degree-three classification, the quartic strata, the F_2 quartic census, the F_4 lift, the small-support orbits, the quartic trace suite and the F_2 core example."},
     {"key": "ZpdAffineRankA4", "label": "Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$",
-     "cite": "A. Adrabi, <em>Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$</em>, program paper v1 (2026).",
+     "cite": "A. Adrabi, <em>Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$</em>, program paper v2 (2026).",
      "url": "https://www.alphaxiv.org/abs/2612.affine-rank-avoidance-model-algebras",
      "simple": "The program paper proving m(A_4)=40 over every field, the rank-one pair dichotomy for K_3 and K_4, and the bounds 40<=m(A_3)<=41."},
     {"key": "ZpdAffineRankA4Check", "label": "Check: Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$",
@@ -238,7 +238,7 @@ SIMPLE_PROVED = [
     "**Eight-dimensional non-split algebras (*Eight-Dimensional Zero Product Determined Algebras*).** The eight-dimensional zpd-not-2-zpd algebras whose semisimple quotient is not a product of copies of $F$ are exactly $\\mathcal D_8$ and $Q_D$ [[ZpdDim8Nonsplit,ZpdDim8NonsplitCheck]].",
     "**Low-degree $f$-zpd forms (*Low-Degree $f$-Zero-Product-Determined Forms on $M_2(F)$* v3).** The tensor-rank criterion; the complete degree-three classification over every field; the ternary and quartic $f$-zpd strata on $M_2(F)$ over the stated fields; the quartic trace condition; the reduction for nonzero coefficient sum to the $81$-dimensional core lemma; the $\mathbb F_2$ trace theorem and its extension to all characteristic-two fields; the core-not-enough example; and the squarefree-determinant and regular-zero partial positivity theorems over algebraically closed fields [[ZpdFzpdM2,ZpdFzpdM2Check]].",
     "**Model algebra $A_5$ (*Affine Rank Avoidance for the Model Algebra $A_5$*).** The seven-dimensional model algebra $A_5$ satisfies $m(A_5)=40$ over every field [[ZpdAffineRankA5,ZpdAffineRankA5Check]].",
-    "**Model algebras $A_3$ and $A_4$ (*Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$*).** Over every field $m(A_4)=40$, the rank-one pair dichotomy repairs the $s=1$ slice elimination for $K_3$ and $K_4$, and $40\le m(A_3)\le41$, with $m(A_3)=40$ over $\mathbb F_2$ [[ZpdAffineRankA4,ZpdAffineRankA4Check]].",
+    "**Model algebras $A_3$ and $A_4$ (*Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$* v2).** Over every field $m(A_4)=40$, the rank-one pair dichotomy repairs the $s=1$ slice elimination for $K_3$ and $K_4$, and $40\\le m_K(A_3)\\le41$. The codimension-three statement holds over every infinite field and over $\\mathbb F_2$, $\\mathbb F_3$ and $\\mathbb F_4$, so $m_K(A_3)=40$ there. For finite $|K|\\ge5$ the paper reduces $m_K(A_3)=40$ to the allbad rational-hit statement [[ZpdAffineRankA4,ZpdAffineRankA4Check]].",
     "**Nilpotent $(1,1)$ algebra $N_{11}$ (*Affine Rank Avoidance for the Nilpotent (1,1) Algebra $N_{11}$ over $\mathbb F_2$*).** The exact value $m_{\mathbb F_2}(N_{11})=40$, with the kernel normal form, the lower $40$-flat and the four border-image exclusions [[ZpdAffineRankN11,ZpdAffineRankN11Check]].",
     "**Lean formalizations.** Characteristic-two results in `Foundation.lean` (39 declarations); all-size degree-three and degree-four results in `MultilinearNullstellensatzAllD.lean` (85); degree-two/four $M_2$ results in `MultilinearNullstellensatzM2Deg4.lean` (114); degree-five $M_3$ results in `MultilinearNullstellensatzDeg5.lean` (42) [[ZpdChar2,ZpdNullstellensatz,ZpdNullstellensatzM3D5]].",
 ]
@@ -253,10 +253,10 @@ SIMPLE_REFUTED = [
 ]
 
 SIMPLE_OPEN = [
-    "**Target ZPD-A01 (infinite-dimensional unital zpd algebra).** What is needed: a unital zpd algebra with no nontrivial idempotents, or a proof that none exists. The 248-node axiom path has 17 open nodes, 2 refuted, 172 proved and 57 cited; the new papers do not depend on the target, so its distance is unchanged.",
+    "**Target ZPD-A01 (infinite-dimensional unital zpd algebra).** What is needed: a unital zpd algebra with no nontrivial idempotents, or a proof that none exists. The 253-node axiom path has 17 open nodes, 2 refuted, 177 proved and 57 cited; the new papers do not depend on the target, so its distance is unchanged.",
     "**ZPD-A10 follow-up.** Question 6.4 is answered positively by *Noncommutative Rings Satisfying the Balanced Tensor Identity*: the ring $(\\mathbb Q/\\mathbb Z)\\oplus(\\mathbb F_2)^2$ satisfies the identity. What is needed: the classification of all noncommutative solutions.",
     "**ZPD-A12 (f-zpd classification).** Degree three is now settled over every field. Paper v3 proves the quartic trace condition, the reduction for nonzero coefficient sum to the $81$-dimensional core lemma, the $\mathbb F_2$ trace theorem and its extension, and the squarefree-determinant and regular-zero partial positivity theorems over algebraically closed fields. What is needed: the trace conjecture and core lemma over arbitrary fields, the existence of a regular zero, a structural classification of the quartic negative locus over $\mathbb F_3$ and $\mathbb F_4$ (981,225,500 and 488,696,076,899 projective orbits), and the general classification for all $d$ and $m$.",
-    "**ZPD-A09 follow-up (seven-dimensional model algebras).** $m(A_4)=40$ and $m(A_5)=40$ are settled over every field, and $m_{\\mathbb F_2}(N_{11})=m_{\\mathbb F_2}(A_3)=40$. What is needed: the all-field $s=0$ case for $A_3$ to decide $m(A_3)=40$ versus $41$, and the characteristic-two value of $m(K[t]/(t^5)\oplus N_2)$.",
+    "**ZPD-A09 follow-up (seven-dimensional model algebras).** $m(A_4)=40$ and $m(A_5)=40$ are settled over every field. For $A_3$ we have $m_K(A_3)=40$ over every infinite field and over $\\mathbb F_2$, $\\mathbb F_3$ and $\\mathbb F_4$, and $40\\le m_K(A_3)\\le41$ for finite $|K|\\ge5$. What is needed: the allbad rational-hit statement for finite fields $|K|\\ge5$ to decide $m_K(A_3)=40$ versus $41$, and the characteristic-two value of $m(K[t]/(t^5)\\oplus N_2)$.",
     "**ZPD-A07 (two-sided zpd classification).** The split-basic, non-split and nine-dimensional strata are classified in the reports. What is needed: an all-field structural classification of 2-zpd algebras in arbitrary finite dimension.",
     "**ZPD-A02, ZPD-A13 and the other open nodes.** Lie zpd classification, the exact $N(d)$ for $d\\ge3$, the degree-five implication Q, and the remaining questions ZPD-A04 to ZPD-A20 stay open; the register records each known partial result.",
 ]
@@ -322,6 +322,8 @@ TIMELINE = [
      "The degree-two theorem, $\\operatorname{PI}_{2,4}=F s_4$, the degree-four witness pair, Proposition 4.5 and $N(2)=4$ of *The Degree-Three Multilinear Nullstellensatz for Matrix Algebras* are formalized in `lean/Research/Zpd/MultilinearNullstellensatzM2Deg4.lean` (114 declarations, clean axiom audit) [[ZpdNullstellensatz]]."),
     ("2026-12-23", "Noncommutative Rings Satisfying the Balanced Tensor Identity",
      "The fourteenth program paper answers Gardella–Thiel Question 6.4 positively: the countable nonunital ring $R=(\\mathbb Q/\\mathbb Z)\\oplus(\\mathbb F_2)^2$ with $e_1e_2=\\frac12+\\mathbb Z$ and all other products zero is noncommutative and satisfies $ab\\otimes_{\\mathbb Z}c=a\\otimes_{\\mathbb Z}bc$. It also gives the family $R_{p,D}$, proves that $R$ is zero-product balanced and zero product determined, and proves that field algebras, torsion-free rings and rings whose additive group is a direct sum of cyclic groups satisfying the identity are commutative. It is merged with a Python 3 standard-library exact checker [[ZpdBalancedTensorRing,ZpdBalancedTensorRingCheck]]."),
+    ("2026-12-23", "Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$ v2",
+     "The paper proves that the codimension-three statement for $A_3$ holds over every infinite field and over $\\mathbb F_2$, $\\mathbb F_3$ and $\\mathbb F_4$, so $m_K(A_3)=40$ there. For finite fields $|K|\\ge5$ it proves $40\\le m_K(A_3)\\le41$ and reduces $m_K(A_3)=40$ to the allbad rational-hit statement. The published checker adds the P39 suite [[ZpdAffineRankA4,ZpdAffineRankA4Check]]."),
 ]
 TIMELINE.sort(key=lambda item: item[0])
 
@@ -337,7 +339,7 @@ PAPERS = [
     ('Eight-Dimensional Zero Product Determined Algebras with Non-Split Semisimple Quotient', 'https://www.alphaxiv.org/abs/2612.zero-product-determined-algebras', 'zpd-dim8-nonsplit-v2.pdf'),
     ('Low-Degree $f$-Zero-Product-Determined Forms on $M_2(F)$', 'https://www.alphaxiv.org/abs/2612.low-degree-fzpd-matrix-forms', 'zpd-fzpd-m2-v3.pdf'),
     ('Affine Rank Avoidance for the Model Algebra $A_5$', 'https://www.alphaxiv.org/abs/2612.affine-rank-avoidance-model-algebra', 'zpd-affine-rank-a5-v1.pdf'),
-    ('Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$', 'https://www.alphaxiv.org/abs/2612.affine-rank-avoidance-model-algebras', 'zpd-affine-rank-a4-v1.pdf'),
+    ('Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$', 'https://www.alphaxiv.org/abs/2612.affine-rank-avoidance-model-algebras', 'zpd-affine-rank-a4-v2.pdf'),
     ('Affine Rank Avoidance for the Nilpotent $(1,1)$ Algebra $N_{11}$ over $\\mathbb F_2$', '', 'zpd-affine-rank-n11-v1.pdf'),
     ('Noncommutative Rings Satisfying the Balanced Tensor Identity', '', 'zpd-balanced-tensor-ring-v1.pdf'),
 ]
@@ -402,6 +404,7 @@ TRIAL_LOG = [
     "**P36, ZPD-A07.** Nine-dimensional split-basic census; checker passed, candidate.",
     "**P37, ZPD-A12.** Uniform degree-three $f$-zpd classification over every field; paper *Low-Degree $f$-Zero-Product-Determined Forms on $M_2(F)$* v2.",
     "**P38, ZPD-A09.** Repair of the $A_3/A_4$ slice and $m_{\\mathbb F_2}(N_{11})=40$; papers *Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$* and *Affine Rank Avoidance for the Nilpotent (1,1) Algebra $N_{11}$ over $\\mathbb F_2$*.",
+    "**P39, ZPD-A09.** $A_3$ codimension-three statement over every infinite field and over $\\mathbb F_2$, $\\mathbb F_3$, $\\mathbb F_4$; finite $|K|\\ge5$ reduced to allbad rational hit; paper *Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$* v2.",
     "**P41, ZPD-A10.** Gardella–Thiel Question 6.4 is answered positively; paper *Noncommutative Rings Satisfying the Balanced Tensor Identity*.",
     "**P40, ZPD-A12.** Quartic trace condition, core-lemma reduction, $\\mathbb F_2$ trace theorem, squarefree-determinant and regular-zero partial theorems; trace conjecture wall; paper *Low-Degree $f$-Zero-Product-Determined Forms on $M_2(F)$* v3.",
 ]
