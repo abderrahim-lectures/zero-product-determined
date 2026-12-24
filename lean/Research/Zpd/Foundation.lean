@@ -109,11 +109,11 @@ lemma jordanBilin_apply (x y : A) : jordanBilin (K := K) x y = x * y + y * x := 
 
 lemma tensorMul_lieBilin_tmul (x y : A) :
     tensorMul (lieBilin (K := K) (A := A)) (x ⊗ₜ[K] y) = x * y - y * x := by
-  simp
+  rw [tensorMul_tmul, lieBilin_apply]
 
 lemma tensorMul_jordanBilin_tmul (x y : A) :
     tensorMul (jordanBilin (K := K) (A := A)) (x ⊗ₜ[K] y) = x * y + y * x := by
-  simp
+  rw [tensorMul_tmul, jordanBilin_apply]
 
 /-- `A` is zero Lie product determined (Brešar Definition 3.6), expressed as zpd
 for the commutator bilinear map. -/
@@ -585,10 +585,10 @@ theorem isZPD_of_generatedByIdempotents
     { carrier := {r : A | ∀ x z : A, φ (x * r) z = φ x (r * z)}
       zero_mem' := by
         intro x z
-        simp
+        simp only [mul_zero, zero_mul, map_zero, LinearMap.zero_apply]
       one_mem' := by
         intro x z
-        simp
+        simp only [mul_one, one_mul]
       add_mem' := by
         intro a b ha hb x z
         simp [mul_add, add_mul, map_add, ha x z, hb x z]
@@ -654,6 +654,426 @@ theorem isZPD_of_generatedByIdempotents
   have h := hprop y x 1
   have h' : φ (x * y) 1 = φ x y := by simpa using h
   exact h'.symm
+
+end Zpd
+
+namespace Zpd
+
+namespace JordanIdem
+
+variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
+
+lemma peirce_decomp (e x : A) :
+    x = e * x * e + (1 - e) * x * e + e * x * (1 - e) + (1 - e) * x * (1 - e) := by
+  noncomm_ring
+
+lemma one_sub_idem_sq {e : A} (he : e * e = e) : (1 - e) * (1 - e) = 1 - e := by
+  have h : (1 - e) * (1 - e) = 1 - e - e + e * e := by noncomm_ring
+  rw [h, he]
+  abel
+
+lemma one_sub_anticomm {e : A} (he : e * e = e) :
+    e * (1 - e) = 0 ∧ (1 - e) * e = 0 := by
+  constructor
+  · rw [mul_sub, mul_one, he, sub_self]
+  · rw [sub_mul, one_mul, he, sub_self]
+
+lemma mul_two_e_sub_one_left {e : A} (he : e * e = e) :
+    e * (e + e - 1) = e := by
+  have h : e * (e + e - 1) = e * e + e * e - e := by noncomm_ring
+  rw [h, he]; abel
+
+lemma mul_two_e_sub_one_right {e : A} (he : e * e = e) :
+    (e + e - 1) * e = e := by
+  have h : (e + e - 1) * e = e * e + e * e - e := by noncomm_ring
+  rw [h, he]; abel
+
+lemma mul_one_sub_two_e_sub_one {e : A} (he : e * e = e) :
+    (1 - e) * (e + e - 1) = -(1 - e) := by
+  have h : (1 - e) * (e + e - 1) = -(1 - e) + (e - e * e) + (e - e * e) := by
+    noncomm_ring
+  rw [h, he]; abel
+
+lemma mul_two_e_sub_one_one_sub {e : A} (he : e * e = e) :
+    (e + e - 1) * (1 - e) = -(1 - e) := by
+  have h : (e + e - 1) * (1 - e) = -(1 - e) + (e - e * e) + (e - e * e) := by
+    noncomm_ring
+  rw [h, he]; abel
+
+/-- Base case of Brešar's proof of Theorem 3.15: an idempotent lies in the
+set `S = {s | 2 φ(x,s) = φ(x ∘ s, 1) for all x}`. -/
+lemma base_idem
+    (φ : A →ₗ[K] A →ₗ[K] K)
+    (hzero : ∀ x y : A, x * y + y * x = 0 → φ x y = 0)
+    {e : A} (he : e * e = e) (x : A) :
+    (2 : K) * φ x e = φ (x * e + e * x) 1 := by
+  obtain ⟨hef, hfe⟩ := one_sub_anticomm (A := A) he
+  have hf2 : (1 - e) * (1 - e) = 1 - e := one_sub_idem_sq he
+  have he_mul : ∀ y : A, e * (e * y) = e * y := fun y => by
+    rw [← mul_assoc, he]
+  have hef_mul : ∀ y : A, e * ((1 - e) * y) = 0 := fun y => by
+    rw [← mul_assoc, hef, zero_mul]
+  have hfe_mul : ∀ y : A, (1 - e) * (e * y) = 0 := fun y => by
+    rw [← mul_assoc, hfe, zero_mul]
+  set a : A := e * x * e
+  set b : A := (1 - e) * x * e
+  set c : A := e * x * (1 - e)
+  set d : A := (1 - e) * x * (1 - e)
+  have hx : x = a + b + c + d := peirce_decomp e x
+  have htwo : (2 : K) • e - 1 = e + e - 1 := by rw [two_smul]
+  -- vanishings from anticommutation with `2e - 1` or `e`
+  have hb0 : φ b ((2 : K) • e - 1) = 0 := by
+    apply hzero
+    rw [htwo]
+    have h1 : b * (e + e - 1) = b := by
+      simp only [b, mul_assoc]
+      rw [mul_two_e_sub_one_left he]
+    have h2 : (e + e - 1) * b = -b := by
+      simp only [b]
+      rw [← mul_assoc, ← mul_assoc, mul_two_e_sub_one_one_sub he]
+      noncomm_ring
+    rw [h1, h2, add_neg_cancel]
+  have hc0 : φ c ((2 : K) • e - 1) = 0 := by
+    apply hzero
+    rw [htwo]
+    have h1 : c * (e + e - 1) = -c := by
+      have hinner : (1 - e) * (e + e - 1) = -(1 - e) :=
+        mul_one_sub_two_e_sub_one he
+      simp only [c, mul_assoc]
+      rw [hinner]
+      noncomm_ring
+    have h2 : (e + e - 1) * c = c := by
+      simp only [c]
+      rw [← mul_assoc, ← mul_assoc, mul_two_e_sub_one_right he]
+    rw [h1, h2, neg_add_cancel]
+  have hd0 : φ d e = 0 := by
+    apply hzero
+    have h1 : d * e = 0 := by
+      simp only [d, mul_assoc]
+      rw [hfe, mul_zero, mul_zero]
+    have h2 : e * d = 0 := by
+      simp only [d]
+      rw [mul_assoc (1 - e) x (1 - e)]
+      exact hef_mul (x * (1 - e))
+    rw [h1, h2, add_zero]
+  have ha0 : φ a (1 - e) = 0 := by
+    apply hzero
+    have h1 : a * (1 - e) = 0 := by
+      simp only [a, mul_assoc]
+      rw [hef, mul_zero, mul_zero]
+    have h2 : (1 - e) * a = 0 := by
+      simp only [a]
+      rw [← mul_assoc, ← mul_assoc, hfe]
+      noncomm_ring
+    rw [h1, h2, add_zero]
+  -- consequences for the four values
+  have ha : φ a e = φ a 1 := by
+    have h := ha0
+    rw [map_sub] at h
+    rw [sub_eq_zero] at h
+    exact h.symm
+  have hb : (2 : K) * φ b e = φ b 1 := by
+    have h := hb0
+    rw [map_sub, map_smul, smul_eq_mul] at h
+    exact sub_eq_zero.mp h
+  have hc : (2 : K) * φ c e = φ c 1 := by
+    have h := hc0
+    rw [map_sub, map_smul, smul_eq_mul] at h
+    exact sub_eq_zero.mp h
+  -- expand φ(x,e)
+  have hphi : φ x e = φ a 1 + φ b e + φ c e := by
+    have h1 : φ x e = φ a e + φ b e + φ c e + φ d e := by
+      conv_lhs => rw [hx]
+      simp [map_add, add_assoc]
+    rw [h1, ha, hd0, add_zero]
+  -- the sum x*e + e*x
+  have hxe : x * e = a + b := by
+    conv_lhs => rw [hx]
+    simp only [a, b, c, d, add_mul, mul_assoc]
+    rw [he, hfe]
+    simp only [mul_zero, zero_mul, add_zero, zero_add]
+  have hex : e * x = a + c := by
+    conv_lhs => rw [hx]
+    simp only [a, b, c, d, mul_add, mul_assoc]
+    simp only [he_mul, hef_mul, add_zero, zero_add]
+  have hsum : x * e + e * x = a + b + a + c := by
+    rw [hxe, hex]
+    abel
+  rw [hphi, hsum]
+  have hlin : φ (a + b + a + c) 1 = (2 : K) * φ a 1 + φ b 1 + φ c 1 := by
+    have h2 : φ (a + b + a + c) 1 = φ a 1 + φ b 1 + φ a 1 + φ c 1 := by
+      simp [map_add, add_assoc]
+    rw [h2]
+    ring
+  rw [hlin]
+  have hmul : (2 : K) * (φ a 1 + φ b e + φ c e) =
+      (2 : K) * φ a 1 + (2 : K) * φ b e + (2 : K) * φ c e := by ring
+  rw [hmul, hb, hc]
+
+/-- The set `S = {s | 2 φ(x,s) = φ(x ∘ s, 1) for all x}` of Brešar's proof. -/
+def InS (φ : A →ₗ[K] A →ₗ[K] K) (s : A) : Prop :=
+  ∀ x : A, (2 : K) * φ x s = φ (x * s + s * x) 1
+
+lemma pair_zero (φ : A →ₗ[K] A →ₗ[K] K)
+    (hzero : ∀ x y : A, x * y + y * x = 0 → φ x y = 0)
+    {p q : A} (hpq : p * q = 0) (hqp : q * p = 0) : φ p q = 0 := by
+  apply hzero
+  rw [hpq, hqp, add_zero]
+
+lemma step_idem
+    (φ : A →ₗ[K] A →ₗ[K] K)
+    (hzero : ∀ x y : A, x * y + y * x = 0 → φ x y = 0)
+    {e1 en : A} (he1 : e1 * e1 = e1) (hen : en * en = en) (t : A)
+    (hA : InS (K := K) φ (t * en))
+    (hB : InS (K := K) φ ((1 - e1) * t))
+    (hC : InS (K := K) φ (e1 * t)) :
+    InS (K := K) φ (e1 * t * en) := by
+  intro x
+  set f1 : A := 1 - e1
+  set fn : A := 1 - en
+  set a : A := en * x * e1
+  set b : A := fn * x * e1
+  set c : A := en * x * f1
+  set d : A := fn * x * f1
+  set s : A := e1 * t * en
+  have he1f1 : e1 * f1 = 0 := by simp [f1, mul_sub, he1]
+  have hf1e1 : f1 * e1 = 0 := by simp [f1, sub_mul, he1]
+  have henfn : en * fn = 0 := by simp [fn, mul_sub, hen]
+  have hfnen : fn * en = 0 := by simp [fn, sub_mul, hen]
+  have h1 : ∀ y : A, e1 * (f1 * y) = 0 := fun y => by
+    rw [← mul_assoc, he1f1, zero_mul]
+  have h2 : ∀ y : A, f1 * (e1 * y) = 0 := fun y => by
+    rw [← mul_assoc, hf1e1, zero_mul]
+  have h3 : ∀ y : A, en * (fn * y) = 0 := fun y => by
+    rw [← mul_assoc, henfn, zero_mul]
+  have h4 : ∀ y : A, fn * (en * y) = 0 := fun y => by
+    rw [← mul_assoc, hfnen, zero_mul]
+  have hx : x = a + b + c + d := by
+    simp only [a, b, c, d, f1, fn]
+    noncomm_ring
+  -- four vanishing terms
+  have hva : φ a (f1 * t * fn) = 0 := by
+    apply pair_zero φ hzero
+    · simp only [a, mul_assoc, h1, mul_zero]
+    · simp only [a, mul_assoc, h4, mul_zero]
+  have hvb : φ b (f1 * t * en) = 0 := by
+    apply pair_zero φ hzero
+    · simp only [b, mul_assoc, h1, mul_zero]
+    · simp only [b, mul_assoc, h3, mul_zero]
+  have hvc : φ c (e1 * t * fn) = 0 := by
+    apply pair_zero φ hzero
+    · simp only [c, mul_assoc, h2, mul_zero]
+    · simp only [c, mul_assoc, h4, mul_zero]
+  have hvd : φ d s = 0 := by
+    apply pair_zero φ hzero
+    · simp only [d, s, mul_assoc, h2, mul_zero]
+    · simp only [d, s, mul_assoc, h3, mul_zero]
+  -- rewrite φ of the four pieces
+  have hs_a : s = (t * en - f1 * t) + f1 * t * fn := by
+    simp only [s, f1, fn]
+    noncomm_ring
+  have hs_b : s = t * en - f1 * t * en := by
+    simp only [s, f1]
+    noncomm_ring
+  have hs_c : s = e1 * t - e1 * t * fn := by
+    simp only [s, fn]
+    noncomm_ring
+  have hpa : φ a s = φ a (t * en) - φ a (f1 * t) := by
+    rw [hs_a, map_add, map_sub, hva, add_zero]
+  have hpb : φ b s = φ b (t * en) := by
+    rw [hs_b, map_sub, hvb, sub_zero]
+  have hpc : φ c s = φ c (e1 * t) := by
+    rw [hs_c, map_sub, hvc, sub_zero]
+  have hpfull : φ x s = φ a (t * en) - φ a (f1 * t) + φ b (t * en) + φ c (e1 * t) := by
+    have hsplit : φ x s = φ a s + φ b s + φ c s + φ d s := by
+      conv_lhs => rw [hx]
+      simp [map_add, add_assoc]
+    rw [hsplit, hpa, hpb, hpc, hvd, add_zero]
+  -- apply the induction hypotheses
+  have hA' := hA a
+  have hB' := hB a
+  have hA'' := hA b
+  have hC' := hC c
+  rw [hpfull]
+  have hmul : (2 : K) * (φ a (t * en) - φ a (f1 * t) + φ b (t * en) + φ c (e1 * t))
+      = (2 : K) * φ a (t * en) - (2 : K) * φ a (f1 * t)
+        + (2 : K) * φ b (t * en) + (2 : K) * φ c (e1 * t) := by ring
+  rw [hmul, hA', hB', hA'', hC']
+  -- combine via linearity in the first argument
+  have hlin : φ (a * (t * en) + (t * en) * a) 1
+        - φ (a * (f1 * t) + (f1 * t) * a) 1
+        + φ (b * (t * en) + (t * en) * b) 1
+        + φ (c * (e1 * t) + (e1 * t) * c) 1
+      = φ ((a * (t * en) + (t * en) * a) - (a * (f1 * t) + (f1 * t) * a)
+          + (b * (t * en) + (t * en) * b) + (c * (e1 * t) + (e1 * t) * c)) 1 := by
+    simp [map_add, map_sub, add_assoc, sub_eq_add_neg]
+  rw [hlin]
+  congr 1
+  simp only [a, b, c, s, f1, fn]
+  noncomm_ring
+
+
+/-- Every finite product of idempotents lies in `S`. -/
+lemma prod_idem_InS
+    (φ : A →ₗ[K] A →ₗ[K] K)
+    (hzero : ∀ x y : A, x * y + y * x = 0 → φ x y = 0) :
+    ∀ (n : ℕ) (l : List A), l.length = n →
+      (∀ e ∈ l, e * e = e) → InS (K := K) φ l.prod := by
+  intro n
+  induction n with
+  | zero =>
+    intro l hl hmem
+    have hnil : l = [] := List.length_eq_zero_iff.mp hl
+    subst hnil
+    intro x
+    exact base_idem (K := K) φ hzero (e := (1 : A)) (by rw [mul_one]) x
+  | succ n ih =>
+    intro l hl hmem
+    cases l with
+    | nil => simp at hl
+    | cons e1 rest =>
+      cases rest with
+      | nil =>
+        have he1 : e1 * e1 = e1 := hmem e1 (by simp)
+        simp only [List.prod_singleton]
+        intro x
+        exact base_idem (K := K) φ hzero he1 x
+      | cons e2 rest' =>
+        have hrest_ne : (e2 :: rest') ≠ [] := List.cons_ne_nil e2 rest'
+        have hlen_rest : (e2 :: rest').length = n := by simpa using hl
+        have hn : 1 ≤ n := by
+          have hpos : 0 < (e2 :: rest').length := by
+            rw [List.length_cons]
+            exact Nat.succ_pos _
+          rw [hlen_rest] at hpos
+          exact hpos
+        -- the prefix without the last element
+        set rest0 : List A := (e2 :: rest').dropLast
+        set en : A := (e2 :: rest').getLast hrest_ne
+        have hrest_eq : rest0 ++ [en] = e2 :: rest' :=
+          List.dropLast_append_getLast hrest_ne
+        have hlen_rest0 : rest0.length = n - 1 := by
+          have h := congrArg List.length hrest_eq
+          simp only [List.length_append, List.length_singleton] at h
+          rw [hlen_rest] at h
+          rw [← h]
+          exact (Nat.add_sub_cancel rest0.length 1).symm
+        have hmem_rest : ∀ e ∈ (e2 :: rest'), e * e = e := by
+          intro e he
+          exact hmem e (List.mem_cons_of_mem e1 he)
+        have hmem_rest0 : ∀ e ∈ rest0, e * e = e := by
+          intro e he
+          apply hmem_rest e
+          have h' : e ∈ rest0 ++ [en] := List.mem_append_left _ he
+          rwa [hrest_eq] at h'
+        have hen : en * en = en := by
+          apply hmem_rest en
+          have h' : en ∈ rest0 ++ [en] := List.mem_append_right _ (List.mem_singleton_self en)
+          rwa [hrest_eq] at h'
+        have he1 : e1 * e1 = e1 := hmem e1 (by simp)
+        set t : A := rest0.prod
+        have hA0 : InS (K := K) φ ((e2 :: rest').prod) :=
+          ih (e2 :: rest') hlen_rest hmem_rest
+        have hA : InS (K := K) φ (t * en) := by
+          have : (e2 :: rest').prod = t * en := by
+            rw [← hrest_eq, List.prod_append, List.prod_singleton]
+          rwa [this] at hA0
+        have hB0 : InS (K := K) φ ((1 - e1) * t) := by
+          have hmemB : ∀ e ∈ ((1 - e1) :: rest0), e * e = e := by
+            intro e he
+            rcases List.mem_cons.mp he with rfl | he'
+            · exact one_sub_idem_sq he1
+            · exact hmem_rest0 e he'
+          have hlenB : ((1 - e1) :: rest0).length = n := by
+            simp only [List.length_cons, hlen_rest0]
+            exact Nat.sub_add_cancel hn
+          have hres := ih ((1 - e1) :: rest0) hlenB hmemB
+          simpa using hres
+        have hC0 : InS (K := K) φ (e1 * t) := by
+          have hmemC : ∀ e ∈ (e1 :: rest0), e * e = e := by
+            intro e he
+            rcases List.mem_cons.mp he with rfl | he'
+            · exact he1
+            · exact hmem_rest0 e he'
+          have hlenC : (e1 :: rest0).length = n := by
+            simp only [List.length_cons, hlen_rest0]
+            exact Nat.sub_add_cancel hn
+          have hres := ih (e1 :: rest0) hlenC hmemC
+          simpa using hres
+        have hstep := step_idem (K := K) φ hzero he1 hen t hA hB0 hC0
+        have hlprod : (e1 :: e2 :: rest').prod = e1 * t * en := by
+          rw [List.prod_cons, ← hrest_eq, List.prod_append, List.prod_singleton, mul_assoc]
+        rw [hlprod]
+        exact hstep
+
+end JordanIdem
+
+/-- Brešar Theorem 3.15: a unital associative algebra over a field of
+characteristic not two that is generated by idempotents is zJpd. -/
+theorem isZJPD_of_generatedByIdempotents
+    {K A : Type*} [Field K] [Ring A] [Algebra K A]
+    (h2 : (2 : K) ≠ 0)
+    (hgen : GeneratedByIdempotents (K := K) (A := A)) :
+    IsZJPDAlgebra (K := K) (A := A) := by
+  intro φ hzeroJ
+  have hzero : ∀ x y : A, x * y + y * x = 0 → φ x y = 0 := by
+    intro x y hxy
+    apply hzeroJ x y
+    simpa [jordanBilin_apply] using hxy
+  let Sset : Set A := {e : A | IsIdempotentElem e}
+  let Ssub : Submodule K A :=
+    { carrier := {s : A | JordanIdem.InS (K := K) φ s}
+      zero_mem' := by
+        intro x
+        show (2 : K) * φ x 0 = φ (x * 0 + 0 * x) 1
+        simp only [mul_zero, zero_mul, add_zero, map_zero, LinearMap.zero_apply]
+      add_mem' := by
+        intro s t hs ht x
+        have hsx := hs x
+        have htx := ht x
+        have harg : x * (s + t) + (s + t) * x = (x * s + s * x) + (x * t + t * x) := by
+          noncomm_ring
+        rw [map_add, harg, map_add, LinearMap.add_apply, mul_add, hsx, htx]
+      smul_mem' := by
+        intro c s hs x
+        have hsx := hs x
+        have harg : x * (c • s) + (c • s) * x = c • (x * s + s * x) := by
+          rw [mul_smul_comm, smul_mul_assoc, ← smul_add]
+        rw [map_smul, harg, map_smul, LinearMap.smul_apply]
+        simp only [smul_eq_mul]
+        rw [mul_left_comm (2 : K) c (φ x s), hsx] }
+  have hspan : Submodule.span K (Submonoid.closure Sset : Set A) ≤ Ssub := by
+    rw [Submodule.span_le]
+    intro x hx
+    obtain ⟨l, hl, rfl⟩ := Submonoid.exists_list_of_mem_closure hx
+    have hmem : ∀ e ∈ l, e * e = e := by
+      intro e he
+      exact hl e he
+    exact JordanIdem.prod_idem_InS (K := K) φ hzero l.length l rfl hmem
+  have htop : ∀ s : A, JordanIdem.InS (K := K) φ s := by
+    intro s
+    have hle : (Algebra.adjoin K Sset).toSubmodule ≤ Ssub := by
+      rw [Algebra.adjoin_eq_span]
+      exact hspan
+    have hs : s ∈ (Algebra.adjoin K Sset).toSubmodule := by
+      rw [hgen]
+      trivial
+    exact hle hs
+  let τ : A →ₗ[K] K :=
+    { toFun := fun z => (2 : K)⁻¹ * φ z 1
+      map_add' := by intro a b; simp only [map_add, LinearMap.add_apply, mul_add]
+      map_smul' := by
+        intro c a
+        simp only [map_smul, LinearMap.smul_apply, smul_eq_mul, RingHom.id_apply]
+        ring }
+  refine ⟨τ, fun x y => ?_⟩
+  have h := htop y x
+  change (2 : K) * φ x y = φ (x * y + y * x) 1 at h
+  have hτ : τ (jordanBilin (K := K) x y) = (2 : K)⁻¹ * ((2 : K) * φ x y) := by
+    simp only [τ, LinearMap.coe_mk, AddHom.coe_mk, jordanBilin_apply, h]
+  rw [show jordanBilin (K := K) x y = x * y + y * x from jordanBilin_apply x y]
+  rw [show τ (x * y + y * x) = (2 : K)⁻¹ * ((2 : K) * φ x y) from hτ]
+  rw [← mul_assoc, inv_mul_cancel₀ h2, one_mul]
 
 end Zpd
 
@@ -772,7 +1192,7 @@ theorem isFZPD_mulMultilinear_iff_isZPDAlgebra :
     calc φM a = φM ![a 0, a 1] := congrArg φM ha
       _ = φ (a 0) (a 1) := rfl
       _ = τ ((a 0) * (a 1)) := hτ _ _
-      _ = τ (mulMultilinear (K := K) (A := A) a) := by simp
+      _ = τ (mulMultilinear (K := K) (A := A) a) := by rw [mulMultilinear_apply]
 
 end Zpd
 
@@ -1107,8 +1527,7 @@ theorem dualNumber_isZJPDAlgebra_of_two_eq_zero (h2 : (2 : K) = 0) :
   intro x y
   have hj := dualNumber_jordanBilin_eq_zero_of_two_eq_zero K h2 x y
   have hφ : φ x y = 0 := hzero x y hj
-  rw [hφ, hj]
-  simp
+  rw [hφ, hj, map_zero]
 
 /-- Over a field of characteristic two, the dual numbers are zJpd. -/
 theorem dualNumber_isZJPDAlgebra [CharP K 2] :
@@ -1221,12 +1640,14 @@ theorem dualNumber_witness_ker_not_Z2 :
     have hval := congrArg (dualTensorForm K) hc
     have hcval : dualTensorForm K
         (c • (DualNumber.eps ⊗ₜ[K] DualNumber.eps)) = 0 := by
-      simp
+      simp only [map_smul, dualTensorForm_tmul, DualNumber.fst_eps, zero_mul, smul_zero]
     rw [hcval] at hval
     have hleft : dualTensorForm K
         (DualNumber.eps ⊗ₜ[K] (1 : DualNumber K) -
           (1 : DualNumber K) ⊗ₜ[K] DualNumber.eps) = -1 := by
-      simp
+      simp only [map_sub, dualTensorForm_tmul, DualNumber.fst_eps, DualNumber.snd_eps,
+        TrivSqZeroExt.fst_one, TrivSqZeroExt.snd_one, zero_mul, mul_one, sub_zero,
+        zero_sub]
     rw [hleft] at hval
     norm_num at hval
 
