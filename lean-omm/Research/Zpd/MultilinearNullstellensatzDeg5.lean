@@ -13,7 +13,8 @@ set_option linter.unusedTactic false
 /-!
 # Degree-5 multilinear Nullstellensatz on `M_3(F)` — isolating tuple and support inclusion
 
-This module proves, over an arbitrary field `F` (all characteristics):
+This module formalizes, over an arbitrary field `F` (all characteristics), the
+first two proved degree-5 results of the P20 report (ZPD-A13):
 
 * `P5 F = Equiv.Perm (Fin 5) → F`, `wordEval5`, `evalP5`, `ZP5`, `PI35`;
 * the isolating tuple `T5 = (E_00, E_01, E_11, E_12, E_22)` is constructed from
@@ -24,10 +25,13 @@ This module proves, over an arbitrary field `F` (all characteristics):
   `supp(g) ⊆ supp(f)`;
 * `PI35_eq_bot : PI35 F = ⊥`, i.e. `PI_{3,5} = 0`.
 
-Only elementary Mathlib matrix and permutation modules are imported.
+Only elementary Mathlib matrix/permutation modules are imported so this file
+compiles independently of the full `Mathlib` import.  The support-≤5 rigidity
+theorem (P20 Theorem 3.1) requires the degree-4 rigidity theorem of P15 plus the
+finite pair-template/support certificate and is developed separately.
 -/
 
-namespace Research.Zpd
+namespace Zpd
 
 abbrev M3D5 (F : Type*) [Field F] := Matrix (Fin 3) (Fin 3) F
 
@@ -400,4 +404,4 @@ theorem support_one_rigidity (F : Type*) [Field F] (f g : P5 F)
       have hgσ : g σ = 0 := support_inclusion_ZP5 F f g hZ hfσ
       rw [hgσ, Pi.smul_apply, smul_eq_mul, hfσ, mul_zero]
 
-end Research.Zpd
+end Zpd

@@ -17,3 +17,69 @@ This public folder mirrors the Lean modules for the program papers under `lean-o
 Toolchain: Lean `leanprover/lean4:v4.37.0`, Mathlib `v4.37.0`, TauCeti `v4.37.0`.
 
 The standalone files under `checks/` are archives outside this Lean library; each one runs with its stated dependency and is listed in `checks/README.md`. The remaining paper results and the exact declaration status are recorded in the research ledger under `ledger/projects/<paper>/formalization-debt.md`, and each paper folder carries a Lean README that states the same status.
+
+## Modules
+
+All formalized Lean modules for the programme are mirrored in this folder. Each module starts with a module docstring and carries docstrings or comments beside its definitions, lemmas and proofs so a reader can follow the statement and proof structure.
+
+- `Research/Zpd/AffineRankA3.lean`
+- `Research/Zpd/AffineRankA4.lean`
+- `Research/Zpd/AffineRankA4Defs.lean`
+- `Research/Zpd/AffineRankA4Determinants.lean`
+- `Research/Zpd/AffineRankA4Fibre.lean`
+- `Research/Zpd/AffineRankA4Integrate.lean`
+- `Research/Zpd/AffineRankA4Lower.lean`
+- `Research/Zpd/AffineRankA4Reductions.lean`
+- `Research/Zpd/AffineRankA4Statements.lean`
+- `Research/Zpd/AffineRankA4TwoSpace.lean`
+- `Research/Zpd/AffineRankA5.lean`
+- `Research/Zpd/AffineRankFoundation.lean`
+- `Research/Zpd/AffineRankK3Data.lean`
+- `Research/Zpd/AffineRankN11.lean`
+- `Research/Zpd/AllCentralIdempotents.lean`
+- `Research/Zpd/BalancedTensorRing.lean`
+- `Research/Zpd/BalancedTensorRingCensus.lean`
+- `Research/Zpd/Basic.lean`
+- `Research/Zpd/CentralIdempotentDecomp.lean`
+- `Research/Zpd/Dim7Invariants.lean`
+- `Research/Zpd/Dim7Kernels.lean`
+- `Research/Zpd/Dim7Opposite.lean`
+- `Research/Zpd/Dim7Paper.lean`
+- `Research/Zpd/Dim8Derivation.lean`
+- `Research/Zpd/Dim8Models.lean`
+- `Research/Zpd/Dim8NonSplit.lean`
+- `Research/Zpd/Dim8Quadratic.lean`
+- `Research/Zpd/Foundation.lean`
+- `Research/Zpd/FzpdBaseChange.lean`
+- `Research/Zpd/FzpdM2Char2.lean`
+- `Research/Zpd/FzpdM2Computation.lean`
+- `Research/Zpd/FzpdM2Statements.lean`
+- `Research/Zpd/GeneratedByIdempotents.lean`
+- `Research/Zpd/LieH2.lean`
+- `Research/Zpd/MatrixIdempotentGenerated.lean`
+- `Research/Zpd/MultilinearNullstellensatz.lean`
+- `Research/Zpd/MultilinearNullstellensatzAllD.lean`
+- `Research/Zpd/MultilinearNullstellensatzDeg5.lean`
+- `Research/Zpd/MultilinearNullstellensatzM2Deg4.lean`
+- `Research/Zpd/MultilinearNullstellensatzM3Deg4.lean`
+- `Research/Zpd/NonunitalBase.lean`
+- `Research/Zpd/NonunitalPapers.lean`
+- `Research/Zpd/NonunitalPart2.lean`
+- `Research/Zpd/NonunitalPart3.lean`
+- `Research/Zpd/NonunitalPart4.lean`
+- `Research/Zpd/NonunitalPart5.lean`
+- `Research/Zpd/NonunitalPart6.lean`
+- `Research/Zpd/NonunitalPart7.lean`
+- `Research/Zpd/PaperAffineRankA4.lean`
+- `Research/Zpd/PaperAffineRankA5.lean`
+- `Research/Zpd/PaperAffineRankDim7.lean`
+- `Research/Zpd/PaperAffineRankN11.lean`
+- `Research/Zpd/PaperChar2.lean`
+- `Research/Zpd/PaperDim8NonSplit.lean`
+- `Research/Zpd/PaperFzpdM2.lean`
+- `Research/Zpd/PaperMinimalNonunital.lean`
+- `Research/Zpd/PaperNonunitalMatrix.lean`
+- `Research/Zpd/PaperNullstellensatzM2.lean`
+- `Research/Zpd/PaperNullstellensatzM3Deg5.lean`
+- `Research/Zpd/PaperTruncatedCycle.lean`
+- `Research/Zpd/TruncatedCycle.lean`

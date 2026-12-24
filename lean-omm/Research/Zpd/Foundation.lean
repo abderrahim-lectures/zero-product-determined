@@ -15,7 +15,7 @@ open LinearMap
 
 set_option linter.unusedSectionVars false
 
-namespace Research.Zpd
+namespace Zpd
 
 variable {K A : Type*} [Field K] [NonUnitalNonAssocRing A] [Module K A]
   [IsScalarTower K A A] [SMulCommClass K A A]
@@ -82,9 +82,9 @@ lemma Z2Algebra_eq_span :
     Z2Algebra (K := K) (A := A) =
       Submodule.span K {t : A ⊗[K] A | ∃ x y : A, x * y = 0 ∧ t = x ⊗ₜ[K] y} := rfl
 
-end Research.Zpd
+end Zpd
 
-namespace Research.Zpd
+namespace Zpd
 
 variable {K A : Type*} [Field K] [NonUnitalNonAssocRing A] [Module K A]
   [IsScalarTower K A A] [SMulCommClass K A A]
@@ -109,11 +109,11 @@ lemma jordanBilin_apply (x y : A) : jordanBilin (K := K) x y = x * y + y * x := 
 
 lemma tensorMul_lieBilin_tmul (x y : A) :
     tensorMul (lieBilin (K := K) (A := A)) (x ⊗ₜ[K] y) = x * y - y * x := by
-  simp [tensorMul, lieBilin]
+  simp
 
 lemma tensorMul_jordanBilin_tmul (x y : A) :
     tensorMul (jordanBilin (K := K) (A := A)) (x ⊗ₜ[K] y) = x * y + y * x := by
-  simp [tensorMul, jordanBilin]
+  simp
 
 /-- `A` is zero Lie product determined (Brešar Definition 3.6), expressed as zpd
 for the commutator bilinear map. -/
@@ -158,9 +158,9 @@ def IsTwoSidedZPDAlgebra : Prop :=
 def IsZeroProductBalanced : Prop :=
   ∀ a b c : A, (a * b) ⊗ₜ[K] c - a ⊗ₜ[K] (b * c) ∈ Z2Algebra (K := K) (A := A)
 
-end Research.Zpd
+end Zpd
 
-namespace Research.Zpd
+namespace Zpd
 
 variable {K A : Type*} [Field K] [NonUnitalNonAssocRing A] [Module K A]
   [IsScalarTower K A A] [SMulCommClass K A A]
@@ -201,9 +201,9 @@ def mulMultilinear : MultilinearMap (RingHom.id K) (fun _ : Fin 2 => A) A :=
 lemma mulMultilinear_apply (m : Fin 2 → A) :
     mulMultilinear (K := K) (A := A) m = m 0 * m 1 := rfl
 
-end Research.Zpd
+end Zpd
 
-namespace Research.Zpd
+namespace Zpd
 
 variable {K A : Type*} [Field K] [NonUnitalNonAssocRing A] [Module K A]
   [IsScalarTower K A A] [SMulCommClass K A A]
@@ -278,9 +278,9 @@ theorem isZPD_iff_ker_eq (μ : A →ₗ[K] A →ₗ[K] A) :
       _ = τrange r := rfl
       _ = τ (μ x y) := hτr.symm
 
-end Research.Zpd
+end Zpd
 
-namespace Research.Zpd
+namespace Zpd
 
 variable {K A : Type*} [Field K] [NonUnitalNonAssocRing A] [Module K A]
   [IsScalarTower K A A] [SMulCommClass K A A]
@@ -318,9 +318,9 @@ theorem isZPDAlgebra_iff_injective_quotientMul :
       Function.Injective (quotientMul (mulBilin (K := K) (A := A))) :=
   isZPD_iff_injective_quotient _
 
-end Research.Zpd
+end Zpd
 
-namespace Research.Zpd
+namespace Zpd
 
 variable {K A : Type*} [Field K] [NonUnitalNonAssocRing A] [Module K A]
   [IsScalarTower K A A] [SMulCommClass K A A]
@@ -425,9 +425,9 @@ theorem isTwoSidedZPD_iff_ker_eq :
     calc φ x y = L (x * y, y * x) := hval.symm.trans hLr.symm
       _ = τ₁ (x * y) + τ₂ (y * x) := hsplit
 
-end Research.Zpd
+end Zpd
 
-namespace Research.Zpd
+namespace Zpd
 
 variable {K A : Type*} [Field K] [NonUnitalNonAssocRing A] [Module K A]
   [IsScalarTower K A A] [SMulCommClass K A A]
@@ -474,9 +474,9 @@ theorem isZeroProductBalanced_of_trivial_mul (h : ∀ x y : A, x * y = 0) :
   isZeroProductBalanced_of_triple_zero (fun a b c => by simp [h])
     (fun a b c => by simp [h])
 
-end Research.Zpd
+end Zpd
 
-namespace Research.Zpd
+namespace Zpd
 
 variable {K A : Type*} [Field K] [NonUnitalRing A] [Module K A]
   [IsScalarTower K A A] [SMulCommClass K A A]
@@ -492,9 +492,9 @@ theorem isZeroProductBalanced_of_isZPD (h : IsZPDAlgebra (K := K) (A := A)) :
   rw [LinearMap.mem_ker]
   simp [mul_assoc]
 
-end Research.Zpd
+end Zpd
 
-namespace Research.Zpd
+namespace Zpd
 
 variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
 
@@ -518,9 +518,9 @@ theorem isZPD_iff_isZeroProductBalanced_of_unital :
     IsZPDAlgebra (K := K) (A := A) ↔ IsZeroProductBalanced (K := K) (A := A) :=
   ⟨isZeroProductBalanced_of_isZPD, isZPD_of_isZeroProductBalanced_of_unital⟩
 
-end Research.Zpd
+end Zpd
 
-namespace Research.Zpd
+namespace Zpd
 
 variable {K A : Type*} [Field K] [NonUnitalNonAssocRing A] [Module K A]
   [IsScalarTower K A A] [SMulCommClass K A A]
@@ -565,9 +565,9 @@ theorem isTwoSidedZPD_iff_isZPD_of_commutative (hcomm : ∀ x y : A, x * y = y *
     intro x y
     simp [hτ x y]
 
-end Research.Zpd
+end Zpd
 
-namespace Research.Zpd
+namespace Zpd
 
 variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
 
@@ -585,10 +585,10 @@ theorem isZPD_of_generatedByIdempotents
     { carrier := {r : A | ∀ x z : A, φ (x * r) z = φ x (r * z)}
       zero_mem' := by
         intro x z
-        simp only [mul_zero, zero_mul, map_zero, LinearMap.zero_apply]
+        simp
       one_mem' := by
         intro x z
-        simp [mul_one, one_mul]
+        simp
       add_mem' := by
         intro a b ha hb x z
         simp [mul_add, add_mul, map_add, ha x z, hb x z]
@@ -655,9 +655,9 @@ theorem isZPD_of_generatedByIdempotents
   have h' : φ (x * y) 1 = φ x y := by simpa using h
   exact h'.symm
 
-end Research.Zpd
+end Zpd
 
-namespace Research.Zpd
+namespace Zpd
 
 variable {K A : Type*} [Field K] [NonUnitalNonAssocRing A] [Module K A]
   [IsScalarTower K A A] [SMulCommClass K A A]
@@ -684,9 +684,9 @@ example : IsFZPD (K := K) (A := A) 2
     (0 : MultilinearMap (RingHom.id K) (fun _ : Fin 2 => A) A) :=
   isFZPD_of_forall_apply_eq_zero (by intro a; simp)
 
-end Research.Zpd
+end Zpd
 
-namespace Research.Zpd
+namespace Zpd
 
 variable {K A : Type*} [Field K] [NonUnitalNonAssocRing A] [Module K A]
   [IsScalarTower K A A] [SMulCommClass K A A]
@@ -774,23 +774,9 @@ theorem isFZPD_mulMultilinear_iff_isZPDAlgebra :
       _ = τ ((a 0) * (a 1)) := hτ _ _
       _ = τ (mulMultilinear (K := K) (A := A) a) := by simp
 
-end Research.Zpd
+end Zpd
 
-/-! ## Characteristic-two extension (standalone copy of CharTwo.lean) -/
-
-/-!
-# Characteristic-two collapse of the Jordan and Lie products
-
-Over a field `K` of characteristic `2`, for any non-unital non-associative
-`K`-algebra in the foundation's typeclass setting
-`[Field K] [NonUnitalNonAssocRing A] [Module K A]`
-`[IsScalarTower K A A] [SMulCommClass K A A]`,
-the Jordan product `x * y + y * x` equals the Lie commutator `x * y - y * x`.
-The results are stated both with the explicit hypothesis `(2 : K) = 0` and
-with the class assumption `[CharP K 2]`.
--/
-
-namespace Research.Zpd
+namespace Zpd
 
 section CharP
 
@@ -893,36 +879,93 @@ theorem isZJPDAlgebra_iff_isZLPDAlgebra_of_charP_two [CharP K 2] :
 
 end Algebra
 
-end Research.Zpd
+end Zpd
 
+namespace Zpd
 
+variable {K A : Type*} [Field K] [NonUnitalNonAssocRing A] [Module K A]
+  [IsScalarTower K A A] [SMulCommClass K A A]
 
+/-! ## Characteristic-two results for commutative algebras -/
 
-/-!
-# Dual numbers over a field of characteristic two
+/-- The identically zero bilinear multiplication is zpd. -/
+lemma isZPD_zero : IsZPD (0 : A →ₗ[K] A →ₗ[K] A) := by
+  intro φ hzero
+  refine ⟨0, ?_⟩
+  intro x y
+  have h : φ x y = 0 := hzero x y (by simp)
+  simp [h]
 
-This file extends the machinery of `ZpdDerived.lean` with the dual-number
-example.  For a field `K`:
+/-- If the Jordan product vanishes identically, the algebra is zJpd. -/
+lemma isZJPDAlgebra_of_jordanBilin_eq_zero
+    (hj : jordanBilin (K := K) (A := A) = 0) :
+    IsZJPDAlgebra (K := K) (A := A) := by
+  change IsZPD (jordanBilin (K := K) (A := A))
+  rw [hj]
+  exact isZPD_zero
 
-* `Zpd.dualNumber_isZLPDAlgebra` : `DualNumber K` is zLpd (over any field,
-  by commutativity of the dual numbers);
-* `Zpd.dualNumber_not_isZPDAlgebra` : `DualNumber K` is **not** zpd (over any
-  field); the separating bilinear form is `dualForm K (x, y) = x.fst * y.snd`;
-* `Zpd.dualNumber_isZJPDAlgebra` : over `K` of characteristic `2`,
-  `DualNumber K` is zJpd, because the Jordan product is identically zero.
+/-- In a commutative algebra over a field of characteristic two the Jordan
+product `x ∘ y = x * y + y * x` is identically zero. -/
+lemma jordanBilin_eq_zero_of_commutative_of_two_eq_zero
+    (hcomm : ∀ x y : A, x * y = y * x) (h2 : (2 : K) = 0) :
+    jordanBilin (K := K) (A := A) = 0 := by
+  ext x y
+  simp only [LinearMap.zero_apply, jordanBilin_apply]
+  rw [hcomm y x]
+  exact add_self_eq_zero_of_two_eq_zero (K := K) h2 (x * y)
 
-The non-unital non-associative algebra structure used by `Zpd.IsZPD` requires
-`SMulCommClass K A A` and `IsScalarTower K A A`; these instances are not
-synthesized automatically for `DualNumber K` in Mathlib 4.35 (where
-`DualNumber R = TrivSqZeroExt R R`), so they are supplied explicitly below.
--/
+/-- Every commutative algebra over a field of characteristic two is zJpd. -/
+theorem isZJPDAlgebra_of_commutative_of_two_eq_zero
+    (hcomm : ∀ x y : A, x * y = y * x) (h2 : (2 : K) = 0) :
+    IsZJPDAlgebra (K := K) (A := A) :=
+  isZJPDAlgebra_of_jordanBilin_eq_zero
+    (jordanBilin_eq_zero_of_commutative_of_two_eq_zero hcomm h2)
 
-open scoped TensorProduct
-open LinearMap
+lemma jordanBilin_eq_zero_of_commutative_of_charP_two [CharP K 2]
+    (hcomm : ∀ x y : A, x * y = y * x) :
+    jordanBilin (K := K) (A := A) = 0 :=
+  jordanBilin_eq_zero_of_commutative_of_two_eq_zero hcomm
+    (CharP.cast_eq_zero (R := K) (p := 2))
 
-set_option linter.unusedSectionVars false
+/-- Every commutative algebra over a field of characteristic `2` is zJpd. -/
+theorem isZJPDAlgebra_of_commutative_of_charP_two [CharP K 2]
+    (hcomm : ∀ x y : A, x * y = y * x) :
+    IsZJPDAlgebra (K := K) (A := A) :=
+  isZJPDAlgebra_of_commutative_of_two_eq_zero hcomm
+    (CharP.cast_eq_zero (R := K) (p := 2))
 
-namespace Research.Zpd
+section Associative
+
+variable {K A : Type*} [Field K] [NonUnitalRing A] [Module K A]
+  [IsScalarTower K A A] [SMulCommClass K A A]
+
+/-- Every commutative associative algebra over a field of characteristic `2`
+is zJpd. Associativity is not actually needed; this is the associative
+specialisation of `isZJPDAlgebra_of_commutative_of_charP_two`. -/
+theorem isZJPDAlgebra_of_commutative_ring_of_charP_two [CharP K 2]
+    (hcomm : ∀ x y : A, x * y = y * x) :
+    IsZJPDAlgebra (K := K) (A := A) :=
+  isZJPDAlgebra_of_commutative_of_charP_two (K := K) (A := A) hcomm
+
+end Associative
+
+section CommutativeRing
+
+variable {K A : Type*} [Field K] [CommRing A] [Algebra K A]
+
+/-- Every commutative associative unital algebra over a field of
+characteristic `2` is zJpd. No commutativity hypothesis is needed: the
+`CommRing` instance supplies it. -/
+theorem isZJPDAlgebra_of_commutative_ring [CharP K 2] :
+    IsZJPDAlgebra (K := K) (A := A) :=
+  isZJPDAlgebra_of_commutative_ring_of_charP_two (K := K) (A := A)
+    (fun x y => mul_comm x y)
+
+end CommutativeRing
+
+end Zpd
+
+namespace Zpd
 
 /-! ## Missing scalar-compatibility instances for `DualNumber` -/
 
@@ -1064,8 +1107,8 @@ theorem dualNumber_isZJPDAlgebra_of_two_eq_zero (h2 : (2 : K) = 0) :
   intro x y
   have hj := dualNumber_jordanBilin_eq_zero_of_two_eq_zero K h2 x y
   have hφ : φ x y = 0 := hzero x y hj
-  rw [hφ]
-  rfl
+  rw [hφ, hj]
+  simp
 
 /-- Over a field of characteristic two, the dual numbers are zJpd. -/
 theorem dualNumber_isZJPDAlgebra [CharP K 2] :
@@ -1178,105 +1221,15 @@ theorem dualNumber_witness_ker_not_Z2 :
     have hval := congrArg (dualTensorForm K) hc
     have hcval : dualTensorForm K
         (c • (DualNumber.eps ⊗ₜ[K] DualNumber.eps)) = 0 := by
-      rw [map_smul, dualTensorForm_tmul, DualNumber.fst_eps, zero_mul, smul_zero]
+      simp
     rw [hcval] at hval
     have hleft : dualTensorForm K
         (DualNumber.eps ⊗ₜ[K] (1 : DualNumber K) -
           (1 : DualNumber K) ⊗ₜ[K] DualNumber.eps) = -1 := by
-      rw [map_sub, dualTensorForm_tmul, dualTensorForm_tmul, TrivSqZeroExt.fst_one,
-        TrivSqZeroExt.snd_one, DualNumber.fst_eps, DualNumber.snd_eps, mul_zero,
-        mul_one, zero_sub]
+      simp
     rw [hleft] at hval
     norm_num at hval
 
 end DualNumberModel
 
-end Research.Zpd
-
-
-namespace Research.Zpd
-
-variable {K A : Type*} [Field K] [NonUnitalNonAssocRing A] [Module K A]
-  [IsScalarTower K A A] [SMulCommClass K A A]
-
-/-! ## Characteristic-two results for commutative algebras -/
-
--- The additive-order-zero lemma `add_self_eq_zero_of_two_eq_zero` is reused from
--- the general characteristic-two section above (it needs only `AddCommGroup` and `Module`).
-
-/-- The identically zero bilinear multiplication is zpd. -/
-lemma isZPD_zero : IsZPD (0 : A →ₗ[K] A →ₗ[K] A) := by
-  intro φ hzero
-  refine ⟨0, ?_⟩
-  intro x y
-  have h : φ x y = 0 := hzero x y (by simp)
-  simp [h]
-
-/-- If the Jordan product vanishes identically, the algebra is zJpd. -/
-lemma isZJPDAlgebra_of_jordanBilin_eq_zero
-    (hj : jordanBilin (K := K) (A := A) = 0) :
-    IsZJPDAlgebra (K := K) (A := A) := by
-  change IsZPD (jordanBilin (K := K) (A := A))
-  rw [hj]
-  exact isZPD_zero
-
-/-- In a commutative algebra over a field of characteristic two the Jordan
-product `x ∘ y = x * y + y * x` is identically zero. -/
-lemma jordanBilin_eq_zero_of_commutative_of_two_eq_zero
-    (hcomm : ∀ x y : A, x * y = y * x) (h2 : (2 : K) = 0) :
-    jordanBilin (K := K) (A := A) = 0 := by
-  ext x y
-  simp only [LinearMap.zero_apply, jordanBilin_apply]
-  rw [hcomm y x]
-  exact add_self_eq_zero_of_two_eq_zero (K := K) h2 (x * y)
-
-/-- Every commutative algebra over a field of characteristic two is zJpd. -/
-theorem isZJPDAlgebra_of_commutative_of_two_eq_zero
-    (hcomm : ∀ x y : A, x * y = y * x) (h2 : (2 : K) = 0) :
-    IsZJPDAlgebra (K := K) (A := A) :=
-  isZJPDAlgebra_of_jordanBilin_eq_zero
-    (jordanBilin_eq_zero_of_commutative_of_two_eq_zero hcomm h2)
-
-lemma jordanBilin_eq_zero_of_commutative_of_charP_two [CharP K 2]
-    (hcomm : ∀ x y : A, x * y = y * x) :
-    jordanBilin (K := K) (A := A) = 0 :=
-  jordanBilin_eq_zero_of_commutative_of_two_eq_zero hcomm
-    (CharP.cast_eq_zero (R := K) (p := 2))
-
-/-- Every commutative algebra over a field of characteristic `2` is zJpd. -/
-theorem isZJPDAlgebra_of_commutative_of_charP_two [CharP K 2]
-    (hcomm : ∀ x y : A, x * y = y * x) :
-    IsZJPDAlgebra (K := K) (A := A) :=
-  isZJPDAlgebra_of_commutative_of_two_eq_zero hcomm
-    (CharP.cast_eq_zero (R := K) (p := 2))
-
-section Associative
-
-variable {K A : Type*} [Field K] [NonUnitalRing A] [Module K A]
-  [IsScalarTower K A A] [SMulCommClass K A A]
-
-/-- Every commutative associative algebra over a field of characteristic `2`
-is zJpd. Associativity is not actually needed; this is the associative
-specialisation of `isZJPDAlgebra_of_commutative_of_charP_two`. -/
-theorem isZJPDAlgebra_of_commutative_ring_of_charP_two [CharP K 2]
-    (hcomm : ∀ x y : A, x * y = y * x) :
-    IsZJPDAlgebra (K := K) (A := A) :=
-  isZJPDAlgebra_of_commutative_of_charP_two (K := K) (A := A) hcomm
-
-end Associative
-
-section CommutativeRing
-
-variable {K A : Type*} [Field K] [CommRing A] [Algebra K A]
-
-/-- Every commutative associative unital algebra over a field of
-characteristic `2` is zJpd. No commutativity hypothesis is needed: the
-`CommRing` instance supplies it. -/
-theorem isZJPDAlgebra_of_commutative_ring [CharP K 2] :
-    IsZJPDAlgebra (K := K) (A := A) :=
-  isZJPDAlgebra_of_commutative_ring_of_charP_two (K := K) (A := A)
-    (fun x y => mul_comm x y)
-
-end CommutativeRing
-
-end Research.Zpd
+end Zpd

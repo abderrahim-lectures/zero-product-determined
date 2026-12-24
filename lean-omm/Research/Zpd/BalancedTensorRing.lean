@@ -213,7 +213,7 @@ abbrev tau : P := ((1/2 : ℚ) : P)
 
 lemma two_nsmul_tau : (2 : ℕ) • tau = 0 := by
   rw [show tau = ((1/2 : ℚ) : P) from rfl, ← AddCircle.coe_nsmul]
-  norm_num -- explicit-proof-exempt: rational scalar arithmetic 2 * (1/2) = 1
+  norm_num
 
 lemma tau_ne_zero : tau ≠ 0 := by
   intro h
@@ -235,7 +235,7 @@ lemma P_divisible : IsDivisibleBy P ℕ where
     congr 1
     rw [nsmul_eq_mul]
     have hnq : (n : ℚ) ≠ 0 := by exact_mod_cast hn
-    field_simp -- explicit-proof-exempt: clear the nonzero rational denominator n
+    field_simp
 
 lemma P_torsion (x : P) : ∃ n : ℕ, n ≠ 0 ∧ n • x = 0 := by
   obtain ⟨q, rfl⟩ := QuotientAddGroup.mk_surjective x
@@ -677,8 +677,7 @@ theorem cor_field_rings {K R : Type*} [Field K] [NonUnitalRing R] [Module K R]
     let canon : R ⊗[ℤ] R →ₗ[ℤ] R ⊗[K] R :=
       TensorProduct.mapOfCompatibleSMul (R := K) (A := ℤ) (S := ℤ) (M := R) (N := R)
     have h := congrArg canon (hR a b c)
-    simp only [canon, TensorProduct.mapOfCompatibleSMul_tmul] at h ⊢
-    exact h
+    simpa [canon] using h
   exact (thm_field_algebras hK).1
 
 end FieldAlgebras
@@ -1262,9 +1261,8 @@ lemma muCoord_single (p : Fin 2 × Fin 2) :
     muCoord (Pi.single p (1 : ZMod 2)) = if p = (0,1) then tauR else 0 := by
   rcases p with ⟨i, j⟩
   fin_cases i <;> fin_cases j <;>
-    simp [muCoord, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
-      eR_symm_single00, eR_symm_single01, eR_symm_single10, eR_symm_single11,
-      mulMapRing_tmul, eiR_zero, eiR_one, e1R_mul_e1R, e1R_mul_e2R, e2R_mul_e1R,
+    simp [muCoord, mulMapRing, eR_symm_single00, eR_symm_single01, eR_symm_single10,
+      eR_symm_single11, eiR_zero, eiR_one, e1R_mul_e1R, e1R_mul_e2R, e2R_mul_e1R,
       e2R_mul_e2R, e1R, e2R, e1, e2, inV, tauR, inP, beta, z2ToP_one]
 
 lemma tauR_addOrderOf : addOrderOf tauR = 2 := by
@@ -2142,7 +2140,8 @@ lemma coordTest_tmul {R : Type*} [AddCommGroup R]
     coordTest n φ r s (x ⊗ₜ[ℤ] y) =
       (ZMod.cast (coord n φ r x) : ZMod (Nat.gcd (n r) (n s))) *
       (ZMod.cast (coord n φ s y) : ZMod (Nat.gcd (n r) (n s))) := by
-  simp only [coordTest, TensorProduct.lift.tmul, LinearMap.mk₂_apply]
+  unfold coordTest
+  rw [TensorProduct.lift.tmul]
   rfl
 
 /-- Coordinate congruence (3.4) extracted from the balanced tensor identity. -/
@@ -2558,7 +2557,7 @@ lemma circleGen_mem (n : ℕ) [NeZero n] : circleGen n ∈ circleTorsionSubgroup
   have hn : (n : ℚ) ≠ 0 := by exact_mod_cast (NeZero.ne n)
   have h : n • ((1 : ℚ) / n) = (1 : ℚ) := by
     rw [nsmul_eq_mul]
-    field_simp -- explicit-proof-exempt: clear the nonzero rational denominator n
+    field_simp
   rw [h]
   exact AddCircle.coe_period (1 : ℚ)
 

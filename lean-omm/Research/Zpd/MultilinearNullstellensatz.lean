@@ -7,7 +7,7 @@ set_option linter.unusedSimpArgs false
 set_option linter.unnecessarySeqFocus false
 set_option linter.unusedTactic false
 
-namespace Research.Zpd
+namespace Zpd
 
 abbrev M2 (F : Type*) [Field F] := Matrix (Fin 2) (Fin 2) F
 
@@ -95,9 +95,9 @@ lemma evalP3_eq_sum6 {F : Type*} [Field F] (f : P3 F) (x : Fin 3 → M2 F) :
     evalP3 f x = ∑ i : Fin 6, f (w i) • wordEval F (w i) x := by
   rw [evalP3, ← Equiv.sum_comp w (fun σ => f σ • wordEval F σ x)]
 
-end Research.Zpd
+end Zpd
 
-namespace Research.Zpd
+namespace Zpd
 
 def tr3 {α : Type*} (a b c : α) : Fin 3 → α
   | 0 => a | 1 => b | 2 => c
@@ -129,9 +129,9 @@ lemma eval_edgeB {F : Type*} [Field F] (f : P3 F) (u v : F) :
     simp [evalP3_eq_sum6, Fin.sum_univ_six, wordEval, Matrix.mul_apply, Fin.sum_univ_two,
       Matrix.add_apply, Matrix.smul_apply, E] <;> ring
 
-end Research.Zpd
+end Zpd
 
-namespace Research.Zpd
+namespace Zpd
 
 def relabel {F : Type*} [Field F] (π : Equiv.Perm (Fin 3)) (x : Fin 3 → M2 F) :
     Fin 3 → M2 F :=
@@ -153,9 +153,9 @@ lemma evalP3_relabel {F : Type*} [Field F] (π : Equiv.Perm (Fin 3)) (f : P3 F)
     (fun σ => f σ • wordEval F (π⁻¹ * σ) x)]
   simp [Equiv.mulLeft, mul_assoc]
 
-end Research.Zpd
+end Zpd
 
-namespace Research.Zpd
+namespace Zpd
 
 -- support isolating evaluation at base tuple (123)
 /-- Report Lemma 3.2, base matrix-unit tuple `(E11, E12, E22)` isolating `e_123`. -/
@@ -184,9 +184,9 @@ lemma eval_dist2B {F : Type*} [Field F] (f : P3 F) (p q : F) :
     simp [evalP3_eq_sum6, Fin.sum_univ_six, wordEval, Matrix.mul_apply, Fin.sum_univ_two,
       Matrix.add_apply, Matrix.smul_apply, E] <;> ring
 
-end Research.Zpd
+end Zpd
 
-namespace Research.Zpd
+namespace Zpd
 
 def diag2 {F : Type*} [Field F] (a b : F) : M2 F :=
   fun i j => if i = j then (if i = 0 then a else b) else 0
@@ -207,9 +207,9 @@ lemma eval_opp_q {F : Type*} [Field F] (f : P3 F) :
     simp [evalP3_eq_sum6, Fin.sum_univ_six, wordEval, Matrix.mul_apply, Fin.sum_univ_two,
       Matrix.add_apply, Matrix.smul_apply, E]
 
-end Research.Zpd
+end Zpd
 
-namespace Research.Zpd
+namespace Zpd
 
 /-- Report Lemma 3.1 (two-variable proportionality). -/
 lemma two_var_prop {F : Type*} [Field F] {x y x' y' : F}
@@ -245,9 +245,9 @@ lemma two_var_prop {F : Type*} [Field F] {x y x' y' : F}
       field_simp [hx]
       exact hyrel
 
-end Research.Zpd
+end Zpd
 
-namespace Research.Zpd
+namespace Zpd
 
 lemma two_var_prop' {F : Type*} [Field F] {x y x' y' : F}
     (H : ∀ u v : F, u * x + v * y = 0 → u * x' + v * y' = 0) :
@@ -301,9 +301,9 @@ lemma support_inclusion {F : Type*} [Field F] (f g : P3 F)
   rw [eval_support_relabel] at hg0
   exact smul_E_eq_zero hg0
 
-end Research.Zpd
+end Zpd
 
-namespace Research.Zpd
+namespace Zpd
 
 /-- Report Lemma 3.3 for the edge orbit `(π, π * pv6)`. -/
 lemma edge_prop_A {F : Type*} [Field F] (f g : P3 F)
@@ -445,9 +445,9 @@ lemma opposite_base {F : Type*} [Field F] (f g : P3 F)
         field_simp [hp]
         simpa [mul_comm] using hsp.symm
 
-end Research.Zpd
+end Zpd
 
-namespace Research.Zpd
+namespace Zpd
 
 def mulPv2 : Fin 6 → Fin 6
   | 0 => 1 | 1 => 0 | 2 => 3 | 3 => 2 | 4 => 5 | 5 => 4
@@ -476,9 +476,9 @@ lemma ratio_eq_of_prop {F : Type*} [Field F] {x y x' y' : F}
   rw [hx', hy']
   field_simp [hx, hy]
 
-end Research.Zpd
+end Zpd
 
-namespace Research.Zpd
+namespace Zpd
 
 lemma edgeA_ratio_fin {F : Type*} [Field F] (f g : P3 F)
     (hZ : ∀ x : Fin 3 → M2 F, evalP3 f x = 0 → evalP3 g x = 0) (i : Fin 6)
@@ -573,9 +573,9 @@ lemma opp_ratio_fin {F : Type*} [Field F] (f g : P3 F)
   apply ratio_eq_of_prop h1 h2
   simpa [permOf_mulPv4 i] using h
 
-end Research.Zpd
+end Zpd
 
-namespace Research.Zpd
+namespace Zpd
 
 lemma succ_ratio_fin {F : Type*} [Field F] (f g : P3 F)
     (hZ : ∀ x : Fin 3 → M2 F, evalP3 f x = 0 → evalP3 g x = 0) (i : Fin 6)
@@ -602,9 +602,9 @@ lemma dist2_step_ratio_fin {F : Type*} [Field F] (f g : P3 F)
   · simpa [succ6, mulPv2, mulPv3] using dist2A_ratio_fin f g hZ 4 (by simpa [succ6, mulPv2] using hmid) h1 h2
   · simpa [succ6, mulPv2, mulPv3, mulPv4] using dist2B_ratio_fin f g hZ 4 (by simpa [succ6, mulPv3] using hmid) h1 h2
 
-end Research.Zpd
+end Zpd
 
-namespace Research.Zpd
+namespace Zpd
 
 def D1 (i j : Fin 6) : Prop := j = succ6 i ∨ i = succ6 j
 def D2 (i j : Fin 6) : Prop := j = succ6 (succ6 i) ∨ i = succ6 (succ6 j)
@@ -620,9 +620,9 @@ lemma opp_other_all : ∀ i j k : Fin 6, Opp i j → k ≠ i → k ≠ j →
   fin_cases i <;> fin_cases j <;> fin_cases k <;>
     simp [D1, D2, Opp, succ6, mulPv4] at hij hki hkj ⊢
 
-end Research.Zpd
+end Zpd
 
-namespace Research.Zpd
+namespace Zpd
 
 /-- Report §3.6 assembly: all supported coefficients have the same ratio. -/
 lemma assembly_const {F : Type*} [Field F] (f g : P3 F)
@@ -705,9 +705,9 @@ lemma assembly_const {F : Type*} [Field F] (f g : P3 F)
     have hg0 : g (permOf i) = 0 := support_inclusion f g hZ hf0
     rw [hg0, hf0, mul_zero]
 
-end Research.Zpd
+end Zpd
 
-namespace Research.Zpd
+namespace Zpd
 
 theorem P3_nullstellensatz {F : Type*} [Field F] (f g : P3 F)
     (h : ∀ x : Fin 3 → M2 F, evalP3 f x = 0 → evalP3 g x = 0) :
@@ -749,9 +749,9 @@ theorem PI23_eq_bot (F : Type*) [Field F] : PI23 F = ⊥ := by
   rw [Submodule.mem_bot]
   exact hf0
 
-end Research.Zpd
+end Zpd
 
-namespace Research.Zpd
+namespace Zpd
 
 lemma comm_trace_zero {F : Type*} [Field F] (a b : M2 F) :
     (a * b - b * a) 0 0 + (a * b - b * a) 1 1 = 0 := by
@@ -810,4 +810,4 @@ theorem f4_zero_iff_g4_zero {F : Type*} [Field F] (x : Fin 4 → M2 F) :
   have hV := comm_trace_zero (x 2) (x 3)
   exact comm_zero_iff _ _ hU hV
 
-end Research.Zpd
+end Zpd

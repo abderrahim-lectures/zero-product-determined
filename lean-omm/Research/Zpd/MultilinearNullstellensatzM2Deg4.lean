@@ -7,7 +7,7 @@ set_option linter.unusedSimpArgs false
 set_option linter.unnecessarySeqFocus false
 set_option linter.unusedTactic false
 
-namespace Research.Zpd
+namespace Zpd
 namespace M2Deg4
 
 def tr4 {α : Type*} (a b c d : α) : Fin 4 → α
@@ -949,12 +949,12 @@ theorem f4poly_zero_set_subset_g4poly (F : Type*) [Field F] :
   exact hg
 
 lemma E00_val_11 {F : Type*} [Field F] : (E (0 : Fin 2) 0 : M2 F) 1 1 = 0 := by
-  change (if (1 : Fin 2) = 0 ∧ (1 : Fin 2) = 0 then (1 : F) else 0) = 0
-  rw [if_neg (by intro h; exact absurd h.1 (by decide))]
+  simp only [E]
+  norm_num
 
 lemma E11_val_11 {F : Type*} [Field F] : (E (1 : Fin 2) 1 : M2 F) 1 1 = 1 := by
-  change (if (1 : Fin 2) = 1 ∧ (1 : Fin 2) = 1 then (1 : F) else 0) = 1
-  rw [if_pos ⟨rfl, rfl⟩]
+  simp only [E]
+  norm_num
 
 lemma neg_E11_ne_smul_neg_E00 {F : Type*} [Field F] (c : F) :
     (- E 1 1 : M2 F) ≠ c • (- E 0 0) := by
@@ -998,4 +998,4 @@ theorem N2_eq_four (F : Type*) [Field F] : Threshold2_4 F :=
   ⟨good_one F, good_two F, good_three F, not_good_four F⟩
 
 end M2Deg4
-end Research.Zpd
+end Zpd

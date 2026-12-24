@@ -7,7 +7,7 @@ set_option linter.unusedSimpArgs false
 set_option linter.unnecessarySeqFocus false
 set_option linter.unusedTactic false
 
-namespace Research.Zpd
+namespace Zpd
 
 /-! ## Auxiliary finite-sum lemma -/
 
@@ -24,7 +24,7 @@ lemma sum_fin_lt_two {M : Type*} [AddCommMonoid M] (d : ℕ) (h2 : 2 ≤ d)
       apply hx
       refine Finset.mem_image.mpr ⟨⟨x.val, hlt⟩, Finset.mem_univ _, ?_⟩
       exact Fin.ext rfl
-    exact Nat.le_of_not_lt hlt
+    omega
   have h1 : (Finset.univ.image e).sum f = Finset.univ.sum f := by
     simpa using Finset.sum_subset (Finset.subset_univ (Finset.univ.image e)) hzero
   rw [← h1]
@@ -59,7 +59,7 @@ lemma blockEmbed_add (F : Type*) [Field F] (d : ℕ) (A B : M2 F) :
   by_cases h : i.val < 2 ∧ j.val < 2
   · rw [dite_eq_left h, dite_eq_left h, dite_eq_left h]
   · rw [dite_eq_right h, dite_eq_right h, dite_eq_right h]
-    exact (zero_add 0).symm
+    simp
 
 lemma blockEmbed_smul (F : Type*) [Field F] (d : ℕ) (c : F) (A : M2 F) :
     blockEmbed F d (c • A) = c • blockEmbed F d A := by
@@ -68,7 +68,7 @@ lemma blockEmbed_smul (F : Type*) [Field F] (d : ℕ) (c : F) (A : M2 F) :
   by_cases h : i.val < 2 ∧ j.val < 2
   · rw [dite_eq_left h, dite_eq_left h]
   · rw [dite_eq_right h, dite_eq_right h]
-    exact (smul_zero c).symm
+    simp
 
 lemma blockEmbed_mul (F : Type*) [Field F] (d : ℕ) (hd : 2 ≤ d) (A B : M2 F) :
     blockEmbed F d (A * B) = blockEmbed F d A * blockEmbed F d B := by
@@ -475,7 +475,7 @@ lemma chain_perm_iff (π : Equiv.Perm (Fin 4)) :
       edgeEnd (π 1) = edgeStart (π 2) ∧
       edgeEnd (π 2) = edgeStart (π 3)) ↔ π = 1 := by
   revert π
-  decide -- explicit-proof-exempt: finite check of the 24 permutations of Fin 4
+  decide
 
 lemma chainEdge_prod {d : ℕ} (i0 i1 i2 : Fin d)
     (h01 : i0 ≠ i1) (h02 : i0 ≠ i2) (h12 : i1 ≠ i2)
@@ -676,4 +676,4 @@ theorem zeroSet_not_subset_M3_reverse (F : Type*) [Field F] :
   rw [f4M3_swap_witness F] at hf
   exact Eunit_ne_zero (F := F) (d := 3) (i := (0 : Fin 3)) (j := (1 : Fin 3)) hf
 
-end Research.Zpd
+end Zpd
