@@ -240,7 +240,7 @@ SIMPLE_PROVED = [
     "**Model algebra $A_5$ (*Affine Rank Avoidance for the Model Algebra $A_5$*).** The seven-dimensional model algebra $A_5$ satisfies $m(A_5)=40$ over every field [[ZpdAffineRankA5,ZpdAffineRankA5Check]].",
     "**Model algebras $A_3$ and $A_4$ (*Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$* v2).** Over every field $m(A_4)=40$, the rank-one pair dichotomy repairs the $s=1$ slice elimination for $K_3$ and $K_4$, and $40\\le m_K(A_3)\\le41$. The codimension-three statement holds over every infinite field and over $\\mathbb F_2$, $\\mathbb F_3$ and $\\mathbb F_4$, so $m_K(A_3)=40$ there. For finite $|K|\\ge5$ the paper reduces $m_K(A_3)=40$ to the allbad rational-hit statement [[ZpdAffineRankA4,ZpdAffineRankA4Check]].",
     "**Nilpotent $(1,1)$ algebra $N_{11}$ (*Affine Rank Avoidance for the Nilpotent (1,1) Algebra $N_{11}$ over $\mathbb F_2$*).** The exact value $m_{\mathbb F_2}(N_{11})=40$, with the kernel normal form, the lower $40$-flat and the four border-image exclusions [[ZpdAffineRankN11,ZpdAffineRankN11Check]].",
-    "**Lean formalizations.** Characteristic-two results in `Foundation.lean` (39 declarations); all-size degree-three and degree-four results in `MultilinearNullstellensatzAllD.lean` (85); degree-two/four $M_2$ results in `MultilinearNullstellensatzM2Deg4.lean` (114); degree-five $M_3$ results in `MultilinearNullstellensatzDeg5.lean` (42) [[ZpdChar2,ZpdNullstellensatz,ZpdNullstellensatzM3D5]].",
+    "**Lean formalizations.** Characteristic-two results in `Foundation.lean` (39 declarations); all-size degree-three and degree-four results in `MultilinearNullstellensatzAllD.lean` (85); degree-two/four $M_2$ results in `MultilinearNullstellensatzM2Deg4.lean` (114); degree-five $M_3$ results in `MultilinearNullstellensatzDeg5.lean` (42); the 14 results of *Noncommutative Rings Satisfying the Balanced Tensor Identity* in `BalancedTensorRing.lean` and `BalancedTensorRingCensus.lean` (601 declarations, including the finite-ring census proved by `rfl`) [[ZpdChar2,ZpdNullstellensatz,ZpdNullstellensatzM3D5,ZpdBalancedTensorRing]].",
 ]
 
 SIMPLE_REFUTED = [
@@ -324,6 +324,8 @@ TIMELINE = [
      "The fourteenth program paper answers Gardella–Thiel Question 6.4 positively: the countable nonunital ring $R=(\\mathbb Q/\\mathbb Z)\\oplus(\\mathbb F_2)^2$ with $e_1e_2=\\frac12+\\mathbb Z$ and all other products zero is noncommutative and satisfies $ab\\otimes_{\\mathbb Z}c=a\\otimes_{\\mathbb Z}bc$. It also gives the family $R_{p,D}$, proves that $R$ is zero-product balanced and zero product determined, and proves that field algebras, torsion-free rings and rings whose additive group is a direct sum of cyclic groups satisfying the identity are commutative. It is merged with a Python 3 standard-library exact checker [[ZpdBalancedTensorRing,ZpdBalancedTensorRingCheck]]."),
     ("2026-12-23", "Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$ v2",
      "The paper proves that the codimension-three statement for $A_3$ holds over every infinite field and over $\\mathbb F_2$, $\\mathbb F_3$ and $\\mathbb F_4$, so $m_K(A_3)=40$ there. For finite fields $|K|\\ge5$ it proves $40\\le m_K(A_3)\\le41$ and reduces $m_K(A_3)=40$ to the allbad rational-hit statement. The published checker adds the P39 suite [[ZpdAffineRankA4,ZpdAffineRankA4Check]]."),
+    ("2026-12-24", "Balanced tensor ring formalized in Lean",
+     "All 14 results of *Noncommutative Rings Satisfying the Balanced Tensor Identity* (12 theorem, proposition and corollary environments plus two lemmas) are formalized in `BalancedTensorRing.lean` and `BalancedTensorRingCensus.lean` at Lean 4.37.0 and Mathlib v4.37.0. The 601 explicit declarations pass `#print axioms` with every axiom set inside $\\{\\mathrm{propext}, \\mathrm{Classical.choice}, \\mathrm{Quot.sound}\\}$ and no `sorryAx`; the finite-ring census is proved in the Lean kernel by `rfl` [[ZpdBalancedTensorRing]]."),
 ]
 TIMELINE.sort(key=lambda item: item[0])
 
@@ -407,6 +409,7 @@ TRIAL_LOG = [
     "**P39, ZPD-A09.** $A_3$ codimension-three statement over every infinite field and over $\\mathbb F_2$, $\\mathbb F_3$, $\\mathbb F_4$; finite $|K|\\ge5$ reduced to allbad rational hit; paper *Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$* v2.",
     "**P41, ZPD-A10.** Gardella–Thiel Question 6.4 is answered positively; paper *Noncommutative Rings Satisfying the Balanced Tensor Identity*.",
     "**P40, ZPD-A12.** Quartic trace condition, core-lemma reduction, $\\mathbb F_2$ trace theorem, squarefree-determinant and regular-zero partial theorems; trace conjecture wall; paper *Low-Degree $f$-Zero-Product-Determined Forms on $M_2(F)$* v3.",
+    "**P42, ZPD-A10.** Lean formalization of *Noncommutative Rings Satisfying the Balanced Tensor Identity* (14 items, 601 audited declarations, clean axiom audit); complete.",
 ]
 
 BIBTEX = """@misc{AdrabiZPDProgram,
@@ -802,6 +805,7 @@ def main():
   <p class="sec-sub">The algebraic foundation is formalized over Mathlib, and the program papers publish exact Lean certificates that run with the Lean toolchain alone.</p>
   <ul class="bullet-list">
     <li><strong>Foundation.</strong> <code>lean-omm/Research/Zpd/Foundation.lean</code> holds the zpd definitions and the kernel criterion; <code>lean-omm/README.md</code> names the toolchain and build command.</li>
+    <li><strong>Paper formalizations.</strong> <code>lean-omm/Research/Zpd/BalancedTensorRing.lean</code> and <code>BalancedTensorRingCensus.lean</code> prove all 14 results of *Noncommutative Rings Satisfying the Balanced Tensor Identity* (601 declarations, clean axiom audit); the finite-ring census is proved in the Lean kernel by <code>rfl</code>. The degree-two and degree-four <code>M_2(F)</code> results, the all-size degree-three and degree-four results, the degree-five <code>M_3(F)</code> results and the characteristic-two results are also formalized.</li>
     <li><strong>Published checks.</strong> The folders under <code>checks/</code> hold exact certificates and standalone checkers for the program papers; each folder lists one reproduction command.</li>
     <li><strong>Coverage.</strong> The Lean library has {n_lean} Lean source files; the question register holds the open problems.</li>
   </ul>
