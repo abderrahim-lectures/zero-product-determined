@@ -1,0 +1,8 @@
+label	statement	certificate
+lem:lower-40	Over a field K of characteristic 2, m_K(A) >= 40	Explicit affine 40-flat with constant minor -1 and dimension count 16+24
+lem:lower-41	Over a field K of characteristic 2 with K not F_2, m_K(A) >= 41	Explicit affine 41-flat with minor e(1+e), specialised to 1 in F_4
+lem:cover11	For every nonzero sigma-bar killing K^(1), span S = K_S and dim D_1 = 43	Eleven-subspace covering certificate over all 2048 masks
+prop:monomial-s0	The stratum s=0 has no affine codimension-three avoiding subspace	Exhaustive scan of 2^20 functionals, 155 dual spaces and no four-functional affine plane cover
+prop:monomial-s1	The stratum s=1 has no affine codimension-three avoiding subspace	31 exact Boolean UNSAT certificates by an exact SAT solver
+prop:monomial-s2	The stratum s=2 has no affine codimension-three avoiding subspace	Exact row reduction for all 155^2 pairs of two-planes
+thm:monomial-main	m_K(A)=40 for K=F_2 and m_K(A)=41 otherwise in characteristic 2	Combines the two lower flats and the upper bounds

@@ -47,7 +47,7 @@ METHODS = (
     r"ledger; the algebraic literature is searched across the local library, papergraph and "
     r"the literature services; finite statements are tested in Lean; every paper treats one "
     r"question and publishes its proof and exact checkers. This page reports the known "
-    r"algebraic background, the fourteen program papers and the open register."
+    r"algebraic background, the fifteen program papers and the open register."
 )
 
 DEFS = [
@@ -221,9 +221,18 @@ REFERENCES = [
      "cite": "Exact certificate and standalone checker for <em>Noncommutative Rings Satisfying the Balanced Tensor Identity</em>.",
      "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-balanced-tensor-ring/README.md",
      "simple": "The finite-ring census, diagonal criterion, standard matrix-algebra witnesses, bilinearity, associativity, divisibility, the tensor square of R, the tensor-commutator statements and the reduced p-primary torsion families, verified by Python 3 standard-library checkers."},
+    {"key": "ZpdAffineRankMonomial", "label": "Affine Rank Avoidance for the Monomial Algebra $K[t]/(t^5)\\oplus N_2$ in Characteristic Two",
+     "cite": "A. Adrabi, <em>Affine Rank Avoidance for the Monomial Algebra $K[t]/(t^5)\\oplus N_2$ in Characteristic Two</em>, program paper v1 (2026).",
+     "url": "",
+     "simple": "The program paper proving m_K(A)=40 for K=F_2 and m_K(A)=41 otherwise in characteristic two, for A=K[t]/(t^5) plus N_2."},
+    {"key": "ZpdAffineRankMonomialCheck", "label": "Check: Affine Rank Avoidance for the Monomial Algebra $K[t]/(t^5)\\oplus N_2$ in Characteristic Two",
+     "cite": "Exact certificate and standalone checker for <em>Affine Rank Avoidance for the Monomial Algebra $K[t]/(t^5)\\oplus N_2$ in Characteristic Two</em>.",
+     "url": "https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-affine-rank-monomial/README.md",
+     "simple": "Covering, coset, SAT and spanning certificates for the monomial algebra, verified by Python 3 and an exact SAT solver."},
 ]
 
 SIMPLE_PROVED = [
+    "**Exact affine rank value for the monomial algebra (*Affine Rank Avoidance for the Monomial Algebra $K[t]/(t^5)\oplus N_2$ in Characteristic Two* v1, Theorem 6.1).** For A=K[t]/(t^5) plus N_2 over a field K of characteristic 2, m_K(A)=40 when K is F_2 and m_K(A)=41 otherwise. The lower bounds use an affine 40-flat with constant minor -1 and an affine 41-flat with minor e(1+e); the upper bound 41 uses a codimension-two criterion and an 11-subspace covering certificate; the F_2 case uses exact scans, 31 Boolean UNSAT certificates and a 155^2 spanning certificate [[ZpdAffineRankMonomial,ZpdAffineRankMonomialCheck]].",
     "**Reduced $p$-primary torsion solutions (*Noncommutative Rings Satisfying the Balanced Tensor Identity* v3, Section 5).** For every prime $p$ and $k,r\\ge1$ the rings $T_{p,k,r}$ are reduced $p$-primary torsion solutions satisfying the balanced tensor identity, with $T_{p,k,r}^2=[T_{p,k,r},T_{p,k,r}]=I(T_{p,k,r})=K(T_{p,k,r})\\cong(\\mathbb Z/p^k)^r$, and they are pairwise non-isomorphic for fixed $p$. The ring $U_p$ has square $K(U_p)\\cong(\\mathbb Z/p)^2$ and commutator ideal $I(U_p)\\cong\\mathbb Z/p$. For $1\\le c\\le r\\le s$ the rings $\\mathcal T_{s,r,c}$ have $K\\cong(\\mathbb Z/p)^s$, square $\\cong(\\mathbb Z/p)^r$ and commutator ideal $\\cong(\\mathbb Z/p)^c$. Every solution on a $p$-primary torsion group with $R^2\\subseteq K(R)$ comes from a $\\mathbb Z$-bilinear map $(T/K(T))^2\\to K(T)$ [[ZpdBalancedTensorRing,ZpdBalancedTensorRingCheck]].",
     "**Tensor commutators for balanced tensor rings (*Noncommutative Rings Satisfying the Balanced Tensor Identity* v2, Section 4).** For every ring $R$ satisfying the balanced tensor identity, $A\\otimes_{\\mathbb Z}I(R)=0$ with $A=R/T(R)$, $R\\otimes I(R)\\cong T(R)\\otimes I(R)$, and $a\\otimes[b,c]=0$ in $R\\otimes_{\\mathbb Z}R$. The abstract group $R\\otimes I(R)$ can be nonzero: the non-torsion ring $R_p^{\\mathrm{tf}}$ and the reduced-torsion ring $R_p$ are exact counterexamples, and it vanishes exactly when at every prime $p$ one of $T_p(R)$ or $I_p(R)$ is divisible [[ZpdBalancedTensorRing,ZpdBalancedTensorRingCheck]].",
     "**Exact affine rank values over every field (*Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$* v3, Theorem 9.3 and Theorem 10.3).** The rational-hit theorem for allbad spaces of $K_3$ over every field with $|K|\\ge5$ is proved by a clean-hyperplane argument and a rank-at-most-two lift lemma. Hence $m_K(A_3)=40$ for every field $K$, and with $m(A_4)=40$ the exact values of both model algebras are settled [[ZpdAffineRankA4,ZpdAffineRankA4Check]].",
@@ -258,10 +267,10 @@ SIMPLE_REFUTED = [
 ]
 
 SIMPLE_OPEN = [
-    "**Target ZPD-A01 (infinite-dimensional unital zpd algebra).** What is needed: a unital zpd algebra with no nontrivial idempotents, or a proof that none exists. The program graph has 261 nodes: 185 proved, 57 cited, 17 open and 2 refuted. The new papers do not depend on the target, so its distance is unchanged.",
+    "**Target ZPD-A01 (infinite-dimensional unital zpd algebra).** What is needed: a unital zpd algebra with no nontrivial idempotents, or a proof that none exists. The program graph has 270 nodes: 194 proved, 57 cited, 17 open and 2 refuted. The new papers do not depend on the target, so its distance is unchanged.",
     "**ZPD-A10 follow-up.** Question 6.4 is answered positively by *Noncommutative Rings Satisfying the Balanced Tensor Identity*: the ring $(\\mathbb Q/\\mathbb Z)\\oplus(\\mathbb F_2)^2$ satisfies the identity. Paper v3 constructs pairwise non-isomorphic reduced $p$-primary torsion solutions $T_{p,k,r}$, shows that the square and the commutator ideal vary independently, and classifies the solutions with $R^2\\subseteq K(R)$. What is needed: the intrinsic classification of reduced $p$-primary torsion solutions with $R^2\\not\\subseteq K(R)$, and the classification of all noncommutative solutions.",
     "**ZPD-A12 (f-zpd classification).** Degree three is now settled over every field. Paper v3 proves the quartic trace condition, the reduction for nonzero coefficient sum to the $81$-dimensional core lemma, the $\mathbb F_2$ trace theorem and its extension, and the squarefree-determinant and regular-zero partial positivity theorems over algebraically closed fields. What is needed: the trace conjecture and core lemma over arbitrary fields, the existence of a regular zero, a structural classification of the quartic negative locus over $\mathbb F_3$ and $\mathbb F_4$ (981,225,500 and 488,696,076,899 projective orbits), and the general classification for all $d$ and $m$.",
-    "**ZPD-A09 follow-up (seven-dimensional model algebras).** $m(A_4)=40$ and $m_K(A_3)=40$ over every field, and $m(A_5)=40$, are settled. What is needed: the characteristic-two value of $m(K[t]/(t^5)\\oplus N_2)$ and the exact values outside the decomposition class.",
+    "**ZPD-A09 follow-up (seven-dimensional model algebras).** $m(A_4)=40$ and $m_K(A_3)=40$ over every field, $m(A_5)=40$, and the characteristic-two value for $K[t]/(t^5)\\oplus N_2$ ($40$ over $\\mathbb F_2$ and $41$ otherwise) are settled. What is needed: the exact values outside the decomposition class.",
     "**ZPD-A07 (two-sided zpd classification).** The split-basic, non-split and nine-dimensional strata are classified in the reports. What is needed: an all-field structural classification of 2-zpd algebras in arbitrary finite dimension.",
     "**ZPD-A02, ZPD-A13 and the other open questions.** Lie zpd classification, the exact $N(d)$ for $d\\ge3$, the degree-five implication Q, and the remaining questions ZPD-A04 to ZPD-A20 stay open; the register records each known partial result.",
 ]
@@ -339,6 +348,8 @@ TIMELINE = [
      "All 12 numbered results of *Nonunital Matrix Algebras and Ideal Closure in Zero Product Determined Algebras* are formalized in `NonunitalBase.lean`, `NonunitalPart2.lean`–`NonunitalPart7.lean`, `NonunitalPapers.lean` and `PaperNonunitalMatrix.lean` at Lean 4.37.0 and Mathlib v4.37.0. The 236 explicit declarations pass `#print axioms` with no `sorryAx`. The formalization corrected the statement of the failure certificate, and the paper is now v2 [[ZpdNonunitalMatrix]]."),
     ("2026-12-24", "Reduced $p$-primary torsion solutions",
      "The paper *Noncommutative Rings Satisfying the Balanced Tensor Identity* is extended to v3. For every prime $p$ and $k,r\\ge1$ the rings $T_{p,k,r}$ are reduced $p$-primary torsion solutions with $T^2=[T,T]=I(T)=K(T)\\cong(\\mathbb Z/p^k)^r$, and they are pairwise non-isomorphic for fixed $p$. A coupled ring $U_p$ and the family $\\mathcal T_{s,r,c}$ separate the square and the commutator ideal. Every solution on a $p$-primary torsion group with $R^2\\subseteq K(R)$ comes from a $\\mathbb Z$-bilinear map $(T/K(T))^2\\to K(T)$ [[ZpdBalancedTensorRing,ZpdBalancedTensorRingCheck]]."),
+    ("2026-12-24", "Affine rank avoidance for the monomial algebra K[t]/(t^5) plus N_2",
+     "The fifteenth program paper computes m_K(A) for A=K[t]/(t^5) plus N_2 over a field of characteristic 2. It proves m_K(A)=40 for K=F_2 and m_K(A)=41 otherwise, with explicit lower flats, a codimension-two covering certificate and three exact stratum exclusions over F_2 [[ZpdAffineRankMonomial,ZpdAffineRankMonomialCheck]]."),
 ]
 TIMELINE.sort(key=lambda item: item[0])
 
@@ -357,6 +368,7 @@ PAPERS = [
     ('Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$', 'https://www.alphaxiv.org/abs/2612.affine-rank-avoidance-model-algebras', 'zpd-affine-rank-a4-v3.pdf'),
     ('Affine Rank Avoidance for the Nilpotent $(1,1)$ Algebra $N_{11}$ over $\\mathbb F_2$', '', 'zpd-affine-rank-n11-v1.pdf'),
     ('Noncommutative Rings Satisfying the Balanced Tensor Identity', '', 'zpd-balanced-tensor-ring-v3.pdf'),
+    ('Affine Rank Avoidance for the Monomial Algebra $K[t]/(t^5)\\oplus N_2$ in Characteristic Two', '', 'zpd-affine-rank-monomial-v1.pdf'),
 ]
 
 CONJECTURES = [
@@ -426,6 +438,7 @@ TRIAL_LOG = [
     "**P44, ZPD-A09.** Rational-hit theorem for $A_3$ over finite $|K|\\ge5$; $m_K(A_3)=40$ over every field; paper *Affine Rank Avoidance for the Model Algebras $A_3$ and $A_4$* v3.",
     "**P45, ZPD-A10.** Tensor commutator vanishing $a\\otimes[b,c]=0$ for every solution, exact criterion for the abstract tensor product, and torsion and non-torsion counterexamples; paper *Noncommutative Rings Satisfying the Balanced Tensor Identity* v2.",
     "**P46, ZPD-A09.** Lean formalization of *Nonunital Matrix Algebras and Ideal Closure* (12 items, 236 audited declarations, clean axiom audit); complete.",
+    "**P47, ZPD-A09.** Exact characteristic-two value of $m(K[t]/(t^5)\\oplus N_2)$: $40$ over $\\mathbb F_2$ and $41$ otherwise; paper *Affine Rank Avoidance for the Monomial Algebra $K[t]/(t^5)\\oplus N_2$ in Characteristic Two*.",
     "**P48, ZPD-A10.** Reduced $p$-primary torsion families $T_{p,k,r}$, $U_p$ and $\\mathcal T_{s,r,c}$, and the classification under $R^2\\subseteq K(R)$; paper *Noncommutative Rings Satisfying the Balanced Tensor Identity* v3.",
 ]
 

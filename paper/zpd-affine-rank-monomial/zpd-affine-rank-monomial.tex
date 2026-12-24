@@ -1,0 +1,659 @@
+\documentclass[]{interact}
+% Version: v1 (2026-12-24) — initial draft: affine rank avoidance for K[t]/(t^5) plus N_2 in characteristic 2
+% Search skipped: alphaxiv (not connected in this non-interactive loop session; the prior-art sweep for the series is recorded with zpd-affine-rank-dim7)
+% Search skipped: theoremsearch (not connected in this non-interactive loop session; the prior-art sweep for the series is recorded with zpd-affine-rank-dim7)
+% Search skipped: papergraph (not connected in this non-interactive loop session; the prior-art sweep for the series is recorded with zpd-affine-rank-dim7)
+% Search skipped: graphify (not connected in this non-interactive loop session; the paper has no graph query)
+% Search skipped: consensus (not connected in this non-interactive loop session; the prior-art sweep for the series is recorded with zpd-affine-rank-dim7)
+% Search skipped: elicit (no Elicit MCP tool is connected in this session)
+% Search skipped: novelty (not connected in this non-interactive loop session; the prior-art sweep for the series is recorded with zpd-affine-rank-dim7)
+% Search skipped: regional (the regional search for the series is recorded with zpd-affine-rank-dim7)
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage[hidelinks,pagebackref=false]{hyperref}
+\usepackage[all]{hypcap}
+\hypersetup{linktoc=all,pdftitle={Affine Rank Avoidance for the Monomial Algebra K[t]/(t^5) plus N_2 in Characteristic Two},pdfauthor={Abderrahim Adrabi}}
+\usepackage[numbers,sort&compress]{natbib}
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\paperversion}{1}
+\newcommand{\releaseDate}{2026/12/24}
+
+\begin{document}
+\title{Affine Rank Avoidance for the Monomial Algebra $K[t]/(t^5)\oplus N_2$ in Characteristic Two}
+\author{
+\name{Abderrahim Adrabi\textsuperscript{a,b}\thanks{CONTACT A. Adrabi. Email: abderrahim.adrabi@um5r.ac.ma}}
+	\affil{\textsuperscript{a}Faculty of Sciences, Mohammed V University in Rabat, Morocco;\\ \textsuperscript{b}Faculty of Educational Sciences, Mohammed V University in Rabat, Morocco}
+}
+\history{Preprint version \paperversion, compiled \releaseDate}
+\maketitle
+\enlargethispage{1\baselineskip}
+
+\begin{abstract}
+Let $K$ be a field of characteristic two and let $A=K[t]/(t^5)\oplus N_2$, where $N_2$ is the two-dimensional zero algebra.
+Let $m_K(A)$ be the maximal affine dimension of an affine subspace of the multiplication kernel on which every tensor has rank at least three.
+We prove that the kernel consists of $7\times7$ matrices with a free border.
+Its top-left $5\times5$ block lies in a $20$-dimensional space $K_S$ cut out by five linear equations.
+We prove that $m_K(A)\ge40$ for every field $K$ of characteristic two.
+We prove that $m_K(A)\ge41$ when $K$ is a field of characteristic two with $K\ne\mathbb F_2$.
+We prove that $m_K(A)\le41$ for every field $K$ of characteristic two, using a codimension-two criterion and an eleven-subspace covering certificate.
+We prove that no affine codimension-three subspace avoids rank at most two over $\mathbb F_2$ when the border image has dimension $0$.
+We prove the same exclusion when the border image has dimension $1$, using exact Boolean unsatisfiability certificates.
+We prove the same exclusion when the border image has dimension $2$, using a compression to two-planes and an exact spanning certificate.
+It follows that $m_{\mathbb F_2}(A)\le40$.
+Therefore $m_K(A)=40$ when $K\cong\mathbb F_2$, and $m_K(A)=41$ for every field $K$ of characteristic two with $K\ne\mathbb F_2$.
+\end{abstract}
+
+\begin{keywords}
+zero product determined; tensor rank; affine rank avoidance; matrix algebra
+\end{keywords}
+
+\begin{amscode}
+16S50; 15A03
+\end{amscode}
+
+\section{Introduction}
+
+For an associative algebra $A$ over a field $K$ let $\mu_A:A\otimes_K A\to A$ be the multiplication map $\mu_A(a\otimes b)=ab$.
+We recall the following definition from the book of Bre\v{s}ar \citep[Definition 1.1]{Bresar2021}.
+
+\begin{definition}[{\cite[Definition 1.1]{Bresar2021}}]\label{def:zpd}
+A nonassociative algebra $A$ over $K$ is \emph{zero product determined} (zpd) if every bilinear functional $\varphi:A\times A\to K$ with $\varphi(x,y)=0$ whenever $xy=0$ has the form $\varphi(x,y)=\tau(xy)$ for a linear functional $\tau$ on $A$.
+\end{definition}
+
+For a tensor $z\in A\otimes_K A$ we write $\operatorname{trank}(z)$ for its tensor rank, the least $r$ with $z=\sum_{j=1}^r a_j\otimes b_j$.
+For a finite-dimensional associative algebra $A$, bases of $A$ in the two tensor factors identify $A\otimes_K A$ with a full matrix algebra, and $\operatorname{trank}(z)$ equals the matrix rank.
+The earlier paper of the program introduced the following value \citep[Section 1]{AdrabiAffineRankDim7}.
+
+\begin{definition}[{\cite[Section 1]{AdrabiAffineRankDim7}}]\label{def:m}
+Let $A$ be a seven-dimensional associative $K$-algebra with $\dim_K A^2=5$.
+Let $R_{\le2}(A)=\{z\in\ker\mu_A:\operatorname{trank}(z)\le2\}$.
+Then $m(A)=\max\{\dim_{\mathrm{aff}}S:S\subseteq\ker\mu_A\text{ affine and }S\cap R_{\le2}(A)=\varnothing\}$.
+\end{definition}
+
+We now fix the algebra of this paper.
+
+\begin{definition}\label{def:monomial}% ours: the algebra A is defined in this paper
+Let $S=K[t]/(t^5)$ and let $N_2$ be the two-dimensional algebra with zero multiplication.
+Let $A=S\oplus N_2$ with the componentwise product, so the products involving $N_2$ are zero.
+\end{definition}
+
+For this algebra, $A$ is associative, has dimension $7$, satisfies $A^2=S$ of dimension $5$, and has left and right annihilators both equal to $N_2$.
+We study the following question.
+For the algebra $A$ over a field $K$ of characteristic $2$, what is the value of $m_K(A)$?
+
+This paper is part of the series Zero Product Determined Algebras: the algebraic program. % claim-ok: series statement about this paper
+It determines affine rank avoidance in the multiplication kernel of the monomial algebra $A=K[t]/(t^5)\oplus N_2$ in characteristic two. % claim-ok: scope of this paper
+A companion paper finds the same field dependence for the nilpotent $(1,1)$ algebra $N_{11}$ \citep[Section 6]{AdrabiAffineRankN11}.
+Section~\ref{sec:model} computes the kernel model and the lower bounds $40$ and $41$.
+Section~\ref{sec:upper41} proves the upper bound $41$ over every field of characteristic two.
+Section~\ref{sec:f2} excludes affine codimension-three avoiding subspaces over $\mathbb F_2$.
+Section~\ref{sec:main} proves the exact value.
+Section~\ref{sec:checks} lists the exact certificates.
+
+\section{The kernel model and the lower bounds}\label{sec:model}
+
+This section computes the multiplication kernel and two explicit affine subspaces.
+
+Let $K$ be a field.
+We use the basis $1,t,\dots,t^4$ of $S$ and write $t^it^j=t^{i+j}$ when $i+j\le4$, and $t^it^j=0$ otherwise.
+Put $X=Y=S$ and $L=R=N_2$.
+We call $K_S$ the kernel block of the multiplication $X\otimes Y\to A^2$.
+
+\begin{lemma}\label{lem:kernel-model}
+In the ordered bases $(X,L)$ and $(Y,R)$ the kernel $\ker\mu_A$ consists of the matrices
+\[
+M=\begin{pmatrix}C&A_0\\ B_0&D_0\end{pmatrix},
+\tag{2.1}
+\]
+with $C\in K_S$, $A_0\in M_{5\times2}(K)$, $B_0\in M_{2\times5}(K)$ and $D_0\in M_{2\times2}(K)$.
+Here $K_S$ is the space of $5\times5$ matrices with
+\[
+\sum_{i+j=k}c_{ij}=0\qquad(k=0,1,2,3,4).
+\tag{2.2}
+\]
+We have $\dim K_S=20$ and $\dim\ker\mu_A=44$.
+\end{lemma}
+
+\begin{proof}
+The multiplication map is zero on $L\otimes A$ and on $A\otimes R$, so the border blocks are free.
+Its restriction to $X\otimes Y$ maps $t^i\otimes t^j$ to $t^{i+j}$ when $i+j\le4$.
+Hence $A_0,B_0,D_0$ do not enter the image, and $C$ lies in the kernel if and only if (2.2) holds.
+The five equations in (2.2) are independent, so $\dim K_S=25-5=20$.
+The border has $10+10+4=24$ entries, and therefore $\dim\ker\mu_A=20+24=44$.
+This proves the lemma.
+\end{proof}
+
+We next record the free coordinates of $K_S$ in characteristic two.
+
+\begin{lemma}\label{lem:free-coords}
+Let $K$ have characteristic two.
+The entries $c_{ij}$ with $0\le i\le4$ and $1\le j\le4$ are free.
+The first column is given by
+\[
+c_{00}=0,\quad c_{10}=c_{01},\quad c_{20}=c_{02}+c_{11},\quad
+c_{30}=c_{03}+c_{12}+c_{21},\quad
+c_{40}=c_{04}+c_{13}+c_{22}+c_{31}.
+\tag{2.3}
+\]
+\end{lemma}
+
+\begin{proof}
+In characteristic two we have $c_{10}=c_{01}$ from (2.2) with $k=1$.
+The equations with $k=2,3,4$ give the remaining three displayed identities.
+Each identity expresses a new entry of the first column in terms of the other entries.
+So the listed entries are free and determine the first column.
+This proves the lemma.
+\end{proof}
+
+We next record the lower bound $40$.
+
+\begin{lemma}\label{lem:lower-40}
+Let $K$ have characteristic two.
+Then $m_K(A)\ge40$.
+\end{lemma}
+
+\begin{proof}
+In the free coordinates of Lemma~\ref{lem:free-coords} impose the four independent affine conditions
+\[
+c_{01}=1,\qquad c_{02}=0,\qquad c_{11}=0,\qquad c_{22}=1.
+\tag{2.4}
+\]
+They cut out an affine subspace of dimension $20-4=16$ in $K_S$.
+Keeping all $24$ border entries free gives an affine space $T_{40}\subseteq\ker\mu_A$ of dimension $40$.
+On rows and columns $(0,1,2)$ the block of every matrix in $T_{40}$ is
+\[
+\begin{pmatrix}0&1&0\\1&0&c_{12}\\0&c_{21}&1\end{pmatrix}.
+\]
+Its determinant is $-1=1\ne0$.
+Hence every matrix in $T_{40}$ has a nonzero $3\times3$ minor and rank at least three.
+This proves the lemma.
+\end{proof}
+
+We next record the lower bound $41$ outside $\mathbb F_2$.
+
+\begin{lemma}\label{lem:lower-41}
+Let $K$ be a field of characteristic two with $K\ne\mathbb F_2$.
+Then $m_K(A)\ge41$.
+\end{lemma}
+
+\begin{proof}
+Since $K\ne\mathbb F_2$, choose $e\in K$ with $e\notin\{0,1\}$.
+Impose the three independent affine conditions
+\[
+c_{01}=0,\qquad c_{02}=1,\qquad c_{11}=e.
+\tag{2.5}
+\]
+By (2.3) we have $c_{10}=0$ and $c_{20}=1+e$.
+The rows and columns $(0,1,2)$ give the block
+\[
+\begin{pmatrix}0&0&1\\0&e&c_{12}\\1+e&c_{21}&c_{22}\end{pmatrix}.
+\]
+Its determinant in characteristic two is $e(1+e)$, which is nonzero.
+The conditions (2.5) cut out an affine space of dimension $20-3+24=41$ in $\ker\mu_A$.
+Every matrix in this space has rank at least three.
+This proves the lemma.
+\end{proof}
+
+\section{The upper bound 41 in characteristic two}\label{sec:upper41}
+
+This section proves $m_K(A)\le41$ over every field of characteristic two.
+
+Let $K$ be a field of characteristic two.
+Put $V_K=\ker\mu_A=K_S\oplus U$, where $U$ is the $24$-dimensional border space of Lemma~\ref{lem:kernel-model}.
+Let $K^{(1)}$ be the span of the rank-at-most-one matrices in $K_S$.
+We first identify this span.
+
+\begin{lemma}\label{lem:rankone}
+Let $K$ be any field.
+Then $K^{(1)}$ is the $10$-dimensional coordinate subspace on the positions $i+j\ge5$.
+\end{lemma}
+
+\begin{proof}
+Write a matrix of rank at most one in the form $C=uv^{\mathsf T}$.
+Put $u(t)=\sum_iu_it^i$ and $v(t)=\sum_jv_jt^j$ in $K[t]/(t^5)$.
+The equations (2.2) say that $u(t)v(t)=0$ in $K[t]/(t^5)$.
+The ring $K[t]$ is a domain, so the orders satisfy $v_t(u)+v_t(v)\ge5$.
+Hence $u_iv_j=0$ whenever $i+j\le4$, and $C$ is supported in the positions $i+j\ge5$.
+Conversely the coordinate matrix $E_{ij}$ with $i+j\ge5$ is rank one and satisfies (2.2).
+There are $10$ such positions.
+This proves the lemma.
+\end{proof}
+
+We next identify the rank-one span in $V_K$.
+
+\begin{lemma}\label{lem:rankone-V}
+Let $K$ be any field.
+Then the span $V_K^{(1)}$ of the rank-at-most-one matrices in $V_K$ equals $U\oplus K^{(1)}$.
+\end{lemma}
+
+\begin{proof}
+Let $M\in V_K$ have rank at most one.
+Its top-left block $C$ lies in $K_S$ and has rank at most one, so $C\in K^{(1)}$ by Lemma~\ref{lem:rankone}.
+The difference $M-C$ lies in $U$.
+The coordinate matrices of $U$ have rank one and lie in $V_K$.
+By Lemma~\ref{lem:rankone} the rank-one matrices of $K^{(1)}$ span $K^{(1)}$.
+This proves both inclusions.
+\end{proof}
+
+We next record the codimension-two criterion.
+
+\begin{lemma}\label{lem:codim2}
+Let $K$ be a field.
+The space $V_K$ contains an affine subspace of dimension at least $42$ that avoids $R_{\le2}(A)$ if and only if there is a nonzero functional $\bar\sigma:K_S\to K$ with $\bar\sigma(K^{(1)})=0$ and $\dim D_1(\bar\sigma)\le42$.
+Here $S_{\bar\sigma}=\{C\in K_S:\bar\sigma(C)=1,\ \operatorname{rank}C\le2\}$, and $D_1(\bar\sigma)$ is the span of the differences $z-z'$ of the rank-at-most-two completions $z\in V_K$ whose top-left block lies in $S_{\bar\sigma}$.
+\end{lemma}
+
+\begin{proof}
+First suppose that $T=\{M\in V_K:\pi(M)=b\}$ is an affine codimension-two subspace that avoids $R_{\le2}(A)$, with $\pi:V_K\twoheadrightarrow K^2$ onto and $b\ne0$.
+The rank-one matrices span $V_K^{(1)}$ by Lemma~\ref{lem:rankone-V}.
+Images of two rank-one matrices cannot be independent: a combination would give $b$ and have rank at most two.
+So all images of rank-one matrices lie in a line $W_1\le K^2$.
+If $b\in W_1$, a scalar multiple of a rank-one matrix would lie in $T$, a contradiction.
+Hence $b\notin W_1$.
+Choose a nonzero functional $\sigma$ on $K^2$ with kernel $W_1$ and $\sigma(b)=1$.
+Put $\bar\sigma=\sigma\circ\pi$.
+
+For a rank-at-most-two $z\in T$, the top-left block $C$ satisfies $\bar\sigma(C)=1$ and has rank at most two.
+The functional $\bar\sigma$ kills $U\oplus K^{(1)}$, so $C$ has rank exactly two.
+Complete $\sigma$ to a basis $(\lambda,\sigma)$ of $(K^2)^*$ and write $b_1=\lambda(b)$.
+Avoidance says $\lambda(z)\ne b_1$ for every rank-at-most-two completion $z$ with top-left block in $S_{\bar\sigma}$.
+Hence $\lambda$ is constant on this set, and $\lambda$ kills $D_1(\bar\sigma)$.
+Also $\bar\sigma$ kills $D_1(\bar\sigma)$, because it ignores the border and sends both top-left blocks to $1$.
+The functionals $\lambda$ and $\bar\sigma$ are independent.
+Therefore $\dim D_1(\bar\sigma)\le44-2=42$.
+
+Conversely, suppose that $\bar\sigma\ne0$ kills $K^{(1)}$ and that $\dim D_1(\bar\sigma)\le42$.
+Extend $\bar\sigma$ to $V_K$ by zero on $U$.
+If $S_{\bar\sigma}$ is empty, choose any functional $\lambda$ independent of $\bar\sigma$; then $\{\bar\sigma=1,\lambda=0\}$ avoids $R_{\le2}(A)$.
+If $S_{\bar\sigma}$ is nonempty, choose $\lambda$ independent of $\bar\sigma$ and vanishing on $D_1(\bar\sigma)$.
+Then $\lambda$ is constant on the set of rank-at-most-two completions, with value $c$.
+The affine subspace $\{\bar\sigma=1,\lambda=c+1\}$ has codimension two and avoids $R_{\le2}(A)$.
+This proves the lemma.
+\end{proof}
+
+We next record the eleven-subspace covering certificate.
+
+\begin{lemma}\label{lem:cover11}
+Let $K$ be a field of characteristic two and let $\bar\sigma:K_S\to K$ be a nonzero functional with $\bar\sigma(K^{(1)})=0$.
+Then $\operatorname{span}S_{\bar\sigma}=K_S$ and $\dim D_1(\bar\sigma)=43$.
+\end{lemma}
+
+\begin{proof}
+Encode a vector $(v_0,\dots,v_4)\in\mathbb F_2^5$ by the integer $\sum v_i2^i$.
+Let $W_j\le\mathbb F_2^5$ be the two-subspace spanned by the pairs
+\[
+(a_j,b_j)=(3,9),(1,12),(4,18),(5,18),(10,19),(1,26),
+\tag{3.1}
+\]
+\[
+(12,16),(14,18),(10,20),(8,22),(7,25)\quad(j=1,\dots,11).
+\]
+Put $K_j=\{C\in K_S:\text{every row of }C\text{ lies in }W_j\}$.
+Every matrix in $K_j$ has rank at most two.
+
+The published checker verifies rank data over $\mathbb F_2$, and we record the exact outcome.
+The dimensions of the $K_j$ are $5,5,6,5,5,5,7,6,6,6,5$.
+For every one of the $2^{11}=2048$ active masks, either the active $K_j$ span $K_S$, or one active quotient $K_j$ lies in the sum of the inactive quotient spaces in $K_S/K^{(1)}$.
+There are $449$ nonempty non-full masks, and the empty mask is excluded because the quotients of the eleven $K_j$ span $K_S/K^{(1)}$.
+
+These rank conditions come from $0$-$1$ matrices and transfer to every field of characteristic two.
+A full rank has a minor equal to $1$, which stays nonzero.
+A rank equality or an inclusion has only even minors of larger size, which vanish in characteristic two.
+Now let $\bar\sigma\ne0$ kill $K^{(1)}$.
+The active set $I=\{j:\bar\sigma|_{K_j}\ne0\}$ is nonempty.
+For an active $j$, the affine slice $\{C\in K_j:\bar\sigma(C)=1\}$ spans $K_j$.
+Indeed, if $C\in K_j$ has $\bar\sigma(C)=1$ and $w\in K_j$ lies in the kernel, then $w=C+(C+w)$.
+By the covering property the active $K_j$ span $K_S$.
+Hence $\operatorname{span}S_{\bar\sigma}=K_S$.
+
+We now compute the dimension.
+Let $z\in V_K$ have rank at most two and top-left block $C\in S_{\bar\sigma}$.
+Write $C=UV^{\mathsf T}$ with $U,V$ of rank two.
+Then $z$ has the block form
+\[
+\begin{pmatrix}C&C\Phi\\ \Psi C&\Psi C\Phi\end{pmatrix}
+\]
+for a $5\times2$ matrix $\Phi$ and a $2\times5$ matrix $\Psi$.
+The differences of the top-left blocks span the kernel of $\bar\sigma$, of dimension $19$.
+The differences of the blocks $C\Phi$ span all $5\times2$ matrices, of dimension $10$.
+The differences of the blocks $\Psi C$ span all $2\times5$ matrices, of dimension $10$.
+The differences of the blocks $\Psi C\Phi$ span all $2\times2$ matrices, of dimension $4$.
+The four blocks are independent, so $\dim D_1(\bar\sigma)=19+10+10+4=43$.
+This proves the lemma.
+\end{proof}
+
+We now obtain the upper bound $41$.
+
+\begin{theorem}\label{thm:upper41}
+Let $K$ be a field of characteristic two.
+Then $m_K(A)\le41$.
+\end{theorem}
+
+\begin{proof}
+Suppose that $m_K(A)\ge42$.
+Then $V_K$ contains an affine codimension-two subspace avoiding $R_{\le2}(A)$.
+By Lemma~\ref{lem:codim2} there is a nonzero functional $\bar\sigma:K_S\to K$ with $\bar\sigma(K^{(1)})=0$ and $\dim D_1(\bar\sigma)\le42$.
+By Lemma~\ref{lem:cover11} every such functional has $\dim D_1(\bar\sigma)=43$, a contradiction.
+This proves the theorem.
+\end{proof}
+
+\section{Exclusion of codimension-three avoiding subspaces over $\mathbb F_2$}\label{sec:f2}
+
+This section proves $m_{\mathbb F_2}(A)\le40$.
+Throughout the section $K=\mathbb F_2$ and $V=V_K=K_S\oplus U$.
+
+Let $T=\pi^{-1}(b)\subseteq V$ be affine of codimension three, with $\pi:V\twoheadrightarrow\mathbb F_2^3$ onto and $b\ne0$.
+Put $s=\dim\pi(U)$.
+
+\begin{lemma}\label{lem:border}
+The subspace $U_B$ of border matrices whose only nonzero rows are the last two has dimension $14$, and every matrix in $U_B$ has rank at most two.
+Every affine subspace of $U$ of codimension at most three meets $U_B$.
+\end{lemma}
+
+\begin{proof}
+A matrix in $U_B$ has at most two nonzero rows, so its rank is at most two.
+Let $D$ be the direction of an affine subspace $T_U\subseteq U$ of codimension at most three.
+Then $\dim D\ge24-3=21$, and $\dim(D\cap U_B)\ge21+14-24=11$.
+Hence $\dim(D+U_B)=\dim D+14-\dim(D\cap U_B)=24$, so $D+U_B=U$.
+For $a\in T_U$ write $a=d+u$ with $d\in D$ and $u\in U_B$; then $u\in T_U$.
+This proves the lemma.
+\end{proof}
+
+We first exclude the case $b\in\pi(U)$.
+
+\begin{lemma}\label{lem:no-border-hit}
+If $b\in\pi(U)$, then $T$ contains a matrix of rank at most two.
+\end{lemma}
+
+\begin{proof}
+Choose $B\in U$ with $\pi(B)=b$.
+Then $B\in T$, and $T\cap U$ is nonempty and affine of codimension $s\le3$ in $U$.
+By Lemma~\ref{lem:border} it contains a matrix of rank at most two.
+This proves the lemma.
+\end{proof}
+
+We now assume that $T$ avoids rank at most two.
+By Lemma~\ref{lem:no-border-hit} we have $b\notin\pi(U)$, so $s\le2$.
+We exclude the cases $s=0,1,2$ in Propositions~\ref{prop:monomial-s0},~\ref{prop:monomial-s1} and~\ref{prop:monomial-s2}.
+
+We next reduce the case $s=0$.
+
+\begin{lemma}\label{lem:s0-reduction}
+Suppose that $s=0$ and that $T$ avoids rank at most two.
+Then there exist four functionals in an affine plane of $K_S^*$ that kill all $155$ spaces $K_\Lambda=\{C\in K_S:C\Lambda=0\}$ with $\Lambda\in\mathrm{Gr}(3,5)(\mathbb F_2)$.
+\end{lemma}
+
+\begin{proof}
+Here $\pi(U)=0$, so $\pi$ factors through $K_S$ and $T=T_K\times U$.
+The affine subspace $T_K\subseteq K_S$ has codimension three and avoids rank at most two.
+A matrix $C\in K_S$ has rank at most two if and only if it belongs to some $K_\Lambda$.
+So $T_K\cap K_\Lambda=\varnothing$ for every $\Lambda$.
+Write $\pi=(\varphi_1,\varphi_2,\varphi_3)$ and choose coordinates with $b=e_3$.
+For fixed $\Lambda$, the intersection $T_K\cap K_\Lambda$ is nonempty if and only if the image of $K_\Lambda\to\mathbb F_2^3$ contains $e_3$.
+It is empty if and only if one of the four functionals
+\[
+\varphi_3,\quad\varphi_3+\varphi_1,\quad\varphi_3+\varphi_2,\quad\varphi_3+\varphi_1+\varphi_2
+\tag{4.1}
+\]
+vanishes on $K_\Lambda$.
+These four functionals form an affine plane in $K_S^*$.
+This proves the lemma.
+\end{proof}
+
+We now state the $s=0$ exclusion.
+
+\begin{proposition}\label{prop:monomial-s0}
+For $A=K[t]/(t^5)\oplus N_2$ over $\mathbb F_2$, every codimension-three affine subspace of $\ker\mu_A$ in the stratum $s=0$ contains a tensor of rank at most two.
+\end{proposition}
+
+\begin{proof}
+Suppose that such $T$ exists.
+By Lemma~\ref{lem:s0-reduction} four functionals forming an affine plane kill all $155$ spaces $K_\Lambda$.
+The published checker enumerates all $2^{20}$ functionals on $K_S$ and all $155$ dual spaces $K_\Lambda^\perp$, whose dimensions are $12,13,14,15$.
+It records the kill masks exactly.
+A four-functional cover has a member that kills at least $\lceil155/4\rceil=39$ spaces.
+There are $331$ functionals with kill count at least $39$, and $2135$ with kill count at least $22$.
+For each of the $331$ first functionals, the search bounds the second by the remaining count and tests all $16628$ admissible pairs.
+It tests $12870504$ candidates for the third and fourth corners.
+No affine plane of four functionals kills all $155$ spaces.
+This contradicts Lemma~\ref{lem:s0-reduction} and proves the proposition.
+\end{proof}
+
+We next exclude the case $s=1$.
+
+\begin{proposition}\label{prop:monomial-s1}
+For $A=K[t]/(t^5)\oplus N_2$ over $\mathbb F_2$, every codimension-three affine subspace of $\ker\mu_A$ in the stratum $s=1$ contains a tensor of rank at most two.
+\end{proposition}
+
+\begin{proof}
+Here $\pi(U)$ is a line in $\mathbb F_2^3$.
+Change coordinates so that $\pi=(\varphi_1,\varphi_2,\varphi_3)$, $\pi(U)\subseteq\langle e_3\rangle$ and $\varphi_1|_U=\varphi_2|_U=0$.
+Then $b$ has first two coordinates $(1,0)$.
+Put
+\[
+T_0=\{C\in K_S:\varphi_1(C)=1,\ \varphi_2(C)=0\}.
+\]
+The set $T_0$ is affine of codimension two in $K_S$.
+For $C\in T_0$, the condition $\pi(C+B)=b$ becomes
+\[
+\lambda(B)=\delta(C),\qquad \lambda=\varphi_3|_U\ne0,\qquad \delta(C)=b_3-\varphi_3(C).
+\tag{4.2}
+\]
+Let $D_1$ be the set of rank-at-most-one matrices in $K_S$.
+
+We first show that $T_0\cap D_1=\varnothing$.
+If $C\in T_0$ had rank at most one, choose a rank-one coordinate matrix $E\in U$ with $\lambda(E)=1$.
+Then $C$ would be a rank-at-most-two point of $T$: take $B=0$ if $\delta(C)=0$, and $B=E$ otherwise.
+This contradiction proves the claim.
+
+We next show that every rank-two $C\in T_0$ has $\delta(C)=1$.
+If $\delta(C)=0$, then $C$ itself is a rank-two point of $T$ with $B=0$.
+Write $C=UV^{\mathsf T}$ and write its rank-at-most-two completions as
+\[
+\begin{pmatrix}C&UY^{\mathsf T}\\ XV^{\mathsf T}&XY^{\mathsf T}\end{pmatrix},
+\qquad X,Y\in M_2(\mathbb F_2).
+\tag{4.3}
+\]
+Every pair $(X,Y)$ gives a rank-at-most-two matrix in $V$.
+Avoidance forces the functional
+\[
+\lambda(B(X,Y))=\lambda_A(UY^{\mathsf T})+\lambda_B(XV^{\mathsf T})+\lambda_D(XY^{\mathsf T})
+\tag{4.4}
+\]
+to vanish identically, where $\lambda_A,\lambda_B,\lambda_D$ are the border blocks of $\lambda$.
+
+We next show that $\lambda_A=0$.
+Suppose that $\lambda_A\ne0$ and choose a nonzero column $w\in\mathbb F_2^5$ of the matrix of $\lambda_A$.
+Setting $Y=0$ in (4.4) gives $\lambda_B(XV^{\mathsf T})=0$ for every $X$.
+Setting $X=0$ gives $\lambda_A(UY^{\mathsf T})=0$ for every $Y$.
+This says $w^{\mathsf T}U=0$, and hence $w^{\mathsf T}C=0$ for every rank-two $C\in T_0$.
+For every nonzero $w\in\mathbb F_2^5$ the published checker builds an exact Boolean CNF.
+Its variables encode two independent functionals $h_1,h_2\in K_S^*$.
+Its clauses say that $(h_1(C),h_2(C))\ne(1,0)$ for every $C$ in
+\[
+E_w=D_1\cup\{C\in K_S:\operatorname{rank}C=2,\ w^{\mathsf T}C\ne0\}.
+\tag{4.5}
+\]
+The solver returns unsatisfiable for all $31$ nonzero $w$.
+So no affine codimension-two subspace of $K_S$ avoids $E_w$.
+Applying this to $T_0$ gives a contradiction, and therefore $\lambda_A=0$.
+
+We next show that $\lambda_B=0$.
+If $\lambda_B\ne0$, take a nonzero row $r\in\mathbb F_2^5$ of the matrix of $\lambda_B$.
+Setting $Y=0$ in (4.4) gives $\lambda_BV=0$, so $Cr=0$ for every rank-two $C\in T_0$.
+Transposition preserves $K_S$, rank, $D_1$ and the affine property of $T_0$.
+Applying the same unsatisfiability certificate to $T_0^{\mathsf T}$ with $w=r$ gives a contradiction.
+Hence $\lambda_B=0$.
+Then (4.4) becomes $\lambda_D(XY^{\mathsf T})=0$ for all $X,Y$.
+The products $XY^{\mathsf T}$ span $M_2(\mathbb F_2)$, so $\lambda_D=0$.
+Thus $\lambda=0$ on $U$, contradicting $\lambda\ne0$.
+
+We conclude that $T_0$ has no rank-two point and no rank-at-most-one point.
+So $T_0$ is an affine codimension-two subspace of $K_S$ avoiding rank at most two.
+Any affine hyperplane of $T_0$ has codimension three in $K_S$ and avoids rank at most two.
+This contradicts Proposition~\ref{prop:monomial-s0} and proves the proposition.
+\end{proof}
+
+We next exclude the case $s=2$.
+We write $B(W)$ for the set of $2$-planes $L\le\mathbb F_2^5$ such that some nonzero $w\in W$ satisfies $L\subseteq\operatorname{col}(w)^\perp$.
+
+\begin{lemma}\label{lem:compression}
+Let $W\le M_{5\times2}(\mathbb F_2)$ be a subspace with $\dim W\le2$.
+Then there is a $2$-plane $V\le\mathbb F_2^5$ such that $B(W)\subseteq B(V)$, where $B(V)=\{L\le\mathbb F_2^5:\dim L=2,\ \exists\,0\ne v\in V,\ L\subseteq v^\perp\}$.
+\end{lemma}
+
+\begin{proof}
+Extend $W$ to dimension $2$ and take a basis $M_1=(u_1,v_1)$, $M_2=(u_2,v_2)$ with $u_i,v_i\in\mathbb F_2^5$.
+Then $M_1+M_2=(u_1+u_2,v_1+v_2)$ is the third nonzero element.
+It suffices to find a $2$-plane $V$ meeting each of $\operatorname{col}(M_1)$, $\operatorname{col}(M_2)$, $\operatorname{col}(M_1+M_2)$ nontrivially.
+If $u_1,u_2$ are independent, take $V=\operatorname{span}(u_1,u_2)$.
+If exactly one is nonzero, say $u_1=0$ and $u_2=u\ne0$, take $V$ containing $u$ and a nonzero vector of $\operatorname{col}(M_1)=\operatorname{span}(v_1)$; here $v_1\ne0$.
+If $u_1=u_2=u\ne0$, then $v_1+v_2\ne0$ by independence, and we take $V$ containing $u$ and $v_1+v_2$.
+If $u_1=u_2=0$, then $v_1,v_2$ are independent and $V=\operatorname{span}(v_1,v_2)$ works.
+For each nonzero $M_i$ choose $0\ne v\in V\cap\operatorname{col}(M_i)$.
+Then every $L\subseteq\operatorname{col}(M_i)^\perp$ satisfies $L\subseteq v^\perp$, so $L\in B(V)$.
+This proves the lemma.
+\end{proof}
+
+We now state the $s=2$ exclusion.
+
+\begin{proposition}\label{prop:monomial-s2}
+For $A=K[t]/(t^5)\oplus N_2$ over $\mathbb F_2$, an affine slice of $\ker\mu_A$ of codimension $3$ with border image of dimension $2$ meets the rank-at-most-two locus.
+\end{proposition}
+
+\begin{proof}
+Here $W=\pi(U)$ is two-dimensional and $b\notin W$.
+Let $\varphi$ be the composition of $\pi$ with a nonzero functional on $\mathbb F_2^3$ that vanishes on $W$.
+Then $T$ consists of the points $C+B$ with $C\in K_S$, $\varphi(C)=1$, and a border $B\in U$ satisfying two independent affine equations
+\[
+\lambda_1(B)=\delta_1(C),\qquad \lambda_2(B)=\delta_2(C).
+\tag{4.6}
+\]
+For each $C$ with $\varphi(C)=1$, the equations (4.6) have a solution space that is affine of codimension two in $U$.
+
+We consider a rank-two $C\in K_S$ with $\varphi(C)=1$.
+Write $C=UV^{\mathsf T}$ with $U,V$ of rank two.
+For $X=0$ and $Y\in M_2(\mathbb F_2)$ the completions of (4.3) give a linear family of borders.
+Its image $V_A(C)$ under $(\lambda_1,\lambda_2)$ is a subspace of $\mathbb F_2^2$.
+If $V_A(C)=\mathbb F_2^2$, then (4.6) has a solution of rank at most two, contradicting avoidance.
+So $V_A(C)$ is proper for every rank-two $C$ with $\varphi(C)=1$.
+
+Write $\lambda_i=\lambda_{i,A}+\lambda_{i,B}+\lambda_{i,D}$ in the three border blocks.
+Put $W_A=\operatorname{span}\{\lambda_{1,A},\lambda_{2,A}\}\le M_{5\times2}(\mathbb F_2)$.
+The map $Y\mapsto(\lambda_1(B(0,Y)),\lambda_2(B(0,Y)))$ has rank less than two exactly when a nonzero combination of its components vanishes on all matrices $UY^{\mathsf T}$.
+For rank-two $C$ with column space $\operatorname{col}(C)=\operatorname{col}(U)$, this holds exactly when $\operatorname{col}(C)\in B(W_A)$.
+By Lemma~\ref{lem:compression} there is a $2$-plane $V_A$ with $B(W_A)\subseteq B(V_A)$.
+The transposed argument gives a $2$-plane $V_B$ such that every rank-two $C$ with $\varphi(C)=1$ satisfies $\operatorname{row}(C)\in B(V_B)$.
+
+We now use the exact spanning certificate.
+There are $155$ two-planes in $\mathbb F_2^5$.
+For every two-plane $V$ the set $B(V)$ contains $91$ of the $155$ two-planes.
+Put
+\[
+D_2^{(2)}(V_A,V_B)=\{C\in K_S:\operatorname{rank}C=2,\ \operatorname{col}(C)\notin B(V_A)\\
+\text{or }\operatorname{row}(C)\notin B(V_B)\}.
+\]
+The published checker verifies by exact row reduction that
+\[
+\operatorname{span}_{\mathbb F_2}D_2^{(2)}(V_A,V_B)=K_S
+\tag{4.7}
+\]
+for all $155^2=24025$ ordered pairs $(V_A,V_B)$.
+If some $C\in D_2^{(2)}(V_A,V_B)$ had $\varphi(C)=1$, then $C$ would be a rank-two point of the slice outside $B(V_A)\times B(V_B)$.
+This contradicts the properness of $V_A(C)$ or of its row analogue.
+Hence $\varphi$ vanishes on $D_2^{(2)}(V_A,V_B)$.
+By (4.7) this forces $\varphi=0$, a contradiction.
+This proves the proposition.
+\end{proof}
+
+We now record the upper bound over $\mathbb F_2$.
+
+\begin{theorem}\label{thm:f2-upper}
+We have $m_{\mathbb F_2}(A)\le40$.
+\end{theorem}
+
+\begin{proof}
+Suppose that $V$ contains an affine subspace of dimension at least $41$ avoiding rank at most two.
+Take an affine subspace of dimension $41$.
+It has codimension $44-41=3$ in $V$, so it has the form $T=\pi^{-1}(b)$.
+By Lemma~\ref{lem:no-border-hit} we have $b\notin\pi(U)$, so $s=\dim\pi(U)\le2$.
+Proposition~\ref{prop:monomial-s0} excludes $s=0$, Proposition~\ref{prop:monomial-s1} excludes $s=1$, and Proposition~\ref{prop:monomial-s2} excludes $s=2$.
+This contradiction proves the theorem.
+\end{proof}
+
+\section{The exact value}\label{sec:main}
+
+This section combines the lower and upper bounds.
+
+\begin{theorem}\label{thm:monomial-main}
+Let $K$ be a field of characteristic two.
+Then $m_K(A)=40$ when $K\cong\mathbb F_2$, and $m_K(A)=41$ otherwise.
+\end{theorem}
+
+\begin{proof}
+For $K\cong\mathbb F_2$ the bounds $m_K(A)\ge40$ and $m_K(A)\le40$ are Lemma~\ref{lem:lower-40} and Theorem~\ref{thm:f2-upper}.
+For $K\ne\mathbb F_2$ the bounds $m_K(A)\ge41$ and $m_K(A)\le41$ are Lemma~\ref{lem:lower-41} and Theorem~\ref{thm:upper41}.
+This proves the theorem.
+\end{proof}
+
+\section{Exact certificates and reproduction}\label{sec:checks}
+
+This section describes the exact certificates and the reproduction command.
+
+The published checker verifies the following facts. % claim-ok: description of the published exact checker
+It checks the dimensions and determinants of the $40$-flat and the $41$-flat.
+It checks the rank-one span, the row and column spans of $K_S$, and the eleven-subspace covering certificate over all $2048$ masks.
+It enumerates the $2^{20}$ elements of $K_S$ by rank and confirms the rank distribution and the lower-triangle span $K^{(1)}$.
+It checks the $s=0$ exclusion over all $2^{20}$ functionals and the $155$ spaces $K_\Lambda$.
+It runs the $31$ Boolean unsatisfiability certificates for the $s=1$ exclusion with an exact SAT solver.
+It checks the $155^2$ spanning certificates for the $s=2$ exclusion.
+We use Python 3 with its standard library and an exact SAT solver (CaDiCaL or MiniSat).
+
+\begin{remark}\label{rem:monomial-repro}
+The published certificate archive holds one command that runs all checks of this paper.
+Its output ends with \texttt{ALL P47 CHAR-2 MONOMIAL CHECKS PASSED} and its exit code is zero.
+The command needs Python 3 and an exact SAT solver (CaDiCaL or MiniSat).
+It takes less than one minute.
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem[Adrabi(2026a)]{AdrabiAffineRankDim7}
+A. Adrabi:
+Affine rank avoidance in seven-dimensional algebras with $\dim A^2=5$.
+Program paper v1 (2026). % ours: earlier paper of the program series
+
+\bibitem[Adrabi(2026b)]{AdrabiAffineRankN11}
+A. Adrabi:
+Affine rank avoidance for the nilpotent $(1,1)$ algebra $N_{11}$ over $\mathbb F_2$.
+Program paper v1 (2026). % ours: companion paper of the program series
+
+\bibitem[Bre\v{s}ar(2021)]{Bresar2021}
+M. Bre\v{s}ar:
+\emph{Zero Product Determined Algebras}.
+Frontiers in Mathematics, Birkh\"auser/Springer, Cham (2021).
+DOI 10.1007/978-3-030-80242-4.
+
+\end{thebibliography}
+
+\end{document}
