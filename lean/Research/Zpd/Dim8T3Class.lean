@@ -1,0 +1,597 @@
+import Research.Zpd.Dim8BlockModelsExtra
+import Research.Zpd.Dim8BlocksHigh
+
+open scoped TensorProduct
+open LinearMap
+
+set_option linter.unusedSectionVars false
+set_option linter.style.haveILetI false
+set_option maxHeartbeats 800000
+
+universe u
+
+namespace Zpd
+namespace Dim8T3
+
+open Dim8BlocksFwd
+open Dim8BlocksMain
+open Dim8BlocksHigh
+open Dim8BlockInvariants
+open Dim8BlockModels
+
+/-- The combined model `M₂(F) × T₂(F) × F` (Table 3.1, class 3), named as in
+`Dim8BlockModels.T2`. -/
+abbrev T2Block (F : Type u) [Field F] : Type u :=
+  Matrix (Fin 2) (Fin 2) F × T2 F × F
+
+/-- The combined model has dimension eight. -/
+lemma finrank_t2Block {F : Type u} [Field F] :
+    Module.finrank F (T2Block F) = 8 :=
+  finrank_matrix2_prod_T2_prod_field (F := F)
+
+/-- The combined model is two-sided zero product determined. -/
+lemma t2Block_isTwoSidedZPDAlgebra {F : Type u} [Field F] :
+    IsTwoSidedZPDAlgebra (K := F) (A := T2Block F) :=
+  matrix2_prod_T2_prod_field_isTwoSidedZPDAlgebra (F := F)
+
+noncomputable section
+
+variable {F : Type u} [Field F]
+
+/-! ## The exact `t = 3` model supplied by `T2ModelGlobal` -/
+
+/-- The eight-dimensional model `M₂(F) × T₂(F) × F`. -/
+abbrev T3ArrowModel (F : Type u) [Field F] : Type u := T2Block F
+
+/-- The full `t = 3` model has dimension eight. -/
+lemma finrank_t3ArrowModel : Module.finrank F (T3ArrowModel F) = 8 :=
+  finrank_t2Block
+
+/-! ## The two quotient identities giving the arrow actions -/
+
+/-- Right projection to a field block extracts its coordinate. -/
+lemma mul_blockComp_some {t : ℕ} (b : BlockQuot F t) (i : Fin t) :
+    b * blockComp (F := F) t (some i) = b.2 i • blockComp (F := F) t (some i) := by
+  rw [blockComp_cross_right]
+  apply Prod.ext
+  · simp only [Prod.smul_fst, blockComp, smul_zero]
+  · funext c
+    simp only [Prod.smul_snd, Pi.smul_apply, smul_eq_mul, blockComp,
+      Pi.mul_apply, fieldOne_apply]
+    by_cases hci : c = i
+    · subst c
+      simp only [ite_true, mul_one]
+    · simp only [ite_eq_right hci, mul_zero]
+
+/-- Left projection to a field block extracts its coordinate. -/
+lemma blockComp_some_mul {t : ℕ} (i : Fin t) (b : BlockQuot F t) :
+    blockComp (F := F) t (some i) * b = b.2 i • blockComp (F := F) t (some i) := by
+  rw [blockComp_cross_left]
+  apply Prod.ext
+  · simp only [Prod.smul_fst, blockComp, smul_zero]
+  · funext c
+    simp only [Prod.smul_snd, Pi.smul_apply, smul_eq_mul, blockComp,
+      Pi.mul_apply, fieldOne_apply]
+    by_cases hci : c = i
+    · subst c
+      simp only [ite_true, one_mul, mul_one]
+    · simp only [ite_eq_right hci, zero_mul, mul_zero]
+
+/-! ## Multiplication by the semisimple lift on an arrow corner -/
+
+/-- The semisimple lift acts on an `(i,j)` corner from the left through
+coordinate `i`. -/
+lemma sigma_mul_of_corner
+    {A : Type u} [Ring A] [Algebra F A] {t : ℕ}
+    (σ : BlockQuot F t →ₐ[F] A) (b : BlockQuot F t) (i j : Fin t) {z : A}
+    (hz : σ (blockComp (F := F) t (some i)) * z *
+      σ (blockComp (F := F) t (some j)) = z) :
+    σ b * z = b.2 i • z := by
+  calc
+    σ b * z = σ b * (σ (blockComp (F := F) t (some i)) * z *
+        σ (blockComp (F := F) t (some j))) := by rw [hz]
+    _ = (σ b * σ (blockComp (F := F) t (some i))) * z *
+        σ (blockComp (F := F) t (some j)) := by noncomm_ring
+    _ = σ (b * blockComp (F := F) t (some i)) * z *
+        σ (blockComp (F := F) t (some j)) := by rw [map_mul]
+    _ = σ (b.2 i • blockComp (F := F) t (some i)) * z *
+        σ (blockComp (F := F) t (some j)) := by rw [mul_blockComp_some]
+    _ = b.2 i • (σ (blockComp (F := F) t (some i)) * z *
+        σ (blockComp (F := F) t (some j))) := by
+          rw [map_smul, smul_mul_assoc, smul_mul_assoc]
+    _ = b.2 i • z := by rw [hz]
+
+/-- The semisimple lift acts on an `(i,j)` corner from the right through
+coordinate `j`. -/
+lemma mul_sigma_of_corner
+    {A : Type u} [Ring A] [Algebra F A] {t : ℕ}
+    (σ : BlockQuot F t →ₐ[F] A) (b : BlockQuot F t) (i j : Fin t) {z : A}
+    (hz : σ (blockComp (F := F) t (some i)) * z *
+      σ (blockComp (F := F) t (some j)) = z) :
+    z * σ b = b.2 j • z := by
+  calc
+    z * σ b = (σ (blockComp (F := F) t (some i)) * z *
+        σ (blockComp (F := F) t (some j))) * σ b := by rw [hz]
+    _ = σ (blockComp (F := F) t (some i)) * z *
+        (σ (blockComp (F := F) t (some j)) * σ b) := by noncomm_ring
+    _ = σ (blockComp (F := F) t (some i)) * z *
+        σ (blockComp (F := F) t (some j) * b) := by rw [map_mul]
+    _ = σ (blockComp (F := F) t (some i)) * z *
+        σ (b.2 j • blockComp (F := F) t (some j)) := by rw [blockComp_some_mul]
+    _ = b.2 j • (σ (blockComp (F := F) t (some i)) * z *
+        σ (blockComp (F := F) t (some j))) := by
+          rw [map_smul, mul_smul_comm]
+    _ = b.2 j • z := by rw [hz]
+
+/-! ## The exact isomorphism for a one-dimensional arrow radical -/
+
+/-- A split algebra whose radical is one-dimensional, square zero, and
+generated by an `(i,j)` Peirce corner is isomorphic to `M₂ × T₂ × F`.
+The index `k` names the remaining field coordinate; `hcover` says that
+`i,j,k` exhaust the three field blocks. -/
+lemma arrowAlgEquiv_of_section
+    {A : Type u} [Ring A] [Algebra F A] [FiniteDimensional F A]
+    (σ : BlockQuot F 3 →ₐ[F] A) (π : A →ₐ[F] BlockQuot F 3)
+    (hπσ : ∀ b, π (σ b) = b)
+    (hker : RingHom.ker (π : A →+* BlockQuot F 3) = Ring.jacobson A)
+    (hdim : Module.finrank F A = 8)
+    (i j k : Fin 3) (hcover : ∀ c : Fin 3, c = i ∨ c = j ∨ c = k)
+    {z : A} (hzJ : z ∈ Ring.jacobson A) (hz0 : z ≠ 0)
+    (hzcorner : σ (blockComp (F := F) 3 (some i)) * z *
+      σ (blockComp (F := F) 3 (some j)) = z)
+    (hJdim : Module.finrank F (idealSubmoduleF (F := F) (Ring.jacobson A)) = 1)
+    (hJ2 : Ring.jacobson A * Ring.jacobson A = ⊥) :
+    Nonempty (A ≃ₐ[F] T3ArrowModel F) := by
+  classical
+  let J : Ideal A := Ring.jacobson A
+  let zJ : idealSubmoduleF (F := F) J := ⟨z, hzJ⟩
+  -- Identify the radical line with `F` using the nonzero corner generator.
+  let Φ : F →ₗ[F] idealSubmoduleF (F := F) J :=
+    { toFun := fun c => c • zJ
+      map_add' := fun c d => add_smul c d zJ
+      map_smul' := by
+        intro c d
+        exact smul_assoc c d zJ }
+  have hΦ_surj : Function.Surjective Φ := by
+    intro y
+    obtain ⟨c, hc⟩ := exists_smul_eq_of_finrank_eq_one (F := F)
+      (W := idealSubmoduleF (F := F) J) hJdim zJ.2 hz0 y.2
+    refine ⟨c, ?_⟩
+    apply Subtype.ext
+    exact hc
+  have hΦ_inj : Function.Injective Φ := by
+    intro c d hcd
+    have hval := congrArg Subtype.val hcd
+    change c • z = d • z at hval
+    have hzero : (c - d) • z = 0 := by
+      rw [sub_smul, hval, sub_self]
+    rcases smul_eq_zero.mp hzero with hcd0 | hz
+    · exact sub_eq_zero.mp hcd0
+    · exact (hz0 hz).elim
+  let Φe : F ≃ₗ[F] idealSubmoduleF (F := F) J :=
+    LinearEquiv.ofBijective Φ ⟨hΦ_inj, hΦ_surj⟩
+  have hΦ_left : ∀ (b : BlockQuot F 3) (c : F),
+      σ b * (Φ c : A) = (Φ (b.2 i * c) : A) := by
+    intro b c
+    change σ b * (c • z) = (b.2 i * c) • z
+    calc
+      σ b * (c • z) = c • (σ b * z) := by rw [mul_smul_comm]
+      _ = c • (b.2 i • z) := by rw [sigma_mul_of_corner σ b i j hzcorner]
+      _ = (c * b.2 i) • z := by rw [smul_smul]
+      _ = (b.2 i * c) • z := by rw [mul_comm]
+  have hΦ_right : ∀ (b : BlockQuot F 3) (c : F),
+      (Φ c : A) * σ b = (Φ (c * b.2 j) : A) := by
+    intro b c
+    change (c • z) * σ b = (c * b.2 j) • z
+    calc
+      (c • z) * σ b = c • (z * σ b) := by rw [smul_mul_assoc]
+      _ = c • (b.2 j • z) := by rw [mul_sigma_of_corner σ b i j hzcorner]
+      _ = (c * b.2 j) • z := by rw [smul_smul]
+  -- The section and its kernel give the usual semisimple-plus-radical coordinates.
+  let jPart : A → idealSubmoduleF (F := F) J := fun a =>
+    ⟨a - σ (π a), by
+      have hπj : π (a - σ (π a)) = 0 := by
+        rw [map_sub, hπσ (π a), sub_self]
+      have hmem : a - σ (π a) ∈ RingHom.ker (π : A →+* BlockQuot F 3) := by
+        rw [RingHom.mem_ker]
+        exact hπj
+      rw [hker] at hmem
+      exact hmem⟩
+  have jPart_add : ∀ a b : A, jPart (a + b) = jPart a + jPart b := by
+    intro a b
+    apply Subtype.ext
+    change a + b - σ (π (a + b)) = (a - σ (π a)) + (b - σ (π b))
+    rw [map_add, map_add]
+    abel
+  have jPart_smul : ∀ (c : F) (a : A), jPart (c • a) = c • jPart a := by
+    intro c a
+    apply Subtype.ext
+    change c • a - σ (π (c • a)) = c • (a - σ (π a))
+    rw [map_smul, map_smul, smul_sub]
+  have hmulJ0 : ∀ x y : A, x ∈ J → y ∈ J → x * y = 0 := by
+    intro x y hx hy
+    have hmem : x * y ∈ J * J := Ideal.mul_mem_mul hx hy
+    rw [hJ2] at hmem
+    exact Ideal.mem_bot.mp hmem
+  have jPart_mul : ∀ a b : A, jPart (a * b) =
+      (⟨σ (π a) * (jPart b : A),
+          J.mul_mem_left (σ (π a)) (jPart b).2⟩ : idealSubmoduleF (F := F) J) +
+        (⟨(jPart a : A) * σ (π b),
+          J.mul_mem_right (σ (π b)) (jPart a).2⟩ : idealSubmoduleF (F := F) J) := by
+    intro a b
+    apply Subtype.ext
+    change a * b - σ (π (a * b)) =
+      σ (π a) * (jPart b : A) + (jPart a : A) * σ (π b)
+    rw [map_mul π a b]
+    have ha : a = σ (π a) + (jPart a : A) := by
+      change a = σ (π a) + (a - σ (π a))
+      abel
+    have hb : b = σ (π b) + (jPart b : A) := by
+      change b = σ (π b) + (b - σ (π b))
+      abel
+    have hzero : (jPart a : A) * (jPart b : A) = 0 :=
+      hmulJ0 _ _ (jPart a).2 (jPart b).2
+    have hab : a * b = (σ (π a) + (jPart a : A)) *
+        (σ (π b) + (jPart b : A)) := congrArg₂ (fun x y => x * y) ha hb
+    calc
+      a * b - σ (π a * π b) =
+          (σ (π a) + (jPart a : A)) * (σ (π b) + (jPart b : A)) -
+            σ (π a) * σ (π b) := by rw [hab, map_mul]
+      _ = σ (π a) * (jPart b : A) + (jPart a : A) * σ (π b) +
+            (jPart a : A) * (jPart b : A) := by noncomm_ring
+      _ = σ (π a) * (jPart b : A) + (jPart a : A) * σ (π b) := by
+            rw [hzero, add_zero]
+  -- In the radical-line coordinate, multiplication is the triangular-arrow rule.
+  have hcoord_mul : ∀ a b : A,
+      Φe.symm (jPart (a * b)) =
+        (π a).2 i * Φe.symm (jPart b) + Φe.symm (jPart a) * (π b).2 j := by
+    intro a b
+    let ca := Φe.symm (jPart a)
+    let cb := Φe.symm (jPart b)
+    let T : F := (π a).2 i * cb + ca * (π b).2 j
+    have hT : Φe T = jPart (a * b) := by
+      apply Subtype.ext
+      change (Φ T : A) = (jPart (a * b) : A)
+      calc
+        (Φ T : A) = σ (π a) * (Φ cb : A) + (Φ ca : A) * σ (π b) := by
+          change (Φ ((π a).2 i * cb + ca * (π b).2 j) : A) = _
+          rw [map_add]
+          change (Φ ((π a).2 i * cb) : A) + (Φ (ca * (π b).2 j) : A) = _
+          rw [← hΦ_left, ← hΦ_right]
+        _ = σ (π a) * (jPart b : A) + (jPart a : A) * σ (π b) := by
+          dsimp only [ca, cb]
+          rw [show Φ (Φe.symm (jPart b)) = jPart b from Φe.apply_symm_apply _,
+            show Φ (Φe.symm (jPart a)) = jPart a from Φe.apply_symm_apply _]
+        _ = (jPart (a * b) : A) := by rw [jPart_mul]; rfl
+    calc
+      Φe.symm (jPart (a * b)) = Φe.symm (Φe T) := by rw [hT]
+      _ = T := Φe.symm_apply_apply T
+  let toFun : A → T3ArrowModel F := fun a =>
+    ((π a).1, ((((π a).2 i, (π a).2 j), Φe.symm (jPart a)), (π a).2 k))
+  have htoFun_add : ∀ a b : A, toFun (a + b) = toFun a + toFun b := by
+    intro a b
+    apply Prod.ext
+    · change (π (a + b)).1 = (π a).1 + (π b).1
+      simp only [map_add, Prod.fst_add]
+    · apply Prod.ext
+      · apply TrivSqZeroExt.ext
+        · apply Prod.ext
+          · change (π (a + b)).2 i = (π a).2 i + (π b).2 i
+            simp only [map_add, Prod.snd_add, Pi.add_apply]
+          · change (π (a + b)).2 j = (π a).2 j + (π b).2 j
+            simp only [map_add, Prod.snd_add, Pi.add_apply]
+        · change Φe.symm (jPart (a + b)) =
+            Φe.symm (jPart a) + Φe.symm (jPart b)
+          rw [jPart_add, map_add]
+      · change (π (a + b)).2 k = (π a).2 k + (π b).2 k
+        simp only [map_add, Prod.snd_add, Pi.add_apply]
+  have htoFun_smul : ∀ (c : F) (a : A), toFun (c • a) = c • toFun a := by
+    intro c a
+    apply Prod.ext
+    · change (π (c • a)).1 = c • (π a).1
+      simp only [map_smul, Prod.smul_fst]
+    · apply Prod.ext
+      · apply TrivSqZeroExt.ext
+        · apply Prod.ext
+          · change (π (c • a)).2 i = c * (π a).2 i
+            rw [map_smul]
+            rfl
+          · change (π (c • a)).2 j = c * (π a).2 j
+            rw [map_smul]
+            rfl
+        · change Φe.symm (jPart (c • a)) = c • Φe.symm (jPart a)
+          rw [jPart_smul, map_smul]
+      · change (π (c • a)).2 k = c * (π a).2 k
+        rw [map_smul]
+        rfl
+  have htoFun_mul : ∀ a b : A, toFun (a * b) = toFun a * toFun b := by
+    intro a b
+    apply Prod.ext
+    · change (π (a * b)).1 = (π a).1 * (π b).1
+      simp only [map_mul, Prod.fst_mul]
+    · apply Prod.ext
+      · apply TrivSqZeroExt.ext
+        · apply Prod.ext
+          · change (π (a * b)).2 i = (π a).2 i * (π b).2 i
+            rw [map_mul]
+            rfl
+          · change (π (a * b)).2 j = (π a).2 j * (π b).2 j
+            rw [map_mul]
+            rfl
+        · dsimp only [toFun]
+          simp only [Prod.snd_mul, Prod.fst_mul]
+          change Φe.symm (jPart (a * b)) =
+            (π a).2 i * Φe.symm (jPart b) + (π b).2 j * Φe.symm (jPart a)
+          rw [mul_comm ((π b).2 j) (Φe.symm (jPart a))]
+          exact hcoord_mul a b
+      · change (π (a * b)).2 k = (π a).2 k * (π b).2 k
+        rw [map_mul]
+        rfl
+  have hjPart_one : jPart 1 = 0 := by
+    apply Subtype.ext
+    change (1 : A) - σ (π 1) = 0
+    rw [map_one, map_one, sub_self]
+  have htoFun_one : toFun 1 = 1 := by
+    apply Prod.ext
+    · change (π 1).1 = 1
+      rw [map_one]
+      rfl
+    · apply Prod.ext
+      · apply TrivSqZeroExt.ext
+        · apply Prod.ext
+          · change (π 1).2 i = 1
+            rw [map_one]
+            rfl
+          · change (π 1).2 j = 1
+            rw [map_one]
+            rfl
+        · change Φe.symm (jPart 1) = 0
+          rw [hjPart_one, map_zero]
+      · change (π 1).2 k = 1
+        rw [map_one]
+        rfl
+  let toLin : A →ₗ[F] T3ArrowModel F :=
+    { toFun := toFun
+      map_add' := htoFun_add
+      map_smul' := htoFun_smul }
+  -- A zero image has zero quotient and zero radical coordinate, hence is zero.
+  have htoLin_ker : ∀ a : A, toLin a = 0 → a = 0 := by
+    intro a ha
+    have hmat : (π a).1 = 0 := by
+      have h := congrArg (fun x : T3ArrowModel F => x.1) ha
+      exact h
+    have hi : (π a).2 i = 0 := by
+      have h := congrArg (fun x : T3ArrowModel F => x.2.1.1.1) ha
+      exact h
+    have hj : (π a).2 j = 0 := by
+      have h := congrArg (fun x : T3ArrowModel F => x.2.1.1.2) ha
+      exact h
+    have hk : (π a).2 k = 0 := by
+      have h := congrArg (fun x : T3ArrowModel F => x.2.2) ha
+      exact h
+    have hπ : π a = 0 := by
+      apply Prod.ext
+      · exact hmat
+      · funext c
+        rcases hcover c with hci | hcj | hck
+        · rw [hci]
+          exact hi
+        · rw [hcj]
+          exact hj
+        · rw [hck]
+          exact hk
+    have hrad : Φe.symm (jPart a) = 0 := by
+      have h := congrArg (fun x : T3ArrowModel F => x.2.1.2) ha
+      exact h
+    have hjzero : jPart a = 0 := by
+      have h := congrArg Φe hrad
+      simpa only [Φe.apply_symm_apply, map_zero] using h
+    have hval := congrArg Subtype.val hjzero
+    change a - σ (π a) = 0 at hval
+    rw [hπ, map_zero, sub_zero] at hval
+    exact hval
+  have htoLin_inj : Function.Injective toLin := by
+    intro a b hab
+    have hzero : toLin (a - b) = 0 := by
+      rw [map_sub, hab, sub_self]
+    exact sub_eq_zero.mp (htoLin_ker (a - b) hzero)
+  have htoLin_surj : Function.Surjective toLin := by
+    letI : FiniteDimensional F (T3ArrowModel F) :=
+      FiniteDimensional.of_finrank_pos (by rw [finrank_t3ArrowModel]; norm_num)
+    have hfin : Module.finrank F A = Module.finrank F (T3ArrowModel F) := by
+      rw [hdim, finrank_t3ArrowModel]
+    exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hfin).mp htoLin_inj
+  let toAlg : A →ₐ[F] T3ArrowModel F := AlgHom.ofLinearMap toLin htoFun_one htoFun_mul
+  exact ⟨AlgEquiv.ofBijective toAlg ⟨htoLin_inj, htoLin_surj⟩⟩
+
+/-! ## The `t = 3` support analysis -/
+
+/-- Two distinct indices in `Fin 3` have a third index covering the remaining
+coordinate.  The explicit cases avoid any noncomputable permutation choice. -/
+lemma exists_third_fin3 (i j : Fin 3) (hij : i ≠ j) :
+    ∃ k : Fin 3, ∀ c : Fin 3, c = i ∨ c = j ∨ c = k := by
+  fin_cases i <;> fin_cases j
+  · exact (hij rfl).elim
+  · refine ⟨2, ?_⟩
+    intro c
+    fin_cases c
+    · exact Or.inl rfl
+    · exact Or.inr (Or.inl rfl)
+    · exact Or.inr (Or.inr rfl)
+  · refine ⟨1, ?_⟩
+    intro c
+    fin_cases c
+    · exact Or.inl rfl
+    · exact Or.inr (Or.inr rfl)
+    · exact Or.inr (Or.inl rfl)
+  · refine ⟨2, ?_⟩
+    intro c
+    fin_cases c
+    · exact Or.inr (Or.inl rfl)
+    · exact Or.inl rfl
+    · exact Or.inr (Or.inr rfl)
+  · exact (hij rfl).elim
+  · refine ⟨0, ?_⟩
+    intro c
+    fin_cases c
+    · exact Or.inr (Or.inr rfl)
+    · exact Or.inl rfl
+    · exact Or.inr (Or.inl rfl)
+  · refine ⟨1, ?_⟩
+    intro c
+    fin_cases c
+    · exact Or.inr (Or.inl rfl)
+    · exact Or.inr (Or.inr rfl)
+    · exact Or.inl rfl
+  · refine ⟨0, ?_⟩
+    intro c
+    fin_cases c
+    · exact Or.inr (Or.inr rfl)
+    · exact Or.inr (Or.inl rfl)
+    · exact Or.inl rfl
+  · exact (hij rfl).elim
+
+/-- The full zpd-only `t = 3` branch of Proposition `prop:blocks`: the radical
+line must be an off-diagonal field-field corner, and the algebra is exactly
+`M₂(F) × T₂(F) × F`. -/
+lemma block_t3_of_section
+    {A : Type u} [Ring A] [Algebra F A] [FiniteDimensional F A]
+    (σ : BlockQuot F 3 →ₐ[F] A) (π : A →ₐ[F] BlockQuot F 3)
+    (hπσ : ∀ b, π (σ b) = b)
+    (hker : RingHom.ker (π : A →+* BlockQuot F 3) = Ring.jacobson A)
+    (hzpd : IsZPDAlgebra (K := F) (A := A))
+    (hdim : Module.finrank F A = 8) :
+    Nonempty (A ≃ₐ[F] T3ArrowModel F) := by
+  classical
+  let J : Ideal A := Ring.jacobson A
+  have hπsurj : Function.Surjective π := fun b => ⟨σ b, hπσ b⟩
+  have hS : Nonempty ((A ⧸ J) ≃ₐ[F] BlockQuot F 3) := by
+    let e1 : (A ⧸ RingHom.ker (π : A →+* BlockQuot F 3)) ≃ₐ[F] BlockQuot F 3 :=
+      Ideal.quotientKerAlgEquivOfSurjective (f := π) hπsurj
+    let e2 : (A ⧸ J) ≃ₐ[F] (A ⧸ RingHom.ker (π : A →+* BlockQuot F 3)) :=
+      Ideal.quotientEquivAlgOfEq F hker.symm
+    exact ⟨e2.trans e1⟩
+  have hJsum : Module.finrank F (idealSubmoduleF (F := F) J) + (4 + 3) = 8 :=
+    finrank_jacobson_eq_of_blockQuot (F := F) hdim hS
+  have hJdim : Module.finrank F (idealSubmoduleF (F := F) J) = 1 := by
+    have h := hJsum
+    norm_num at h
+    exact h
+  have hJnil : IsNilpotent J := (ZpdPaper.thm_radical_nilpotent (F := F) (A := A)).1
+  have hJ2 : J * J = ⊥ := ideal_mul_self_eq_bot_of_finrank_one J hJnil hJdim
+  let e : Option (Fin 3) → A := fun o => σ (blockComp (F := F) 3 o)
+  have he_eq : ∀ o : Option (Fin 3), e o = σ (blockComp (F := F) 3 o) :=
+    fun _ => rfl
+  have he_mul : ∀ p q : Option (Fin 3), e p * e q = if p = q then e p else 0 := by
+    intro p q
+    dsimp only [e]
+    rw [← map_mul, blockComp_mul]
+    split_ifs with h
+    · rfl
+    · exact map_zero σ
+  have he_sum : ∑ p : Option (Fin 3), e p = 1 := by
+    dsimp only [e]
+    rw [← map_sum, blockComp_sum, map_one]
+  have hsum1 : ∑ p : Option (Fin 3), ∑ q : Option (Fin 3),
+      Module.finrank F (peirceSub (F := F) e J p q) = 1 := by
+    have hs := finrank_ideal_eq_sum_peirce (F := F) e J he_mul he_sum
+    rw [hJdim] at hs
+    exact hs.symm
+  haveI : Nontrivial (idealSubmoduleF (F := F) J) :=
+    Module.nontrivial_of_finrank_pos (R := F) (M := idealSubmoduleF (F := F) J)
+      (by rw [hJdim]; norm_num)
+  obtain ⟨z0, hz0⟩ := exists_ne (0 : idealSubmoduleF (F := F) J)
+  have hdecomp := sum_peirceComponent_eq (F := F) (e := e) he_mul he_sum z0
+  have hex : ∃ p q : Option (Fin 3),
+      ((peirceComponent (F := F) e J he_mul p q z0 :
+        peirceSub (F := F) e J p q) : A) ≠ 0 := by
+    by_contra h
+    push Not at h
+    have hzval : (z0 : A) = 0 := by
+      rw [← hdecomp]
+      apply Finset.sum_eq_zero
+      intro p _
+      apply Finset.sum_eq_zero
+      intro q _
+      exact h p q
+    exact hz0 (Subtype.ext hzval)
+  obtain ⟨p, q, hw0⟩ := hex
+  let w : A := ((peirceComponent (F := F) e J he_mul p q z0 :
+    peirceSub (F := F) e J p q) : A)
+  have hwW : w ∈ peirceSub (F := F) e J p q :=
+    (peirceComponent (F := F) e J he_mul p q z0).2
+  have hwJ : w ∈ J := hwW.1
+  have hwcorner : e p * w * e q = w := hwW.2
+  have hpos : 1 ≤ Module.finrank F (peirceSub (F := F) e J p q) :=
+    one_le_finrank_of_mem_ne_zero hwW hw0
+  have hne : Module.finrank F (peirceSub (F := F) e J p q) ≠ 0 := by
+    intro hzero
+    rw [hzero] at hpos
+    norm_num at hpos
+  have hdim_le : Module.finrank F (peirceSub (F := F) e J p q) ≤ 1 := by
+    have hinner : Module.finrank F (peirceSub (F := F) e J p q) ≤
+        ∑ q' : Option (Fin 3), Module.finrank F (peirceSub (F := F) e J p q') :=
+      sum_le_total (fun q' => Module.finrank F (peirceSub (F := F) e J p q')) q
+    have houter : (∑ q' : Option (Fin 3),
+        Module.finrank F (peirceSub (F := F) e J p q')) ≤
+        ∑ p' : Option (Fin 3), ∑ q' : Option (Fin 3),
+          Module.finrank F (peirceSub (F := F) e J p' q') :=
+      sum_le_total (fun p' => ∑ q' : Option (Fin 3),
+        Module.finrank F (peirceSub (F := F) e J p' q')) p
+    rw [hsum1] at houter
+    exact le_trans hinner houter
+  have hLB := corner_lower_bound (F := F) σ J he_eq he_mul hne
+  cases p with
+  | none =>
+      cases q with
+      | none =>
+          have hbad : 4 ≤ 1 := le_trans hLB hdim_le
+          norm_num at hbad
+      | some j =>
+          have hbad : 2 ≤ 1 := le_trans hLB hdim_le
+          norm_num at hbad
+  | some i =>
+      cases q with
+      | none =>
+          have hbad : 2 ≤ 1 := le_trans hLB hdim_le
+          norm_num at hbad
+      | some j =>
+          by_cases hij : i = j
+          · subst j
+            have hz2 : w ∉ J ^ 2 := by
+              rw [ideal_sq_eq_mul, hJ2]
+              intro hwmem
+              exact hw0 (Ideal.mem_bot.mp hwmem)
+            exact (fieldBlock_loop_contra (F := F) σ π hπσ hker hzpd i
+              hwJ hwcorner hz2).elim
+          · obtain ⟨k, hcover⟩ := exists_third_fin3 i j hij
+            exact arrowAlgEquiv_of_section σ π hπσ hker hdim i j k hcover
+              hwJ hw0 hwcorner hJdim hJ2
+
+/-- The `t = 3` classification stated with the canonical `T2Block` model. -/
+lemma block_t3_of_section_t2Block
+    {A : Type u} [Ring A] [Algebra F A] [FiniteDimensional F A]
+    (σ : BlockQuot F 3 →ₐ[F] A) (π : A →ₐ[F] BlockQuot F 3)
+    (hπσ : ∀ b, π (σ b) = b)
+    (hker : RingHom.ker (π : A →+* BlockQuot F 3) = Ring.jacobson A)
+    (hzpd : IsZPDAlgebra (K := F) (A := A))
+    (hdim : Module.finrank F A = 8) :
+    Nonempty (A ≃ₐ[F] T2Block F) :=
+  block_t3_of_section σ π hπσ hker hzpd hdim
+
+/-- Every algebra in the zpd `t = 3` stratum is two-sided zpd.  The property is
+transported from the explicit `T2Block` model along the classification equivalence. -/
+theorem block_t3_isTwoSidedZPDAlgebra_of_section
+    {A : Type u} [Ring A] [Algebra F A] [FiniteDimensional F A]
+    (σ : BlockQuot F 3 →ₐ[F] A) (π : A →ₐ[F] BlockQuot F 3)
+    (hπσ : ∀ b, π (σ b) = b)
+    (hker : RingHom.ker (π : A →+* BlockQuot F 3) = Ring.jacobson A)
+    (hzpd : IsZPDAlgebra (K := F) (A := A))
+    (hdim : Module.finrank F A = 8) :
+    IsTwoSidedZPDAlgebra (K := F) (A := A) := by
+  obtain ⟨e⟩ := block_t3_of_section_t2Block σ π hπσ hker hzpd hdim
+  exact Dim8Aux.isTwoSidedZPDAlgebra_of_algEquiv e.symm t2Block_isTwoSidedZPDAlgebra
+
+end
+end Dim8T3
+end Zpd

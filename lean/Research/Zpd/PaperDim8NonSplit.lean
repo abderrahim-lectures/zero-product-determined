@@ -21,6 +21,7 @@ import Research.Zpd.Dim8CensusExistence
 import Research.Zpd.Dim8SimpleSeparable
 import Research.Zpd.Dim8SplitSimple
 import Research.Zpd.Dim8MainProof
+import Research.Zpd.Dim8BlocksClass
 
 /-!
 # Paper wrapper: `zpd-dim8-nonsplit.tex`
@@ -365,6 +366,38 @@ theorem paper_cor_counts {F : Type u} [Field F] :
     Cardinal.mk (ZpdPaper.CensusCounting.FailureClass F) =
       1 + Cardinal.lift.{u + 1} (ZpdPaper.Counting.NFAll F) :=
   Zpd.Dim8MainProof.counts_proof (F := F)
+
+/-- Proposition `prop:blocks`: let `A` be an eight-dimensional zpd unital
+`F`-algebra whose quotient `S = A/J` contains a factor `M₂(F)`.  In the
+reduced dichotomy of Section 3 this means `S ≃ M₂(F) × F^t` (`0 ≤ t ≤ 4`)
+or `S ≃ M₂(F) × M₂(F)`.  Then `A` is one of the eight Table 3.1 classes; the
+seven classes other than `D₈` are 2-zpd, while `D₈` is not 2-zpd and has
+defect one. -/
+theorem paper_prop_blocks {F A : Type u} [Field F] [Ring A] [Algebra F A]
+    [FiniteDimensional F A] (hdim : Module.finrank F A = 8)
+    (hzpd : IsZPDAlgebra (K := F) (A := A))
+    (hfactor : (∃ t : ℕ, t ≤ 4 ∧
+        Nonempty ((A ⧸ Ring.jacobson A) ≃ₐ[F] Zpd.Dim8BlocksFwd.BlockQuot F t)) ∨
+      Nonempty ((A ⧸ Ring.jacobson A) ≃ₐ[F]
+        (Matrix (Fin 2) (Fin 2) F × Matrix (Fin 2) (Fin 2) F))) :
+    Zpd.Dim8BlocksClassification.BlockClasses F A ∧
+      (IsTwoSidedZPDAlgebra (K := F)
+          (A := Matrix (Fin 2) (Fin 2) F × Matrix (Fin 2) (Fin 2) F) ∧
+        IsTwoSidedZPDAlgebra (K := F) (A := Zpd.Dim8BlocksFwd.BlockQuot F 4) ∧
+        IsTwoSidedZPDAlgebra (K := F) (A := Zpd.Dim8T3.T2Block F) ∧
+        IsTwoSidedZPDAlgebra (K := F)
+          (A := Zpd.Dim8BlockModels.TriM2 F × F) ∧
+        IsTwoSidedZPDAlgebra (K := F)
+          (A := Zpd.Dim8TriMixedOp.TriM2OpExt F) ∧
+        IsTwoSidedZPDAlgebra (K := F)
+          (A := Matrix (Fin 2) (Fin 2) F × Zpd.Dim8BlockModels.BParallel F) ∧
+        IsTwoSidedZPDAlgebra (K := F)
+          (A := Matrix (Fin 2) (Fin 2) F × Zpd.Dim8BlockModels.A4 F)) ∧
+      (¬ IsTwoSidedZPDAlgebra (K := F) (A := Models.D8 F) ∧
+        ZpdPaper.delta F (Models.D8 F) = 1) :=
+  ⟨Zpd.Dim8BlocksClassification.prop_blocks_forward (F := F) hdim hzpd hfactor,
+    Zpd.Dim8BlocksClassification.block_models_seven_twoSided (F := F),
+    Zpd.Dim8BlocksClassification.block_models_d8_defect (F := F)⟩
 
 end PaperDim8
 end Zpd

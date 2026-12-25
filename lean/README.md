@@ -37,7 +37,7 @@ The program Lean foundation lives in the research repository at `lean/Research/Z
 
 `lean/Research/Zpd/PaperAffineRankDim7.lean` and the 98 supporting `Dim7*`, `Nil*` and `R4*` modules (99 canonical Dim7 modules in total) formalize `zpd-affine-rank-dim7` v2 in full: all 8 theorem, proposition and corollary items are proved over every field. The nilpotent and non-nilpotent classifications, the 13 model values, the kernel normal forms and the independence statement are proved in the natural-table `Zpd.Dim7.Alg7 K` encoding and in the `K`-valued `Alg7Gen` layer with `ofBasis` for arbitrary based seven-dimensional algebras. The raw `dim C = 6 → IsIso A R6` statement for arbitrary idempotents is refuted by `Dim7R6Counterexample.lean`; the delivered theorems use the radical-lift nilpotent-corner branch. `Dim7Exact.lean` keeps the corrected invariant `AvoidsV` and `mA`. The OMM reproduction `bash results/scripts/dim7_repro.sh` exits 0: the token scan is clean on 99 modules, the targeted build exits 0 (210 jobs), and `results/scripts/dim7_axioms.out` audits 3497 declarations (3488 with axioms, 9 without), all axiom sets inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`.
 
-`lean/Research/Zpd/PaperDim8NonSplit.lean` and the 34 supporting `Dim8*` modules (35 modules in total; 32 in the token scan) formalize `zpd-dim8-nonsplit` v2 in part: 14 of the 15 theorem, proposition and corollary items are proved (`thm:idempotent-zpd`, `thm:finite-idempotent`, `thm:quotient-zpd`, `thm:product-2zpd`, `thm:simple-separable`, `thm:wedderburn-artin`, `thm:radical-nilpotent`, `thm:wedderburn-malcev`, `prop:simple`, `thm:main-census`, `cor:counts`, `cor:examples`, `thm:d8`, `thm:qd`), 1 is partial (`prop:blocks`) and 0 are missing. The final sync adds the block-exclusion and census modules `Dim8BlocksForward.lean`, `Dim8BlocksMain.lean`, `Dim8BlockInvariants.lean`, `Dim8BlocksHigh.lean`, `Dim8MainProof.lean`, `Dim8AzumayaSeparable.lean`, `Dim8CensusCounting.lean`, `Dim8CentralSimpleZPD.lean`, `Dim8DerivationExtension.lean`, `Dim8FactorReduction.lean`, `Dim8SeparabilityIdempotent.lean`, `Dim8SeparableTower.lean` and `Dim8WedderburnMalcev.lean`, and updates `Dim8CountingLaurent.lean` and `PaperDim8NonSplit.lean`. The OMM reproduction `bash results/scripts/lean_dim8_repro.sh` exits 0: the token scan is clean on 32 modules, the targeted `lake build` completes 191 jobs, and the audit covers 1175 declarations (1161 with axioms, 14 without), all axiom sets inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`.
+`lean/Research/Zpd/PaperDim8NonSplit.lean` and the 47 supporting `Dim8*` modules (48 modules in total; 45 in the token scan) formalize `zpd-dim8-nonsplit` v2 in full: all 15 theorem, proposition and corollary items are proved, including `prop:blocks` (`Zpd.PaperDim8.paper_prop_blocks` with `Zpd.Dim8BlocksClassification.prop_blocks_forward`, the seven non-`D_8` models proved 2-zpd by `block_models_seven_twoSided`, and `D_8` proved not 2-zpd with defect one by `block_models_d8_defect`). The final P96 sync adds `Dim8BlocksEven.lean`, `Dim8SplitExtension.lean`, `Dim8BlockRelabel.lean`, `Dim8T1Zpd.lean`, `Dim8BlockModelsExtra.lean`, `Dim8LoopSupport.lean`, `Dim8BlocksSemisimple.lean`, `Dim8T3Class.lean`, `Dim8TriMixed.lean`, `Dim8TriMixedOp.lean`, `Dim8T2FieldField.lean`, `Dim8T2Wrappers.lean`, `Dim8BlocksClass.lean` and updates `PaperDim8NonSplit.lean`. The OMM reproduction `bash results/scripts/lean_dim8_repro.sh` exits 0: the token scan is clean on 45 modules, the targeted `lake build` completes 217 jobs, and the audit covers 1514 declarations (1500 with axioms, 14 without), all axiom sets inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`.
 
 `lean/Research/Zpd/TruncatedCycle.lean`, `TruncatedCyclePhi.lean`, `TruncatedCycleExact.lean` and `PaperTruncatedCycle.lean` formalize `zpd-truncated-cycle` in full: all 10 theorem, proposition and corollary items are proved, and `thm:exact-ranks` holds for every field when `q ∈ {2,3,4,5,6}`. The OMM audit covers 239 declarations (227 with axioms, 12 without), all axiom sets inside `{propext, Classical.choice, Quot.sound}`, with no `sorryAx`; the build exits 0.
 
@@ -315,9 +315,14 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/Dim7Upper.lean`
 - `Research/Zpd/Dim8AzumayaSeparable.lean`
 - `Research/Zpd/Dim8BlockInvariants.lean`
+- `Research/Zpd/Dim8BlockModelsExtra.lean`
+- `Research/Zpd/Dim8BlockRelabel.lean`
+- `Research/Zpd/Dim8BlocksClass.lean`
+- `Research/Zpd/Dim8BlocksEven.lean`
 - `Research/Zpd/Dim8BlocksForward.lean`
 - `Research/Zpd/Dim8BlocksHigh.lean`
 - `Research/Zpd/Dim8BlocksMain.lean`
+- `Research/Zpd/Dim8BlocksSemisimple.lean`
 - `Research/Zpd/Dim8CensusCounting.lean`
 - `Research/Zpd/Dim8CensusExistence.lean`
 - `Research/Zpd/Dim8CentralSimpleZPD.lean`
@@ -332,6 +337,7 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/Dim8Hochschild.lean`
 - `Research/Zpd/Dim8Local.lean`
 - `Research/Zpd/Dim8Loop.lean`
+- `Research/Zpd/Dim8LoopSupport.lean`
 - `Research/Zpd/Dim8MainProof.lean`
 - `Research/Zpd/Dim8Matrix2.lean`
 - `Research/Zpd/Dim8Mixed.lean`
@@ -343,9 +349,16 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/Dim8SeparableTower.lean`
 - `Research/Zpd/Dim8SimpleCase.lean`
 - `Research/Zpd/Dim8SimpleSeparable.lean`
+- `Research/Zpd/Dim8SplitExtension.lean`
 - `Research/Zpd/Dim8SplitLift.lean`
 - `Research/Zpd/Dim8SplitSimple.lean`
+- `Research/Zpd/Dim8T1Zpd.lean`
+- `Research/Zpd/Dim8T2FieldField.lean`
+- `Research/Zpd/Dim8T2Wrappers.lean`
+- `Research/Zpd/Dim8T3Class.lean`
 - `Research/Zpd/Dim8Transport.lean`
+- `Research/Zpd/Dim8TriMixed.lean`
+- `Research/Zpd/Dim8TriMixedOp.lean`
 - `Research/Zpd/Dim8WedderburnMalcev.lean`
 - `Research/Zpd/Foundation.lean`
 - `Research/Zpd/FzpdBaseChange.lean`
