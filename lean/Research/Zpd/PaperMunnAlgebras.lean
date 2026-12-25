@@ -15,6 +15,13 @@ import Research.Zpd.MunnTruncatedPaper
 import Research.Zpd.MunnBlockH
 import Research.Zpd.MunnAII
 import Research.Zpd.MunnAmplification
+import Research.Zpd.MunnSemisimple
+import Research.Zpd.MunnSemisimpleTransfer
+import Research.Zpd.MunnSemisimpleZpb
+import Research.Zpd.MunnLR
+import Research.Zpd.MunnDualCriterion
+import Research.Zpd.MunnCounterexample
+import Research.Zpd.MunnStruct
 
 open Research.Zpd
 
@@ -37,7 +44,7 @@ set_option linter.unusedTactic false
 namespace Zpd
 namespace PaperMunnAlgebras
 
-universe u v
+universe u v w x
 
 /-! ## Core tensor criteria and defect formulas -/
 
@@ -118,6 +125,235 @@ theorem paper_lem_witness_lifting {F : Type u} [Field F] {B : Type v} [Ring B]
         W ∈ LinearMap.ker (Munn.munnTensorMul (F := F) P) ∧
         W ∉ Z2 (Munn.munnBilin (F := F) P) :=
   Munn.lem_witness_lifting (F := F) (B := B) (n := n) hn P hTker hTnot
+
+/-- Lemma `lem:rank-one-block`: for a finite-dimensional division `F`-algebra
+`D` with `d = dim_F D`, `B = M_k(D)` and `P ∈ M_n(B)` with block matrix
+`\widehat P ∈ M_{nk}(D)`, the reduced defect `δ(B,P)` equals `k² d (d−1)`
+when `rank_D \widehat P = 1` and `0` otherwise. The two branches are stated
+separately to avoid a decidability instance in the statement. -/
+theorem paper_lem_rank_one_block {F : Type u} [Field F] {D : Type v}
+    [DivisionRing D] [Algebra F D] [FiniteDimensional F D] {n k : ℕ}
+    (hn : 0 < n) (hk : 0 < k)
+    (P : Matrix (Fin n) (Fin n) (Matrix (Fin k) (Fin k) D)) :
+    (MunnPaper.blockRankOne (F := F) P →
+      MunnPaper.defectOf (MunnPaper.sandwich (F := F) P) =
+        k * k * Module.finrank F D * (Module.finrank F D - 1)) ∧
+    (¬ MunnPaper.blockRankOne (F := F) P →
+      MunnPaper.defectOf (MunnPaper.sandwich (F := F) P) = 0) := by
+  classical
+  have h := MunnPaper.component_defect_formula (F := F)
+    (Nat.succ_le_of_lt hn) (Nat.succ_le_of_lt hk) P
+  constructor
+  · intro hrank
+    rw [h]
+    unfold MunnPaper.blockRankOneContribution
+    rw [ite_eq_left hrank]
+  · intro hrank
+    rw [h]
+    unfold MunnPaper.blockRankOneContribution
+    rw [ite_eq_right hrank]
+
+/-- Lemma `lem:rank-one-block`, rank-one branch in the paper's form: if the
+block matrix `\widehat P` has `D`-rank one then `δ(B,P) = k² d (d−1)`. -/
+theorem paper_lem_rank_one_block_of_rankOne {F : Type u} [Field F]
+    {D : Type v} [DivisionRing D] [Algebra F D] [FiniteDimensional F D]
+    {n k : ℕ} (hn : 0 < n) (hk : 0 < k)
+    (P : Matrix (Fin n) (Fin n) (Matrix (Fin k) (Fin k) D))
+    (hrank : MunnPaper.blockRankOne (F := F) P) :
+    MunnPaper.defectOf (MunnPaper.sandwich (F := F) P) =
+      k * k * Module.finrank F D * (Module.finrank F D - 1) :=
+  (paper_lem_rank_one_block (F := F) hn hk P).1 hrank
+
+/-- Lemma `lem:rank-one-block`, complement branch: if `\widehat P` does not have
+`D`-rank one then `δ(B,P) = 0`. -/
+theorem paper_lem_rank_one_block_of_not_rankOne {F : Type u} [Field F]
+    {D : Type v} [DivisionRing D] [Algebra F D] [FiniteDimensional F D]
+    {n k : ℕ} (hn : 0 < n) (hk : 0 < k)
+    (P : Matrix (Fin n) (Fin n) (Matrix (Fin k) (Fin k) D))
+    (hrank : ¬ MunnPaper.blockRankOne (F := F) P) :
+    MunnPaper.defectOf (MunnPaper.sandwich (F := F) P) = 0 :=
+  (paper_lem_rank_one_block (F := F) hn hk P).2 hrank
+
+/-- Theorem `thm:semisimple` (product form), parts (i)–(iv): for the product
+model `B = ∏ i, M_{k_i}(D_i)` of a finite-dimensional semisimple `F`-algebra,
+`P ∈ M_n(B)` and block matrices `\widehat P_i`:
+(i) `B` is zpd iff every `i` with `k_i = 1` has `dim_F D_i = 1`;
+(ii) `δ(B,P) = ∑_{rank \widehat P_i = 1} k_i² d_i (d_i − 1)`;
+(iii) `M(B,P)` is zpd iff each `\widehat P_i` has rank `0`, rank `≥ 2`, or
+rank `1` with `dim_F D_i = 1`;
+(iv) the same criterion as (iii) holds for zero-product balancedness. -/
+theorem paper_thm_semisimple {F : Type u} [Field F] {ι : Type v}
+    [Fintype ι] [DecidableEq ι] {D : ι → Type w}
+    [∀ i, DivisionRing (D i)] [∀ i, Algebra F (D i)]
+    [∀ i, FiniteDimensional F (D i)] {k : ι → ℕ} {n : ℕ}
+    (hn : 1 ≤ n) (hk : ∀ i, 1 ≤ k i)
+    (P : Matrix (Fin n) (Fin n) (MunnPaper.MatProd ι D k)) :
+    (IsZPDAlgebra (K := F) (A := MunnPaper.MatProd ι D k) ↔
+      ∀ i : ι, k i = 1 → Module.finrank F (D i) = 1) ∧
+    (MunnPaper.defectOf (MunnPaper.sandwich (F := F) P) =
+      ∑ i : ι, MunnPaper.blockRankOneContribution (F := F)
+        (MunnPaper.componentMatrix P i)) ∧
+    (IsZPDAlgebra (K := F)
+        (A := MunnPaperM.MunnAlg F (MunnPaper.MatProd ι D k) n P) ↔
+      ∀ i : ι,
+        MunnPaper.blockRankZero (F := F) (MunnPaper.componentMatrix P i) ∨
+        MunnPaper.blockRankGeTwo (F := F) (MunnPaper.componentMatrix P i) ∨
+        (MunnPaper.blockRankOne (F := F) (MunnPaper.componentMatrix P i) ∧
+          Module.finrank F (D i) = 1)) ∧
+    (IsZeroProductBalanced (K := F)
+        (A := MunnPaperM.MunnAlg F (MunnPaper.MatProd ι D k) n P) ↔
+      ∀ i : ι,
+        MunnPaper.blockRankZero (F := F) (MunnPaper.componentMatrix P i) ∨
+        MunnPaper.blockRankGeTwo (F := F) (MunnPaper.componentMatrix P i) ∨
+        (MunnPaper.blockRankOne (F := F) (MunnPaper.componentMatrix P i) ∧
+          Module.finrank F (D i) = 1)) := by
+  have hcore := MunnPaper.paper_thm_semisimple_core (F := F) hn hk P
+  exact ⟨hcore.1, hcore.2.1, hcore.2.2,
+    MunnPaperM.paper_thm_semisimple_zpb (F := F) hn hk P⟩
+
+/-- Theorem `thm:semisimple` for an arbitrary finite-dimensional semisimple
+`F`-algebra `B` equipped with a fixed Wedderburn decomposition
+`e : B ≃ₐ[F] ∏ i, M_{k_i}(D_i)`. -/
+theorem paper_thm_semisimple_full {F : Type u} [Field F] {B : Type v}
+    [Ring B] [Algebra F B] [FiniteDimensional F B] {ι : Type w}
+    [Fintype ι] [DecidableEq ι] {D : ι → Type x}
+    [∀ i, DivisionRing (D i)] [∀ i, Algebra F (D i)]
+    [∀ i, FiniteDimensional F (D i)] {k : ι → ℕ}
+    (e : B ≃ₐ[F] MunnPaper.MatProd ι D k) (hk : ∀ i, 1 ≤ k i)
+    {n : ℕ} (hn : 1 ≤ n) (P : Matrix (Fin n) (Fin n) B) :
+    (IsZPDAlgebra (K := F) (A := B) ↔
+      ∀ i : ι, k i = 1 → Module.finrank F (D i) = 1) ∧
+    (MunnPaper.defectOf (MunnPaper.sandwich (F := F) P) =
+      ∑ i : ι, MunnPaper.blockRankOneContribution (F := F)
+        (MunnPaper.componentMatrix (e.mapMatrix P) i)) ∧
+    (IsZPDAlgebra (K := F)
+        (A := MunnPaperM.MunnAlg F B n P) ↔
+      ∀ i : ι,
+        MunnPaper.blockRankZero (F := F) (MunnPaper.componentMatrix (e.mapMatrix P) i) ∨
+        MunnPaper.blockRankGeTwo (F := F) (MunnPaper.componentMatrix (e.mapMatrix P) i) ∨
+        (MunnPaper.blockRankOne (F := F) (MunnPaper.componentMatrix (e.mapMatrix P) i) ∧
+          Module.finrank F (D i) = 1)) ∧
+    (IsZeroProductBalanced (K := F)
+        (A := MunnPaperM.MunnAlg F B n P) ↔
+      ∀ i : ι,
+        MunnPaper.blockRankZero (F := F) (MunnPaper.componentMatrix (e.mapMatrix P) i) ∨
+        MunnPaper.blockRankGeTwo (F := F) (MunnPaper.componentMatrix (e.mapMatrix P) i) ∨
+        (MunnPaper.blockRankOne (F := F) (MunnPaper.componentMatrix (e.mapMatrix P) i) ∧
+          Module.finrank F (D i) = 1)) :=
+  MunnPaper.paper_thm_semisimple_of_algEquiv_full (F := F) (B := B)
+    (D := D) (k := k) e hk
+    (fun hn Q => MunnPaperM.paper_thm_semisimple_zpb (F := F) hn hk Q) hn P
+
+/-- Theorem `thm:semisimple` in existential form for every finite-dimensional
+semisimple `F`-algebra `B`, using Mathlib's Wedderburn–Artin theorem
+(`IsSemisimpleRing.exists_algEquiv_pi_matrix_divisionRing_finite`). -/
+theorem paper_thm_semisimple_exists {F : Type u} [Field F] {B : Type v}
+    [Ring B] [Algebra F B] [IsSemisimpleRing B] [FiniteDimensional F B]
+    {n : ℕ} (hn : 1 ≤ n) (P : Matrix (Fin n) (Fin n) B) :
+    ∃ (m : ℕ) (D : Fin m → Type v) (d : Fin m → ℕ)
+      (_ : ∀ i, DivisionRing (D i)) (_ : ∀ i, Algebra F (D i))
+      (_ : ∀ i, FiniteDimensional F (D i)) (_ : ∀ i, 1 ≤ d i)
+      (e : B ≃ₐ[F] MunnPaper.MatProd (Fin m) D d),
+      (IsZPDAlgebra (K := F) (A := B) ↔
+        ∀ i : Fin m, d i = 1 → Module.finrank F (D i) = 1) ∧
+      (MunnPaper.defectOf (MunnPaper.sandwich (F := F) P) =
+        ∑ i : Fin m, MunnPaper.blockRankOneContribution (F := F)
+          (MunnPaper.componentMatrix (e.mapMatrix P) i)) ∧
+      (IsZPDAlgebra (K := F)
+          (A := MunnPaperM.MunnAlg F B n P) ↔
+        ∀ i : Fin m,
+          MunnPaper.blockRankZero (F := F) (MunnPaper.componentMatrix (e.mapMatrix P) i) ∨
+          MunnPaper.blockRankGeTwo (F := F) (MunnPaper.componentMatrix (e.mapMatrix P) i) ∨
+          (MunnPaper.blockRankOne (F := F) (MunnPaper.componentMatrix (e.mapMatrix P) i) ∧
+            Module.finrank F (D i) = 1)) ∧
+      (IsZeroProductBalanced (K := F)
+          (A := MunnPaperM.MunnAlg F B n P) ↔
+        ∀ i : Fin m,
+          MunnPaper.blockRankZero (F := F) (MunnPaper.componentMatrix (e.mapMatrix P) i) ∨
+          MunnPaper.blockRankGeTwo (F := F) (MunnPaper.componentMatrix (e.mapMatrix P) i) ∨
+          (MunnPaper.blockRankOne (F := F) (MunnPaper.componentMatrix (e.mapMatrix P) i) ∧
+            Module.finrank F (D i) = 1)) := by
+  obtain ⟨m, D, d, hD, hAlg, hFin, hd, ⟨e⟩⟩ :=
+    MunnPaper.exists_wedderburn_decomposition (F := F) (B := B)
+  letI : ∀ i, DivisionRing (D i) := hD
+  letI : ∀ i, Algebra F (D i) := hAlg
+  letI : ∀ i, FiniteDimensional F (D i) := hFin
+  have hk : ∀ i, 1 ≤ d i :=
+    fun i => Nat.succ_le_of_lt (Nat.pos_of_ne_zero (NeZero.ne (d i)))
+  exact ⟨m, D, d, hD, hAlg, hFin, hk, e,
+    paper_thm_semisimple_full (F := F) (B := B) (e := e) (hk := hk) hn P⟩
+
+/-- Theorem `thm:semisimple` (iv) in the canonical Munn matrix vocabulary
+`Zpd.Munn.IsMunnZPB`. -/
+theorem paper_thm_semisimple_zpb_munn {F : Type u} [Field F] {ι : Type v}
+    [Fintype ι] [DecidableEq ι] {D : ι → Type w}
+    [∀ i, DivisionRing (D i)] [∀ i, Algebra F (D i)]
+    [∀ i, FiniteDimensional F (D i)] {k : ι → ℕ} {n : ℕ}
+    (hn : 1 ≤ n) (hk : ∀ i, 1 ≤ k i)
+    (P : Matrix (Fin n) (Fin n) (MunnPaper.MatProd ι D k)) :
+    Munn.IsMunnZPB (F := F) P ↔
+      ∀ i : ι,
+        MunnPaper.blockRankZero (F := F) (MunnPaper.componentMatrix P i) ∨
+        MunnPaper.blockRankGeTwo (F := F) (MunnPaper.componentMatrix P i) ∨
+        (MunnPaper.blockRankOne (F := F) (MunnPaper.componentMatrix P i) ∧
+          Module.finrank F (D i) = 1) :=
+  MunnPaperM.paper_thm_semisimple_zpb_Munn (F := F) hn hk P
+
+/-- Corollary `cor:minimal-counterexample`: over `F_2` and `F_4`, `B = M_2(F_4)`
+is zpd while `M(B,P)` is neither zpd nor zero-product balanced; the reduced
+and lifted dimensions and the explicit witnesses `T`, `ψ`, `W` are as in the
+paper. -/
+theorem paper_cor_minimal_counterexample :
+    IsZPDAlgebra (K := MunnPaper.F2) (A := MunnPaper.B4) ∧
+    (¬ IsZPDAlgebra (K := MunnPaper.F2) (A := MunnPaper.M4)) ∧
+    (¬ IsZeroProductBalanced (K := MunnPaper.F2) (A := MunnPaper.M4)) ∧
+    Module.finrank MunnPaper.F2 MunnPaper.B4 = 8 ∧
+    Module.finrank MunnPaper.F2 MunnPaper.M4 = 32 ∧
+    Module.finrank MunnPaper.F2
+      (LinearMap.ker (MunnPaperM.sandwichLin (F := MunnPaper.F2) MunnPaper.P4)) = 248 ∧
+    Module.finrank MunnPaper.F2
+      (MunnPaperM.Z2Sand (F := MunnPaper.F2) MunnPaper.P4) = 240 ∧
+    MunnPaperM.defect (F := MunnPaper.F2) MunnPaper.P4 = 8 ∧
+    Module.finrank MunnPaper.F2
+      (LinearMap.ker (mulMap (K := MunnPaper.F2) (A := MunnPaper.M4))) = 992 ∧
+    Module.finrank MunnPaper.F2
+      (Z2Algebra (K := MunnPaper.F2) (A := MunnPaper.M4)) = 960 ∧
+    Module.finrank MunnPaper.F2
+        (LinearMap.ker (mulMap (K := MunnPaper.F2) (A := MunnPaper.M4))) -
+      Module.finrank MunnPaper.F2
+        (Z2Algebra (K := MunnPaper.F2) (A := MunnPaper.M4)) = 32 ∧
+    (MunnPaper.T4 MunnPaper.omega4 ∈
+        LinearMap.ker (MunnPaperM.sandwichLin (F := MunnPaper.F2) MunnPaper.P4) ∧
+      MunnPaper.T4 MunnPaper.omega4 ∉
+        MunnPaperM.Z2Sand (F := MunnPaper.F2) MunnPaper.P4) ∧
+    TensorProduct.lift (MunnPaper.psi4 MunnPaper.omega4 MunnPaper.omega4_notMem)
+        (MunnPaper.T4 MunnPaper.omega4) = 1 ∧
+    (MunnPaperM.liftWitness (F := MunnPaper.F2) MunnPaper.P4
+          ⟨0, by norm_num⟩ (MunnPaper.xw MunnPaper.omega4)
+          (MunnPaper.yw MunnPaper.omega4) ∈
+        LinearMap.ker (mulMap (K := MunnPaper.F2) (A := MunnPaper.M4)) ∧
+      MunnPaperM.liftWitness (F := MunnPaper.F2) MunnPaper.P4
+          ⟨0, by norm_num⟩ (MunnPaper.xw MunnPaper.omega4)
+          (MunnPaper.yw MunnPaper.omega4) ∉
+        Z2Algebra (K := MunnPaper.F2) (A := MunnPaper.M4)) :=
+  MunnPaper.paper_cor_minimal_counterexample
+
+/-- Corollary `cor:amplified-dual-criterion` (unconditional Smith criterion):
+over the dual numbers `A = F[ε]/(ε²)` and `B = M_2(A)`, `M(B,P)` is zpd iff
+the block expansion `\widehat P ∈ M_{2n}(A)` does not have Smith type `(1,0)`;
+in the failing case the reduced defect is `4`. -/
+theorem paper_cor_amplified_dual_criterion {F : Type u} [Field F]
+    {ι : Type v} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    (P : Matrix ι ι (MunnAmp.dualMatrixAlg F)) :
+    (IsZPDAlgebra (K := F)
+        (A := MunnAmp.Munn F ι (MunnAmp.dualMatrixAlg F) P) ↔
+      ¬ MunnAmp.DualSmithTypeOneZero
+        (MunnAmp.blockP (ι := ι) (κ := Fin 2) P)) ∧
+    (MunnAmp.DualSmithTypeOneZero (MunnAmp.blockP (ι := ι) (κ := Fin 2) P) →
+      ¬ IsZPDAlgebra (K := F)
+        (A := MunnAmp.Munn F ι (MunnAmp.dualMatrixAlg F) P) ∧
+      MunnAmp.sandwichDefect (F := F) (B := MunnAmp.dualMatrixAlg F) P = 4) :=
+  MunnDual.paper_cor_amplified_dual_criterion (F := F) P
 
 /-! ## Smith normal form over truncated polynomial rings -/
 

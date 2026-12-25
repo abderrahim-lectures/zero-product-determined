@@ -1,5 +1,5 @@
-# Lean archive
+# Lean formalization of zpd-affine-rank-n11
 
-No per-paper Lean declaration exists for `zpd-affine-rank-n11`.
-The programme foundation is `lean/Research/Zpd/Foundation.lean` in the research repository.
-The finite computations of this paper are certified by the exact checker published with the paper.
+The paper is formalized in part in the Lean library under `lean/Research/Zpd/`: `AffineRankFoundation.lean`, `AffineRankN11.lean`, `AffineRankN11Corners.lean`, `AffineRankN11NoS1.lean`, `AffineRankN11Assembly.lean` and the paper wrapper `PaperAffineRankN11.lean`. The upper-bound architecture and the geometric reductions are proved, while `cor:no-s0`, `prop:no-s1` and `thm:n11-main` are partial conditional on explicit finite `Prop`s, and `prop:no-cover` and `prop:no-s2` are missing. The finite computations remain recorded as open tasks.
+
+The OMM reproduction `bash results/scripts/n11_repro.sh` audits 47 declarations (46 with axioms and 1 without); every axiom set lies inside `{propext, Classical.choice, Quot.sound}` with no `sorryAx`, and the four N11 targets build. The statement audit corrected `AffinePlaneCorners` to require four nonzero corners and corrected the `s=1` quotient map to `F₂³ → F₂²`; the paper's `s=1` paragraph prints `F₂³/W ≅ F₂`, which should read `F₂²`, and the listed theorem statements are unchanged. The full declaration map is in `ledger/projects/zpd-affine-rank-n11/formalization-debt.md`.

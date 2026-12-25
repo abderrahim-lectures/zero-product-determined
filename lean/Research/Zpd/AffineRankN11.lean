@@ -730,9 +730,15 @@ noncomputable def kappa (α : Module.Dual F2 (KNf F2)) : ℕ :=
 def CosetNoRankLe2 (α : Module.Dual F2 (KNf F2)) : Prop :=
   ∀ F : Mat6 F2, dualRep (K := F2) F = α → 3 ≤ F.rank
 
-/-- Four functionals are the corners of an affine plane in the dual space. -/
+/-- Four functionals are the corners of an affine plane in the dual space.
+The paper normalizes the target of a codimension-three slice so that the four
+corners are `f₁, f₁+f₂, f₁+f₃, f₁+f₂+f₃`, which forces them to be four
+distinct nonzero functionals summing to zero (equivalently, any three are
+linearly independent).  The conditions `a,b,c,d ≠ 0` are essential: a
+"plane" containing `0` would be killed trivially by the zero functional. -/
 def AffinePlaneCorners (a b c d : Module.Dual F2 (KNf F2)) : Prop :=
-  a + b + c + d = 0 ∧ a + b ≠ 0 ∧ a + c ≠ 0 ∧ b + c ≠ 0
+  a + b + c + d = 0 ∧ a ≠ 0 ∧ b ≠ 0 ∧ c ≠ 0 ∧ d ≠ 0 ∧
+    a + b ≠ 0 ∧ a + c ≠ 0 ∧ b + c ≠ 0
 
 /-- The number of rank-one matrices in `K_nf`. -/
 def rankOneCount : Prop :=
@@ -814,19 +820,25 @@ def KNftoVNF (K : Type*) [Field K] : KNf K →ₗ[K] VNF K where
     ext i j
     by_cases hi : i.val < 6 <;> by_cases hj : j.val < 6 <;> simp [emb6to7, hi, hj]
 
-/-- The set `S_K` of a slice of codimension two in `K_nf`. -/
-def SKSet (π : VNF F2 →ₗ[F2] (Fin 3 → F2))
-    (q : (Fin 3 → F2) →ₗ[F2] F2) : Set (KNf F2) :=
-  {A | q (π (KNftoVNF F2 A)) = 1}
+/-- The set `S_K` of a slice of codimension two in `K_nf`, for `s = 1`.
+The quotient map `q : F₂³ →ₗ[F₂] (Fin 2 → F₂)` has kernel `W = π(U)` of
+dimension one, so `S_K = {A ∈ K_nf : q (π A) = q b}` is cut out by the two
+quotient equations.  (The earlier draft in this file used a scalar `q`
+whose kernel would have dimension two, which is impossible for `s = 1`.) -/
+def SKSet (π : VNF F2 →ₗ[F2] (Fin 3 → F2)) (b : Fin 3 → F2)
+    (q : (Fin 3 → F2) →ₗ[F2] (Fin 2 → F2)) : Set (KNf F2) :=
+  {A | q (π (KNftoVNF F2 A)) = q b}
 
-/-- Lemma `lem:s1-rank-one` (stated, not proved). -/
+/-- Lemma `lem:s1-rank-one`: the `s = 1` slice `S_K` contains no rank-one
+matrix. -/
 def lem_s1_rank_one : Prop :=
   ∀ (π : VNF F2 →ₗ[F2] (Fin 3 → F2)) (b : Fin 3 → F2)
-    (q : (Fin 3 → F2) →ₗ[F2] F2),
+    (q : (Fin 3 → F2) →ₗ[F2] (Fin 2 → F2)),
     Function.Surjective π → b ≠ 0 → borderImageDim π = 1 →
+    Function.Surjective q →
     LinearMap.ker q = LinearMap.range (π.comp (borderUtoVNF F2)) →
-    q b = 1 → FiberAvoids π b →
-    ∀ A : KNf F2, q (π (KNftoVNF F2 A)) = 1 → A.1.rank ≠ 1
+    q b ≠ 0 → FiberAvoids π b →
+    ∀ A : KNf F2, q (π (KNftoVNF F2 A)) = q b → A.1.rank ≠ 1
 
 /-- A rank-one `6 × 6` matrix `u vᵀ`. -/
 def rankOneMatrix (u v : Fin 6 → K) : Mat6 K :=
