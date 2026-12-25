@@ -1,3 +1,4 @@
+/- LRAT proof of the S0 mask unsatisfiability certificate from s0min.cnf and s0min.lrat. -/
 import Mathlib.Tactic.Sat.FromLRAT
 set_option maxHeartbeats 0
 set_option maxRecDepth 1000000

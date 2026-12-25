@@ -1,3 +1,4 @@
+/- Data for the S0 finite covering check: certificate records and the list of orthogonal-complement hyperplanes. -/
 import Mathlib
 
 namespace ZpdAffineRank

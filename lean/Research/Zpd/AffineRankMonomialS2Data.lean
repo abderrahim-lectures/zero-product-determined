@@ -1,3 +1,4 @@
+/- Data tables for the S2 characteristic-two certificate check. -/
 import Init
 
 namespace ZpdAffineRank.MonomialChar2

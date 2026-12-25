@@ -1,3 +1,4 @@
+/- Lookup tables and checks for the S2 degenerate certificates. -/
 import Research.Zpd.AffineRankMonomialS2DegenerateCert
 
 set_option maxHeartbeats 10000000

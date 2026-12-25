@@ -1,3 +1,4 @@
+/- Executable verification of the S0 certificates: each certificate check evaluates by rfl. -/
 import Research.Zpd.AffineRankMonomialS0Pair
 
 set_option linter.unusedVariables false

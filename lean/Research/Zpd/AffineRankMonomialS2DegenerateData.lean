@@ -1,3 +1,4 @@
+/- Degenerate-plane data for the S2 characteristic-two certificate check. -/
 import Research.Zpd.AffineRankMonomialS2Cert
 
 set_option maxRecDepth 100000

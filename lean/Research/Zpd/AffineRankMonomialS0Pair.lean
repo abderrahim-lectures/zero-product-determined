@@ -1,3 +1,4 @@
+/- Soundness lemmas behind the S0 pair-closure certificate check. -/
 import Research.Zpd.AffineRankMonomialS0Sound
 
 set_option linter.unusedVariables false

@@ -1,3 +1,4 @@
+/- Finite head data and checks for the S1 plane bridge. -/
 import Research.Zpd.AffineRankMonomialS1PlaneBridge
 
 set_option maxHeartbeats 0

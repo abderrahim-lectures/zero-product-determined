@@ -1,3 +1,4 @@
+/- Final SAT-valuation bridge lemmas for the S0 mask certificate. -/
 import Research.Zpd.AffineRankMonomialS0MaskLink
 
 set_option maxHeartbeats 0

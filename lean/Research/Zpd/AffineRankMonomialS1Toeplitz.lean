@@ -1,3 +1,4 @@
+/- Toeplitz matrix model for the S1 slice classification. -/
 import Research.Zpd.AffineRankMonomialS1SliceMain
 set_option maxHeartbeats 0
 set_option linter.unusedVariables false

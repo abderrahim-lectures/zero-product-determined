@@ -1,3 +1,4 @@
+/- Scalar degeneracy check for the S2 characteristic-two criterion. -/
 import Mathlib
 
 set_option maxRecDepth 100000

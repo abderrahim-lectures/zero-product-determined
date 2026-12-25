@@ -1,3 +1,4 @@
+/- Plane data tables for the S1 slice classification. -/
 namespace S1Data
 
 structure PlaneData where

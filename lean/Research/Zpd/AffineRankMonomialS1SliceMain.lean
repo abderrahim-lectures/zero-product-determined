@@ -1,3 +1,4 @@
+/- Main linear-algebra lemmas for the S1 slice classification. -/
 import Research.Zpd.AffineRankMonomialS1Criteria
 import Research.Zpd.AffineRankMonomialS1ParityExtra
 import Research.Zpd.AffineRankMonomialS1Slice
