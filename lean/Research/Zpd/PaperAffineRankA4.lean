@@ -15,26 +15,36 @@ import Research.Zpd.AffineRankA4Bound
 import Research.Zpd.AffineRankA4Slice
 import Research.Zpd.AffineRankA4NoS1
 import Research.Zpd.AffineRankA4Main
+import Research.Zpd.AffineRankA4PairK4
+import Research.Zpd.AffineRankA4RankOnePlane
+import Research.Zpd.AffineRankA4Upper41
+import Research.Zpd.AffineRankA4FieldTransport
+import Research.Zpd.AffineRankA4PairK3
+import Research.Zpd.AffineRankA4A4F2
+import Research.Zpd.AffineRankA4A4S0
+import Research.Zpd.AffineRankA4A3F2Cert
+import Research.Zpd.AffineRankA4A3F2
 
 /-!
 # Paper wrapper: `zpd-affine-rank-a4.tex`
 
-Partial formalization of "Affine Rank Avoidance for the Model Algebras `A_3`
+Formalization of "Affine Rank Avoidance for the Model Algebras `A_3`
 and `A_4`".  Proved unconditionally over arbitrary fields: the 40-dimensional
 lower flats (`lem:lower`), the rank-one bases of `K_3` and `K_4` including the
 coordinate determinants `-1` and `1` (`lem:rank-one-bases`), the outside-line
 bounds (`lem:outside-line`), the general rank-one fibre lemma
 (`lem:rank-one-fibre`), the rank-one two-space lemma
 (`lem:rank-one-two-space`), the affine-fibre criterion (`lem:affine-fibre`),
-and the `A_3` kernel dimension 23.  The faithful statement ledger and the
-proved conditional reductions live in `AffineRankA4Statements.lean`,
+and the `A_3` kernel dimension 23.  The faithful statement ledger lives in
+`AffineRankA4Statements.lean`; the conditional reductions live in
 `AffineRankA4Reductions.lean` and `AffineRankA4Integrate.lean`.
 
-Proposition `prop:no-s2` is proved in `AffineRankA4NoS2.lean` and exposed as
-`paper_prop_no_s2`.  The remaining upper-bound/obstruction chain
-(`thm:affine-rank-bound`, `thm:pair-dichotomy`, `lem:slice-reduction`,
-`thm:no-s1`, `thm:a4-s0`, `lem:upper-41`, `cor:upper-41`, `thm:main-a4`)
-still has open Lean gaps, recorded in `results/formalization-status.md`.
+The complete upper-bound/obstruction chain is exposed below unconditionally
+over arbitrary fields: `thm:affine-rank-bound`, `prop:no-s2`,
+`lem:slice-reduction`, `lem:rank-one-plane`, `thm:pair-dichotomy`,
+`thm:no-s1`, `thm:a4-s0`, `lem:upper-41`, `cor:upper-41`, and `thm:main-a4`.
+The additional `𝔽₂` statement `m(A_3) = 40` is exposed as
+`paper_thm_main_a3_F2`; its finite certificate is checked by Lean's kernel.
 -/
 
 namespace Zpd
@@ -205,6 +215,83 @@ theorem paper_thm_main_a3_F2_of
     (hs0 : _root_.ZpdPaperAudit.A3F2S0) :
     _root_.ZpdPaperAudit.Statement_thm_main_a3_F2 :=
   _root_.ZpdPaperAudit.paper_thm_main_a3_F2_of hno_s1 hs0
+
+/-- Lemma `lem:rank-one-plane`: right factors of rank-at-most-one matrices
+in a three-dimensional subspace `C ⊆ M_3(L)` containing `I_3` lie in at most
+one projective line and at most four points. -/
+theorem paper_lem_rank_one_plane {K : Type*} [Field K] :
+    _root_.ZpdPaperAudit.Statement_lem_rank_one_plane (K := K) :=
+  _root_.statement_lem_rank_one_plane_proof
+
+/-- Lemma `lem:upper-41`: no affine codimension-two avoiding subspace in
+`V_{K_3}` or `V_{K_4}`, over every field. -/
+theorem paper_lem_upper_41 {K : Type*} [Field K] :
+    _root_.ZpdPaperAudit.Statement_lem_upper_41 (K := K) :=
+  _root_.Upper41.Statement_lem_upper_41_proved
+
+/-- Corollary `cor:upper-41`: `m(A_3) ≤ 41` and `m(A_4) ≤ 41`, now
+unconditional over every field. -/
+theorem paper_cor_upper_41 {K : Type*} [Field K] :
+    _root_.ZpdPaperAudit.Statement_cor_upper_41 (K := K) :=
+  _root_.ZpdPaperAudit.paper_cor_upper_41_of_lem_upper_41
+    _root_.Upper41.Statement_lem_upper_41_proved
+
+/-- Theorem `thm:pair-dichotomy`, `K_3` half: the pair dichotomy for the
+kernel block `K_3` over every field. -/
+theorem paper_thm_pair_dichotomy_K3 {K : Type*} [Field K] :
+    _root_.ZpdPaperAudit.PairDichotomy 4
+      (_root_.ZpdPaperAudit.paperK3 (K := K)) :=
+  _root_.ZpdA3Pair.main_pair_dichotomy_K3 (K := K)
+
+/-- Theorem `thm:pair-dichotomy`, `K_4` half: the pair dichotomy for the
+kernel block `K_4` over every field. -/
+theorem paper_thm_pair_dichotomy_K4 {K : Type*} [Field K] :
+    _root_.ZpdPaperAudit.PairDichotomy 3
+      (_root_.ZpdPaperAudit.paperK4 (K := K)) :=
+  _root_.ZpdPairK4.pairDichotomy_K4 (K := K)
+
+/-- Theorem `thm:pair-dichotomy` over every field, now unconditional. -/
+theorem paper_thm_pair_dichotomy {K : Type*} [Field K] :
+    _root_.ZpdPaperAudit.Statement_pair_dichotomy (K := K) :=
+  ⟨paper_thm_pair_dichotomy_K3 (K := K),
+    paper_thm_pair_dichotomy_K4 (K := K)⟩
+
+/-- Theorem `thm:no-s1` over every field, unconditional via the pair
+dichotomy. -/
+theorem paper_thm_no_s1 {K : Type*} [Field K] :
+    _root_.ZpdPaperAudit.Statement_thm_no_s1 (K := K) :=
+  _root_.ZpdPaperAudit.paper_thm_no_s1_of_pair_dichotomy
+    (paper_thm_pair_dichotomy (K := K))
+
+/-- The finite-field `𝔽₂` branch of `thm:a4-s0` (proved separately). -/
+theorem paper_thm_a4_s0_F2 :
+    _root_.ZpdPaperAudit.Statement_thm_a4_s0 (K := ZMod 2) :=
+  _root_.ZpdPaperAudit.F2A4.statement_thm_a4_s0_F2
+
+/-- Theorem `thm:a4-s0` over every field, unconditional. -/
+theorem paper_thm_a4_s0 {K : Type*} [Field K] :
+    _root_.ZpdPaperAudit.Statement_thm_a4_s0 (K := K) :=
+  _root_.ZpdPaperAudit.paper_thm_a4_s0 (K := K)
+
+/-- Theorem `thm:main-a4`: over every field, `m(A_4) = 40` and
+`40 ≤ m(A_3) ≤ 41`. -/
+theorem paper_thm_main_a4 {K : Type*} [Field K] :
+    _root_.ZpdPaperAudit.Statement_thm_main_a4 (K := K) :=
+  _root_.ZpdPaperAudit.paper_thm_main_a4_of
+    (paper_thm_no_s1 (K := K))
+    (paper_thm_a4_s0 (K := K))
+    (paper_cor_upper_41 (K := K))
+
+/-- The finite `𝔽₂` codimension-three statement for `K_3`, proved by the
+verified LRAT certificate. -/
+theorem paper_A3F2S0 : _root_.ZpdPaperAudit.A3F2S0 :=
+  _root_.A3F2Cert.A3F2S0_proved
+
+/-- The `𝔽₂` clause of `thm:main-a4`, unconditional. -/
+theorem paper_thm_main_a3_F2 :
+    _root_.ZpdPaperAudit.Statement_thm_main_a3_F2 :=
+  _root_.ZpdPaperAudit.paper_thm_main_a3_F2_of
+    (paper_thm_no_s1 (K := ZMod 2)) paper_A3F2S0
 
 end PaperAffineRankA4
 end Zpd

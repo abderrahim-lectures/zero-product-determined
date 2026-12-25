@@ -33,7 +33,7 @@ The program Lean foundation lives in the research repository at `lean/Research/Z
 
 `lean/Research/Zpd/PaperAffineRankN11.lean` and the 34 supporting `AffineRankN11*` modules formalize `zpd-affine-rank-n11` in part: 1 of the 5 theorem, proposition and corollary items is proved (`prop:no-s2`, via `prop_no_s2_proved` and unconditionally proved `lem_exceptions`), 3 are partial (`cor:no-s0`, `prop:no-s1`, `thm:n11-main`, the last conditional only on `prop:no-cover`) and 1 is missing (`prop:no-cover`; the structural parts `twoPlaneSet_ncard_eq_651`, `kill_count_sum_ge_651_of_cover_unconditional` and `exists_kappa_ge_163_of_cover_unconditional` are proved). The OMM reproduction `bash results/scripts/n11_repro.sh` exits 0: the token scan is clean on 34 modules, the targeted build completes 72 jobs, and the audit covers 1001 declarations (880 with axioms, 121 without), all axiom sets inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`. The statement audit corrects `AffinePlaneCorners`, the `s=1` quotient `F₂³ → F₂²`, the structure table `p₃² = p₅` and the corrected `S1RankTwoAvoid`; the listed theorem statements are unchanged.
 
-`lean/Research/Zpd/AffineRankA3.lean`, `AffineRankA4.lean`, `AffineRankA4Lower.lean`, `AffineRankA4Fibre.lean`, `AffineRankA4TwoSpace.lean`, `AffineRankA4Defs.lean`, `AffineRankA4Statements.lean`, `AffineRankA4Reductions.lean`, `AffineRankA4Determinants.lean`, `AffineRankA4Integrate.lean`, `AffineRankA4NoS2.lean`, `AffineRankA4Bound.lean`, `AffineRankA4Slice.lean`, `AffineRankA4NoS1.lean`, `AffineRankA4Main.lean`, `AffineRankA4RankOnePlane.lean`, `AffineRankK3Data.lean` and `PaperAffineRankA4.lean` formalize `zpd-affine-rank-a4` in part: 2 of the 7 theorem, proposition and corollary items are proved (`thm:affine-rank-bound` and `lem:slice-reduction` unconditionally over every field, with `prop:no-s2` retained), 3 are partial and 2 are missing. `lem:rank-one-plane` is proved in `AffineRankA4RankOnePlane.lean` (`statement_lem_rank_one_plane_proof`). The OMM reproduction `bash results/scripts/a4_repro.sh` audits 55 declarations with every axiom set inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`; the targeted build exits 0.
+`lean/Research/Zpd/PaperAffineRankA4.lean` and the 26 supporting `AffineRankA3`/`AffineRankA4`/`AffineRankK3Data` modules formalize `zpd-affine-rank-a4` v3 in full: all 7 theorem, proposition and corollary items are proved over every field, including `thm:pair-dichotomy` (both `K_3` and `K_4`), `thm:a4-s0`, `lem:upper-41`, `cor:upper-41`, `thm:main-a4` and the `F_2` clause `m(A_3)=40`. The finite `A3F2S0` certificate is checked by the streaming LRAT refutation `A3F2Cert.cert_refute` of `a3f2pruned.cnf`/`a3f2pruned.lrat`. The OMM reproduction `bash results/scripts/a4_repro.sh` exits 0: the token scan is clean on 15 modules, the targeted `lake build` completes 78 jobs, and the audit covers 1087 declarations (1027 with axioms, 60 without), all axiom sets inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`; `A3F2Cert.cert_refute` depends only on `[propext]`.
 
 `lean/Research/Zpd/PaperAffineRankDim7.lean` and the 98 supporting `Dim7*`, `Nil*` and `R4*` modules (99 canonical Dim7 modules in total) formalize `zpd-affine-rank-dim7` v2 in full: all 8 theorem, proposition and corollary items are proved over every field. The nilpotent and non-nilpotent classifications, the 13 model values, the kernel normal forms and the independence statement are proved in the natural-table `Zpd.Dim7.Alg7 K` encoding and in the `K`-valued `Alg7Gen` layer with `ofBasis` for arbitrary based seven-dimensional algebras. The raw `dim C = 6 → IsIso A R6` statement for arbitrary idempotents is refuted by `Dim7R6Counterexample.lean`; the delivered theorems use the radical-lift nilpotent-corner branch. `Dim7Exact.lean` keeps the corrected invariant `AvoidsV` and `mA`. The OMM reproduction `bash results/scripts/dim7_repro.sh` exits 0: the token scan is clean on 99 modules, the targeted build exits 0 (210 jobs), and `results/scripts/dim7_axioms.out` audits 3497 declarations (3488 with axioms, 9 without), all axiom sets inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`.
 
@@ -57,20 +57,29 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 
 - `Research/Zpd/AffineRankA3.lean`
 - `Research/Zpd/AffineRankA4.lean`
+- `Research/Zpd/AffineRankA4A3F2.lean`
+- `Research/Zpd/AffineRankA4A3F2Cert.lean`
+- `Research/Zpd/AffineRankA4A4F2.lean`
+- `Research/Zpd/AffineRankA4A4S0.lean`
 - `Research/Zpd/AffineRankA4Bound.lean`
 - `Research/Zpd/AffineRankA4Defs.lean`
 - `Research/Zpd/AffineRankA4Determinants.lean`
 - `Research/Zpd/AffineRankA4Fibre.lean`
+- `Research/Zpd/AffineRankA4FieldTransport.lean`
 - `Research/Zpd/AffineRankA4Integrate.lean`
+- `Research/Zpd/AffineRankA4K4S0.lean`
 - `Research/Zpd/AffineRankA4Lower.lean`
 - `Research/Zpd/AffineRankA4Main.lean`
 - `Research/Zpd/AffineRankA4NoS1.lean`
 - `Research/Zpd/AffineRankA4NoS2.lean`
+- `Research/Zpd/AffineRankA4PairK3.lean`
+- `Research/Zpd/AffineRankA4PairK4.lean`
 - `Research/Zpd/AffineRankA4RankOnePlane.lean`
 - `Research/Zpd/AffineRankA4Reductions.lean`
 - `Research/Zpd/AffineRankA4Slice.lean`
 - `Research/Zpd/AffineRankA4Statements.lean`
 - `Research/Zpd/AffineRankA4TwoSpace.lean`
+- `Research/Zpd/AffineRankA4Upper41.lean`
 - `Research/Zpd/AffineRankA5.lean`
 - `Research/Zpd/AffineRankA5Cases.lean`
 - `Research/Zpd/AffineRankA5Etau.lean`
