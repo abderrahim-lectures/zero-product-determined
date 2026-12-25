@@ -42,6 +42,8 @@ The program Lean foundation lives in the research repository at `lean/Research/Z
 
 `lean/Research/Zpd/TruncatedCycle.lean`, `TruncatedCyclePhi.lean`, `TruncatedCycleExact.lean` and `PaperTruncatedCycle.lean` formalize `zpd-truncated-cycle` in full: all 10 theorem, proposition and corollary items are proved, and `thm:exact-ranks` holds for every field when `q ∈ {2,3,4,5,6}`. The OMM audit covers 239 declarations (227 with axioms, 12 without), all axiom sets inside `{propext, Classical.choice, Quot.sound}`, with no `sorryAx`; the build exits 0.
 
+`lean/Research/Zpd/AffineRankMonomialBase.lean` and the other 77 `AffineRankMonomial*.lean` modules, with the paper wrapper `PaperAffineRankMonomial.lean`, formalize `zpd-affine-rank-monomial` v2 in full over the fields used by the paper: all 18 labelled items have proofs, including `paper_lem_kernel_model`, `paper_lem_free_coords`, `paper_lem_lower_40`, `paper_lem_lower_41`, `paper_lem_rankone`, `paper_lem_rankone_V`, `paper_codim2_char2`, `paper_lem_cover11`, `paper_upper41_char2_proved`, `paper_lem_no_border_hit`, `paper_lem_s0_reduction`, `paper_lem_compression`, `paper_prop_s0`, `paper_prop_s1`, `paper_prop_s2`, `paper_f2_upper_proved`, `paper_monomial_main_proved` and `paper_monomial_main_iso_proved`. The paper's border lemma is corrected: `AffineRankMonomialBorder.lean` proves the true first clause `paper_lem_border_first_clause` and the counterexample `border_affine_meets_UB_false`, and `AffineRankMonomialNoBorder7.lean` proves the corrected `no_border_hit_F2`. `AffineRankMonomialGeneralField.lean` proves the slice-hitting property `exists_rank_le_two_hit`, `sliceConstOnZ_of_char2` and the characteristic-two form of `lem:codim2`. The OMM audit covers 2290 declarations (2125 with axioms and 165 without); every axiom set lies inside `{propext, Classical.choice, Quot.sound}` with no `sorryAx` (`bash results/scripts/p65_repro.sh`). The four certificate files `s0min.cnf`, `s0min.lrat`, `z_W_1.cnf` and `z_W_1.cnf.lrat` under `lean/Research/Zpd/` are read by `include_str` in `AffineRankMonomialS0MaskLRAT.lean` and `AffineRankMonomialS1ZeroCore.lean`, and they stay in the same folder as those modules.
+
 This public folder mirrors the Lean modules for the program papers under `lean/Research/Zpd/`.
 
 Toolchain: Lean `leanprover/lean4:v4.37.0`, Mathlib `v4.37.0`, TauCeti `v4.37.0`.
@@ -75,6 +77,84 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/AffineRankFoundation.lean`
 - `Research/Zpd/AffineRankK3Data.lean`
 - `Research/Zpd/AffineRankMatrixBound.lean`
+- `Research/Zpd/AffineRankMonomialAll.lean`
+- `Research/Zpd/AffineRankMonomialBase.lean`
+- `Research/Zpd/AffineRankMonomialBorder.lean`
+- `Research/Zpd/AffineRankMonomialCodim2.lean`
+- `Research/Zpd/AffineRankMonomialCodim2Links.lean`
+- `Research/Zpd/AffineRankMonomialCodim2Proof.lean`
+- `Research/Zpd/AffineRankMonomialCompressionBridge.lean`
+- `Research/Zpd/AffineRankMonomialCompressionF2.lean`
+- `Research/Zpd/AffineRankMonomialCover11.lean`
+- `Research/Zpd/AffineRankMonomialCover11Dim.lean`
+- `Research/Zpd/AffineRankMonomialCover11Span.lean`
+- `Research/Zpd/AffineRankMonomialCoverCore.lean`
+- `Research/Zpd/AffineRankMonomialCoverData.lean`
+- `Research/Zpd/AffineRankMonomialF2.lean`
+- `Research/Zpd/AffineRankMonomialFibre.lean`
+- `Research/Zpd/AffineRankMonomialFreeEquiv.lean`
+- `Research/Zpd/AffineRankMonomialGeneralField.lean`
+- `Research/Zpd/AffineRankMonomialLower.lean`
+- `Research/Zpd/AffineRankMonomialLowerStatements.lean`
+- `Research/Zpd/AffineRankMonomialMain.lean`
+- `Research/Zpd/AffineRankMonomialNoBorder1.lean`
+- `Research/Zpd/AffineRankMonomialNoBorder2.lean`
+- `Research/Zpd/AffineRankMonomialNoBorder3.lean`
+- `Research/Zpd/AffineRankMonomialNoBorder4.lean`
+- `Research/Zpd/AffineRankMonomialNoBorder5.lean`
+- `Research/Zpd/AffineRankMonomialNoBorder6.lean`
+- `Research/Zpd/AffineRankMonomialNoBorder7.lean`
+- `Research/Zpd/AffineRankMonomialRankOne.lean`
+- `Research/Zpd/AffineRankMonomialS0Bits.lean`
+- `Research/Zpd/AffineRankMonomialS0Block.lean`
+- `Research/Zpd/AffineRankMonomialS0Bridge.lean`
+- `Research/Zpd/AffineRankMonomialS0BridgeExplicit.lean`
+- `Research/Zpd/AffineRankMonomialS0Cert.lean`
+- `Research/Zpd/AffineRankMonomialS0Core.lean`
+- `Research/Zpd/AffineRankMonomialS0Data.lean`
+- `Research/Zpd/AffineRankMonomialS0Final.lean`
+- `Research/Zpd/AffineRankMonomialS0FiniteSummary.lean`
+- `Research/Zpd/AffineRankMonomialS0Groups.lean`
+- `Research/Zpd/AffineRankMonomialS0Lin.lean`
+- `Research/Zpd/AffineRankMonomialS0MaskCore.lean`
+- `Research/Zpd/AffineRankMonomialS0MaskFinal.lean`
+- `Research/Zpd/AffineRankMonomialS0MaskGen.lean`
+- `Research/Zpd/AffineRankMonomialS0MaskLRAT.lean`
+- `Research/Zpd/AffineRankMonomialS0MaskLink.lean`
+- `Research/Zpd/AffineRankMonomialS0Pair.lean`
+- `Research/Zpd/AffineRankMonomialS0Reduction.lean`
+- `Research/Zpd/AffineRankMonomialS0Sound.lean`
+- `Research/Zpd/AffineRankMonomialS0Verify.lean`
+- `Research/Zpd/AffineRankMonomialS1Criteria.lean`
+- `Research/Zpd/AffineRankMonomialS1Data.lean`
+- `Research/Zpd/AffineRankMonomialS1HeadFinite.lean`
+- `Research/Zpd/AffineRankMonomialS1MaskBridge.lean`
+- `Research/Zpd/AffineRankMonomialS1Paper.lean`
+- `Research/Zpd/AffineRankMonomialS1ParityExtra.lean`
+- `Research/Zpd/AffineRankMonomialS1PlaneBridge.lean`
+- `Research/Zpd/AffineRankMonomialS1Reduction.lean`
+- `Research/Zpd/AffineRankMonomialS1Slice.lean`
+- `Research/Zpd/AffineRankMonomialS1SliceMain.lean`
+- `Research/Zpd/AffineRankMonomialS1Toeplitz.lean`
+- `Research/Zpd/AffineRankMonomialS1ZeroCore.lean`
+- `Research/Zpd/AffineRankMonomialS2BlockAux.lean`
+- `Research/Zpd/AffineRankMonomialS2Cert.lean`
+- `Research/Zpd/AffineRankMonomialS2CompletionAbstract.lean`
+- `Research/Zpd/AffineRankMonomialS2Data.lean`
+- `Research/Zpd/AffineRankMonomialS2Degenerate.lean`
+- `Research/Zpd/AffineRankMonomialS2DegenerateCert.lean`
+- `Research/Zpd/AffineRankMonomialS2DegenerateData.lean`
+- `Research/Zpd/AffineRankMonomialS2DegenerateLookup.lean`
+- `Research/Zpd/AffineRankMonomialS2Final.lean`
+- `Research/Zpd/AffineRankMonomialS2Main.lean`
+- `Research/Zpd/AffineRankMonomialS2Reduction.lean`
+- `Research/Zpd/AffineRankMonomialS2ScalarBridge.lean`
+- `Research/Zpd/AffineRankMonomialS2ScalarCheck.lean`
+- `Research/Zpd/AffineRankMonomialStratum.lean`
+- `Research/Zpd/AffineRankMonomialStratum0KSpace.lean`
+- `Research/Zpd/AffineRankMonomialTransfer.lean`
+- `Research/Zpd/AffineRankMonomialUpper.lean`
+- `Research/Zpd/AffineRankMonomialVOne.lean`
 - `Research/Zpd/AffineRankN11.lean`
 - `Research/Zpd/AffineRankN11Assembly.lean`
 - `Research/Zpd/AffineRankN11Corners.lean`
@@ -183,6 +263,7 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/PaperAffineRankA4.lean`
 - `Research/Zpd/PaperAffineRankA5.lean`
 - `Research/Zpd/PaperAffineRankDim7.lean`
+- `Research/Zpd/PaperAffineRankMonomial.lean`
 - `Research/Zpd/PaperAffineRankN11.lean`
 - `Research/Zpd/PaperChar2.lean`
 - `Research/Zpd/PaperDim8NonSplit.lean`

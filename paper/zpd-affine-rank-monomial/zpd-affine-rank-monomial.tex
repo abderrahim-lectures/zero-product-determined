@@ -1,5 +1,5 @@
 \documentclass[]{interact}
-% Version: v1 (2026-12-24) — initial draft: affine rank avoidance for K[t]/(t^5) plus N_2 in characteristic 2
+% Version: v2 (2026-12-25) — correct the border lemma and the codimension-two proof; record the Lean formalization
 % Search skipped: alphaxiv (not connected in this non-interactive loop session; the prior-art sweep for the series is recorded with zpd-affine-rank-dim7)
 % Search skipped: theoremsearch (not connected in this non-interactive loop session; the prior-art sweep for the series is recorded with zpd-affine-rank-dim7)
 % Search skipped: papergraph (not connected in this non-interactive loop session; the prior-art sweep for the series is recorded with zpd-affine-rank-dim7)
@@ -35,8 +35,8 @@
 
 \allowdisplaybreaks
 \raggedbottom
-\newcommand{\paperversion}{1}
-\newcommand{\releaseDate}{2026/12/24}
+\newcommand{\paperversion}{2}
+\newcommand{\releaseDate}{2026/12/25}
 
 \begin{document}
 \title{Affine Rank Avoidance for the Monomial Algebra $K[t]/(t^5)\oplus N_2$ in Characteristic Two}
@@ -258,36 +258,122 @@ This proves both inclusions.
 We next record the codimension-two criterion.
 
 \begin{lemma}\label{lem:codim2}
-Let $K$ be a field.
+Let $K$ be a field of characteristic two.
 The space $V_K$ contains an affine subspace of dimension at least $42$ that avoids $R_{\le2}(A)$ if and only if there is a nonzero functional $\bar\sigma:K_S\to K$ with $\bar\sigma(K^{(1)})=0$ and $\dim D_1(\bar\sigma)\le42$.
 Here $S_{\bar\sigma}=\{C\in K_S:\bar\sigma(C)=1,\ \operatorname{rank}C\le2\}$, and $D_1(\bar\sigma)$ is the span of the differences $z-z'$ of the rank-at-most-two completions $z\in V_K$ whose top-left block lies in $S_{\bar\sigma}$.
 \end{lemma}
 
 \begin{proof}
-First suppose that $T=\{M\in V_K:\pi(M)=b\}$ is an affine codimension-two subspace that avoids $R_{\le2}(A)$, with $\pi:V_K\twoheadrightarrow K^2$ onto and $b\ne0$.
-The rank-one matrices span $V_K^{(1)}$ by Lemma~\ref{lem:rankone-V}.
-Images of two rank-one matrices cannot be independent: a combination would give $b$ and have rank at most two.
-So all images of rank-one matrices lie in a line $W_1\le K^2$.
-If $b\in W_1$, a scalar multiple of a rank-one matrix would lie in $T$, a contradiction.
-Hence $b\notin W_1$.
-Choose a nonzero functional $\sigma$ on $K^2$ with kernel $W_1$ and $\sigma(b)=1$.
-Put $\bar\sigma=\sigma\circ\pi$.
+We first prove a slice-hitting claim.
+Let $\sigma:K_S\to K$ be nonzero, let $\lambda:V_K\to K$ be linear and independent of $\sigma$ (extended by zero on $U$), and let $b\in K$.
+Then there is $z\in V_K$ with $\operatorname{rank}z\le2$, $\sigma(\operatorname{topLeft}z)=1$ and $\lambda(z)=b$.
 
-For a rank-at-most-two $z\in T$, the top-left block $C$ satisfies $\bar\sigma(C)=1$ and has rank at most two.
-The functional $\bar\sigma$ kills $U\oplus K^{(1)}$, so $C$ has rank exactly two.
-Complete $\sigma$ to a basis $(\lambda,\sigma)$ of $(K^2)^*$ and write $b_1=\lambda(b)$.
-Avoidance says $\lambda(z)\ne b_1$ for every rank-at-most-two completion $z$ with top-left block in $S_{\bar\sigma}$.
-Hence $\lambda$ is constant on this set, and $\lambda$ kills $D_1(\bar\sigma)$.
-Also $\bar\sigma$ kills $D_1(\bar\sigma)$, because it ignores the border and sends both top-left blocks to $1$.
-The functionals $\lambda$ and $\bar\sigma$ are independent.
-Therefore $\dim D_1(\bar\sigma)\le44-2=42$.
+For $a,c\in K^5$ define
+\[
+\Phi(a,c)=a\,(tc)^{\mathsf T}+(ta)\,c^{\mathsf T},
+\]
+where $t:K^5\to K^5$ is the shift $(tv)_0=0$ and $(tv)_i=v_{i-1}$ for $i\ge1$.
+The $k$-th convolution sum of $\Phi(a,c)$ is the sum of two equal copies of $\sum_{i+j=k-1}a_ic_j$.
+It vanishes in characteristic two, so $\Phi(a,c)\in K_S$.
+The matrix $\Phi(a,c)$ is a sum of two matrices of rank at most one, so its rank is at most two.
+Put $A_\sigma\in M_5(K)$ with $(A_\sigma)_{p,q}=\sigma(\Phi(e_p,e_q))$.
+By bilinearity, $\sigma(\Phi(a,c))=a^{\mathsf T}A_\sigma c$.
 
-Conversely, suppose that $\bar\sigma\ne0$ kills $K^{(1)}$ and that $\dim D_1(\bar\sigma)\le42$.
+Let $E^{\mathrm f}_{i,j}\in K_S$ be the matrix whose free coordinate $(i,j)$ equals $1$ and whose other free coordinates equal $0$, for $0\le i\le4$ and $1\le j\le4$.
+Put $f_{i,j}=\sigma(E^{\mathrm f}_{i,j})$.
+A direct expansion of $\Phi(e_p,e_q)$ in the free coordinates of Lemma~\ref{lem:free-coords} gives
+\[
+(A_\sigma)_{p,0}=f_{p,1},\quad
+(A_\sigma)_{p,1}=f_{p,2}+f_{p+1,1},
+\]
+\[
+(A_\sigma)_{p,2}=f_{p,3}+f_{p+1,2},\quad
+(A_\sigma)_{p,3}=f_{p,4}+f_{p+1,3},\quad
+(A_\sigma)_{p,4}=f_{p+1,4},
+\]
+where $f_{5,j}=0$.
+If $A_\sigma=0$, these equations give $f_{p,1}=f_{p,2}=f_{p,3}=f_{p,4}=0$ for every $p$.
+Hence $\sigma=0$.
+So the map $\sigma\mapsto A_\sigma$ is injective.
+
+We now prove the claim.
+Let $\mu(C)=\lambda(\operatorname{emb}C)$ be the restriction of $\lambda$ to the top-left block, and put $A=A_\sigma$, $B=A_\mu$.
+First suppose that $\operatorname{rank}A\ge2$ and that $B$ is not a scalar multiple of $A$.
+If every pair $Ac,Bc$ were dependent, choose $c_1,c_2$ with $Ac_1,Ac_2$ independent.
+Write $Bc_i=\lambda_iAc_i$; the dependence of $B(c_1+c_2)$ on $A(c_1+c_2)$ forces $\lambda_1=\lambda_2$.
+For any $c$ write $Ac=\alpha Ac_1+\beta Ac_2$.
+Then $d=c-\alpha c_1-\beta c_2$ lies in $\ker A$.
+Writing $Bd=\delta Ac_1$ and testing $B(d+c_i)$ gives $Bd=0$.
+Hence $B=\lambda_1A$, a contradiction.
+Thus there is $c$ with $Ac,Bc$ independent.
+Choose $a$ with $a^{\mathsf T}Ac=1$ and $a^{\mathsf T}Bc=b$; then $C=\Phi(a,c)$ satisfies $\sigma(C)=1$, $\mu(C)=b$ and $\operatorname{rank}C\le2$.
+
+Next suppose that $\operatorname{rank}A=1$.
+Since $A\ne0$, there are $u\in K^5\setminus\{0\}$ and a nonzero functional $\alpha$ with $Ac=\alpha(c)u$.
+Choose $c_0$ with $Ac_0=u$.
+If some $c$ has $Bc\notin Ku$, then there is $c'$ with $Ac'\ne0$ and $Bc'\notin Ku$: take $c'=c$ if $Ac\ne0$; if $Ac=0$, take $c'=c+c_0$ when $Bc_0\in Ku$, and $c'=c_0$ otherwise.
+Then $Ac'$ and $Bc'$ are independent, and choosing $a$ with $a^{\mathsf T}Ac'=1$ and $a^{\mathsf T}Bc'=b$ gives the claim.
+If $Bc\in Ku$ for every $c$, write $Bc=\beta(c)u$ for a linear functional $\beta$.
+Then $\beta$ is not a scalar multiple of $\alpha$.
+For $b\in K$ the functional $\beta-b\alpha$ is neither zero nor a scalar multiple of $\alpha$.
+If every $c$ with $(\beta-b\alpha)(c)=0$ also had $\alpha(c)=0$, the two functionals would be proportional, a contradiction.
+So there is $c$ with $(\beta-b\alpha)(c)=0$ and $\alpha(c)\ne0$.
+Let $s=\alpha(c)^{-1}$ and choose $a$ with $a^{\mathsf T}u=s$.
+Then $a^{\mathsf T}Ac=s\alpha(c)=1$ and $a^{\mathsf T}Bc=s\beta(c)=b$.
+The case $\operatorname{rank}A=0$ is excluded by injectivity.
+
+Write $\operatorname{topLeft}:V_K\to K_S$ for the top-left block map, and $\operatorname{emb}:K_S\to V_K$ for the embedding $C\mapsto\binom{C\ 0}{0\ 0}$.
+For a border matrix with blocks $(A,B,D)$, let $\operatorname{embA}$, $\operatorname{embB}$ and $\operatorname{embD}$ be its three block embeddings into $V_K$.
+
+We extend the claim to $V_K$.
+Write $\lambda=\mu\circ\operatorname{topLeft}+\nu$, where $\nu$ vanishes on $\operatorname{emb}(K_S)$.
+If $\nu=0$, independence of $\lambda$ and $\sigma$ makes $\mu$ independent of $\sigma$, and the local case gives the claim.
+Assume $\nu\ne0$.
+First we show that $S_\sigma$ spans $K_S$.
+Indeed, $S_\sigma$ is nonempty by the local case with an auxiliary functional independent of $\sigma$.
+If a functional $\tau$ vanishes on $S_\sigma$, then either $\tau$ is a scalar multiple of $\sigma$, and then $\tau=0$ because $S_\sigma\ne\varnothing$, or the local case with $b=1$ gives a point of $S_\sigma$ where $\tau=1$.
+Hence the dual annihilator of $\operatorname{span}S_\sigma$ is zero, and $\operatorname{span}S_\sigma=K_S$.
+
+Suppose that $\nu$ vanishes on the three border terms
+$\operatorname{embA}(C\Phi)$, $\operatorname{embB}(\Psi C)$ and $\operatorname{embD}(\Psi C\Phi)$
+for all $C\in S_\sigma$ and all $\Phi\in M_{5\times2}(K)$, $\Psi\in M_{2\times5}(K)$.
+For fixed $\Phi$, the functional $C\mapsto\nu(\operatorname{embA}(C\Phi))$ vanishes on $S_\sigma$, so on $K_S$.
+For a matrix unit $E_{r,s}$ of $M_{5\times2}(K)$, take $C=E^{\mathrm f}_{r,1}$ and let $\Phi$ have entry $1$ in row $1$ and column $s$.
+Then $C\Phi=E_{r,s}$, so $\nu$ vanishes on $\operatorname{embA}(E_{r,s})$.
+Similarly, for $E_{s,c}$ of $M_{2\times5}(K)$, take $C\in K_S$ whose second row is the $c$-th standard basis vector (such a $C$ exists by Lemma~\ref{lem:free-coords}) and let $\Psi$ have entry $1$ in row $s$ and column $1$; then $\Psi C=E_{s,c}$.
+For $E_{s,t}$ of $M_{2\times2}(K)$, take $C=E^{\mathrm f}_{0,1}$, let $\Psi$ have entry $1$ in row $s$ and column $0$, and let $\Phi$ have entry $1$ in row $1$ and column $t$; then $\Psi C\Phi=E_{s,t}$.
+Finally $\nu$ vanishes on $\operatorname{emb}(K_S)$ by definition.
+Since $V_K=K_S\oplus U$ and the matrix units span $U$, we get $\nu=0$.
+So at least one of the three families of border values is nonzero.
+
+If $\nu(\operatorname{embA}(C\Phi))\ne0$ for some $C\in S_\sigma$ and $\Phi$, set $s=(b-\mu(C))/\nu(\operatorname{embA}(C\Phi))$ and take the completion $z$ of $C$ with parameter $s\Phi$.
+Then $\operatorname{rank}z\le2$ and $\lambda(z)=\mu(C)+s\nu(\operatorname{embA}(C\Phi))=b$.
+The same calculation works with $\Psi$ when $\nu(\operatorname{embB}(\Psi C))\ne0$.
+If only the bottom-right block is nonzero, scale $\Psi$ in a completion; the other two terms vanish because the first two cases fail for every choice.
+With $\sigma(\operatorname{topLeft}z)=1$ this proves the claim.
+
+We now prove the lemma.
+For the backward implication, suppose that $\bar\sigma$ is nonzero, kills $K^{(1)}$ and satisfies $\dim D_1(\bar\sigma)\le42$.
 Extend $\bar\sigma$ to $V_K$ by zero on $U$.
 If $S_{\bar\sigma}$ is empty, choose any functional $\lambda$ independent of $\bar\sigma$; then $\{\bar\sigma=1,\lambda=0\}$ avoids $R_{\le2}(A)$.
 If $S_{\bar\sigma}$ is nonempty, choose $\lambda$ independent of $\bar\sigma$ and vanishing on $D_1(\bar\sigma)$.
-Then $\lambda$ is constant on the set of rank-at-most-two completions, with value $c$.
+Then $\lambda$ is constant on the rank-at-most-two completions, with value $c$.
 The affine subspace $\{\bar\sigma=1,\lambda=c+1\}$ has codimension two and avoids $R_{\le2}(A)$.
+
+For the forward implication, let $T=\{M\in V_K:\pi(M)=b\}$ be an affine codimension-two subspace that avoids $R_{\le2}(A)$, where $\pi:V_K\twoheadrightarrow K^2$ is onto and $b\ne0$.
+Let $W_1=\pi(V_K^{(1)})$.
+Images of two rank-one matrices cannot be independent, because a combination would give $b$ and have rank at most two.
+So $\dim W_1\le1$.
+Also $b\notin W_1$, because otherwise a scalar multiple of a rank-one matrix would lie in $T$.
+Choose a line $W\le K^2$ containing $W_1$ with $b\notin W$, and a nonzero functional $\sigma$ on $K^2$ with kernel $W$ and $\sigma(b)=1$.
+Let $\lambda$ be a functional on $K^2$ independent of $\sigma$, put $\bar\sigma=\sigma\circ\pi$, $\bar\lambda=\lambda\circ\pi$ and $b_1=\lambda(b)$.
+The restriction $\sigma_K$ of $\bar\sigma$ to $K_S$ is nonzero.
+Indeed, $\bar\sigma$ vanishes on $U\subseteq V_K^{(1)}$ because $W_1\subseteq W=\ker\sigma$; if $\sigma_K$ were zero, then $\bar\sigma$ would vanish on $K_S\oplus U=V_K$, contradicting $\sigma\ne0$ and the surjectivity of $\pi$.
+Also $\bar\sigma$ is the extension of $\sigma_K$ by zero on $U$, and $\bar\lambda$ is independent of $\bar\sigma$.
+Avoidance of $T$ says that $\bar\lambda(z)\ne b_1$ for every rank-at-most-two $z\in V_K$ with $\bar\sigma(z)=1$.
+The claim above applied to $\sigma_K$, $\bar\lambda$ and $b_1$ gives such a $z$ with $\bar\lambda(z)=b_1$.
+Since $(\sigma,\lambda)$ is a basis of $(K^2)^*$, the equations $\bar\sigma(z)=1$ and $\bar\lambda(z)=b_1$ force $\pi(z)=b$, so $z\in T$, a contradiction.
+Hence the antecedent is impossible, and the implication holds.
 This proves the lemma.
 \end{proof}
 
@@ -366,17 +452,108 @@ Let $T=\pi^{-1}(b)\subseteq V$ be affine of codimension three, with $\pi:V\twohe
 Put $s=\dim\pi(U)$.
 
 \begin{lemma}\label{lem:border}
-The subspace $U_B$ of border matrices whose only nonzero rows are the last two has dimension $14$, and every matrix in $U_B$ has rank at most two.
-Every affine subspace of $U$ of codimension at most three meets $U_B$.
+Let $K=\mathbb F_2$.
+Write a matrix of the border space $U$ as
+\[
+M=\begin{pmatrix}0&A\\B&D\end{pmatrix},\qquad A\in M_{5\times2}(K),\ B\in M_{2\times5}(K),\ D\in M_{2\times2}(K).
+\]
+(i) The subspace $U_B=\{M\in U:A=0\}$ has dimension $14$, and every matrix in $U_B$ has rank at most two.
+(ii) Every nonempty affine subspace of $U$ whose direction has dimension at least $21$ contains a matrix of rank at most two.
 \end{lemma}
 
 \begin{proof}
-A matrix in $U_B$ has at most two nonzero rows, so its rank is at most two.
-Let $D$ be the direction of an affine subspace $T_U\subseteq U$ of codimension at most three.
-Then $\dim D\ge24-3=21$, and $\dim(D\cap U_B)\ge21+14-24=11$.
-Hence $\dim(D+U_B)=\dim D+14-\dim(D\cap U_B)=24$, so $D+U_B=U$.
-For $a\in T_U$ write $a=d+u$ with $d\in D$ and $u\in U_B$; then $u\in T_U$.
-This proves the lemma.
+For (i), a matrix in $U_B$ has only its last two rows nonzero, so its rank is at most two.
+Its blocks $(B,D)$ have $10+4=14$ entries, so $\dim U_B=14$.
+
+For (ii), put $U_B'=\{M\in U:B=0\}$.
+Every matrix in $U_B'$ has only its last two columns nonzero, so it has rank at most two.
+For $l\in\mathbb F_2^2\setminus\{0\}$ and $u\in\mathbb F_2^5\setminus\{0\}$ define
+\[
+S_{l,u}=\left\{\begin{pmatrix}0&u\alpha^{\mathsf T}\\ lc^{\mathsf T}&l\delta^{\mathsf T}\end{pmatrix}:\alpha\in(\mathbb F_2^2)^*,\ c\in(\mathbb F_2^5)^*,\ \delta\in(\mathbb F_2^2)^*\right\}.
+\]
+Every matrix in $S_{l,u}$ has rank at most two, because
+\[
+\begin{pmatrix}0&u\alpha^{\mathsf T}\\ lc^{\mathsf T}&l\delta^{\mathsf T}\end{pmatrix}
+=\binom{u}{0}(0,\alpha^{\mathsf T})+\binom{0}{l}(c^{\mathsf T},\delta^{\mathsf T}).
+\tag{4.1}
+\]
+Let $T=a+E\subseteq U$ be nonempty affine with $\dim E\ge21$.
+Choose a subspace $E_0\le E$ of dimension $21$.
+If $0\in T_0=a+E_0$, then $0\in T$ has rank at most two.
+Otherwise $T_0$ is a fibre $\pi^{-1}(b)$ of a surjection $\pi:U\twoheadrightarrow\mathbb F_2^3$ with kernel $E_0$, where $b=\pi(a)\ne0$.
+It suffices to show that $T_0$ meets $U_B$, $U_B'$ or some $S_{l,u}$.
+
+Suppose that $T_0$ avoids rank at most two, so it misses these sets.
+For a set $X$ among $U_B$, $U_B'$ and $S_{l,u}$, its image $\pi(X)$ is a subspace of $\mathbb F_2^3$ not containing $b$.
+Hence there is a functional $\nu\in(\mathbb F_2^3)^*$ with $\nu(b)=1$ and $\nu\circ\pi$ vanishing on $X$.
+For $U_B$ we get $\mu_A$; for $U_B'$ we get $\mu_B$.
+They are distinct: if $\mu_A=\mu_B$, then $\mu_A\circ\pi$ vanishes on $U_B$ and $U_B'$, hence on all of $U$, contradicting $\mu_A(b)=1$.
+The affine plane $\{\nu:\nu(b)=1\}$ has four elements.
+Write them as $\mu_A,\mu_B,\mu_C,\mu_D$; their sum is zero.
+Put $q_X=\mu_X\circ\pi$ for $X=A,B,C,D$.
+Each $q_X$ is nonzero, and $q_A+q_B+q_C+q_D=0$.
+Because $q_A$ vanishes on $U_B$, it depends only on the $A$-block; write $A(q_A)$ for its restriction to $A$.
+Similarly $q_B$ vanishes on $U_B'$ and depends only on the $B$-block; write $B(q_B)$ for its restriction to $B$.
+For a functional $q$ on $U$, define
+\[
+\ker_A(q)=\{u\in\mathbb F_2^5:A(q)(u\alpha^{\mathsf T})=0\ \text{for all }\alpha\},
+\]
+\[
+L_B(q)=\{l\in\mathbb F_2^2:B(q)(lc^{\mathsf T})=0\ \text{for all }c\},
+\]
+\[
+L_D(q)=\{l\in\mathbb F_2^2:D(q)(l\delta^{\mathsf T})=0\ \text{for all }\delta\},
+\]
+where $D(q)$ is the restriction of $q$ to the $D$-block.
+A direct expansion in the three blocks shows that $q$ vanishes on $S_{l,u}$ if and only if
+\[
+u\in\ker_A(q),\qquad l\in L_B(q),\qquad l\in L_D(q).
+\tag{4.2}
+\]
+For each nonzero $l$ and $u$, the image $\pi(S_{l,u})$ is a subspace not containing $b$.
+A functional in the affine plane vanishing on it is one of $\mu_A,\mu_B,\mu_C,\mu_D$.
+By (4.2), one of the four functionals $q_X$ satisfies all three conditions.
+
+We derive a contradiction.
+The subspace $\ker_A(q_A)$ is proper, and $L_B(q_B)$ is proper, because $B(q_B)\ne0$.
+A proper subspace of $\mathbb F_2^2$ contains at most one nonzero vector.
+Choose two distinct nonzero $l_1,l_2\in\mathbb F_2^2$ not in $L_B(q_B)$.
+We use twice that two proper subspaces of a finite-dimensional $\mathbb F_2$-space never cover all nonzero vectors: if $x\notin W_1$ and $y\notin W_2$, then either one is outside the union or $x+y$ is outside it.
+
+First we claim that $D(q_C)=0$.
+If not, $L_D(q_C)$ is proper.
+Two proper subspaces of $\mathbb F_2^2$ leave a nonzero vector outside their union, so choose $l$ outside $L_B(q_B)\cup L_D(q_C)$.
+Choose $u\notin\ker_A(q_A)$.
+Then $q_A$ cannot cover $(l,u)$ because of $u$; $q_B$ cannot because of $l$; $q_C$ cannot because of $l$.
+Also $q_A+q_B+q_C+q_D=0$ and $q_A,q_B$ vanish on the $D$-block, so $D(q_D)=D(q_C)$ and $l\notin L_D(q_D)$; hence $q_D$ cannot cover $(l,u)$ either.
+This contradiction proves $D(q_C)=0$, and then $D(q_D)=0$ as well.
+Therefore (4.2) reduces to the conditions $u\in\ker_A(q_X)$ and $l\in L_B(q_X)$.
+
+Next we claim that $L_B(q_C)$ and $L_B(q_D)$ are proper.
+Suppose $L_B(q_C)=\mathbb F_2^2$, so $B(q_C)=0$.
+Then $D(q_C)=0$, hence $q_C$ depends only on the $A$-block.
+Since $q_A+q_B+q_C+q_D=0$ and $B(q_A)=0$, we get $B(q_D)=B(q_B)$ and $L_B(q_D)=L_B(q_B)$.
+Consider the pairs $(l_1,u)$ for all nonzero $u$.
+The functional $q_B$ fails at $l_1$; $q_D$ fails at $l_1$; so $u$ lies in $\ker_A(q_A)\cup\ker_A(q_C)$ for every nonzero $u$.
+By the two-subspace argument, one of these kernels is the whole space.
+Since $\ker_A(q_A)$ is proper, $\ker_A(q_C)=\mathbb F_2^5$, so $A(q_C)=0$.
+With $B(q_C)=D(q_C)=0$ this gives $q_C=0$, a contradiction.
+Hence $L_B(q_C)$ is proper.
+The same argument with the roles of $q_C$ and $q_D$ exchanged gives that $L_B(q_D)$ is proper.
+
+Now consider any nonzero $l\notin L_B(q_B)$.
+If $l\notin L_B(q_C)$ and $l\notin L_B(q_D)$, choose $u\notin\ker_A(q_A)$; then all four functionals fail to cover $(l,u)$.
+So every nonzero $l\notin L_B(q_B)$ lies in $L_B(q_C)\cup L_B(q_D)$.
+In particular, $l_1,l_2$ lie in this union.
+Since $L_B(q_C)$ and $L_B(q_D)$ are proper subspaces of $\mathbb F_2^2$, each contains at most one nonzero vector.
+Thus, after exchanging $l_1$ and $l_2$, we have $l_1\in L_B(q_C)$, $l_2\in L_B(q_D)$, and $l_1\notin L_B(q_D)$, $l_2\notin L_B(q_C)$.
+
+For every nonzero $u$, coverage of $(l_1,u)$ forces $u\in\ker_A(q_A)\cup\ker_A(q_C)$: the functionals $q_B$ and $q_D$ fail at $l_1$, $q_A$ covers only when $u\in\ker_A(q_A)$, and $q_C$ covers only when $u\in\ker_A(q_C)$.
+By the two-subspace argument, $A(q_C)=0$.
+Likewise coverage of $(l_2,u)$ for all nonzero $u$ forces $A(q_D)=0$.
+Now $q_A+q_B+q_C+q_D=0$ and $A(q_B)=A(q_C)=A(q_D)=0$, so $A(q_A)=0$.
+Since $B(q_A)=D(q_A)=0$, we get $q_A=0$, a contradiction.
+This proves (ii).
 \end{proof}
 
 We first exclude the case $b\in\pi(U)$.
