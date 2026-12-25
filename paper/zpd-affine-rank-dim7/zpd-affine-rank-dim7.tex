@@ -1,5 +1,5 @@
 \documentclass[]{interact}
-% Version: v1 (2026-12-23) — affine rank avoidance for 7-dimensional algebras with dim A^2 = 5
+% Version: v2 (2026-12-25) — corrected the proof of thm:kernels from the Lean formalization
 % Search skipped: elicit (no Elicit MCP tool is connected in this session; the prior-art sweep is recorded in the program search log)
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -28,8 +28,8 @@
 
 \allowdisplaybreaks
 \raggedbottom
-\newcommand{\paperversion}{1}
-\newcommand{\releaseDate}{2026/12/23}
+\newcommand{\paperversion}{2}
+\newcommand{\releaseDate}{2026/12/25}
 
 \begin{document}
 \title{Affine Rank Avoidance in Seven-Dimensional Algebras with $\dim A^2=5$}
@@ -641,7 +641,9 @@ The products $e\varepsilon$ and $\varepsilon e$ both equal $\varepsilon$, so the
 The kernel is spanned by $E_{12}-E_{21},E_{22},E_{23},E_{32}$.
 The diagonal matrix $P=\operatorname{diag}(1,-1,1)$ sends $E_{12}-E_{21}$ to $E_{12}+E_{21}$ and preserves the other three basis elements up to sign, so the kernel is equivalent to $\mathcal K_C$.
 
-For $R_{4i}$ and $R_{4p}$, take $X_1=\langle e,u_1,u_3\rangle$ and $Y_1=\langle e,u_2,x\rangle$ for $R_{4i}$, and the analogous bases for $R_{4p}$.
+For $R_{4i}$, take $X_1=\langle e,y,u_1\rangle$ and $Y_1=\langle e,x,u_2\rangle$.
+For $R_{4p}$, take $X_1=\langle e,y,u_1\rangle$ and $Y_1=\langle e,x,u_1\rangle$.
+In both cases the five products form a basis of $A^2$: $e^2,ex,ye,yx,u_1u_2$ for $R_{4i}$ and $e^2,ex,ye,yx,u_1^2$ for $R_{4p}$.
 The kernel is supported on the positions $(1,3),(2,3),(3,1),(3,2)$.
 Permuting the rows and columns by $(3,1,2)$ sends these positions to the support of $\mathcal K_B$.
 Hence the kernel is equivalent to $\mathcal K_B$.
@@ -649,17 +651,24 @@ Hence the kernel is equivalent to $\mathcal K_B$.
 For $R_6$, take $X_1=\langle e,x,y\rangle$ and $Y_1=\langle e,x,y\rangle$.
 The nonzero products are $e^2,ex,ey,xe,ye$ and the products $x^2,xy,yx,y^2$; the kernel is $\mathcal K_B$.
 
-For every nilpotent class, take $X_1=\langle x,y,x^2\rangle$ and $Y_1=\langle x,y,x^2,xy\rangle$.
-The kernel is the four-dimensional space spanned by
+For the nilpotent classes, take the following complements, with the basis of $X_1$ as rows and the basis of $Y_1$ as columns:
 \[
-E_{23},\quad E_{31}-E_{13},\quad E_{32}-E_{13},\quad E_{33},
+\begin{array}{c|c|c}
+\text{class} & X_1 & Y_1\\\hline
+N_{\mathrm{all}} & \langle x,y,x^2\rangle & \langle x,y,x^2\rangle\\
+N_{mn} & \langle x,y,x^2\rangle & \langle x,y,xy\rangle\\
+N_{ml} & \langle x,y,xy\rangle & \langle x,y,yx\rangle\\
+N_{nl} & \langle y,x,yx\rangle & \langle y,x,x^2\rangle\\
+N_{\mathrm{dist}} & \langle x,y,xy\rangle & \langle x,y,y^2\rangle
+\end{array}
 \]
-with the coefficients adjusted as follows.
-For $N_{\mathrm{all}}$ and $N_{ml}$ the relation is $-E_{13}+E_{31}$ and the other three basis elements are $E_{23},E_{32},E_{33}$.
-For $N_{mn}$ and $N_{nl}$ the relation is $-E_{13}+E_{32}$ and the other three are $E_{23},E_{31},E_{33}$.
-For $N_{\mathrm{dist}}$ the two relations are $-E_{13}+E_{31}$ and $-E_{13}+E_{32}$, together with $E_{23},E_{33}$.
-In all three patterns we use the row permutation $(1,3,2)$ and the column permutation $(1,3,2)$. A diagonal sign change $\operatorname{diag}(1,-1,1)$ on the rows then sends the kernel to $\mathcal K_C$.
-For $N_{\mathrm{dist}}$ one also uses the column operation $C_1\mapsto -C_1-C_3$.
+The kernel is four-dimensional in every case, with one of three patterns.
+For $N_{\mathrm{all}}$ and $N_{ml}$ it is spanned by $E_{13}-E_{31}$, $E_{23}$, $E_{32}$ and $E_{33}$.
+For $N_{mn}$ and $N_{nl}$ it is spanned by $E_{13}-E_{32}$, $E_{23}$, $E_{31}$ and $E_{33}$.
+For $N_{\mathrm{dist}}$ it is spanned by $E_{13}-E_{31}$, $E_{13}-E_{32}$, $E_{23}$ and $E_{33}$.
+For the first pattern, the row and column permutations $(1,3,2)$ give the span of $E_{12}-E_{21}$, $E_{23}$, $E_{32}$ and $E_{22}$; the row sign change $\operatorname{diag}(1,-1,1)$ then gives $\mathcal K_C$.
+For the second pattern, the row permutation $(1,3,2)$ and the column permutation $(2,3,1)$ give the same span, and the same sign change gives $\mathcal K_C$.
+For the third pattern, the row and column permutations $(1,3,2)$ give the span of $E_{12}-E_{21}$, $E_{23}-E_{21}$, $E_{32}$ and $E_{22}$; the column operation $C_1\mapsto -C_1-C_3$ then gives $\mathcal K_C$.
 All these maps are invertible, so the kernel is equivalent to $\mathcal K_C$.
 
 This proves the theorem.

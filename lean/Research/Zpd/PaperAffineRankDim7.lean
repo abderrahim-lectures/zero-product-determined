@@ -7,6 +7,7 @@ import Research.Zpd.Dim7Independence
 import Research.Zpd.Dim7ModelMain
 import Research.Zpd.Dim7Classification
 import Research.Zpd.Dim7ClassificationR6
+import Research.Zpd.Dim7NonnilR6Unconditional
 import Research.Zpd.Dim7GenAssembly
 import Research.Zpd.Dim7GenExtra
 

@@ -35,7 +35,7 @@ The program Lean foundation lives in the research repository at `lean/Research/Z
 
 `lean/Research/Zpd/AffineRankA3.lean`, `AffineRankA4.lean`, `AffineRankA4Lower.lean`, `AffineRankA4Fibre.lean`, `AffineRankA4TwoSpace.lean`, `AffineRankA4Defs.lean`, `AffineRankA4Statements.lean`, `AffineRankA4Reductions.lean`, `AffineRankA4Determinants.lean`, `AffineRankA4Integrate.lean`, `AffineRankA4NoS2.lean`, `AffineRankA4Bound.lean`, `AffineRankA4Slice.lean`, `AffineRankA4NoS1.lean`, `AffineRankA4Main.lean`, `AffineRankA4RankOnePlane.lean`, `AffineRankK3Data.lean` and `PaperAffineRankA4.lean` formalize `zpd-affine-rank-a4` in part: 2 of the 7 theorem, proposition and corollary items are proved (`thm:affine-rank-bound` and `lem:slice-reduction` unconditionally over every field, with `prop:no-s2` retained), 3 are partial and 2 are missing. `lem:rank-one-plane` is proved in `AffineRankA4RankOnePlane.lean` (`statement_lem_rank_one_plane_proof`). The OMM reproduction `bash results/scripts/a4_repro.sh` audits 55 declarations with every axiom set inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`; the targeted build exits 0.
 
-`lean/Research/Zpd/Dim7Paper.lean`, `Dim7Kernels.lean`, `Dim7Opposite.lean`, `Dim7Invariants.lean`, `Dim7Exact.lean`, `Dim7Upper.lean`, `Dim7TypeB.lean`, `Dim7TypeC.lean`, the `Dim7*` and `R4*` modules (`Dim7Alg.lean` through `Dim7OfBasis.lean`, `R4Structure.lean`, `R4Iso.lean`, and the nilpotent and non-nilpotent classification modules) and `PaperAffineRankDim7.lean` formalize `zpd-affine-rank-dim7` in part: 5 of the 8 numbered theorem, proposition and corollary items are proved (`thm:typeA`, `thm:typeB`, `thm:typeC`, `prop:independence`, `thm:nilpotent`), 3 are partial (`thm:nonnilpotent`, `thm:kernels`, `thm:main`) and 0 are missing. The formalization works in the fixed-basis `Zpd.Dim7.Alg7 K` encoding; `Dim7Gen*` and `Dim7OfBasis.lean` add the `K`-valued `Alg7Gen` layer and `ofBasis` for any based seven-dimensional algebra. `Dim7R6Counterexample.lean` shows that the raw `dim C = 6 → IsIso A R6` step is false for an arbitrary idempotent. `Dim7Exact.lean` introduces the corrected invariant `AvoidsV` and `mA` and keeps the legacy `ZpdPaper.m`. The OMM reproduction `bash results/scripts/dim7_repro.sh` exits 0: 60 modules pass the token scan, three targets build, and 2840 declarations are audited (2831 with axioms, 9 without), all axiom sets inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`.
+`lean/Research/Zpd/PaperAffineRankDim7.lean` and the 98 supporting `Dim7*`, `Nil*` and `R4*` modules (99 canonical Dim7 modules in total) formalize `zpd-affine-rank-dim7` v2 in full: all 8 theorem, proposition and corollary items are proved over every field. The nilpotent and non-nilpotent classifications, the 13 model values, the kernel normal forms and the independence statement are proved in the natural-table `Zpd.Dim7.Alg7 K` encoding and in the `K`-valued `Alg7Gen` layer with `ofBasis` for arbitrary based seven-dimensional algebras. The raw `dim C = 6 → IsIso A R6` statement for arbitrary idempotents is refuted by `Dim7R6Counterexample.lean`; the delivered theorems use the radical-lift nilpotent-corner branch. `Dim7Exact.lean` keeps the corrected invariant `AvoidsV` and `mA`. The OMM reproduction `bash results/scripts/dim7_repro.sh` exits 0: the token scan is clean on 99 modules, the targeted build exits 0 (210 jobs), and `results/scripts/dim7_axioms.out` audits 3497 declarations (3488 with axioms, 9 without), all axiom sets inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`.
 
 `lean/Research/Zpd/Dim8NonSplit.lean`, `Dim8Models.lean`, `Dim8Derivation.lean`, `Dim8Quadratic.lean`, `Dim8Defects.lean`, `Dim8QD.lean`, the fifteen new modules `Dim8Transport.lean`, `Dim8DerivObstruction.lean`, `Dim8Local.lean`, `Dim8Loop.lean`, `Dim8Matrix2.lean`, `Dim8Duality.lean`, `Dim8SimpleSeparable.lean`, `Dim8SplitSimple.lean`, `Dim8Mixed.lean`, `Dim8SplitLift.lean`, `Dim8Hochschild.lean`, `Dim8CensusExistence.lean`, `Dim8SimpleCase.lean`, `Dim8Counting.lean`, `Dim8CountingLaurent.lean` and `PaperDim8NonSplit.lean` formalize `zpd-dim8-nonsplit` v2 in part: 9 of the 15 theorem, proposition and corollary items are proved (`thm:idempotent-zpd`, `thm:finite-idempotent`, `thm:quotient-zpd`, `thm:product-2zpd`, `thm:wedderburn-artin`, `thm:radical-nilpotent`, `prop:simple`, `thm:d8`, `thm:qd`), 6 are partial (`thm:simple-separable`, `thm:wedderburn-malcev`, `prop:blocks`, `thm:main-census`, `cor:counts`, `cor:examples`) and 0 are missing. The OMM reproduction `bash results/scripts/lean_dim8_repro.sh` exits 0: the token scan is clean on 19 modules, the targeted `lake build` completes 80 jobs, and the audit covers 860 declarations (857 with axioms, 3 without), all axiom sets inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`.
 
@@ -195,7 +195,33 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/Dim7Gen.lean`
 - `Research/Zpd/Dim7GenAssembly.lean`
 - `Research/Zpd/Dim7GenExtra.lean`
+- `Research/Zpd/Dim7GenKernelNF.lean`
 - `Research/Zpd/Dim7GenModels.lean`
+- `Research/Zpd/Dim7GenNilpotentConsequences.lean`
+- `Research/Zpd/Dim7GenNonnilAssembly.lean`
+- `Research/Zpd/Dim7GenNonnilBase.lean`
+- `Research/Zpd/Dim7GenNonnilBound.lean`
+- `Research/Zpd/Dim7GenNonnilCases.lean`
+- `Research/Zpd/Dim7GenNonnilDimensions.lean`
+- `Research/Zpd/Dim7GenNonnilIdempotent.lean`
+- `Research/Zpd/Dim7GenNonnilLowRank.lean`
+- `Research/Zpd/Dim7GenNonnilR2.lean`
+- `Research/Zpd/Dim7GenNonnilR2Dims.lean`
+- `Research/Zpd/Dim7GenNonnilR3.lean`
+- `Research/Zpd/Dim7GenNonnilR3Assembly.lean`
+- `Research/Zpd/Dim7GenNonnilR3Common.lean`
+- `Research/Zpd/Dim7GenNonnilR3Iso.lean`
+- `Research/Zpd/Dim7GenNonnilR3a.lean`
+- `Research/Zpd/Dim7GenNonnilR3b.lean`
+- `Research/Zpd/Dim7GenNonnilR3d.lean`
+- `Research/Zpd/Dim7GenNonnilR6CubeZero.lean`
+- `Research/Zpd/Dim7GenNonnilR6Dichotomy.lean`
+- `Research/Zpd/Dim7GenNonnilR6Dims.lean`
+- `Research/Zpd/Dim7GenNonnilR6Positive.lean`
+- `Research/Zpd/Dim7GenNonnilR6Unconditional.lean`
+- `Research/Zpd/Dim7GenNonnilTools.lean`
+- `Research/Zpd/Dim7GenR4Iso.lean`
+- `Research/Zpd/Dim7GenR4Structure.lean`
 - `Research/Zpd/Dim7Idempotent.lean`
 - `Research/Zpd/Dim7Indep.lean`
 - `Research/Zpd/Dim7Independence.lean`
@@ -215,6 +241,8 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/Dim7NilClass.lean`
 - `Research/Zpd/Dim7NilFormTransport.lean`
 - `Research/Zpd/Dim7NilFromA.lean`
+- `Research/Zpd/Dim7NilGen.lean`
+- `Research/Zpd/Dim7NilGenOfBasis.lean`
 - `Research/Zpd/Dim7NilGraded.lean`
 - `Research/Zpd/Dim7NilPure.lean`
 - `Research/Zpd/Dim7Nilpotent.lean`
@@ -235,13 +263,18 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/Dim7NonnilR3a.lean`
 - `Research/Zpd/Dim7NonnilR3b.lean`
 - `Research/Zpd/Dim7NonnilR3d.lean`
+- `Research/Zpd/Dim7NonnilR6CubeZero.lean`
+- `Research/Zpd/Dim7NonnilR6Dichotomy.lean`
 - `Research/Zpd/Dim7NonnilR6Dims.lean`
+- `Research/Zpd/Dim7NonnilR6Positive.lean`
+- `Research/Zpd/Dim7NonnilR6Unconditional.lean`
 - `Research/Zpd/Dim7NonnilTools.lean`
 - `Research/Zpd/Dim7OfBasis.lean`
 - `Research/Zpd/Dim7Opposite.lean`
 - `Research/Zpd/Dim7Paper.lean`
 - `Research/Zpd/Dim7Peirce.lean`
 - `Research/Zpd/Dim7R6Counterexample.lean`
+- `Research/Zpd/Dim7RadicalLift.lean`
 - `Research/Zpd/Dim7Table.lean`
 - `Research/Zpd/Dim7Tensor.lean`
 - `Research/Zpd/Dim7Trilinear.lean`
@@ -355,6 +388,11 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/MunnTruncatedPaper.lean`
 - `Research/Zpd/MunnWitness.lean`
 - `Research/Zpd/MunnZpb.lean`
+- `Research/Zpd/NilBridgeGen.lean`
+- `Research/Zpd/NilClassGen.lean`
+- `Research/Zpd/NilFormGen.lean`
+- `Research/Zpd/NilFromAGen.lean`
+- `Research/Zpd/NilGradedGen.lean`
 - `Research/Zpd/NonunitalBase.lean`
 - `Research/Zpd/NonunitalPapers.lean`
 - `Research/Zpd/NonunitalPart2.lean`
