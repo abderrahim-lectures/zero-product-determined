@@ -1,6 +1,6 @@
 # Lean formalization of zpd-dim8-nonsplit
 
-The paper is formalized in part in the Lean library under `lean/Research/Zpd/`: 32 modules cover the base layer, the proved items, the partial block classification and the counting results of v2. The current OMM status is 14 of the 15 theorem, proposition and corollary items proved, 1 partial (`prop:blocks`) and 0 missing.
+The paper is formalized in part in the Lean library under `lean/Research/Zpd/`: 35 modules cover the base layer, the proved items, the partial block classification and the counting results of v2. The current OMM status is 14 of the 15 theorem, proposition and corollary items proved, 1 partial (`prop:blocks`) and 0 missing.
 
 Proved items:
 

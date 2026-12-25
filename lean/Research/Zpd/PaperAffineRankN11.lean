@@ -9,6 +9,7 @@ import Research.Zpd.AffineRankN11S1Counterexample
 import Research.Zpd.AffineRankN11S1RankTwo
 import Research.Zpd.AffineRankN11S1Codim
 import Research.Zpd.AffineRankN11KernelBridge
+import Research.Zpd.AffineRankN11NoS2Unconditional
 
 /-!
 # Paper wrapper: `zpd-affine-rank-n11.tex`
@@ -156,6 +157,25 @@ theorem paper_thm_n11_main_of_inputs
     (ZpdAffineRank.N11.prop_no_s1_of_inputs
       (ZpdAffineRank.N11.prop_no_cover_implies_cor_no_s0 hcover) hro hcod hrt)
     hs2
+
+/-- Lemma `lem:exceptions`, proved unconditionally from the finite F₂
+exception certificate bridge. -/
+theorem paper_lem_exceptions : ZpdAffineRank.N11.lem_exceptions :=
+  ZpdAffineRank.N11.lem_exceptions_proved
+
+/-- Proposition `prop:no-s2`, proved unconditionally. -/
+theorem paper_prop_no_s2 : ZpdAffineRank.N11.prop_no_s2 :=
+  ZpdAffineRank.N11.prop_no_s2_proved
+
+/-- The main theorem `thm:n11-main` now depends only on `prop:no-cover`;
+every other input (including `prop:no-s2`) is proved unconditionally. -/
+theorem paper_thm_n11_main_of_cover
+    (hcover : ZpdAffineRank.N11.prop_no_cover) :
+    ZpdAffineRank.N11.thm_n11_main :=
+  ZpdAffineRank.N11.thm_n11_main_of_upper
+    (ZpdAffineRank.N11.prop_no_cover_implies_cor_no_s0 hcover)
+    (paper_prop_no_s1_of_cover hcover)
+    paper_prop_no_s2
 
 /-- Combined conditional form of the paper's main theorem from the two
 remaining explicit finite statements `prop:no-cover` and `prop:no-s2`; all
