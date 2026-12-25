@@ -664,16 +664,24 @@ CSS = r"""
   --bg:#080c0a;--bg-2:#0b110e;--surface:#0e1512;--ink:#c8d6ce;--ink-strong:#f0f7f3;
   --muted:#7f9087;--faint:#52635a;--line:#1a2721;--line-2:#26372f;
   --accent:#7ee787;--accent-2:#79c0ff;--ok:#7ee787;--bad:#ff7b72;--open:#79c0ff;--ref:#d2a8ff;--warn:#e3b341;
+  --body:#b8c7bf;--code:#c7d7ce;--code-bg:#101815;--pre-bg:#050807;--nav-bg:rgba(8,12,10,.86);--glow:rgba(126,231,135,.07);--sel:rgba(126,231,135,.25);
   --mono:"JetBrains Mono","IBM Plex Mono","Fira Code",ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace;
+}
+:root[data-theme="light"]{
+  --bg:#f7f9f7;--bg-2:#eef3ef;--surface:#ffffff;--ink:#243029;--ink-strong:#0f1a14;
+  --muted:#5d6e64;--faint:#8a9a90;--line:#d8e2db;--line-2:#c4d1c8;
+  --accent:#16794a;--accent-2:#0b63a5;--ok:#16794a;--bad:#b42318;--open:#0b63a5;--ref:#6b3fa0;--warn:#8a5a00;
+  --body:#34443a;--code:#1f3029;--code-bg:#edf3ef;--pre-bg:#eef3ef;--nav-bg:rgba(247,249,247,.88);--glow:rgba(22,121,74,.07);--sel:rgba(22,121,74,.22);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;color-scheme:dark}
-body{margin:0;font:14.5px/1.72 var(--mono);background:var(--bg);background-image:radial-gradient(1000px 500px at 50% -180px,rgba(126,231,135,.07),transparent 65%);color:var(--ink);-webkit-font-smoothing:antialiased}
-::selection{background:rgba(126,231,135,.25);color:#fff}
+html[data-theme="light"]{color-scheme:light}
+body{margin:0;font:14.5px/1.72 var(--mono);background:var(--bg);background-image:radial-gradient(1000px 500px at 50% -180px,var(--glow),transparent 65%);color:var(--ink);-webkit-font-smoothing:antialiased}
+::selection{background:var(--sel);color:var(--ink-strong)}
 a{color:var(--accent);text-decoration:none}
 a:hover{color:var(--ink-strong);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--faint)}
 .wrap{max-width:1060px;margin:0 auto;padding:0 28px}
-nav{position:sticky;top:0;z-index:20;background:rgba(8,12,10,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:18px;min-height:56px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:7px;font-weight:650;color:var(--ink-strong);white-space:nowrap;letter-spacing:-.01em}
 .brand .prompt{color:var(--accent)}
@@ -682,6 +690,10 @@ nav .wrap{display:flex;align-items:center;gap:18px;min-height:56px;padding-top:8
 .navlinks a{color:var(--muted);font-weight:500}
 .navlinks a:hover{color:var(--accent);text-decoration:none}
 .navlinks a.gh{color:var(--accent-2);border-left:1px solid var(--line-2);padding-left:12px}
+.navlinks .theme-toggle{background:none;border:0;padding:0;font:inherit;font-size:12px;font-weight:500;color:var(--muted);cursor:pointer}
+.navlinks .theme-toggle:hover{color:var(--accent)}
+.navlinks .theme-toggle::before{content:"[";color:var(--faint);margin-right:1px}
+.navlinks .theme-toggle::after{content:"]";color:var(--faint);margin-left:1px}
 .hero{padding:82px 0 56px}
 .eyebrow{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .eyebrow::before{content:"// ";color:var(--faint)}
@@ -713,7 +725,7 @@ h3::before{content:"› ";color:var(--accent)}
 table{border-collapse:collapse;width:100%;background:transparent;font-size:13px}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:transparent;font-weight:600;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em;border-bottom-color:var(--line-2)}
-td{color:#b8c7bf}
+td{color:var(--body)}
 td:first-child{color:var(--ink-strong)}
 tr:last-child td{border-bottom:0}
 .timeline{list-style:none;margin:0;padding:0;border-left:1px solid var(--line-2)}
@@ -743,14 +755,14 @@ tr:last-child td{border-bottom:0}
 .res-heading.open .res-dot{background:var(--open)}
 .res-count{margin-left:auto;font:500 11px var(--mono);color:var(--faint);letter-spacing:0}
 .res-list{list-style:disc;padding-left:20px;margin:0}
-.res-list li{margin:0 0 9px;font-size:13.8px;color:#b8c7bf;line-height:1.7}
+.res-list li{margin:0 0 9px;font-size:13.8px;color:var(--body);line-height:1.7}
 .res-list.proved li::marker{color:var(--ok)}
 .res-list.refuted li::marker{color:var(--bad)}
 .res-list.open li::marker{color:var(--open)}
 .res-lead{font-weight:600;color:var(--ink-strong)}
-.res-body{color:#b8c7bf}
+.res-body{color:var(--body)}
 .conc-list{list-style:disc;padding-left:20px;margin:0}
-.conc-list li{margin:0 0 12px;font-size:13.8px;color:#b8c7bf;line-height:1.7}
+.conc-list li{margin:0 0 12px;font-size:13.8px;color:var(--body);line-height:1.7}
 .conc-list li::marker{color:var(--faint)}
 .badge{font-size:11px;font-weight:600;padding:0;border-radius:0;background:none;color:var(--open)}
 .badge::before{content:"[";color:var(--faint);margin-right:1px}
@@ -762,22 +774,22 @@ tr:last-child td{border-bottom:0}
 .conc-ours{color:var(--muted);font-size:12.5px}
 .conc-label{font:500 10.5px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-right:5px}
 .progress-list{list-style:disc;padding-left:20px;margin:0 0 18px}
-.progress-list li{margin:0 0 8px;font-size:13.8px;color:#b8c7bf;line-height:1.7}
+.progress-list li{margin:0 0 8px;font-size:13.8px;color:var(--body);line-height:1.7}
 .progress-list li::marker{color:var(--accent)}
 .progress-list strong{color:var(--ink-strong);font-weight:600}
 .progress-target{color:var(--muted);font-size:12.5px}
 .bullet-list{list-style:disc;padding-left:20px;margin:0 0 20px}
-.bullet-list li{margin-bottom:8px;font-size:13.8px;color:#b8c7bf;line-height:1.7}
+.bullet-list li{margin-bottom:8px;font-size:13.8px;color:var(--body);line-height:1.7}
 .bullet-list li::marker{color:var(--accent)}
 .bullet-list strong{color:var(--ink-strong);font-weight:600}
-.paper-list{list-style:disc;padding-left:20px;margin:0 0 18px}.paper-list li{margin:0 0 10px;font-size:13.8px;color:#b8c7bf;line-height:1.65}.paper-list li::marker{color:var(--accent)}.paper-list strong{color:var(--ink-strong);font-weight:600}
-code{overflow-wrap:anywhere;color:#c7d7ce;background:#101815;padding:1px 4px;border-radius:2px}
+.paper-list{list-style:disc;padding-left:20px;margin:0 0 18px}.paper-list li{margin:0 0 10px;font-size:13.8px;color:var(--body);line-height:1.65}.paper-list li::marker{color:var(--accent)}.paper-list strong{color:var(--ink-strong);font-weight:600}
+code{overflow-wrap:anywhere;color:var(--code);background:var(--code-bg);padding:1px 4px;border-radius:2px}
 .refs{list-style:none;margin:0;padding:0}
 .ref-item{border-bottom:1px solid var(--line);padding:12px 0}
 .ref-num{font:500 11.5px var(--mono);color:var(--faint);margin-right:4px}
 .ref-cite{font-size:13.8px;color:var(--ink)}
 .ref-simple{display:block;color:var(--muted);font-size:12.5px;margin-top:3px;line-height:1.65}
-pre.bib{position:relative;background:#050807;color:#b8c7bf;border:1px solid var(--line-2);border-radius:0;padding:18px;overflow-x:auto;font:12px/1.65 var(--mono)}
+pre.bib{position:relative;background:#050807;color:var(--body);border:1px solid var(--line-2);border-radius:0;padding:18px;overflow-x:auto;font:12px/1.65 var(--mono)}
 pre.bib code{white-space:pre;background:none;padding:0;color:inherit}
 .copy{position:absolute;right:10px;top:10px;background:transparent;color:var(--muted);border:1px solid var(--line-2);border-radius:0;padding:3px 8px;font:11px var(--mono);cursor:pointer}
 .copy:hover{color:var(--accent);border-color:var(--accent)}
@@ -788,6 +800,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:640px){.wrap{padding:0 18px}.navlinks{gap:10px;font-size:11.5px}.hero{padding:44px 0 36px}section{padding:40px 0}h1{font-size:30px}}
 """
 
+
+THEME_JS = r"""
+(function(){
+  var root=document.documentElement;
+  function apply(theme){
+    root.dataset.theme=theme;
+    var b=document.getElementById('theme-toggle');
+    if(b){b.textContent=theme==='light'?'dark':'light';b.setAttribute('aria-label','Switch to '+(theme==='light'?'dark':'light')+' theme');}
+    var meta=document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute('content',theme==='light'?'#f7f9f7':'#080c0a');
+  }
+  var saved=null;
+  try{saved=localStorage.getItem('zpd-theme');}catch(e){}
+  apply(saved==='light'?'light':'dark');
+  var btn=document.getElementById('theme-toggle');
+  if(btn) btn.addEventListener('click',function(){
+    var next=root.dataset.theme==='light'?'dark':'light';
+    apply(next);
+    try{localStorage.setItem('zpd-theme',next);}catch(e){}
+  });
+})();
+"""
 
 def main():
     n_papers = len(list((REPO / "paper").glob("**/*.tex")))
@@ -855,7 +889,7 @@ def main():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#080c0a">
 <title>{esc(TITLE)}</title>
 <meta name="description" content="An algebraic research program on zero-product-determined algebras: definitions, 20 open questions and a series of papers.">
@@ -872,6 +906,7 @@ def main():
     <a href="#problem">Problem</a><a href="#papers">Papers</a><a href="#timeline">Timeline</a><a href="#results">Results</a>
     <a href="#conjectures">Conjectures</a><a href="#progress">Progress</a>
     <a href="#lean">Lean</a><a href="#references">References</a>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme">light</button>
     <a class="gh" href="https://github.com/abderrahim-lectures/zero-product-determined" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
@@ -979,7 +1014,8 @@ def main():
   <div class="omm">Supported by <b>Open Math Model (OMM)</b> · team <b>1337_M4th</b></div>
   <div><a href="https://github.com/abderrahim-lectures/zero-product-determined" target="_blank" rel="noopener">github.com/abderrahim-lectures/zero-product-determined</a></div>
 </div></footer>
-</body></html>
+</body>
+<script>{THEME_JS}</script></html>
 """
     out = REPO / "docs" / "index.html"
     out.write_text(page, encoding="utf-8")
