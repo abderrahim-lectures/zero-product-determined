@@ -299,12 +299,13 @@ So the map $\sigma\mapsto A_\sigma$ is injective.
 We now prove the claim.
 Let $\mu(C)=\lambda(\operatorname{emb}C)$ be the restriction of $\lambda$ to the top-left block, and put $A=A_\sigma$, $B=A_\mu$.
 First suppose that $\operatorname{rank}A\ge2$ and that $B$ is not a scalar multiple of $A$.
-If every pair $Ac,Bc$ were dependent, choose $c_1,c_2$ with $Ac_1,Ac_2$ independent.
-Write $Bc_i=\lambda_iAc_i$; the dependence of $B(c_1+c_2)$ on $A(c_1+c_2)$ forces $\lambda_1=\lambda_2$.
-For any $c$ write $Ac=\alpha Ac_1+\beta Ac_2$.
-Then $d=c-\alpha c_1-\beta c_2$ lies in $\ker A$.
-Writing $Bd=\delta Ac_1$ and testing $B(d+c_i)$ gives $Bd=0$.
-Hence $B=\lambda_1A$, a contradiction.
+If every pair $Ac,Bc$ were dependent, we prove that $B$ is a scalar multiple of $A$.
+First, if $Ac=0$ then $Bc=0$: otherwise choose $d$ with $Ad\notin K Bc$ (possible because $\operatorname{rank}A\ge2$); writing $Bd=\lambda Ad$, the dependence of $B(d+c)$ on $A(d+c)=Ad$ forces $Bc$ to be a multiple of $Ad$, a contradiction.
+Choose a basis $v_1,\dots,v_r$ of $\operatorname{Im}A$ with $r\ge2$ and vectors $c_i$ with $Ac_i=v_i$.
+Write $Bc_i=\lambda_i v_i$.
+For $i<j$, the dependence of $B(c_i+c_j)$ on $A(c_i+c_j)=v_i+v_j$ gives $\lambda_i=\lambda_j$.
+Hence all $\lambda_i$ equal one $\lambda$.
+For any $c$, write $Ac=\sum_i\alpha_i v_i$; then $c-\sum_i\alpha_i c_i\in\ker A$, so $Bc=\lambda Ac$ and $B=\lambda A$, a contradiction.
 Thus there is $c$ with $Ac,Bc$ independent.
 Choose $a$ with $a^{\mathsf T}Ac=1$ and $a^{\mathsf T}Bc=b$; then $C=\Phi(a,c)$ satisfies $\sigma(C)=1$, $\mu(C)=b$ and $\operatorname{rank}C\le2$.
 
@@ -334,6 +335,14 @@ Indeed, $S_\sigma$ is nonempty by the local case with an auxiliary functional in
 If a functional $\tau$ vanishes on $S_\sigma$, then either $\tau$ is a scalar multiple of $\sigma$, and then $\tau=0$ because $S_\sigma\ne\varnothing$, or the local case with $b=1$ gives a point of $S_\sigma$ where $\tau=1$.
 Hence the dual annihilator of $\operatorname{span}S_\sigma$ is zero, and $\operatorname{span}S_\sigma=K_S$.
 
+For $C\in S_\sigma$ write $C=UV^{\mathsf T}$ with $U,V\in M_{5\times2}(K)$.
+For $\Phi\in M_{5\times2}(K)$ and $\Psi\in M_{2\times5}(K)$ put
+\[
+z(C,\Phi,\Psi)=\begin{pmatrix}C&C\Phi\\ \Psi C&\Psi C\Phi\end{pmatrix}
+=\binom{U}{\Psi U}\begin{pmatrix}V^{\mathsf T}&V^{\mathsf T}\Phi\end{pmatrix}.
+\]
+Then $z(C,\Phi,\Psi)\in V_K$, it has rank at most two, and $\sigma(\operatorname{topLeft}z(C,\Phi,\Psi))=1$.
+
 Suppose that $\nu$ vanishes on the three border terms
 $\operatorname{embA}(C\Phi)$, $\operatorname{embB}(\Psi C)$ and $\operatorname{embD}(\Psi C\Phi)$
 for all $C\in S_\sigma$ and all $\Phi\in M_{5\times2}(K)$, $\Psi\in M_{2\times5}(K)$.
@@ -360,7 +369,10 @@ If $S_{\bar\sigma}$ is nonempty, choose $\lambda$ independent of $\bar\sigma$ an
 Then $\lambda$ is constant on the rank-at-most-two completions, with value $c$.
 The affine subspace $\{\bar\sigma=1,\lambda=c+1\}$ has codimension two and avoids $R_{\le2}(A)$.
 
-For the forward implication, let $T=\{M\in V_K:\pi(M)=b\}$ be an affine codimension-two subspace that avoids $R_{\le2}(A)$, where $\pi:V_K\twoheadrightarrow K^2$ is onto and $b\ne0$.
+For the forward implication, suppose that $V_K$ contains an affine subspace of dimension at least $42$ that avoids $R_{\le2}(A)$.
+Take an affine subspace $T$ of dimension $42$ inside it.
+Then $T$ has codimension two in $V_K$, so $T=\{M\in V_K:\pi(M)=b\}$ for a surjection $\pi:V_K\twoheadrightarrow K^2$ and $b\in K^2$.
+Since $T$ avoids $R_{\le2}(A)$ and $0$ has rank at most two, we have $b\ne0$.
 Let $W_1=\pi(V_K^{(1)})$.
 Images of two rank-one matrices cannot be independent, because a combination would give $b$ and have rank at most two.
 So $\dim W_1\le1$.
