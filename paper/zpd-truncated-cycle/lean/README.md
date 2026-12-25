@@ -1,5 +1,5 @@
 # Lean formalization of zpd-truncated-cycle
 
-No per-paper Lean declaration exists yet. The program foundation is `lean/Research/Zpd/Foundation.lean` in the research repository. It defines `IsZPDAlgebra`, `IsTwoSidedZPDAlgebra`, `Z2TwoSided` and `twoSidedMulMap`, proves the tensor criterion `isTwoSidedZPD_iff_ker_eq`, and proves `isZPD_of_generatedByIdempotents` (Brešar Theorem 2.15). The file builds with Lean 4.36.0 and Mathlib v4.36.0.
+The paper is formalized in full in the Lean library under `lean/Research/Zpd/`: `TruncatedCycle.lean`, `TruncatedCyclePhi.lean`, `TruncatedCycleExact.lean` and the paper wrapper `PaperTruncatedCycle.lean`. All 10 theorem, proposition and corollary items are proved: the functional `Phi_q`, its vanishing on two-sided zero pairs, the witness `t_q`, the failure of two-sided zero-product determination, the multiplication and rank formulas, the `W_0` bound, and `thm:exact-ranks`. The proof of `thm:exact-ranks` holds for every field when `q ∈ {2,3,4,5,6}`, stronger than the paper's table over `F₂`, `F₃` and `Q`.
 
-The formalization debt of this paper is recorded in `ledger/projects/zpd-truncated-cycle/formalization-debt.md`.
+The OMM reproduction `bash results/scripts/p66_repro.sh` audits 239 explicit declarations (227 with axioms and 12 without); every axiom set lies inside `{propext, Classical.choice, Quot.sound}` with no `sorryAx`, the token scan is clean, and the build exits 0. The full declaration map is in `ledger/projects/zpd-truncated-cycle/formalization-debt.md`.

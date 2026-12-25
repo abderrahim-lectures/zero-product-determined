@@ -38,6 +38,10 @@ The program Lean foundation lives in the research repository at `lean/Research/Z
 
 `lean/Research/Zpd/Dim7Paper.lean`, `Dim7Kernels.lean`, `Dim7Opposite.lean`, `Dim7Invariants.lean`, `Dim7Exact.lean`, `Dim7Upper.lean`, `Dim7TypeB.lean`, `Dim7TypeC.lean` and `PaperAffineRankDim7.lean` formalize `zpd-affine-rank-dim7` in part: 3 of the 8 numbered theorem, proposition and corollary items are proved (`thm:typeA`, `thm:typeB`, `thm:typeC`), 1 is partial (`thm:kernels`) and 4 are missing (`thm:nonnilpotent`, `thm:nilpotent`, `thm:main`, `prop:independence`). `Dim7Exact.lean` introduces the corrected invariant `AvoidsV` and `mA` and keeps the legacy `ZpdPaper.m`. The OMM reproduction `bash results/scripts/dim7_repro.sh` audits 204 declarations with every axiom set inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`; the targeted build exits 0.
 
+`lean/Research/Zpd/Dim8NonSplit.lean`, `Dim8Models.lean`, `Dim8Derivation.lean`, `Dim8Quadratic.lean`, `Dim8Defects.lean`, `Dim8QD.lean` and `PaperDim8NonSplit.lean` formalize `zpd-dim8-nonsplit` in part: 8 of the 15 theorem, proposition and corollary items are proved (`thm:d8`, `thm:qd`, `thm:finite-idempotent`), 1 is partial (`prop:simple`) and 6 are missing. The OMM audit covers 323 declarations (321 with axioms, 2 without), all axiom sets inside `{propext, Classical.choice, Quot.sound}`, with no `sorryAx`; the build exits 0.
+
+`lean/Research/Zpd/TruncatedCycle.lean`, `TruncatedCyclePhi.lean`, `TruncatedCycleExact.lean` and `PaperTruncatedCycle.lean` formalize `zpd-truncated-cycle` in full: all 10 theorem, proposition and corollary items are proved, and `thm:exact-ranks` holds for every field when `q ∈ {2,3,4,5,6}`. The OMM audit covers 239 declarations (227 with axioms, 12 without), all axiom sets inside `{propext, Classical.choice, Quot.sound}`, with no `sorryAx`; the build exits 0.
+
 This public folder mirrors the Lean modules for the program papers under `lean/Research/Zpd/`.
 
 Toolchain: Lean `leanprover/lean4:v4.37.0`, Mathlib `v4.37.0`, TauCeti `v4.37.0`.
@@ -100,9 +104,11 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/Dim7TypeB.lean`
 - `Research/Zpd/Dim7TypeC.lean`
 - `Research/Zpd/Dim7Upper.lean`
+- `Research/Zpd/Dim8Defects.lean`
 - `Research/Zpd/Dim8Derivation.lean`
 - `Research/Zpd/Dim8Models.lean`
 - `Research/Zpd/Dim8NonSplit.lean`
+- `Research/Zpd/Dim8QD.lean`
 - `Research/Zpd/Dim8Quadratic.lean`
 - `Research/Zpd/Foundation.lean`
 - `Research/Zpd/FzpdBaseChange.lean`
@@ -191,6 +197,8 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/PaperTruncatedCycle.lean`
 - `Research/Zpd/PaperZadModules.lean`
 - `Research/Zpd/TruncatedCycle.lean`
+- `Research/Zpd/TruncatedCycleExact.lean`
+- `Research/Zpd/TruncatedCyclePhi.lean`
 - `Research/Zpd/ZadBase.lean`
 - `Research/Zpd/ZadCalculus.lean`
 - `Research/Zpd/ZadClosure.lean`
