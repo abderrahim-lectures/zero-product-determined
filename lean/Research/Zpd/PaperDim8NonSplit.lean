@@ -4,6 +4,16 @@ import Research.Zpd.Dim8Derivation
 import Research.Zpd.Dim8Quadratic
 import Research.Zpd.Dim8QD
 import Research.Zpd.PaperChar2
+import Research.Zpd.Dim8Transport
+import Research.Zpd.Dim8DerivObstruction
+import Research.Zpd.Dim8Local
+import Research.Zpd.Dim8Loop
+import Research.Zpd.Dim8Matrix2
+import Research.Zpd.Dim8Duality
+import Research.Zpd.Dim8Counting
+import Research.Zpd.Dim8CensusExistence
+import Research.Zpd.Dim8SimpleSeparable
+import Research.Zpd.Dim8SplitSimple
 
 /-!
 # Paper wrapper: `zpd-dim8-nonsplit.tex`
@@ -101,6 +111,34 @@ theorem paper_lem_quadratic {F L : Type*} [Field F] [Field L] [Algebra F L]
         (∀ x : L, ∃ r s : F, x = algebraMap F L r + algebraMap F L s * α) ∧
         IsPurelyInseparable F L) :=
   quadratic_dichotomy
+
+/-- Proposition `prop:simple`: for a quadratic field extension `L/F`,
+`M₂(L)` is zpd; it is 2-zpd iff `L/F` is separable; and when `L/F` is
+purely inseparable it is not 2-zpd and has defect two. -/
+theorem paper_prop_simple {F L : Type*} [Field F] [Field L] [Algebra F L]
+    [Algebra.IsQuadraticExtension F L] :
+    IsZPDAlgebra (K := F) (A := Matrix (Fin 2) (Fin 2) L) ∧
+      (IsTwoSidedZPDAlgebra (K := F) (A := Matrix (Fin 2) (Fin 2) L) ↔
+        Algebra.IsSeparable F L) ∧
+      (IsPurelyInseparable F L →
+        ¬ IsTwoSidedZPDAlgebra (K := F) (A := Matrix (Fin 2) (Fin 2) L) ∧
+          Module.finrank F (ZpdPaper.W0 F (Matrix (Fin 2) (Fin 2) L)) = 48 ∧
+          ZpdPaper.delta F (Matrix (Fin 2) (Fin 2) L) = 2) := by
+  refine ⟨Models.matrix2_isZPDAlgebra (K := F) (R := L),
+    ZpdSep.paper_prop_simple_twoSided_iff, ?_⟩
+  intro hpure
+  haveI : IsPurelyInseparable F L := hpure
+  have hns : ¬ Algebra.IsSeparable F L :=
+    not_isSeparable_of_isPurelyInseparable (F := F) (L := L)
+  have hchar : CharP F 2 := by
+    rcases quadratic_dichotomy (F := F) (L := L) with hsep | hbranch
+    · exact (hns hsep).elim
+    · exact hbranch.1
+  haveI : CharP F 2 := hchar
+  obtain ⟨-, -, -, -, hW0, hdelta⟩ :=
+    Dim8QD.thm_qd_data (F := F) (D := L)
+  exact ⟨ZpdSep.paper_prop_simple_pure_inseparable_not_twoSided,
+    hW0, hdelta⟩
 
 /-- The `M₂(L)` zpd assertion in Proposition `prop:simple`, and non-2-zpd in
 the purely inseparable case via the derivation of `Dim8Quadratic`. -/

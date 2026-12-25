@@ -66,15 +66,32 @@ def NotSquareClosed (F : Type*) [Field F] : Prop :=
 def IsSemisimpleAlgebra (F A : Type*) [Field F] [Ring A] [Algebra F A] : Prop :=
   IsSemisimpleRing A
 
+/-- The center of a finite-dimensional division `F`-algebra is a field
+(its commutative `CommRing` structure comes from `Subalgebra.center`; every
+nonzero central element is invertible).  This instance lets us state
+separability of the center as `Algebra.IsSeparable F (Subalgebra.center F D)`. -/
+noncomputable instance centerField (F D : Type*) [Field F] [DivisionRing D] [Algebra F D] :
+    Field (Subalgebra.center F D) :=
+  Field.ofIsUnitOrEqZero fun x => by
+    by_cases hx : x = 0
+    · exact Or.inr hx
+    · left
+      have hxval : (x : D) ≠ 0 := fun h => hx (Subtype.ext h)
+      refine ⟨{
+        val := x
+        inv := ⟨(x : D)⁻¹, Set.inv_mem_center x.2⟩
+        val_inv := Subtype.ext (mul_inv_cancel₀ hxval)
+        inv_val := Subtype.ext (inv_mul_cancel₀ hxval) }, rfl⟩
+
 /-- The paper's notion of a separable finite-dimensional algebra:
 a finite direct product of matrix algebras over division algebras whose centers
-are finite separable field extensions of `F`. -/
+are finite separable field extensions of `F`.  The center of each coefficient
+division algebra is its `F`-subalgebra center `Subalgebra.center F (D i)`. -/
 def IsSeparableAlgebra (F : Type u) (A : Type v) [Field F] [Ring A] [Algebra F A] : Prop :=
   ∃ (ι : Type u) (_ : Fintype ι) (n : ι → ℕ) (D : ι → Type v)
     (_ : ∀ i, DivisionRing (D i)) (_ : ∀ i, Algebra F (D i))
     (_ : ∀ i, Module.Finite F (D i))
-    (_ : ∀ i, Algebra F (Subring.center (D i)))
-    (_ : ∀ i, Algebra.IsSeparable F (Subring.center (D i)))
+    (_ : ∀ i, Algebra.IsSeparable F (Subalgebra.center F (D i)))
     (_ : ∀ i, NeZero (n i)),
     Nonempty (A ≃ₐ[F] Π i, Matrix (Fin (n i)) (Fin (n i)) (D i))
 
