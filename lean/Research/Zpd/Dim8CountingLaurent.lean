@@ -979,3 +979,487 @@ end
 
 end Counting
 end ZpdPaper
+
+
+/-!
+# The square-subfield rank of `F₂(u,v) = RatFunc (RatFunc (ZMod 2))`
+
+This file proves `Module.finrank (sqSubfield (RatFunc (RatFunc (ZMod 2))))
+(RatFunc (RatFunc (ZMod 2))) = 4` and the resulting value
+`NFAll (RatFunc (RatFunc (ZMod 2))) = Cardinal.aleph0`, completing the
+countably infinite example of Corollary `cor:examples`.
+-/
+
+open scoped RatFunc
+
+set_option linter.unusedVariables false
+set_option linter.style.haveILetI false
+
+namespace ZpdPaper
+namespace Counting
+
+noncomputable section
+
+/-- The upper rational-function variable `u = X` inside `F₂(u)`. -/
+abbrev ratX : RatFunc (ZMod 2) := RatFunc.X
+
+/-- The two-variable rational-function field `F₂(u,v) = F₂(u)(v)`. -/
+abbrev rat2 : Type := RatFunc (RatFunc (ZMod 2))
+
+/-- The image of `u = X` in `F₂(u,v)`. -/
+def rat2U : rat2 := algebraMap (RatFunc (ZMod 2)) rat2 ratX
+
+/-- The outer variable `v = X` in `F₂(u,v) = RatFunc (F₂(u))`. -/
+abbrev rat2V : rat2 := RatFunc.X
+
+/-- The image in `sqSubfield L` of a square in `sqSubfield K` under an
+injective algebra map of fields.  Here we only need the map
+`K = F₂(u) → L = F₂(u,v)`. -/
+lemma algMap_mem_sqSubfield_rat2 {x : RatFunc (ZMod 2)}
+    (hx : x ∈ sqSubfield (RatFunc (ZMod 2))) :
+    algebraMap (RatFunc (ZMod 2)) rat2 x ∈ sqSubfield rat2 := by
+  rw [mem_sqSubfield, isSquare_iff_exists_sq] at hx ⊢
+  obtain ⟨y, hy⟩ := hx
+  exact ⟨algebraMap (RatFunc (ZMod 2)) rat2 y, by rw [← map_pow, hy]⟩
+
+/-- Every element of `F₂(u,v) = RatFunc (RatFunc (ZMod 2))` is a combination
+of `1`, `u`, `v`, and `u v` with coefficients in the square subfield `F₂(u,v)²`. -/
+lemma ratFunc_ratFunc_decomp (z : rat2) :
+    ∃ A B C D : sqSubfield rat2,
+      z = A.1 + B.1 * rat2U + C.1 * rat2V + D.1 * (rat2U * rat2V) := by
+  classical
+  let K := RatFunc (ZMod 2)
+  let L := RatFunc K
+  let u : L := rat2U
+  let v : L := rat2V
+  let α : Polynomial K →+* L := algebraMap (Polynomial K) L
+  let InSpan : L → Prop := fun w =>
+    ∃ A B C D : sqSubfield L, w = A.1 + B.1 * u + C.1 * v + D.1 * (u * v)
+  have hIn_add : ∀ w₁ w₂ : L, InSpan w₁ → InSpan w₂ → InSpan (w₁ + w₂) := by
+    rintro w₁ w₂ ⟨A₁, B₁, C₁, D₁, rfl⟩ ⟨A₂, B₂, C₂, D₂, rfl⟩
+    refine ⟨A₁ + A₂, B₁ + B₂, C₁ + C₂, D₁ + D₂, ?_⟩
+    simp only [Subfield.coe_add]
+    ring
+  have hIn_mul_v : ∀ w : L, InSpan w → InSpan (w * v) := by
+    rintro w ⟨A, B, C, D, rfl⟩
+    let sv : sqSubfield L := ⟨v ^ 2, mem_sqSubfield.mpr ⟨v, by rw [sq]⟩⟩
+    refine ⟨C * sv, D * sv, A, B, ?_⟩
+    have hsv : sv.1 = v ^ 2 := rfl
+    simp only [Subfield.coe_mul]
+    rw [hsv]
+    ring
+  have hIn_const : ∀ c : K, InSpan (algebraMap K L c) := by
+    intro c
+    obtain ⟨a, b, hab⟩ := ratFunc_eq_sq_add_X_mul_sq c
+    have ha : algebraMap K L a.1 ∈ sqSubfield L := by
+      have ha' : a.1 ∈ sqSubfield K := a.2
+      rw [mem_sqSubfield, isSquare_iff_exists_sq] at ha' ⊢
+      obtain ⟨s, hs⟩ := ha'
+      exact ⟨algebraMap K L s, by rw [← map_pow, hs]⟩
+    have hb : algebraMap K L b.1 ∈ sqSubfield L := by
+      have hb' : b.1 ∈ sqSubfield K := b.2
+      rw [mem_sqSubfield, isSquare_iff_exists_sq] at hb' ⊢
+      obtain ⟨s, hs⟩ := hb'
+      exact ⟨algebraMap K L s, by rw [← map_pow, hs]⟩
+    refine ⟨⟨algebraMap K L a.1, ha⟩, ⟨algebraMap K L b.1, hb⟩, 0, 0, ?_⟩
+    simp only [ZeroMemClass.coe_zero, zero_mul, add_zero]
+    rw [hab, map_add, map_mul]
+    rfl
+  have hpoly : ∀ P : Polynomial K, InSpan (α P) := by
+    intro P
+    induction P using Polynomial.induction_on with
+    | C a =>
+        have hCa : α (Polynomial.C a) = algebraMap K L a := by
+          change algebraMap (Polynomial K) L (Polynomial.C a) = algebraMap K L a
+          rw [Polynomial.C_eq_algebraMap, ← IsScalarTower.algebraMap_apply K (Polynomial K) L a]
+        rw [hCa]
+        exact hIn_const a
+    | add p q hp hq =>
+        have h := hIn_add (α p) (α q) hp hq
+        simpa only [map_add] using h
+    | monomial n a ih =>
+        have hpow : α (Polynomial.C a * Polynomial.X ^ (n + 1)) =
+            α (Polynomial.C a * Polynomial.X ^ n) * v := by
+          rw [pow_succ, ← mul_assoc, map_mul, map_mul, RatFunc.algebraMap_X]
+        rw [hpow]
+        exact hIn_mul_v _ ih
+  let P := z.num
+  let Q := z.denom
+  have hQ : Q ≠ 0 := RatFunc.denom_ne_zero z
+  have hαQ : α Q ≠ 0 := by
+    intro h0
+    exact hQ (RatFunc.algebraMap_injective K (by simpa [α] using h0))
+  have hz : z = α (P * Q) / (α Q) ^ 2 := by
+    have hnum : α P / α Q = z := RatFunc.num_div_denom z
+    rw [← hnum, map_mul]
+    field_simp [hαQ]
+  obtain ⟨A, B, C, D, hABCD⟩ := hpoly (P * Q)
+  let sQ : sqSubfield L := ⟨(α Q) ^ 2, mem_sqSubfield.mpr ⟨α Q, by rw [sq]⟩⟩
+  have hsQval : sQ.1 = (α Q) ^ 2 := rfl
+  have hsQne : sQ ≠ 0 := by
+    intro h0
+    have hval : (α Q) ^ 2 = 0 := by
+      rw [← hsQval, h0]
+      rfl
+    exact pow_ne_zero 2 hαQ hval
+  refine ⟨A * sQ⁻¹, B * sQ⁻¹, C * sQ⁻¹, D * sQ⁻¹, ?_⟩
+  rw [hz, hABCD]
+  simp only [Subfield.coe_mul, Subfield.coe_inv, hsQval]
+  field_simp [pow_ne_zero 2 hαQ]
+  ring
+
+end
+
+end Counting
+end ZpdPaper
+
+namespace ZpdPaper
+namespace Counting
+
+noncomputable section
+
+/-- The one-variable Laurent series field `F₂(u)((v))` over `F₂(u) = RatFunc (ZMod 2)`. -/
+abbrev laurentRat : Type := LaurentSeries (RatFunc (ZMod 2))
+
+/-- The inner variable `u = X` as a constant Laurent series over `F₂(u)`. -/
+def laurentRatInnerU : laurentRat :=
+  HahnSeries.C (RatFunc.X : RatFunc (ZMod 2))
+
+/-- The outer Laurent variable `v = single 1 1`. -/
+def laurentRatOuterU : laurentRat :=
+  HahnSeries.single (1 : ℤ) (1 : RatFunc (ZMod 2))
+
+lemma laurentRatInnerU_mul_coeff (z : laurentRat) (m : ℤ) :
+    (laurentRatInnerU * z).coeff m =
+      (RatFunc.X : RatFunc (ZMod 2)) * z.coeff m := by
+  change (HahnSeries.single (0 : ℤ) (RatFunc.X : RatFunc (ZMod 2)) * z).coeff m =
+    (RatFunc.X : RatFunc (ZMod 2)) * z.coeff m
+  have h := HahnSeries.coeff_single_mul_add
+    (r := (RatFunc.X : RatFunc (ZMod 2))) (x := z) (a := m) (b := (0 : ℤ))
+  have hm : m + (0 : ℤ) = m := by ring
+  rw [← hm, h, hm]
+
+lemma laurentRatOuterU_mul_coeff (z : laurentRat) (m : ℤ) :
+    (laurentRatOuterU * z).coeff m = z.coeff (m - 1) := by
+  change (HahnSeries.single (1 : ℤ) (1 : RatFunc (ZMod 2)) * z).coeff m =
+    z.coeff (m - 1)
+  have h := HahnSeries.coeff_single_mul_add
+    (r := (1 : RatFunc (ZMod 2))) (x := z) (a := m - 1) (b := (1 : ℤ))
+  have h' : (m - 1) + (1 : ℤ) = m := by ring
+  rw [← h', h, one_mul]
+  have hm : m - 1 + (1 : ℤ) - 1 = m - 1 := by ring
+  rw [hm]
+
+lemma mul_laurentRatInnerU_coeff (z : laurentRat) (m : ℤ) :
+    (z * laurentRatInnerU).coeff m =
+      (RatFunc.X : RatFunc (ZMod 2)) * z.coeff m := by
+  rw [mul_comm z laurentRatInnerU, laurentRatInnerU_mul_coeff]
+
+lemma mul_laurentRatOuterU_coeff (z : laurentRat) (m : ℤ) :
+    (z * laurentRatOuterU).coeff m = z.coeff (m - 1) := by
+  rw [mul_comm z laurentRatOuterU, laurentRatOuterU_mul_coeff]
+
+lemma mul_laurentRatInnerU_outerU_coeff (z : laurentRat) (m : ℤ) :
+    (z * (laurentRatInnerU * laurentRatOuterU)).coeff m =
+      (RatFunc.X : RatFunc (ZMod 2)) * z.coeff (m - 1) := by
+  have h1 : z * (laurentRatInnerU * laurentRatOuterU) =
+      laurentRatInnerU * (laurentRatOuterU * z) := by ring
+  rw [h1, laurentRatInnerU_mul_coeff, laurentRatOuterU_mul_coeff]
+
+lemma laurentRat_mem_sqSubfield_odd_coeff_eq_zero
+    {x : laurentRat} (hx : x ∈ sqSubfield laurentRat) (n : ℤ) :
+    x.coeff (n + n + 1) = 0 := by
+  rw [mem_sqSubfield, isSquare_iff_exists_sq] at hx
+  obtain ⟨z, hz⟩ := hx
+  rw [hz, sq]
+  exact coeff_mul_self_add_self_add_one z n
+
+lemma laurentRat_mem_sqSubfield_even_coeff_mem
+    {x : laurentRat} (hx : x ∈ sqSubfield laurentRat) (n : ℤ) :
+    x.coeff (n + n) ∈ sqSubfield (RatFunc (ZMod 2)) := by
+  rw [mem_sqSubfield, isSquare_iff_exists_sq] at hx ⊢
+  obtain ⟨z, hz⟩ := hx
+  exact ⟨z.coeff n, by rw [hz, sq, coeff_mul_self_add_self]⟩
+
+/-- `1`, `u`, `v`, `u v` are linearly independent over the square subfield of
+`F₂(u)((v)) = LaurentSeries (RatFunc (ZMod 2))`. -/
+lemma laurentRat_sq_basis_independent
+    (A B C D : sqSubfield laurentRat)
+    (h : A.1 + B.1 * laurentRatInnerU + C.1 * laurentRatOuterU +
+          D.1 * (laurentRatInnerU * laurentRatOuterU) = 0) :
+    A = 0 ∧ B = 0 ∧ C = 0 ∧ D = 0 := by
+  classical
+  let K := RatFunc (ZMod 2)
+  let L := laurentRat
+  have hA_odd : ∀ n : ℤ, A.1.coeff (n + n + 1) = 0 :=
+    fun n => laurentRat_mem_sqSubfield_odd_coeff_eq_zero A.2 n
+  have hB_odd : ∀ n : ℤ, B.1.coeff (n + n + 1) = 0 :=
+    fun n => laurentRat_mem_sqSubfield_odd_coeff_eq_zero B.2 n
+  have hC_odd : ∀ n : ℤ, C.1.coeff (n + n + 1) = 0 :=
+    fun n => laurentRat_mem_sqSubfield_odd_coeff_eq_zero C.2 n
+  have hD_odd : ∀ n : ℤ, D.1.coeff (n + n + 1) = 0 :=
+    fun n => laurentRat_mem_sqSubfield_odd_coeff_eq_zero D.2 n
+  have hA_even : ∀ n : ℤ, A.1.coeff (n + n) ∈ sqSubfield K :=
+    fun n => laurentRat_mem_sqSubfield_even_coeff_mem A.2 n
+  have hB_even : ∀ n : ℤ, B.1.coeff (n + n) ∈ sqSubfield K :=
+    fun n => laurentRat_mem_sqSubfield_even_coeff_mem B.2 n
+  have hC_even : ∀ n : ℤ, C.1.coeff (n + n) ∈ sqSubfield K :=
+    fun n => laurentRat_mem_sqSubfield_even_coeff_mem C.2 n
+  have hD_even : ∀ n : ℤ, D.1.coeff (n + n) ∈ sqSubfield K :=
+    fun n => laurentRat_mem_sqSubfield_even_coeff_mem D.2 n
+  have hAB : ∀ n : ℤ,
+      A.1.coeff (n + n) = 0 ∧ B.1.coeff (n + n) = 0 := by
+    intro n
+    have hc := congrArg (fun z : L => z.coeff (n + n)) h
+    have hC0 : (C.1 * laurentRatOuterU).coeff (n + n) = 0 := by
+      rw [mul_laurentRatOuterU_coeff]
+      have hodd : (n + n) - 1 = (n - 1) + (n - 1) + 1 := by ring
+      rw [hodd, hC_odd (n - 1)]
+    have hD0 : (D.1 * (laurentRatInnerU * laurentRatOuterU)).coeff (n + n) = 0 := by
+      rw [mul_laurentRatInnerU_outerU_coeff]
+      have hodd : (n + n) - 1 = (n - 1) + (n - 1) + 1 := by ring
+      rw [hodd, hD_odd (n - 1), mul_zero]
+    simp only [HahnSeries.coeff_add, hC0, hD0, mul_laurentRatInnerU_coeff,
+      add_zero] at hc
+    rw [mul_comm (RatFunc.X : K) (B.1.coeff (n + n))] at hc
+    let a : sqSubfield K := ⟨A.1.coeff (n + n), hA_even n⟩
+    let b : sqSubfield K := ⟨B.1.coeff (n + n), hB_even n⟩
+    have hab : a.1 + b.1 * (RatFunc.X : K) = 0 := hc
+    have hsmul : a • (1 : K) + b • (RatFunc.X : K) = 0 := by
+      change a.1 * 1 + b.1 * RatFunc.X = 0
+      rw [mul_one]
+      exact hab
+    have hpair := (LinearIndependent.pair_iff.mp ratFunc_X_linearIndependent) a b hsmul
+    exact ⟨congrArg Subtype.val hpair.1, congrArg Subtype.val hpair.2⟩
+  have hCD : ∀ n : ℤ,
+      C.1.coeff (n + n) = 0 ∧ D.1.coeff (n + n) = 0 := by
+    intro n
+    have hc := congrArg (fun z : L => z.coeff (n + n + 1)) h
+    have hm1 : (n + n + 1) - 1 = n + n := by ring
+    have hA0 : A.1.coeff (n + n + 1) = 0 := hA_odd n
+    have hB0 : (B.1 * laurentRatInnerU).coeff (n + n + 1) = 0 := by
+      rw [mul_laurentRatInnerU_coeff, hB_odd n, mul_zero]
+    simp only [HahnSeries.coeff_add, hA0, hB0, mul_laurentRatOuterU_coeff,
+      mul_laurentRatInnerU_outerU_coeff, hm1, zero_add] at hc
+    rw [mul_comm (RatFunc.X : K) (D.1.coeff (n + n))] at hc
+    let c : sqSubfield K := ⟨C.1.coeff (n + n), hC_even n⟩
+    let d : sqSubfield K := ⟨D.1.coeff (n + n), hD_even n⟩
+    have hcd : c.1 + d.1 * (RatFunc.X : K) = 0 := hc
+    have hsmul : c • (1 : K) + d • (RatFunc.X : K) = 0 := by
+      change c.1 * 1 + d.1 * RatFunc.X = 0
+      rw [mul_one]
+      exact hcd
+    have hpair := (LinearIndependent.pair_iff.mp ratFunc_X_linearIndependent) c d hsmul
+    exact ⟨congrArg Subtype.val hpair.1, congrArg Subtype.val hpair.2⟩
+  have hzero_series : ∀ x : L,
+      (∀ n : ℤ, x.coeff (n + n) = 0) →
+      (∀ n : ℤ, x.coeff (n + n + 1) = 0) → x = 0 := by
+    intro x hxe hxo
+    apply HahnSeries.ext
+    funext m
+    rcases int_even_or_odd_form m with ⟨n, rfl⟩ | ⟨n, rfl⟩
+    · rw [hxe n, HahnSeries.coeff_zero]
+    · rw [hxo n, HahnSeries.coeff_zero]
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · apply Subtype.ext
+    apply hzero_series A.1
+    · intro n
+      exact (hAB n).1
+    · exact hA_odd
+  · apply Subtype.ext
+    apply hzero_series B.1
+    · intro n
+      exact (hAB n).2
+    · exact hB_odd
+  · apply Subtype.ext
+    apply hzero_series C.1
+    · intro n
+      exact (hCD n).1
+    · exact hC_odd
+  · apply Subtype.ext
+    apply hzero_series D.1
+    · intro n
+      exact (hCD n).2
+    · exact hD_odd
+
+end
+
+end Counting
+end ZpdPaper
+
+namespace ZpdPaper
+namespace Counting
+
+noncomputable section
+
+/-- The embedding `F₂(u,v) = RatFunc (F₂(u)) → F₂(u)((v)) = LaurentSeries (F₂(u))`. -/
+def rat2ToLaurent : rat2 →+* laurentRat :=
+  letI : Algebra rat2 laurentRat :=
+    RatFunc.liftAlgebra (RatFunc (ZMod 2)) laurentRat
+  algebraMap rat2 laurentRat
+
+/-- The image of the outer rational variable `v` is the Laurent variable. -/
+lemma rat2ToLaurent_v : rat2ToLaurent rat2V = laurentRatOuterU := by
+  letI : Algebra rat2 laurentRat :=
+    RatFunc.liftAlgebra (RatFunc (ZMod 2)) laurentRat
+  change (algebraMap rat2 laurentRat) RatFunc.X =
+    HahnSeries.single (1 : ℤ) (1 : RatFunc (ZMod 2))
+  exact RatFunc.coe_X (F := RatFunc (ZMod 2))
+
+/-- The image of the inner rational variable `u` is the constant Laurent series `u`. -/
+lemma rat2ToLaurent_u : rat2ToLaurent rat2U = laurentRatInnerU := by
+  letI : Algebra rat2 laurentRat :=
+    RatFunc.liftAlgebra (RatFunc (ZMod 2)) laurentRat
+  have h := RatFunc.coe_coe (F := RatFunc (ZMod 2))
+    (Polynomial.C (RatFunc.X : RatFunc (ZMod 2)))
+  rw [Polynomial.coe_C, PowerSeries.coe_C] at h
+  have hC : (Polynomial.C (RatFunc.X : RatFunc (ZMod 2)) : rat2) = rat2U := by
+    rw [Polynomial.C_eq_algebraMap]
+    change algebraMap (RatFunc (ZMod 2)) rat2 (RatFunc.X : RatFunc (ZMod 2)) =
+      algebraMap (RatFunc (ZMod 2)) rat2 (RatFunc.X : RatFunc (ZMod 2))
+    rfl
+  rw [hC] at h
+  exact h.symm
+
+/-- The embedding of the rational function field into Laurent series is injective. -/
+lemma rat2ToLaurent_injective : Function.Injective rat2ToLaurent := by
+  intro x y hxy
+  have hdiff : rat2ToLaurent (x - y) = 0 := by
+    rw [map_sub, hxy, sub_self]
+  by_contra hne
+  have hz : x - y ≠ 0 := sub_ne_zero.mpr hne
+  have h1 : rat2ToLaurent (x - y) * rat2ToLaurent (x - y)⁻¹ = 1 := by
+    rw [← map_mul, mul_inv_cancel₀ hz, map_one]
+  rw [hdiff, zero_mul] at h1
+  exact zero_ne_one h1
+
+/-- The embedding maps squares of `F₂(u,v)` to squares of `F₂(u)((v))`. -/
+lemma rat2ToLaurent_mem_sqSubfield {x : rat2} (hx : x ∈ sqSubfield rat2) :
+    rat2ToLaurent x ∈ sqSubfield laurentRat := by
+  rw [mem_sqSubfield, isSquare_iff_exists_sq] at hx ⊢
+  obtain ⟨y, hy⟩ := hx
+  exact ⟨rat2ToLaurent y, by rw [← map_pow, hy]⟩
+
+/-- `1`, `u`, `v`, `u v` are linearly independent over the square subfield
+of the rational function field `F₂(u,v)`. -/
+lemma rat2_sq_basis_independent
+    (A B C D : sqSubfield rat2)
+    (h : A.1 + B.1 * rat2U + C.1 * rat2V + D.1 * (rat2U * rat2V) = 0) :
+    A = 0 ∧ B = 0 ∧ C = 0 ∧ D = 0 := by
+  let A' : sqSubfield laurentRat :=
+    ⟨rat2ToLaurent A.1, rat2ToLaurent_mem_sqSubfield A.2⟩
+  let B' : sqSubfield laurentRat :=
+    ⟨rat2ToLaurent B.1, rat2ToLaurent_mem_sqSubfield B.2⟩
+  let C' : sqSubfield laurentRat :=
+    ⟨rat2ToLaurent C.1, rat2ToLaurent_mem_sqSubfield C.2⟩
+  let D' : sqSubfield laurentRat :=
+    ⟨rat2ToLaurent D.1, rat2ToLaurent_mem_sqSubfield D.2⟩
+  have hh : rat2ToLaurent
+      (A.1 + B.1 * rat2U + C.1 * rat2V + D.1 * (rat2U * rat2V)) =
+      rat2ToLaurent 0 := by rw [h]
+  rw [map_zero] at hh
+  have hmap : A'.1 + B'.1 * laurentRatInnerU + C'.1 * laurentRatOuterU +
+      D'.1 * (laurentRatInnerU * laurentRatOuterU) = 0 := by
+    simpa only [map_add, map_mul, rat2ToLaurent_u, rat2ToLaurent_v] using hh
+  obtain ⟨hA, hB, hC, hD⟩ :=
+    laurentRat_sq_basis_independent A' B' C' D' hmap
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · apply Subtype.ext
+    have hAval : rat2ToLaurent A.1 = 0 := by
+      simpa only [ZeroMemClass.coe_zero] using congrArg Subtype.val hA
+    exact rat2ToLaurent_injective (by simpa only [ZeroMemClass.coe_zero, map_zero] using hAval)
+  · apply Subtype.ext
+    have hBval : rat2ToLaurent B.1 = 0 := by
+      simpa only [ZeroMemClass.coe_zero] using congrArg Subtype.val hB
+    exact rat2ToLaurent_injective (by simpa only [ZeroMemClass.coe_zero, map_zero] using hBval)
+  · apply Subtype.ext
+    have hCval : rat2ToLaurent C.1 = 0 := by
+      simpa only [ZeroMemClass.coe_zero] using congrArg Subtype.val hC
+    exact rat2ToLaurent_injective (by simpa only [ZeroMemClass.coe_zero, map_zero] using hCval)
+  · apply Subtype.ext
+    have hDval : rat2ToLaurent D.1 = 0 := by
+      simpa only [ZeroMemClass.coe_zero] using congrArg Subtype.val hD
+    exact rat2ToLaurent_injective (by simpa only [ZeroMemClass.coe_zero, map_zero] using hDval)
+
+/-- `F₂(u,v) = RatFunc (RatFunc (ZMod 2))` has dimension four over its
+square subfield. -/
+theorem finrank_sqSubfield_ratFunc_ratFunc_zmod2 :
+    Module.finrank (sqSubfield rat2) rat2 = 4 := by
+  classical
+  let lin : (Fin 4 → sqSubfield rat2) →ₗ[sqSubfield rat2] rat2 :=
+  { toFun := fun c => (c 0).1 + (c 1).1 * rat2U + (c 2).1 * rat2V +
+        (c 3).1 * (rat2U * rat2V)
+    map_add' := by
+      intro c d
+      change ((c 0).1 + (d 0).1) + ((c 1).1 + (d 1).1) * rat2U +
+          ((c 2).1 + (d 2).1) * rat2V +
+          ((c 3).1 + (d 3).1) * (rat2U * rat2V) =
+        ((c 0).1 + (c 1).1 * rat2U + (c 2).1 * rat2V +
+          (c 3).1 * (rat2U * rat2V)) +
+        ((d 0).1 + (d 1).1 * rat2U + (d 2).1 * rat2V +
+          (d 3).1 * (rat2U * rat2V))
+      ring
+    map_smul' := by
+      intro t c
+      change (t * c 0).1 + (t * c 1).1 * rat2U +
+          (t * c 2).1 * rat2V + (t * c 3).1 * (rat2U * rat2V) =
+        t.1 * ((c 0).1 + (c 1).1 * rat2U + (c 2).1 * rat2V +
+          (c 3).1 * (rat2U * rat2V))
+      simp only [Subfield.coe_mul]
+      ring }
+  have hlinj : Function.Injective lin := by
+    intro c d hcd
+    have hdiff : lin (c - d) = 0 := by
+      rw [map_sub, hcd, sub_self]
+    have hval : ((c - d) 0).1 + ((c - d) 1).1 * rat2U +
+        ((c - d) 2).1 * rat2V +
+        ((c - d) 3).1 * (rat2U * rat2V) = 0 := hdiff
+    obtain ⟨h0, h1, h2, h3⟩ := rat2_sq_basis_independent _ _ _ _ hval
+    funext i
+    fin_cases i
+    · have h0' : c 0 - d 0 = 0 := by
+        simpa only [Pi.sub_apply] using h0
+      exact sub_eq_zero.mp h0'
+    · have h1' : c 1 - d 1 = 0 := by
+        simpa only [Pi.sub_apply] using h1
+      exact sub_eq_zero.mp h1'
+    · have h2' : c 2 - d 2 = 0 := by
+        simpa only [Pi.sub_apply] using h2
+      exact sub_eq_zero.mp h2'
+    · have h3' : c 3 - d 3 = 0 := by
+        simpa only [Pi.sub_apply] using h3
+      exact sub_eq_zero.mp h3'
+  have hsurj : Function.Surjective lin := by
+    intro z
+    obtain ⟨A, B, C, D, hz⟩ := ratFunc_ratFunc_decomp z
+    refine ⟨![A, B, C, D], ?_⟩
+    change A.1 + B.1 * rat2U + C.1 * rat2V + D.1 * (rat2U * rat2V) = z
+    exact hz.symm
+  let e : (Fin 4 → sqSubfield rat2) ≃ₗ[sqSubfield rat2] rat2 :=
+    LinearEquiv.ofBijective lin ⟨hlinj, hsurj⟩
+  have hrank := e.finrank_eq
+  have hKrank : Module.finrank (sqSubfield rat2) (Fin 4 → sqSubfield rat2) = 4 := by
+    rw [Module.finrank_fintype_fun_eq_card, Fintype.card_fin]
+  rw [hKrank] at hrank
+  exact hrank.symm
+
+/-- The number `N_{F₂(u,v)}` is countably infinite. -/
+theorem NFAll_ratFunc_ratFunc_zmod2 :
+    NFAll (RatFunc (RatFunc (ZMod 2))) = Cardinal.aleph0 := by
+  haveI hcount1 : Countable (RatFunc (ZMod 2)) := countable_ratFunc (K := ZMod 2)
+  haveI hcount2 : Countable (RatFunc (RatFunc (ZMod 2))) :=
+    countable_ratFunc (K := RatFunc (ZMod 2))
+  haveI hinf : Infinite (RatFunc (RatFunc (ZMod 2))) :=
+    infinite_ratFunc (RatFunc (ZMod 2))
+  haveI hcountS : Countable (sqSubfield (RatFunc (RatFunc (ZMod 2)))) :=
+    countable_sqSubfield (RatFunc (RatFunc (ZMod 2)))
+  haveI hinfS : Infinite (sqSubfield (RatFunc (RatFunc (ZMod 2)))) :=
+    infinite_sqSubfield (RatFunc (RatFunc (ZMod 2)))
+  rw [NFAll_eq_NF]
+  exact NF_eq_aleph0_of_finrank_eq_four (RatFunc (RatFunc (ZMod 2)))
+    finrank_sqSubfield_ratFunc_ratFunc_zmod2
+
+end
+
+end Counting
+end ZpdPaper

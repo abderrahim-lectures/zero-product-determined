@@ -37,13 +37,13 @@ The program Lean foundation lives in the research repository at `lean/Research/Z
 
 `lean/Research/Zpd/PaperAffineRankDim7.lean` and the 98 supporting `Dim7*`, `Nil*` and `R4*` modules (99 canonical Dim7 modules in total) formalize `zpd-affine-rank-dim7` v2 in full: all 8 theorem, proposition and corollary items are proved over every field. The nilpotent and non-nilpotent classifications, the 13 model values, the kernel normal forms and the independence statement are proved in the natural-table `Zpd.Dim7.Alg7 K` encoding and in the `K`-valued `Alg7Gen` layer with `ofBasis` for arbitrary based seven-dimensional algebras. The raw `dim C = 6 → IsIso A R6` statement for arbitrary idempotents is refuted by `Dim7R6Counterexample.lean`; the delivered theorems use the radical-lift nilpotent-corner branch. `Dim7Exact.lean` keeps the corrected invariant `AvoidsV` and `mA`. The OMM reproduction `bash results/scripts/dim7_repro.sh` exits 0: the token scan is clean on 99 modules, the targeted build exits 0 (210 jobs), and `results/scripts/dim7_axioms.out` audits 3497 declarations (3488 with axioms, 9 without), all axiom sets inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`.
 
-`lean/Research/Zpd/Dim8NonSplit.lean`, `Dim8Models.lean`, `Dim8Derivation.lean`, `Dim8Quadratic.lean`, `Dim8Defects.lean`, `Dim8QD.lean`, the fifteen new modules `Dim8Transport.lean`, `Dim8DerivObstruction.lean`, `Dim8Local.lean`, `Dim8Loop.lean`, `Dim8Matrix2.lean`, `Dim8Duality.lean`, `Dim8SimpleSeparable.lean`, `Dim8SplitSimple.lean`, `Dim8Mixed.lean`, `Dim8SplitLift.lean`, `Dim8Hochschild.lean`, `Dim8CensusExistence.lean`, `Dim8SimpleCase.lean`, `Dim8Counting.lean`, `Dim8CountingLaurent.lean` and `PaperDim8NonSplit.lean` formalize `zpd-dim8-nonsplit` v2 in part: 9 of the 15 theorem, proposition and corollary items are proved (`thm:idempotent-zpd`, `thm:finite-idempotent`, `thm:quotient-zpd`, `thm:product-2zpd`, `thm:wedderburn-artin`, `thm:radical-nilpotent`, `prop:simple`, `thm:d8`, `thm:qd`), 6 are partial (`thm:simple-separable`, `thm:wedderburn-malcev`, `prop:blocks`, `thm:main-census`, `cor:counts`, `cor:examples`) and 0 are missing. The OMM reproduction `bash results/scripts/lean_dim8_repro.sh` exits 0: the token scan is clean on 19 modules, the targeted `lake build` completes 80 jobs, and the audit covers 860 declarations (857 with axioms, 3 without), all axiom sets inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`.
+`lean/Research/Zpd/PaperDim8NonSplit.lean` and the 31 supporting `Dim8*` modules (32 canonical modules in total) formalize `zpd-dim8-nonsplit` v2 in part: 14 of the 15 theorem, proposition and corollary items are proved (`thm:idempotent-zpd`, `thm:finite-idempotent`, `thm:quotient-zpd`, `thm:product-2zpd`, `thm:simple-separable`, `thm:wedderburn-artin`, `thm:radical-nilpotent`, `thm:wedderburn-malcev`, `prop:simple`, `thm:main-census`, `cor:counts`, `cor:examples`, `thm:d8`, `thm:qd`), 1 is partial (`prop:blocks`) and 0 are missing. The final sync adds the block-exclusion and census modules `Dim8BlocksForward.lean`, `Dim8BlocksMain.lean`, `Dim8BlockInvariants.lean`, `Dim8BlocksHigh.lean`, `Dim8MainProof.lean`, `Dim8AzumayaSeparable.lean`, `Dim8CensusCounting.lean`, `Dim8CentralSimpleZPD.lean`, `Dim8DerivationExtension.lean`, `Dim8FactorReduction.lean`, `Dim8SeparabilityIdempotent.lean`, `Dim8SeparableTower.lean` and `Dim8WedderburnMalcev.lean`, and updates `Dim8CountingLaurent.lean` and `PaperDim8NonSplit.lean`. The OMM reproduction `bash results/scripts/lean_dim8_repro.sh` exits 0: the token scan is clean on 32 modules, the targeted `lake build` completes 191 jobs, and the audit covers 1175 declarations (1161 with axioms, 14 without), all axiom sets inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`.
 
 `lean/Research/Zpd/TruncatedCycle.lean`, `TruncatedCyclePhi.lean`, `TruncatedCycleExact.lean` and `PaperTruncatedCycle.lean` formalize `zpd-truncated-cycle` in full: all 10 theorem, proposition and corollary items are proved, and `thm:exact-ranks` holds for every field when `q ∈ {2,3,4,5,6}`. The OMM audit covers 239 declarations (227 with axioms, 12 without), all axiom sets inside `{propext, Classical.choice, Quot.sound}`, with no `sorryAx`; the build exits 0.
 
 `lean/Research/Zpd/AffineRankMonomialBase.lean` and the other 77 `AffineRankMonomial*.lean` modules, with the paper wrapper `PaperAffineRankMonomial.lean`, formalize `zpd-affine-rank-monomial` v2 in full over the fields used by the paper: all 18 labelled items have proofs, including `paper_lem_kernel_model`, `paper_lem_free_coords`, `paper_lem_lower_40`, `paper_lem_lower_41`, `paper_lem_rankone`, `paper_lem_rankone_V`, `paper_codim2_char2`, `paper_lem_cover11`, `paper_upper41_char2_proved`, `paper_lem_no_border_hit`, `paper_lem_s0_reduction`, `paper_lem_compression`, `paper_prop_s0`, `paper_prop_s1`, `paper_prop_s2`, `paper_f2_upper_proved`, `paper_monomial_main_proved` and `paper_monomial_main_iso_proved`. The paper's border lemma is corrected: `AffineRankMonomialBorder.lean` proves the true first clause `paper_lem_border_first_clause` and the counterexample `border_affine_meets_UB_false`, and `AffineRankMonomialNoBorder7.lean` proves the corrected `no_border_hit_F2`. `AffineRankMonomialGeneralField.lean` proves the slice-hitting property `exists_rank_le_two_hit`, `sliceConstOnZ_of_char2` and the characteristic-two form of `lem:codim2`. The OMM audit covers 2290 declarations (2125 with axioms and 165 without); every axiom set lies inside `{propext, Classical.choice, Quot.sound}` with no `sorryAx` (`bash results/scripts/p65_repro.sh`). The four certificate files `s0min.cnf`, `s0min.lrat`, `z_W_1.cnf` and `z_W_1.cnf.lrat` under `lean/Research/Zpd/` are read by `include_str` in `AffineRankMonomialS0MaskLRAT.lean` and `AffineRankMonomialS1ZeroCore.lean`, and they stay in the same folder as those modules.
 
-`lean/Research/Zpd/FzpdM2Statements.lean`, `FzpdM2StatementsFixes.lean`, `FzpdM2Char2.lean`, `FzpdM2Computation.lean`, `FzpdM2Deg3.lean`, `FzpdM2Cert.lean`, `FzpdM2Cert4.lean`, `FzpdM2Support.lean`, `FzpdM2OrthSetup.lean`, `FzpdM2OrthTriple.lean`, `FzpdM2OrthRel.lean`, `FzpdM2OrthMain.lean`, `FzpdM2TraceIdentity.lean`, `FzpdM2G3Invariance.lean`, `FzpdM2F0Form.lean`, `FzpdM2Intersection.lean`, `FzpdM2V0Words.lean`, `FzpdM2V0Eval.lean`, `FzpdM2V0Semantic.lean`, `FzpdM2V0Dim.lean`, `FzpdM2SwarmWitness.lean`, `FzpdM2SwarmBridge.lean`, `FzpdM2SwarmSymmetry.lean`, `FzpdM2SwarmLedgerBugs.lean`, `FzpdM2Deg4Squarefree.lean`, `FzpdM2LieBoundary.lean`, `FzpdM2LiePlane.lean`, `FzpdBaseChange.lean` and `PaperFzpdM2.lean` (29 modules) formalize `zpd-fzpd-m2` v3 in part: 5 of the 36 numbered theorem, proposition and corollary items are proved (`thm:char2-family`, `thm:lie-plane`, `cor:lie-count`, `cor:deg4-rf4`, `thm:deg4-squarefree`), 31 remain statement only and 0 are partial. Supporting lemmas proved include `lem:rank-criterion`, `lem:monotonicity`, `lem:image-rank`, `lem:symmetry` (corrected), `lem:deg4-trace-equiv`, `lem:deg4-scalar`, `lem:v0-criterion`, `lem:trace-identity`, `lem:orth-triple` (416-orthogonal-triple certificate), `lem:F0-form`, `lem:intersection` and `lem:v0-dim`. `FzpdM2StatementsFixes.lean` adds the missing `cor:char2-invariant` statement and corrects the Lean statement ledger: the orbit actions, the zero-class-excluded projective orbit counts (paper numbers 129 and 691 unchanged), the symmetry action and `Statement_diagonal_slices_fixed`. The paper's statements and numbers are unchanged; the defects were in the Lean statement ledger. The OMM reproduction `bash results/scripts/fzpd_m2_repro.sh` exits 0: the token scan is clean on 19 modules, the scoped `lake build` exits 0 (62 jobs), and `results/scripts/fzpd_m2_axioms.out` prints 289 audited declarations (286 with axioms, 3 without) with every axiom set inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`.
+`lean/Research/Zpd/FzpdM2Statements.lean`, `FzpdM2StatementsFixes.lean`, `FzpdM2Char2.lean`, `FzpdM2Computation.lean`, `FzpdM2Deg3.lean`, `FzpdM2Cert.lean`, `FzpdM2Cert4.lean`, `FzpdM2Support.lean`, `FzpdM2OrthSetup.lean`, `FzpdM2OrthTriple.lean`, `FzpdM2OrthRel.lean`, `FzpdM2OrthMain.lean`, `FzpdM2TraceIdentity.lean`, `FzpdM2G3Invariance.lean`, `FzpdM2F0Form.lean`, `FzpdM2Intersection.lean`, `FzpdM2F2Extend.lean`, `FzpdM2V0Words.lean`, `FzpdM2V0Eval.lean`, `FzpdM2V0Semantic.lean`, `FzpdM2V0Dim.lean`, `FzpdM2SwarmWitness.lean`, `FzpdM2SwarmBridge.lean`, `FzpdM2SwarmSymmetry.lean`, `FzpdM2SwarmLedgerBugs.lean`, `FzpdM2Deg4Squarefree.lean`, `FzpdM2LieBoundary.lean`, `FzpdM2LiePlane.lean`, `FzpdBaseChange.lean` and `PaperFzpdM2.lean` (30 modules) formalize `zpd-fzpd-m2` v3 in part: 6 of the 36 numbered theorem, proposition and corollary items are proved (`thm:char2-family`, `thm:lie-plane`, `cor:lie-count`, `cor:deg4-rf4`, `thm:deg4-squarefree`, `prop:f2-extend` in its corrected form), 30 remain statement only and 0 are partial. Supporting lemmas proved include `lem:rank-criterion`, `lem:monotonicity`, `lem:image-rank`, `lem:symmetry` (corrected), `lem:deg4-trace-equiv`, `lem:deg4-scalar`, `lem:v0-criterion`, `lem:trace-identity`, `lem:orth-triple` (416-orthogonal-triple certificate), `lem:F0-form`, `lem:intersection` and `lem:v0-dim`. `FzpdM2StatementsFixes.lean` adds the missing `cor:char2-invariant` statement and corrects the Lean statement ledger: the orbit actions, the zero-class-excluded projective orbit counts (paper numbers 129 and 691 unchanged), the symmetry action and `Statement_diagonal_slices_fixed`. The paper's statements and numbers are unchanged; the defects were in the Lean statement ledger. The OMM reproduction `bash results/scripts/fzpd_m2_repro.sh` exits 0: the token scan is clean on 20 modules, the scoped `lake build` exits 0 (64 jobs), and `results/scripts/fzpd_m2_axioms.out` prints 378 audited declarations (367 with axioms, 11 without) with every axiom set inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`.
 
 This public folder mirrors the Lean modules for the program papers under `lean/Research/Zpd/`.
 
@@ -281,27 +281,40 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/Dim7TypeB.lean`
 - `Research/Zpd/Dim7TypeC.lean`
 - `Research/Zpd/Dim7Upper.lean`
+- `Research/Zpd/Dim8AzumayaSeparable.lean`
+- `Research/Zpd/Dim8BlockInvariants.lean`
+- `Research/Zpd/Dim8BlocksForward.lean`
+- `Research/Zpd/Dim8BlocksHigh.lean`
+- `Research/Zpd/Dim8BlocksMain.lean`
+- `Research/Zpd/Dim8CensusCounting.lean`
 - `Research/Zpd/Dim8CensusExistence.lean`
+- `Research/Zpd/Dim8CentralSimpleZPD.lean`
 - `Research/Zpd/Dim8Counting.lean`
 - `Research/Zpd/Dim8CountingLaurent.lean`
 - `Research/Zpd/Dim8Defects.lean`
 - `Research/Zpd/Dim8DerivObstruction.lean`
 - `Research/Zpd/Dim8Derivation.lean`
+- `Research/Zpd/Dim8DerivationExtension.lean`
 - `Research/Zpd/Dim8Duality.lean`
+- `Research/Zpd/Dim8FactorReduction.lean`
 - `Research/Zpd/Dim8Hochschild.lean`
 - `Research/Zpd/Dim8Local.lean`
 - `Research/Zpd/Dim8Loop.lean`
+- `Research/Zpd/Dim8MainProof.lean`
 - `Research/Zpd/Dim8Matrix2.lean`
 - `Research/Zpd/Dim8Mixed.lean`
 - `Research/Zpd/Dim8Models.lean`
 - `Research/Zpd/Dim8NonSplit.lean`
 - `Research/Zpd/Dim8QD.lean`
 - `Research/Zpd/Dim8Quadratic.lean`
+- `Research/Zpd/Dim8SeparabilityIdempotent.lean`
+- `Research/Zpd/Dim8SeparableTower.lean`
 - `Research/Zpd/Dim8SimpleCase.lean`
 - `Research/Zpd/Dim8SimpleSeparable.lean`
 - `Research/Zpd/Dim8SplitLift.lean`
 - `Research/Zpd/Dim8SplitSimple.lean`
 - `Research/Zpd/Dim8Transport.lean`
+- `Research/Zpd/Dim8WedderburnMalcev.lean`
 - `Research/Zpd/Foundation.lean`
 - `Research/Zpd/FzpdBaseChange.lean`
 - `Research/Zpd/FzpdM2Cert.lean`
@@ -311,6 +324,7 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/FzpdM2Deg3.lean`
 - `Research/Zpd/FzpdM2Deg4Squarefree.lean`
 - `Research/Zpd/FzpdM2F0Form.lean`
+- `Research/Zpd/FzpdM2F2Extend.lean`
 - `Research/Zpd/FzpdM2G3Invariance.lean`
 - `Research/Zpd/FzpdM2Intersection.lean`
 - `Research/Zpd/FzpdM2LieBoundary.lean`

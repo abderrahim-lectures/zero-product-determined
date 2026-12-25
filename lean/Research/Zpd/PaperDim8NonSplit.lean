@@ -11,9 +11,16 @@ import Research.Zpd.Dim8Loop
 import Research.Zpd.Dim8Matrix2
 import Research.Zpd.Dim8Duality
 import Research.Zpd.Dim8Counting
+import Research.Zpd.Dim8CensusCounting
+import Research.Zpd.Dim8FactorReduction
+import Research.Zpd.Dim8AzumayaSeparable
+import Research.Zpd.Dim8WedderburnMalcev
+import Research.Zpd.Dim8SeparabilityIdempotent
+import Research.Zpd.Dim8CentralSimpleZPD
 import Research.Zpd.Dim8CensusExistence
 import Research.Zpd.Dim8SimpleSeparable
 import Research.Zpd.Dim8SplitSimple
+import Research.Zpd.Dim8MainProof
 
 /-!
 # Paper wrapper: `zpd-dim8-nonsplit.tex`
@@ -242,6 +249,122 @@ theorem paper_thm_qd {F D : Type*} [Field F] [Field D] [Algebra F D] [CharP F 2]
       Module.finrank F (ZpdPaper.W0 F (Matrix (Fin 2) (Fin 2) D)) = 48 ∧
       ZpdPaper.delta F (Matrix (Fin 2) (Fin 2) D) = 2 :=
   Dim8QD.thm_qd_data (F := F) (D := D)
+
+
+/-- Theorem `thm:wedderburn-malcev` (Drozd--Kirichenko): if the quotient
+`A / rad A` is separable (in the paper's sense, a finite product of matrix
+algebras over division algebras with separable centers), then a lifting
+exists and any two liftings are unipotently conjugate.
+
+The conjugate is packaged as a unit `u : Aˣ` with `u - 1 ∈ rad A` nilpotent;
+the statement is characteristic-free. -/
+theorem paper_thm_wedderburn_malcev {F A : Type*} [Field F] [Ring A] [Algebra F A]
+    [FiniteDimensional F A]
+    (hsep : ZpdPaper.IsSeparableAlgebra F (A ⧸ Ring.jacobson A)) :
+    (∃ ε : (A ⧸ Ring.jacobson A) →ₐ[F] A,
+        (Ideal.Quotient.mkₐ F (Ring.jacobson A)).comp ε =
+          AlgHom.id F (A ⧸ Ring.jacobson A)) ∧
+    (∀ ε₁ ε₂ : (A ⧸ Ring.jacobson A) →ₐ[F] A,
+        (Ideal.Quotient.mkₐ F (Ring.jacobson A)).comp ε₁ =
+          AlgHom.id F (A ⧸ Ring.jacobson A) →
+        (Ideal.Quotient.mkₐ F (Ring.jacobson A)).comp ε₂ =
+          AlgHom.id F (A ⧸ Ring.jacobson A) →
+        ∃ u : Aˣ, (u : A) - 1 ∈ Ring.jacobson A ∧ IsNilpotent ((u : A) - 1) ∧
+          ∀ b : A ⧸ Ring.jacobson A,
+            ε₂ b = (u : A) * ε₁ b * ((u⁻¹ : Aˣ) : A)) := by
+  classical
+  let J : Ideal A := Ring.jacobson A
+  by_cases hN : Nontrivial A
+  · haveI : Nontrivial A := hN
+    let π : A →ₐ[F] (A ⧸ J) := Ideal.Quotient.mkₐ F J
+    have hsurj : Function.Surjective π := Ideal.Quotient.mkₐ_surjective F J
+    have hnil : IsNilpotent (RingHom.ker (π : A →+* (A ⧸ J))) := by
+      have hJ : IsNilpotent J :=
+        (PaperDim8.paper_thm_radical_nilpotent (F := F) (A := A)).1
+      rwa [show RingHom.ker (π : A →+* (A ⧸ J)) = J from Ideal.Quotient.mkₐ_ker F J]
+    haveI : Nontrivial (A ⧸ J) := by
+      rw [Ideal.Quotient.nontrivial_iff]
+      exact ne_of_lt (Ring.jacobson_lt_top (R := A))
+    have hsepIdem : ZpdHoch.HasSeparabilityIdempotent F (A ⧸ J) :=
+      Zpd.SepComposite.hasSeparabilityIdempotent_of_isSeparableAlgebra hsep
+    refine ⟨?_, ?_⟩
+    · exact ZpdWM.exists_section_of_isNilpotent_of_hasSeparabilityIdempotent
+        π hsurj hnil hsepIdem
+    · intro ε₁ ε₂ hε₁ hε₂
+      obtain ⟨u, v, huJ, hvJ, hu_nil, huv, hvu, hconj⟩ :=
+        ZpdWM.exists_unipotent_conjugate_lifts_of_isNilpotent_of_hasSeparabilityIdempotent
+          π (AlgHom.id F (A ⧸ J)) ε₁ ε₂ hε₁ hε₂ hnil hsepIdem
+      have huJ' : u - 1 ∈ J := by
+        simpa only [π, Ideal.Quotient.mkₐ_ker] using huJ
+      let U : Aˣ := { val := u, inv := v, val_inv := huv, inv_val := hvu }
+      have hUval : (U : A) = u := rfl
+      have hinv : ((U⁻¹ : Aˣ) : A) = v := rfl
+      refine ⟨U, ?_, ?_, ?_⟩
+      · simpa only [hUval] using huJ'
+      · simpa only [hUval] using hu_nil
+      · intro b
+        rw [hconj b, hinv, hUval]
+  · haveI : Subsingleton A := not_nontrivial_iff_subsingleton.mp hN
+    refine ⟨?_, ?_⟩
+    · let ε0 : (A ⧸ J) →ₐ[F] A :=
+        AlgHom.ofLinearMap (0 : (A ⧸ J) →ₗ[F] A)
+          (Subsingleton.elim _ _) (fun _ _ => Subsingleton.elim _ _)
+      refine ⟨ε0, ?_⟩
+      ext b
+      exact Subsingleton.elim _ _
+    · intro ε₁ ε₂ hε₁ hε₂
+      refine ⟨1, ?_, ?_, ?_⟩
+      · simp only [Units.val_one, sub_self]
+        exact J.zero_mem
+      · simp only [Units.val_one, sub_self]
+        exact ⟨1, by simp only [pow_one]⟩
+      · intro b
+        exact Subsingleton.elim _ _
+
+
+/-- Theorem `thm:simple-separable` for `M_n(D)` (`n ≥ 2`): over a field `F`,
+`M_n(D)` is two-sided zero product determined iff the center of the division
+algebra `D` is a finite separable field extension of `F`.  By
+Wedderburn--Artin this is the non-division finite-dimensional simple case. -/
+theorem paper_thm_simple_separable_matrix {F D : Type*} [Field F] [DivisionRing D]
+    [Algebra F D] [FiniteDimensional F D] {n : ℕ} (hn : 2 ≤ n) :
+    IsTwoSidedZPDAlgebra (K := F) (A := Matrix (Fin n) (Fin n) D) ↔
+      Algebra.IsSeparable F (Subalgebra.center F D) :=
+  Zpd.CentralSimpleZPD.matrix_isTwoSidedZPDAlgebra_iff_center_isSeparable
+    (F := F) (D := D) hn
+
+/-- Theorem `thm:main-census`: for an eight-dimensional unital associative
+`F`-algebra whose semisimple quotient is not of the form `F^k`, being zpd and
+not 2-zpd is equivalent to being one of the two exceptional families `D₈` or
+`Q_D` with `D/F` purely inseparable quadratic. -/
+theorem paper_thm_main_census {F A : Type u} [Field F] [Ring A] [Algebra F A]
+    [FiniteDimensional F A] (hdim : Module.finrank F A = 8)
+    (hns : ∀ k : ℕ, ¬ Nonempty ((A ⧸ Ring.jacobson A) ≃ₐ[F] (Fin k → F))) :
+    (IsZPDAlgebra (K := F) (A := A) ∧
+        ¬ IsTwoSidedZPDAlgebra (K := F) (A := A)) ↔
+      ZpdPaper.CensusCounting.MainCensusException F A := by
+  constructor
+  · rintro ⟨hzpd, hnot2⟩
+    let x : ZpdPaper.CensusCounting.FailureAlgebra F :=
+      { carrier := A
+        ring := inferInstance
+        algebra := inferInstance
+        finite := inferInstance
+        finrank_eq := hdim
+        hzpd := hzpd
+        hnot2 := hnot2
+        hnonsplit := hns }
+    exact (Zpd.Dim8MainProof.mainCensusForward_proof (F := F)) x
+  · intro h
+    exact ZpdPaper.isZPD_and_not_twoSided_of_mainCensusExceptions h
+
+/-- Corollary `cor:counts`: the number of isomorphism classes of
+eight-dimensional unital associative `F`-algebras with semisimple quotient
+not of the form `F^k` which are zpd and not 2-zpd equals `1 + N_F`. -/
+theorem paper_cor_counts {F : Type u} [Field F] :
+    Cardinal.mk (ZpdPaper.CensusCounting.FailureClass F) =
+      1 + Cardinal.lift.{u + 1} (ZpdPaper.Counting.NFAll F) :=
+  Zpd.Dim8MainProof.counts_proof (F := F)
 
 end PaperDim8
 end Zpd
