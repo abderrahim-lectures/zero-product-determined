@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://abderrahim-lectures.github.io/zero-product-determined/sitemap.xml

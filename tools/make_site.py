@@ -14,6 +14,8 @@ REPO = Path(__file__).resolve().parent.parent
 KATEX_JS = REPO / "tools" / "vendor" / "katex.min.js"
 
 TITLE = "Zero Product Determined Algebras: the algebraic program"
+SITE_URL = "https://abderrahim-lectures.github.io/zero-product-determined/"
+META_DESC = "Zero-product-determined algebras: definitions, open questions, Lean proofs and 19 research papers by Abderrahim Adrabi."
 SUBTITLE = (
     "A research program on the algebraic theory of zero-product-determined algebras, "
     "built from Matej Brešar's monograph and the algebraic literature. Banach-algebra theory "
@@ -884,6 +886,27 @@ def main():
         )
     references_html = '<ol class="refs">' + "".join(ref_items) + "</ol>"
 
+    paper_items = []
+    for i, (ptitle, axurl, pdf) in enumerate(PAPERS, 1):
+        purl = axurl or f"https://github.com/abderrahim-lectures/zero-product-determined/blob/main/pdf/{pdf}"
+        plain = re.sub(r"\$[^$]*\$", "", ptitle).strip()
+        paper_items.append({"@type": "ListItem", "position": i, "url": purl, "name": plain})
+    json_ld = json.dumps({
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "WebSite", "@id": SITE_URL + "#website", "url": SITE_URL,
+             "name": "Zero Product Determined Algebras", "description": META_DESC,
+             "author": {"@id": SITE_URL + "#person"}},
+            {"@type": "Person", "@id": SITE_URL + "#person", "name": "Abderrahim Adrabi",
+             "url": SITE_URL,
+             "sameAs": ["https://orcid.org/0000-0001-5003-4047", "https://github.com/abderrahim-lectures"],
+             "affiliation": {"@type": "CollegeOrUniversity", "name": "Mohammed V University in Rabat"}},
+            {"@type": "CollectionPage", "@id": SITE_URL + "#page", "url": SITE_URL,
+             "name": TITLE, "description": META_DESC, "isPartOf": {"@id": SITE_URL + "#website"},
+             "about": {"@type": "Thing", "name": "Zero-product-determined algebras"},
+             "mainEntity": {"@type": "ItemList", "numberOfItems": len(paper_items), "itemListElement": paper_items}},
+        ],
+    }, ensure_ascii=False).replace("</", "<\\/")
     page = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -892,10 +915,20 @@ def main():
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#080c0a">
 <title>{esc(TITLE)}</title>
-<meta name="description" content="An algebraic research program on zero-product-determined algebras: definitions, 20 open questions and a series of papers.">
+<meta name="description" content="{esc(META_DESC)}">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="{SITE_URL}">
 <meta property="og:title" content="{esc(TITLE)}">
-<meta property="og:description" content="A research program on the algebraic theory of zero-product-determined algebras.">
+<meta property="og:description" content="{esc(META_DESC)}">
 <meta property="og:type" content="website">
+<meta property="og:url" content="{SITE_URL}">
+<meta property="og:site_name" content="Zero Product Determined Algebras">
+<meta property="og:image" content="{SITE_URL}assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(TITLE)}">
+<meta name="twitter:description" content="{esc(META_DESC)}">
+<meta name="twitter:image" content="{SITE_URL}assets/og-image.png">
+<script type="application/ld+json">{json_ld}</script>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <style>{CSS}</style>
 </head>
@@ -1019,6 +1052,13 @@ def main():
 """
     out = REPO / "docs" / "index.html"
     out.write_text(page, encoding="utf-8")
+    (REPO / "docs" / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8")
+    pdf_urls = [SITE_URL + "pdf/" + f.name for f in sorted((REPO / "pdf").glob("*.pdf"))]
+    sitemap_urls = "".join(f"<url><loc>{html.escape(u)}</loc></url>" for u in [SITE_URL] + pdf_urls)
+    (REPO / "docs" / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        + sitemap_urls + "</urlset>\n", encoding="utf-8")
     print("wrote", out, f"{out.stat().st_size/1024:.0f} KB", "formulas", len(formulas),
           "refs", len(REFERENCES), "papers", n_papers, "lean", n_lean)
     bad = page.count("katex-error") + page.count('<mspace linebreak="newline"></mspace>')
