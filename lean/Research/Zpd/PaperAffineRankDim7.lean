@@ -3,6 +3,12 @@ import Research.Zpd.Dim7Opposite
 import Research.Zpd.Dim7Invariants
 import Research.Zpd.Dim7Paper
 import Research.Zpd.Dim7TypeC
+import Research.Zpd.Dim7Independence
+import Research.Zpd.Dim7ModelMain
+import Research.Zpd.Dim7Classification
+import Research.Zpd.Dim7ClassificationR6
+import Research.Zpd.Dim7GenAssembly
+import Research.Zpd.Dim7GenExtra
 
 /-!
 # Paper wrapper: `zpd-affine-rank-dim7.tex`
@@ -21,11 +27,15 @@ Proved here:
 * the exact values `thm:typeA`, `thm:typeB`, `thm:typeC`
   (`paper_thm_typeA`, `paper_thm_typeB`, `paper_thm_typeC`);
 * the model-level kernel reductions of `thm:kernels`
-  (`paper_thm_kernels_models`).
+  (`paper_thm_kernels_models`);
+* decomposition independence (`prop:independence`, wrapper
+  `paper_prop_independence` on `ZpdDim7Independence`);
+* the exact values `m(A)=41`/`40` for the thirteen explicit models
+  (`paper_thm_main_models` and transfer wrappers, on `ZpdDim7ModelMain`).
 
-The general classification theorems `thm:nonnilpotent` and `thm:nilpotent`,
-the general (non-model) statement of `thm:kernels`, `thm:main` and
-`prop:independence` remain open in Lean; see `results/formalization-status.md`.
+The classification theorems `thm:nonnilpotent` and `thm:nilpotent` and the
+general (non-model) statements of `thm:kernels` and `thm:main` remain open;
+see `results/formalization-status.md`.
 -/
 
 namespace Zpd
@@ -134,6 +144,162 @@ theorem paper_thm_kernels_models {K : Type*} [Field K] :
 
 /-- The 13 explicit model algebra tables (from `Dim7Invariants`). -/
 def modelClassCount : ℕ := 13
+
+
+/-- Model-level exact values of `thm:main`: the thirteen explicit classes. -/
+theorem paper_main_models {K : Type*} [Field K] :
+    Zpd.Dim7.mAlg (Zpd.Dim7.R2 (K := K)) = 41 ∧
+      Zpd.Dim7.mAlg (Zpd.Dim7.R3a (K := K)) = 40 ∧
+      Zpd.Dim7.mAlg (Zpd.Dim7.R3b (K := K)) = 41 ∧
+      Zpd.Dim7.mAlg (Zpd.Dim7.R3c (K := K)) = 41 ∧
+      Zpd.Dim7.mAlg (Zpd.Dim7.R3d (K := K)) = 41 ∧
+      Zpd.Dim7.mAlg (Zpd.Dim7.R4i (K := K)) = 40 ∧
+      Zpd.Dim7.mAlg (Zpd.Dim7.R4p (K := K)) = 40 ∧
+      Zpd.Dim7.mAlg (Zpd.Dim7.R6 (K := K)) = 40 ∧
+      Zpd.Dim7.mAlg (Zpd.Dim7.Nall (K := K)) = 41 ∧
+      Zpd.Dim7.mAlg (Zpd.Dim7.Nmn (K := K)) = 41 ∧
+      Zpd.Dim7.mAlg (Zpd.Dim7.Nml (K := K)) = 41 ∧
+      Zpd.Dim7.mAlg (Zpd.Dim7.Nnl (K := K)) = 41 ∧
+      Zpd.Dim7.mAlg (Zpd.Dim7.Ndist (K := K)) = 41 :=
+  ZpdDim7ModelMain.mAlg_models
+
+/-- Theorem `thm:main` transfer form: any algebra isomorphic to a model has
+the value of that model. -/
+theorem paper_thm_main_of_iso {K : Type*} [Field K] {A : Zpd.Dim7.Alg7 K}
+    (h : Zpd.Dim7.IsIso A (Zpd.Dim7.R2 (K := K))) :
+    Zpd.Dim7.mAlg A = 41 :=
+  ZpdDim7ModelMain.mAlg_eq_41_of_iso_R2 h
+
+/-- Proposition `prop:independence`: `m(A)` and the left-right class of the
+kernel slice are independent of the decomposition and bases. -/
+theorem paper_prop_independence {K : Type*} [Field K]
+    (A : Zpd.Dim7.Alg7 K) (hA : Zpd.Dim7.InDecompClass A)
+    (D D' : ZpdDim7Independence.Decomp A)
+    (bX : Module.Basis (Fin 3) K D.X1) (bY : Module.Basis (Fin 3) K D.Y1)
+    (bX' : Module.Basis (Fin 3) K D'.X1) (bY' : Module.Basis (Fin 3) K D'.Y1) :
+    Zpd.Dim7.mAlg A = ZpdDim7Exact.mA (ZpdDim7Independence.kernelSlice A D bX bY) ∧
+      ZpdDim7Exact.mA (ZpdDim7Independence.kernelSlice A D bX bY) =
+        ZpdDim7Exact.mA (ZpdDim7Independence.kernelSlice A D' bX' bY') ∧
+      (∀ N : Submodule K (ZpdPaper.Mat3 K),
+        ZpdDim7.LeftRightEquiv N (ZpdDim7Independence.kernelSlice A D bX bY) ↔
+          ZpdDim7.LeftRightEquiv N (ZpdDim7Independence.kernelSlice A D' bX' bY')) := by
+  have h := ZpdDim7Independence.prop_independence A hA D D' bX bY bX' bY'
+  exact ⟨h.1, h.1.symm.trans h.2.1, h.2.2.1⟩
+
+
+/-- Theorem `thm:nilpotent`: every nilpotent algebra in the decomposition
+class is isomorphic to one of the five explicit nilpotent models. -/
+theorem paper_thm_nilpotent {K : Type*} [Field K] (A : Zpd.Dim7.Alg7 K)
+    (hnil : Zpd.Dim7.IsNilpotentAlg A) (hA : Zpd.Dim7.InDecompClass A) :
+    Zpd.Dim7.IsIso A (Zpd.Dim7.Nall (K := K)) ∨
+      Zpd.Dim7.IsIso A (Zpd.Dim7.Nmn (K := K)) ∨
+      Zpd.Dim7.IsIso A (Zpd.Dim7.Nml (K := K)) ∨
+      Zpd.Dim7.IsIso A (Zpd.Dim7.Nnl (K := K)) ∨
+      Zpd.Dim7.IsIso A (Zpd.Dim7.Ndist (K := K)) :=
+  ZpdDim7Classification.thm_nilpotent A hnil hA
+
+/-- Non-nilpotent disjunction conditional only on the `r = 6` Peirce branch. -/
+theorem paper_thm_nonnilpotent_of_R6 {K : Type*} [Field K]
+    (hR6 : ∀ (A : Zpd.Dim7.Alg7 K) (e : ZpdNonnil.AlgCarrier A), e ≠ 0 → e * e = e →
+      Zpd.Dim7.InDecompClass A →
+      Module.finrank K (ZpdPeirce.C (K := K) e) = 6 →
+      Zpd.Dim7.IsIso A (ZpdNonnilFinal.nonnilModel8 (K := K) 7))
+    (A : Zpd.Dim7.Alg7 K) (hnon : Zpd.Dim7.IsNonNilpotentAlg A)
+    (hA : Zpd.Dim7.InDecompClass A) :
+    Zpd.Dim7.IsIso A (Zpd.Dim7.R2 (K := K)) ∨
+      Zpd.Dim7.IsIso A (Zpd.Dim7.R3a (K := K)) ∨
+      Zpd.Dim7.IsIso A (Zpd.Dim7.R3b (K := K)) ∨
+      Zpd.Dim7.IsIso A (Zpd.Dim7.R3c (K := K)) ∨
+      Zpd.Dim7.IsIso A (Zpd.Dim7.R3d (K := K)) ∨
+      Zpd.Dim7.IsIso A (Zpd.Dim7.R4i (K := K)) ∨
+      Zpd.Dim7.IsIso A (Zpd.Dim7.R4p (K := K)) ∨
+      Zpd.Dim7.IsIso A (Zpd.Dim7.R6 (K := K)) :=
+  ZpdDim7Classification.thm_nonnilpotent_disjunction_of_R6 hR6 A hnon hA
+
+/-- `thm:main` on the decomposition class conditional only on the `r = 6`
+Peirce branch. -/
+theorem paper_thm_main_of_R6 {K : Type*} [Field K]
+    (hR6 : ∀ (A : Zpd.Dim7.Alg7 K) (e : ZpdNonnil.AlgCarrier A), e ≠ 0 → e * e = e →
+      Zpd.Dim7.InDecompClass A →
+      Module.finrank K (ZpdPeirce.C (K := K) e) = 6 →
+      Zpd.Dim7.IsIso A (ZpdNonnilFinal.nonnilModel8 (K := K) 7))
+    {A : Zpd.Dim7.Alg7 K} (hA : Zpd.Dim7.InDecompClass A) :
+    (Zpd.Dim7.mAlg A = 41 ∨ Zpd.Dim7.mAlg A = 40) :=
+  (ZpdDim7Classification.thm_main_of_R6 hR6 hA).2
+
+/-- `thm:kernels` for every decomposition and bases, conditional only on the
+`r = 6` Peirce branch. -/
+theorem paper_thm_kernels_of_R6 {K : Type*} [Field K]
+    (hR6 : ∀ (A : Zpd.Dim7.Alg7 K) (e : ZpdNonnil.AlgCarrier A), e ≠ 0 → e * e = e →
+      Zpd.Dim7.InDecompClass A →
+      Module.finrank K (ZpdPeirce.C (K := K) e) = 6 →
+      Zpd.Dim7.IsIso A (ZpdNonnilFinal.nonnilModel8 (K := K) 7))
+    {A : Zpd.Dim7.Alg7 K} (hA : Zpd.Dim7.InDecompClass A)
+    (D : Zpd.Dim7.Indep.Decomp A)
+    (bX : Module.Basis (Fin 3) K D.X1) (bY : Module.Basis (Fin 3) K D.Y1) :
+    ZpdDim7KernelNF.IsKernelNormalForm (K := K)
+      (Zpd.Dim7.Indep.kernelSub A D bX bY) :=
+  ZpdDim7Classification.thm_kernels_of_R6 hR6 hA D bX bY
+
+/-- Conditional arbitrary-based-algebra form of `thm:main` in the `K`-valued
+encoding: once `Alg7Gen` classification holds, every arbitrary based
+seven-dimensional algebra in the decomposition class has value 41 or 40. -/
+theorem paper_thm_main_ofBasis_of_classification {K : Type*} [Field K]
+    (hclass : ∀ G : Zpd.Dim7.Alg7Gen K, Zpd.Dim7Gen.InDecompClass G →
+      Zpd.Dim7Gen.IsModel13Gen (K := K) G)
+    {A : Type*} [NonUnitalRing A] [Module K A]
+    [IsScalarTower K A A] [SMulCommClass K A A]
+    (b : Module.Basis (Fin 7) K A)
+    (hA : Zpd.Dim7Gen.InDecompClass (Zpd.Dim7Gen.ofBasis (K := K) b)) :
+    Zpd.Dim7Gen.mAlgGen (Zpd.Dim7Gen.ofBasis (K := K) b) = 41 ∨
+      Zpd.Dim7Gen.mAlgGen (Zpd.Dim7Gen.ofBasis (K := K) b) = 40 :=
+  Zpd.Dim7Gen.thm_mainGen_ofBasis_of_classification hclass b hA
+
+
+/-- Corrected non-nilpotent disjunction conditional on the corrected `r = 6`
+branch `dim C = 6 → IsIso R3a ∨ IsIso R6`. -/
+theorem paper_thm_nonnilpotent_of_R6_or_R3a {K : Type*} [Field K]
+    (hR6 : ∀ (A : Zpd.Dim7.Alg7 K) (e : ZpdNonnil.AlgCarrier A), e ≠ 0 → e * e = e →
+      Zpd.Dim7.InDecompClass A →
+      Module.finrank K (ZpdPeirce.C (K := K) e) = 6 →
+      Zpd.Dim7.IsIso A (Zpd.Dim7.R3a (K := K)) ∨
+        Zpd.Dim7.IsIso A (Zpd.Dim7.R6 (K := K)))
+    (A : Zpd.Dim7.Alg7 K) (hnon : Zpd.Dim7.IsNonNilpotentAlg A)
+    (hA : Zpd.Dim7.InDecompClass A) :
+    Zpd.Dim7.IsIso A (Zpd.Dim7.R2 (K := K)) ∨
+      Zpd.Dim7.IsIso A (Zpd.Dim7.R3a (K := K)) ∨
+      Zpd.Dim7.IsIso A (Zpd.Dim7.R3b (K := K)) ∨
+      Zpd.Dim7.IsIso A (Zpd.Dim7.R3c (K := K)) ∨
+      Zpd.Dim7.IsIso A (Zpd.Dim7.R3d (K := K)) ∨
+      Zpd.Dim7.IsIso A (Zpd.Dim7.R4i (K := K)) ∨
+      Zpd.Dim7.IsIso A (Zpd.Dim7.R4p (K := K)) ∨
+      Zpd.Dim7.IsIso A (Zpd.Dim7.R6 (K := K)) :=
+  ZpdDim7Classification.thm_nonnilpotent_disjunction_of_R6_or_R3a hR6 A hnon hA
+
+/-- `thm:main` conditional on the corrected `r = 6` branch. -/
+theorem paper_thm_main_of_R6_or_R3a {K : Type*} [Field K]
+    (hR6 : ∀ (A : Zpd.Dim7.Alg7 K) (e : ZpdNonnil.AlgCarrier A), e ≠ 0 → e * e = e →
+      Zpd.Dim7.InDecompClass A →
+      Module.finrank K (ZpdPeirce.C (K := K) e) = 6 →
+      Zpd.Dim7.IsIso A (Zpd.Dim7.R3a (K := K)) ∨
+        Zpd.Dim7.IsIso A (Zpd.Dim7.R6 (K := K)))
+    {A : Zpd.Dim7.Alg7 K} (hA : Zpd.Dim7.InDecompClass A) :
+    Zpd.Dim7.mAlg A = 41 ∨ Zpd.Dim7.mAlg A = 40 :=
+  (ZpdDim7Classification.thm_main_of_R6_or_R3a hR6 hA).2
+
+/-- `thm:kernels` conditional on the corrected `r = 6` branch. -/
+theorem paper_thm_kernels_of_R6_or_R3a {K : Type*} [Field K]
+    (hR6 : ∀ (A : Zpd.Dim7.Alg7 K) (e : ZpdNonnil.AlgCarrier A), e ≠ 0 → e * e = e →
+      Zpd.Dim7.InDecompClass A →
+      Module.finrank K (ZpdPeirce.C (K := K) e) = 6 →
+      Zpd.Dim7.IsIso A (Zpd.Dim7.R3a (K := K)) ∨
+        Zpd.Dim7.IsIso A (Zpd.Dim7.R6 (K := K)))
+    {A : Zpd.Dim7.Alg7 K} (hA : Zpd.Dim7.InDecompClass A)
+    (D : Zpd.Dim7.Indep.Decomp A)
+    (bX : Module.Basis (Fin 3) K D.X1) (bY : Module.Basis (Fin 3) K D.Y1) :
+    ZpdDim7KernelNF.IsKernelNormalForm (K := K)
+      (Zpd.Dim7.Indep.kernelSub A D bX bY) :=
+  ZpdDim7Classification.thm_kernels_of_R6_or_R3a hR6 hA D bX bY
 
 end PaperAffineRankDim7
 end Zpd

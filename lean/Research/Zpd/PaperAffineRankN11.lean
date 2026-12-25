@@ -2,6 +2,13 @@ import Research.Zpd.AffineRankN11
 import Research.Zpd.AffineRankN11Corners
 import Research.Zpd.AffineRankN11NoS1
 import Research.Zpd.AffineRankN11Assembly
+import Research.Zpd.AffineRankN11S2RankOne
+import Research.Zpd.AffineRankN11RankTwoBorder
+import Research.Zpd.AffineRankN11S1RankOne
+import Research.Zpd.AffineRankN11S1Counterexample
+import Research.Zpd.AffineRankN11S1RankTwo
+import Research.Zpd.AffineRankN11S1Codim
+import Research.Zpd.AffineRankN11KernelBridge
 
 /-!
 # Paper wrapper: `zpd-affine-rank-n11.tex`
@@ -64,7 +71,9 @@ theorem paper_prop_no_cover_implies_cor_no_s0 :
   ZpdAffineRank.N11.prop_no_cover_implies_cor_no_s0
 
 /-- `cor:no-s0` plus the three explicit `s = 1` inputs implies
-`prop:no-s1`. -/
+`prop:no-s1`.  This is the original conditional form using the false
+unamended `S1RankTwoAvoid` (kept for compatibility); see
+`paper_prop_no_s1_of_cor_no_s0` for the unconditional reduction. -/
 theorem paper_prop_no_s1_of_inputs
     (h0 : ZpdAffineRank.N11.cor_no_s0)
     (hro : ZpdAffineRank.N11.lem_s1_rank_one)
@@ -72,6 +81,58 @@ theorem paper_prop_no_s1_of_inputs
     (hrt : ZpdAffineRank.N11.S1RankTwoAvoid) :
     ZpdAffineRank.N11.prop_no_s1 :=
   ZpdAffineRank.N11.prop_no_s1_of_inputs h0 hro hcod hrt
+
+/-- Lemma `lem:s2-rank-one`: border rank ≤ 2 for a rank-one matrix is
+equivalent to `b ∈ span u` or `c ∈ span v`. -/
+theorem paper_lem_s2_rank_one : ZpdAffineRank.N11.lem_s2_rank_one :=
+  ZpdAffineRank.N11.lem_s2_rank_one_proved
+
+/-- Rank-two border cone characterization used in the `s = 1` and `s = 2`
+reductions. -/
+theorem paper_borderCompletion_rank_two_iff
+    (A : ZpdAffineRank.N11.Mat6 ZpdAffineRank.N11.F2)
+    (hA : A.rank = 2) (b c : Fin 6 → ZpdAffineRank.N11.F2)
+    (d : ZpdAffineRank.N11.F2) :
+    (ZpdAffineRank.N11.borderCompletion A b c d).rank ≤ 2 ↔
+      ∃ x y : Fin 6 → ZpdAffineRank.N11.F2,
+        A.mulVec x = b ∧ Matrix.vecMul y A = c ∧ d = dotProduct y b :=
+  ZpdAffineRank.N11.borderCompletion_rank_two_iff A hA b c d
+
+/-- Lemma `lem:s1-rank-one` of the paper, proved unconditionally. -/
+theorem paper_lem_s1_rank_one : ZpdAffineRank.N11.lem_s1_rank_one :=
+  ZpdAffineRank.N11.lem_s1_rank_one_proved
+
+/-- The structural dimension bound `S1CodimBound` (`dim M_λ ≤ 26`). -/
+theorem paper_s1_codim_bound : ZpdAffineRank.N11.S1CodimBound :=
+  ZpdAffineRank.N11.s1_codim_bound
+
+/-- The original `S1RankTwoAvoid` is false as formalized: it omitted both the
+border quotient relation and `FiberAvoids π b`. -/
+theorem paper_not_s1_rank_two_avoid :
+    ¬ ZpdAffineRank.N11.S1RankTwoAvoid :=
+  ZpdAffineRank.N11.not_S1RankTwoAvoid
+
+/-- The corrected `s = 1` rank-two avoidance statement. -/
+theorem paper_s1_rank_two_avoid_corrected :
+    ZpdAffineRank.N11.S1RankTwoAvoidCorrected :=
+  ZpdAffineRank.N11.S1RankTwoAvoidCorrected_proved
+
+/-- `cor:no-s0` implies `prop:no-s1` unconditionally: all three `s = 1`
+inputs are now proved in Lean. -/
+theorem paper_prop_no_s1_of_cor_no_s0
+    (h0 : ZpdAffineRank.N11.cor_no_s0) :
+    ZpdAffineRank.N11.prop_no_s1 :=
+  ZpdAffineRank.N11.prop_no_s1_of_inputs_corrected h0
+    ZpdAffineRank.N11.lem_s1_rank_one_proved
+    ZpdAffineRank.N11.s1_codim_bound
+    ZpdAffineRank.N11.S1RankTwoAvoidCorrected_proved
+
+/-- `prop:no-cover` implies `prop:no-s1` unconditionally. -/
+theorem paper_prop_no_s1_of_cover
+    (hcover : ZpdAffineRank.N11.prop_no_cover) :
+    ZpdAffineRank.N11.prop_no_s1 :=
+  paper_prop_no_s1_of_cor_no_s0
+    (ZpdAffineRank.N11.prop_no_cover_implies_cor_no_s0 hcover)
 
 /-- `cor:no-s0`, `prop:no-s1` and `prop:no-s2` imply `thm:n11-main`. -/
 theorem paper_thm_n11_main_of_upper
@@ -95,6 +156,29 @@ theorem paper_thm_n11_main_of_inputs
     (ZpdAffineRank.N11.prop_no_s1_of_inputs
       (ZpdAffineRank.N11.prop_no_cover_implies_cor_no_s0 hcover) hro hcod hrt)
     hs2
+
+/-- Combined conditional form of the paper's main theorem from the two
+remaining explicit finite statements `prop:no-cover` and `prop:no-s2`; all
+`lem:s1-rank-one`, `lem:s2-rank-one`, `S1CodimBound` and corrected
+`S1RankTwoAvoid` inputs have been proved. -/
+theorem paper_thm_n11_main_of_cover_and_s2
+    (hcover : ZpdAffineRank.N11.prop_no_cover)
+    (hs2 : ZpdAffineRank.N11.prop_no_s2) :
+    ZpdAffineRank.N11.thm_n11_main :=
+  ZpdAffineRank.N11.thm_n11_main_of_upper
+    (ZpdAffineRank.N11.prop_no_cover_implies_cor_no_s0 hcover)
+    (paper_prop_no_s1_of_cover hcover)
+    hs2
+
+/-- The corrected `N_11` table `p₃² = p₅` (the printed paper table has the
+typo `p₃ p₄ = p₅`, which is nonassociative) has multiplication kernel equal
+to `KOrig` up to the last row/column, and its `mValue` equals the normal-form
+quantity `mF2N11`. -/
+theorem paper_mValue_kernelFixed_eq_mF2N11 :
+    ZpdAffineRank.mValue
+        ((ZpdAffineRank.N11.n11StructFixed ZpdAffineRank.N11.F2).kerMuMat) =
+      ZpdAffineRank.N11.mF2N11 :=
+  ZpdAffineRank.N11.mValue_kernelFixed_eq_mF2N11
 
 end PaperAffineRankN11
 end Zpd

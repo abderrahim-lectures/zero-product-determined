@@ -248,4 +248,21 @@ def Statement_symmetry_fixed : Prop :=
     (IsFZPDGen (fun σ => f (σ * Fin.revPerm)) ↔ IsFZPDGen f) ∧
     (∀ h : Equiv.Perm (Fin m) → F, IsPI h → (IsFZPDGen (f + h) ↔ IsFZPDGen f))
 
+
+/-- Corrected `lem:diagonal-slices`.  The literal `Statement_diagonal_slices`
+in `FzpdM2Statements` pairs `S i` with the internal word order `Zpd.w i`,
+whereas `α` and `Kspace` are in the paper's lexicographic order; the two orders
+differ by `lexPos3`.  Machine checks over `F_2` show the literal statement is
+false (56 of 63 nonzero forms fail), while this lexicographically reindexed
+statement passes all 63 and is the one matching the paper's proof. -/
+def Statement_diagonal_slices_fixed : Prop :=
+  ∀ (F : Type*) [Field F] (α : P3c F), α ≠ 0 →
+    ∀ (lam mu : F) (S : Fin 6 → M2 F),
+      (∀ i : Fin 6, traceM (S i) = 0) →
+      (∀ x : Fin 3 → M2 F, eval3 α x = 0 →
+        lam * traceM (x 0 * x 1 * x 2) + mu * traceM (x 0 * x 2 * x 1) +
+          ∑ i : Fin 6, traceM (S i * Zpd.wordEval F (Zpd.w (lexInv3 i)) x) = 0) →
+      ∀ (s : Fin 3) (E : M2 F), (E = Zpd.E 0 1 ∨ E = Zpd.E 1 0) →
+        ∃ c : F, (fun i : Fin 6 => traceM (S i * E)) - c • α ∈ Kspace F s
+
 end Zpd.FzpdM2

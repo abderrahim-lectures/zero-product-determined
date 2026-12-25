@@ -31,12 +31,11 @@ The program Lean foundation lives in the research repository at `lean/Research/Z
 
 `lean/Research/Zpd/AffineRankA5.lean`, `AffineRankMatrixBound.lean`, `AffineRankA5Support.lean`, `AffineRankA5Etau.lean`, `AffineRankA5Reduction.lean`, `AffineRankA5Cases.lean` and `PaperAffineRankA5.lean` formalize `zpd-affine-rank-a5`: all 7 theorem, proposition and corollary items and all supporting lemmas are proved unconditionally over an arbitrary field, including `thm:a5-main` (`m(A_5)=40`). The OMM audit covers 121 declarations with every axiom set inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`; the targeted build exits 0. `AffineRankA4NoS2.lean` is the supporting no-`s=2` case for `A_4` imported by `AffineRankA5Support.lean`.
 
-`lean/Research/Zpd/AffineRankFoundation.lean`, `AffineRankN11.lean`, `AffineRankN11Corners.lean`, `AffineRankN11NoS1.lean`, `AffineRankN11Assembly.lean` and `PaperAffineRankN11.lean` formalize `zpd-affine-rank-n11` in part (P63 snapshot in the mirror; the later OMM retry adds supporting modules): `cor:no-s0`, `prop:no-s1` and `thm:n11-main` are partial conditional on explicit finite `Prop`s, and `prop:no-cover` and `prop:no-s2` are missing. The current OMM status is 0/5 proved, 3 partial, 2 missing with 243 audited declarations; the following mirror snapshot audit covers 47 declarations, all axiom sets inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`.
+`lean/Research/Zpd/AffineRankFoundation.lean`, `AffineRankN11.lean`, `AffineRankN11Corners.lean`, `AffineRankN11NoS1.lean`, `AffineRankN11Assembly.lean`, the seven retry modules `AffineRankN11S2RankOne.lean`, `AffineRankN11RankTwoBorder.lean`, `AffineRankN11S1RankOne.lean`, `AffineRankN11S1Counterexample.lean`, `AffineRankN11S1RankTwo.lean`, `AffineRankN11S1Codim.lean`, `AffineRankN11KernelBridge.lean` and the wrapper `PaperAffineRankN11.lean` formalize `zpd-affine-rank-n11` in part: 0 of 5 theorem, proposition and corollary items are proved, 3 are partial (`cor:no-s0`, `prop:no-s1`, `thm:n11-main`) and 2 are missing (`prop:no-cover`, `prop:no-s2`). All `s = 1` inputs, the rank-one and rank-two border lemmas and the kernel bridge are proved. `thm:n11-main` is conditional only on `prop:no-cover` and `prop:no-s2`. The OMM reproduction `bash results/scripts/n11_repro.sh` audits 243 declarations (241 with axioms, 2 without); every axiom set lies inside `{propext, Classical.choice, Quot.sound}` with no `sorryAx`, and `Research.Zpd.PaperAffineRankN11` builds. The statement audit corrects `AffinePlaneCorners`, the `s=1` quotient `F₂³ → F₂²`, the structure table `p₃² = p₅` and the corrected `S1RankTwoAvoid`; the listed theorem statements are unchanged.
 
+`lean/Research/Zpd/AffineRankA3.lean`, `AffineRankA4.lean`, `AffineRankA4Lower.lean`, `AffineRankA4Fibre.lean`, `AffineRankA4TwoSpace.lean`, `AffineRankA4Defs.lean`, `AffineRankA4Statements.lean`, `AffineRankA4Reductions.lean`, `AffineRankA4Determinants.lean`, `AffineRankA4Integrate.lean`, `AffineRankA4NoS2.lean`, `AffineRankA4Bound.lean`, `AffineRankA4Slice.lean`, `AffineRankA4NoS1.lean`, `AffineRankA4Main.lean`, `AffineRankA4RankOnePlane.lean`, `AffineRankK3Data.lean` and `PaperAffineRankA4.lean` formalize `zpd-affine-rank-a4` in part: 2 of the 7 theorem, proposition and corollary items are proved (`thm:affine-rank-bound` and `lem:slice-reduction` unconditionally over every field, with `prop:no-s2` retained), 3 are partial and 2 are missing. `lem:rank-one-plane` is proved in `AffineRankA4RankOnePlane.lean` (`statement_lem_rank_one_plane_proof`). The OMM reproduction `bash results/scripts/a4_repro.sh` audits 55 declarations with every axiom set inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`; the targeted build exits 0.
 
-`lean/Research/Zpd/AffineRankA3.lean`, `AffineRankA4.lean`, `AffineRankA4Lower.lean`, `AffineRankA4Fibre.lean`, `AffineRankA4TwoSpace.lean`, `AffineRankA4Defs.lean`, `AffineRankA4Statements.lean`, `AffineRankA4Reductions.lean`, `AffineRankA4Determinants.lean`, `AffineRankA4Integrate.lean`, `AffineRankA4NoS2.lean`, `AffineRankA4Bound.lean`, `AffineRankA4Slice.lean`, `AffineRankA4NoS1.lean`, `AffineRankA4Main.lean`, `AffineRankK3Data.lean` and `PaperAffineRankA4.lean` formalize `zpd-affine-rank-a4` in part: 2 of the 7 theorem, proposition and corollary items are proved (`thm:affine-rank-bound` and `lem:slice-reduction` unconditionally over every field, with `prop:no-s2` retained), 3 are partial and 2 are missing. The OMM reproduction `bash results/scripts/a4_repro.sh` audits 55 declarations with every axiom set inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`; the targeted build exits 0.
-
-`lean/Research/Zpd/Dim7Paper.lean`, `Dim7Kernels.lean`, `Dim7Opposite.lean`, `Dim7Invariants.lean`, `Dim7Exact.lean`, `Dim7Upper.lean`, `Dim7TypeB.lean`, `Dim7TypeC.lean` and `PaperAffineRankDim7.lean` formalize `zpd-affine-rank-dim7` in part (P63 snapshot in the mirror; the later OMM retry report records 4 proved, 2 partial, 2 missing and 1114 audited declarations): 3 of the 8 numbered theorem, proposition and corollary items are proved (`thm:typeA`, `thm:typeB`, `thm:typeC`), 1 is partial (`thm:kernels`) and 4 are missing (`thm:nonnilpotent`, `thm:nilpotent`, `thm:main`, `prop:independence`). `Dim7Exact.lean` introduces the corrected invariant `AvoidsV` and `mA` and keeps the legacy `ZpdPaper.m`. The mirror snapshot reproduction `bash results/scripts/dim7_repro.sh` audits 204 declarations with every axiom set inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`; the targeted build exits 0.
+`lean/Research/Zpd/Dim7Paper.lean`, `Dim7Kernels.lean`, `Dim7Opposite.lean`, `Dim7Invariants.lean`, `Dim7Exact.lean`, `Dim7Upper.lean`, `Dim7TypeB.lean`, `Dim7TypeC.lean`, the `Dim7*` and `R4*` modules (`Dim7Alg.lean` through `Dim7OfBasis.lean`, `R4Structure.lean`, `R4Iso.lean`, and the nilpotent and non-nilpotent classification modules) and `PaperAffineRankDim7.lean` formalize `zpd-affine-rank-dim7` in part: 5 of the 8 numbered theorem, proposition and corollary items are proved (`thm:typeA`, `thm:typeB`, `thm:typeC`, `prop:independence`, `thm:nilpotent`), 3 are partial (`thm:nonnilpotent`, `thm:kernels`, `thm:main`) and 0 are missing. The formalization works in the fixed-basis `Zpd.Dim7.Alg7 K` encoding; `Dim7Gen*` and `Dim7OfBasis.lean` add the `K`-valued `Alg7Gen` layer and `ofBasis` for any based seven-dimensional algebra. `Dim7R6Counterexample.lean` shows that the raw `dim C = 6 → IsIso A R6` step is false for an arbitrary idempotent. `Dim7Exact.lean` introduces the corrected invariant `AvoidsV` and `mA` and keeps the legacy `ZpdPaper.m`. The OMM reproduction `bash results/scripts/dim7_repro.sh` exits 0: 60 modules pass the token scan, three targets build, and 2840 declarations are audited (2831 with axioms, 9 without), all axiom sets inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`.
 
 `lean/Research/Zpd/Dim8NonSplit.lean`, `Dim8Models.lean`, `Dim8Derivation.lean`, `Dim8Quadratic.lean`, `Dim8Defects.lean`, `Dim8QD.lean`, the fifteen new modules `Dim8Transport.lean`, `Dim8DerivObstruction.lean`, `Dim8Local.lean`, `Dim8Loop.lean`, `Dim8Matrix2.lean`, `Dim8Duality.lean`, `Dim8SimpleSeparable.lean`, `Dim8SplitSimple.lean`, `Dim8Mixed.lean`, `Dim8SplitLift.lean`, `Dim8Hochschild.lean`, `Dim8CensusExistence.lean`, `Dim8SimpleCase.lean`, `Dim8Counting.lean`, `Dim8CountingLaurent.lean` and `PaperDim8NonSplit.lean` formalize `zpd-dim8-nonsplit` v2 in part: 9 of the 15 theorem, proposition and corollary items are proved (`thm:idempotent-zpd`, `thm:finite-idempotent`, `thm:quotient-zpd`, `thm:product-2zpd`, `thm:wedderburn-artin`, `thm:radical-nilpotent`, `prop:simple`, `thm:d8`, `thm:qd`), 6 are partial (`thm:simple-separable`, `thm:wedderburn-malcev`, `prop:blocks`, `thm:main-census`, `cor:counts`, `cor:examples`) and 0 are missing. The OMM reproduction `bash results/scripts/lean_dim8_repro.sh` exits 0: the token scan is clean on 19 modules, the targeted `lake build` completes 80 jobs, and the audit covers 860 declarations (857 with axioms, 3 without), all axiom sets inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`.
 
@@ -44,7 +43,7 @@ The program Lean foundation lives in the research repository at `lean/Research/Z
 
 `lean/Research/Zpd/AffineRankMonomialBase.lean` and the other 77 `AffineRankMonomial*.lean` modules, with the paper wrapper `PaperAffineRankMonomial.lean`, formalize `zpd-affine-rank-monomial` v2 in full over the fields used by the paper: all 18 labelled items have proofs, including `paper_lem_kernel_model`, `paper_lem_free_coords`, `paper_lem_lower_40`, `paper_lem_lower_41`, `paper_lem_rankone`, `paper_lem_rankone_V`, `paper_codim2_char2`, `paper_lem_cover11`, `paper_upper41_char2_proved`, `paper_lem_no_border_hit`, `paper_lem_s0_reduction`, `paper_lem_compression`, `paper_prop_s0`, `paper_prop_s1`, `paper_prop_s2`, `paper_f2_upper_proved`, `paper_monomial_main_proved` and `paper_monomial_main_iso_proved`. The paper's border lemma is corrected: `AffineRankMonomialBorder.lean` proves the true first clause `paper_lem_border_first_clause` and the counterexample `border_affine_meets_UB_false`, and `AffineRankMonomialNoBorder7.lean` proves the corrected `no_border_hit_F2`. `AffineRankMonomialGeneralField.lean` proves the slice-hitting property `exists_rank_le_two_hit`, `sliceConstOnZ_of_char2` and the characteristic-two form of `lem:codim2`. The OMM audit covers 2290 declarations (2125 with axioms and 165 without); every axiom set lies inside `{propext, Classical.choice, Quot.sound}` with no `sorryAx` (`bash results/scripts/p65_repro.sh`). The four certificate files `s0min.cnf`, `s0min.lrat`, `z_W_1.cnf` and `z_W_1.cnf.lrat` under `lean/Research/Zpd/` are read by `include_str` in `AffineRankMonomialS0MaskLRAT.lean` and `AffineRankMonomialS1ZeroCore.lean`, and they stay in the same folder as those modules.
 
-`lean/Research/Zpd/FzpdM2Statements.lean`, `FzpdM2StatementsFixes.lean`, `FzpdM2Char2.lean`, `FzpdM2Computation.lean`, `FzpdM2Deg3.lean`, `FzpdM2Cert.lean`, `FzpdM2SwarmWitness.lean`, `FzpdM2SwarmBridge.lean`, `FzpdM2SwarmSymmetry.lean`, `FzpdM2SwarmLedgerBugs.lean`, `FzpdM2Deg4Squarefree.lean`, `FzpdM2LieBoundary.lean`, `FzpdM2LiePlane.lean`, `FzpdBaseChange.lean` and `PaperFzpdM2.lean` formalize `zpd-fzpd-m2` v3 in part: 5 of the 36 numbered theorem, proposition and corollary items are proved (`thm:char2-family`, `thm:lie-plane`, `cor:lie-count`, `cor:deg4-rf4`, `thm:deg4-squarefree`), and the supporting lemmas `lem:rank-criterion` in its finite-rank and dual forms, `lem:monotonicity` and `lem:image-rank` are proved; 31 numbered items remain statement only. `FzpdM2StatementsFixes.lean` adds the missing `cor:char2-invariant` statement and corrects the Lean statement ledger: the orbit actions `G_3 = S_3 × C_2` and `G_4 = S_4 × C_2`, the projective orbit counts that exclude the zero class (the paper's numbers 129 and 691 are unchanged), and the symmetry action. The paper's statements and numbers are unchanged; the defects were in the Lean statement ledger. The OMM reproduction `bash results/scripts/fzpd_m2_repro.sh` exits 0: the token scan is clean on five modules, the scoped `lake build` of the paper targets exits 0 (32 jobs), and `results/scripts/fzpd_m2_axioms.out` prints 62 audited declarations (64 lines, two wrapped) with every axiom set inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`.
+`lean/Research/Zpd/FzpdM2Statements.lean`, `FzpdM2StatementsFixes.lean`, `FzpdM2Char2.lean`, `FzpdM2Computation.lean`, `FzpdM2Deg3.lean`, `FzpdM2Cert.lean`, `FzpdM2Cert4.lean`, `FzpdM2Support.lean`, `FzpdM2OrthSetup.lean`, `FzpdM2OrthTriple.lean`, `FzpdM2OrthRel.lean`, `FzpdM2OrthMain.lean`, `FzpdM2TraceIdentity.lean`, `FzpdM2G3Invariance.lean`, `FzpdM2SwarmWitness.lean`, `FzpdM2SwarmBridge.lean`, `FzpdM2SwarmSymmetry.lean`, `FzpdM2SwarmLedgerBugs.lean`, `FzpdM2Deg4Squarefree.lean`, `FzpdM2LieBoundary.lean`, `FzpdM2LiePlane.lean`, `FzpdBaseChange.lean` and `PaperFzpdM2.lean` formalize `zpd-fzpd-m2` v3 in part: 5 of the 36 numbered theorem, proposition and corollary items are proved (`thm:char2-family`, `thm:lie-plane`, `cor:lie-count`, `cor:deg4-rf4`, `thm:deg4-squarefree`), 31 remain statement only and 0 are partial. Supporting lemmas proved include `lem:rank-criterion`, `lem:monotonicity`, `lem:image-rank`, `lem:symmetry` (corrected), `lem:deg4-trace-equiv`, `lem:deg4-scalar`, `lem:v0-criterion`, `lem:trace-identity` and `lem:orth-triple` (416-orthogonal-triple certificate). `FzpdM2StatementsFixes.lean` adds the missing `cor:char2-invariant` statement and corrects the Lean statement ledger: the orbit actions, the zero-class-excluded projective orbit counts (paper numbers 129 and 691 unchanged), the symmetry action and `Statement_diagonal_slices_fixed`. The paper's statements and numbers are unchanged; the defects were in the Lean statement ledger. The OMM reproduction `bash results/scripts/fzpd_m2_repro.sh` exits 0: the token scan is clean on 13 modules, the scoped `lake build` exits 0 (50 jobs), and `results/scripts/fzpd_m2_axioms.out` prints 186 audited declarations (184 with axioms, 2 without) with every axiom set inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`.
 
 This public folder mirrors the Lean modules for the program papers under `lean/Research/Zpd/`.
 
@@ -67,6 +66,7 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/AffineRankA4Main.lean`
 - `Research/Zpd/AffineRankA4NoS1.lean`
 - `Research/Zpd/AffineRankA4NoS2.lean`
+- `Research/Zpd/AffineRankA4RankOnePlane.lean`
 - `Research/Zpd/AffineRankA4Reductions.lean`
 - `Research/Zpd/AffineRankA4Slice.lean`
 - `Research/Zpd/AffineRankA4Statements.lean`
@@ -160,7 +160,14 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/AffineRankN11.lean`
 - `Research/Zpd/AffineRankN11Assembly.lean`
 - `Research/Zpd/AffineRankN11Corners.lean`
+- `Research/Zpd/AffineRankN11KernelBridge.lean`
 - `Research/Zpd/AffineRankN11NoS1.lean`
+- `Research/Zpd/AffineRankN11RankTwoBorder.lean`
+- `Research/Zpd/AffineRankN11S1Codim.lean`
+- `Research/Zpd/AffineRankN11S1Counterexample.lean`
+- `Research/Zpd/AffineRankN11S1RankOne.lean`
+- `Research/Zpd/AffineRankN11S1RankTwo.lean`
+- `Research/Zpd/AffineRankN11S2RankOne.lean`
 - `Research/Zpd/AllCentralIdempotents.lean`
 - `Research/Zpd/BalancedTensorAbstract.lean`
 - `Research/Zpd/BalancedTensorAux.lean`
@@ -178,11 +185,66 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/BalancedTensorTsrc.lean`
 - `Research/Zpd/Basic.lean`
 - `Research/Zpd/CentralIdempotentDecomp.lean`
+- `Research/Zpd/Dim7Alg.lean`
+- `Research/Zpd/Dim7Assembly.lean`
+- `Research/Zpd/Dim7Bridge.lean`
+- `Research/Zpd/Dim7Certificates.lean`
+- `Research/Zpd/Dim7Classification.lean`
+- `Research/Zpd/Dim7ClassificationR6.lean`
 - `Research/Zpd/Dim7Exact.lean`
+- `Research/Zpd/Dim7Gen.lean`
+- `Research/Zpd/Dim7GenAssembly.lean`
+- `Research/Zpd/Dim7GenExtra.lean`
+- `Research/Zpd/Dim7GenModels.lean`
+- `Research/Zpd/Dim7Idempotent.lean`
+- `Research/Zpd/Dim7Indep.lean`
+- `Research/Zpd/Dim7Independence.lean`
 - `Research/Zpd/Dim7Invariants.lean`
+- `Research/Zpd/Dim7KernelNF.lean`
 - `Research/Zpd/Dim7Kernels.lean`
+- `Research/Zpd/Dim7Layer.lean`
+- `Research/Zpd/Dim7LeftRight.lean`
+- `Research/Zpd/Dim7ModelBase.lean`
+- `Research/Zpd/Dim7ModelInvariantsR.lean`
+- `Research/Zpd/Dim7ModelLayerR1.lean`
+- `Research/Zpd/Dim7ModelLayerR2.lean`
+- `Research/Zpd/Dim7ModelMain.lean`
+- `Research/Zpd/Dim7ModelProducts.lean`
+- `Research/Zpd/Dim7ModelSeparationR.lean`
+- `Research/Zpd/Dim7NilBridge.lean`
+- `Research/Zpd/Dim7NilClass.lean`
+- `Research/Zpd/Dim7NilFormTransport.lean`
+- `Research/Zpd/Dim7NilFromA.lean`
+- `Research/Zpd/Dim7NilGraded.lean`
+- `Research/Zpd/Dim7NilPure.lean`
+- `Research/Zpd/Dim7Nilpotent.lean`
+- `Research/Zpd/Dim7NonnilAssembly.lean`
+- `Research/Zpd/Dim7NonnilBase.lean`
+- `Research/Zpd/Dim7NonnilBound.lean`
+- `Research/Zpd/Dim7NonnilCases.lean`
+- `Research/Zpd/Dim7NonnilClassification.lean`
+- `Research/Zpd/Dim7NonnilDimensions.lean`
+- `Research/Zpd/Dim7NonnilR2.lean`
+- `Research/Zpd/Dim7NonnilR2Dims.lean`
+- `Research/Zpd/Dim7NonnilR3.lean`
+- `Research/Zpd/Dim7NonnilR34Integrated.lean`
+- `Research/Zpd/Dim7NonnilR3Assembly.lean`
+- `Research/Zpd/Dim7NonnilR3Common.lean`
+- `Research/Zpd/Dim7NonnilR3Integrated.lean`
+- `Research/Zpd/Dim7NonnilR3Iso.lean`
+- `Research/Zpd/Dim7NonnilR3a.lean`
+- `Research/Zpd/Dim7NonnilR3b.lean`
+- `Research/Zpd/Dim7NonnilR3d.lean`
+- `Research/Zpd/Dim7NonnilR6Dims.lean`
+- `Research/Zpd/Dim7NonnilTools.lean`
+- `Research/Zpd/Dim7OfBasis.lean`
 - `Research/Zpd/Dim7Opposite.lean`
 - `Research/Zpd/Dim7Paper.lean`
+- `Research/Zpd/Dim7Peirce.lean`
+- `Research/Zpd/Dim7R6Counterexample.lean`
+- `Research/Zpd/Dim7Table.lean`
+- `Research/Zpd/Dim7Tensor.lean`
+- `Research/Zpd/Dim7Trilinear.lean`
 - `Research/Zpd/Dim7TypeB.lean`
 - `Research/Zpd/Dim7TypeC.lean`
 - `Research/Zpd/Dim7Upper.lean`
@@ -210,18 +272,26 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/Foundation.lean`
 - `Research/Zpd/FzpdBaseChange.lean`
 - `Research/Zpd/FzpdM2Cert.lean`
+- `Research/Zpd/FzpdM2Cert4.lean`
 - `Research/Zpd/FzpdM2Char2.lean`
 - `Research/Zpd/FzpdM2Computation.lean`
 - `Research/Zpd/FzpdM2Deg3.lean`
 - `Research/Zpd/FzpdM2Deg4Squarefree.lean`
+- `Research/Zpd/FzpdM2G3Invariance.lean`
 - `Research/Zpd/FzpdM2LieBoundary.lean`
 - `Research/Zpd/FzpdM2LiePlane.lean`
+- `Research/Zpd/FzpdM2OrthMain.lean`
+- `Research/Zpd/FzpdM2OrthRel.lean`
+- `Research/Zpd/FzpdM2OrthSetup.lean`
+- `Research/Zpd/FzpdM2OrthTriple.lean`
 - `Research/Zpd/FzpdM2Statements.lean`
 - `Research/Zpd/FzpdM2StatementsFixes.lean`
+- `Research/Zpd/FzpdM2Support.lean`
 - `Research/Zpd/FzpdM2SwarmBridge.lean`
 - `Research/Zpd/FzpdM2SwarmLedgerBugs.lean`
 - `Research/Zpd/FzpdM2SwarmSymmetry.lean`
 - `Research/Zpd/FzpdM2SwarmWitness.lean`
+- `Research/Zpd/FzpdM2TraceIdentity.lean`
 - `Research/Zpd/GeneratedByIdempotents.lean`
 - `Research/Zpd/InfiniteUnital.lean`
 - `Research/Zpd/JiaXiaoDivisionTrace.lean`
@@ -304,6 +374,8 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/PaperNullstellensatzM3Deg5.lean`
 - `Research/Zpd/PaperTruncatedCycle.lean`
 - `Research/Zpd/PaperZadModules.lean`
+- `Research/Zpd/R4Iso.lean`
+- `Research/Zpd/R4Structure.lean`
 - `Research/Zpd/TruncatedCycle.lean`
 - `Research/Zpd/TruncatedCycleExact.lean`
 - `Research/Zpd/TruncatedCyclePhi.lean`
