@@ -1,7 +1,7 @@
 # Check for zpd-zad-modules
 
 Exact checker and certificate data for the paper
-*Zero Action Determined Modules for Associative Algebras*.
+*Structure of Zero Action Determined Modules over Finite-Dimensional Algebras*.
 
 ## Dependencies
 
