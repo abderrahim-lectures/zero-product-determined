@@ -43,7 +43,7 @@ The program Lean foundation lives in the research repository at `lean/Research/Z
 
 `lean/Research/Zpd/AffineRankMonomialBase.lean` and the other 77 `AffineRankMonomial*.lean` modules, with the paper wrapper `PaperAffineRankMonomial.lean`, formalize `zpd-affine-rank-monomial` v2 in full over the fields used by the paper: all 18 labelled items have proofs, including `paper_lem_kernel_model`, `paper_lem_free_coords`, `paper_lem_lower_40`, `paper_lem_lower_41`, `paper_lem_rankone`, `paper_lem_rankone_V`, `paper_codim2_char2`, `paper_lem_cover11`, `paper_upper41_char2_proved`, `paper_lem_no_border_hit`, `paper_lem_s0_reduction`, `paper_lem_compression`, `paper_prop_s0`, `paper_prop_s1`, `paper_prop_s2`, `paper_f2_upper_proved`, `paper_monomial_main_proved` and `paper_monomial_main_iso_proved`. The paper's border lemma is corrected: `AffineRankMonomialBorder.lean` proves the true first clause `paper_lem_border_first_clause` and the counterexample `border_affine_meets_UB_false`, and `AffineRankMonomialNoBorder7.lean` proves the corrected `no_border_hit_F2`. `AffineRankMonomialGeneralField.lean` proves the slice-hitting property `exists_rank_le_two_hit`, `sliceConstOnZ_of_char2` and the characteristic-two form of `lem:codim2`. The OMM audit covers 2290 declarations (2125 with axioms and 165 without); every axiom set lies inside `{propext, Classical.choice, Quot.sound}` with no `sorryAx` (`bash results/scripts/p65_repro.sh`). The four certificate files `s0min.cnf`, `s0min.lrat`, `z_W_1.cnf` and `z_W_1.cnf.lrat` under `lean/Research/Zpd/` are read by `include_str` in `AffineRankMonomialS0MaskLRAT.lean` and `AffineRankMonomialS1ZeroCore.lean`, and they stay in the same folder as those modules.
 
-`lean/Research/Zpd/FzpdM2Statements.lean`, `FzpdM2StatementsFixes.lean`, `FzpdM2Char2.lean`, `FzpdM2Computation.lean`, `FzpdM2Deg3.lean`, `FzpdM2Cert.lean`, `FzpdM2Cert4.lean`, `FzpdM2Support.lean`, `FzpdM2OrthSetup.lean`, `FzpdM2OrthTriple.lean`, `FzpdM2OrthRel.lean`, `FzpdM2OrthMain.lean`, `FzpdM2TraceIdentity.lean`, `FzpdM2G3Invariance.lean`, `FzpdM2F0Form.lean`, `FzpdM2Intersection.lean`, `FzpdM2F2Extend.lean`, `FzpdM2V0Words.lean`, `FzpdM2V0Eval.lean`, `FzpdM2V0Semantic.lean`, `FzpdM2V0Dim.lean`, `FzpdM2SwarmWitness.lean`, `FzpdM2SwarmBridge.lean`, `FzpdM2SwarmSymmetry.lean`, `FzpdM2SwarmLedgerBugs.lean`, `FzpdM2Deg4Squarefree.lean`, `FzpdM2LieBoundary.lean`, `FzpdM2LiePlane.lean`, `FzpdBaseChange.lean` and `PaperFzpdM2.lean` (30 modules) formalize `zpd-fzpd-m2` v3 in part: 6 of the 36 numbered theorem, proposition and corollary items are proved (`thm:char2-family`, `thm:lie-plane`, `cor:lie-count`, `cor:deg4-rf4`, `thm:deg4-squarefree`, `prop:f2-extend` in its corrected form), 30 remain statement only and 0 are partial. Supporting lemmas proved include `lem:rank-criterion`, `lem:monotonicity`, `lem:image-rank`, `lem:symmetry` (corrected), `lem:deg4-trace-equiv`, `lem:deg4-scalar`, `lem:v0-criterion`, `lem:trace-identity`, `lem:orth-triple` (416-orthogonal-triple certificate), `lem:F0-form`, `lem:intersection` and `lem:v0-dim`. `FzpdM2StatementsFixes.lean` adds the missing `cor:char2-invariant` statement and corrects the Lean statement ledger: the orbit actions, the zero-class-excluded projective orbit counts (paper numbers 129 and 691 unchanged), the symmetry action and `Statement_diagonal_slices_fixed`. The paper's statements and numbers are unchanged; the defects were in the Lean statement ledger. The OMM reproduction `bash results/scripts/fzpd_m2_repro.sh` exits 0: the token scan is clean on 20 modules, the scoped `lake build` exits 0 (64 jobs), and `results/scripts/fzpd_m2_axioms.out` prints 378 audited declarations (367 with axioms, 11 without) with every axiom set inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`.
+`lean/Research/Zpd/FzpdM2Statements.lean`, `FzpdM2StatementsFixes.lean`, `FzpdM2Char2.lean`, `FzpdM2Computation.lean`, `FzpdM2Deg3.lean`, `FzpdM2Cert.lean`, `FzpdM2Cert4.lean`, `FzpdM2Support.lean`, `FzpdM2OrthSetup.lean`, `FzpdM2OrthTriple.lean`, `FzpdM2OrthRel.lean`, `FzpdM2OrthMain.lean`, `FzpdM2TraceIdentity.lean`, `FzpdM2G3Invariance.lean`, `FzpdM2F0Form.lean`, `FzpdM2Intersection.lean`, `FzpdM2F2Extend.lean`, `FzpdM2V0Words.lean`, `FzpdM2V0Eval.lean`, `FzpdM2V0Semantic.lean`, `FzpdM2V0Dim.lean`, `FzpdM2SwarmWitness.lean`, `FzpdM2SwarmBridge.lean`, `FzpdM2SwarmSymmetry.lean`, `FzpdM2SwarmLedgerBugs.lean`, `FzpdM2Deg4Squarefree.lean`, `FzpdM2LieBoundary.lean`, `FzpdM2LiePlane.lean`, `FzpdBaseChange.lean`, `PaperFzpdM2.lean`, and the P97 modules `FzpdM2Squarefree3.lean`, `FzpdM2CoreLem.lean`, `FzpdM2CoreWitness.lean`, `FzpdM2CoreNotEnough.lean`, `FzpdM2OrbitInfrastructure.lean`, `FzpdM2OrbitBridge.lean`, `FzpdM2OrbitFormula.lean`, `FzpdM2OrbitPrimeCounts.lean`, `FzpdM2OrbitGF4.lean`, `FzpdM2OrbitDeg3.lean`, `FzpdM2DiagSlices.lean`, `FzpdM2Monotonicity.lean`, `FzpdM2Deg3Sum.lean`, `FzpdM2SlicePositivity.lean`, `FzpdM2SliceAgreement.lean`, `FzpdM2CoreReduction.lean`, `FzpdM2SliceChain.lean` and `FzpdM2TraceExtension.lean` (48 modules) formalize `zpd-fzpd-m2` v3 in part: 9 of the 36 numbered theorem, proposition and corollary items are proved (`thm:char2-family`, `thm:lie-plane`, `cor:lie-count`, `cor:deg4-rf4`, `thm:deg4-squarefree`, `prop:f2-extend` in its corrected form, `thm:squarefree`, `prop:core-not-enough`, and corrected `prop:orbit-deg3`), 2 have conditional reductions only (`thm:core-reduction` from the corrected `thm:uniform-deg3`, and `cor:f2-trace-extension` from `thm:f2-trace-zero`) and 25 remain statement only. Supporting lemmas proved include `lem:rank-criterion`, `lem:monotonicity`, `lem:image-rank`, `lem:symmetry` (corrected), `lem:deg4-trace-equiv`, `lem:deg4-scalar`, `lem:v0-criterion`, `lem:trace-identity`, `lem:orth-triple` (416-orthogonal-triple certificate), `lem:F0-form`, `lem:intersection`, `lem:v0-dim` and corrected `lem:diagonal-slices`; P97 also records the exact ledger `Statement_monotonicity` and the conditional reductions in `FzpdM2Deg3Sum.lean`, `FzpdM2SlicePositivity.lean`, `FzpdM2SliceAgreement.lean`, `FzpdM2CoreReduction.lean`, `FzpdM2SliceChain.lean` and `FzpdM2TraceExtension.lean`. `FzpdM2StatementsFixes.lean` adds the missing `cor:char2-invariant` statement and corrects the Lean statement ledger: the orbit actions, the zero-class-excluded projective orbit counts (paper numbers 129 and 691 unchanged), the symmetry action and `Statement_diagonal_slices_fixed`. The `thm:squarefree` proof leaves the `RankThreeDense3` hypothesis unused (a redundant strengthening); the paper's statements and numbers are unchanged. The OMM reproduction `bash results/scripts/fzpd_m2_repro.sh` exits 0: the token scan is clean on 38 modules, the scoped `lake build` exits 0 (102 jobs), and `results/scripts/fzpd_m2_axioms.out` prints 721 audited declarations (703 with axioms, 18 without) with every axiom set inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`.
 
 This public folder mirrors the Lean modules for the program papers under `lean/Research/Zpd/`.
 
@@ -353,18 +353,35 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/FzpdM2Cert4.lean`
 - `Research/Zpd/FzpdM2Char2.lean`
 - `Research/Zpd/FzpdM2Computation.lean`
+- `Research/Zpd/FzpdM2CoreLem.lean`
+- `Research/Zpd/FzpdM2CoreNotEnough.lean`
+- `Research/Zpd/FzpdM2CoreReduction.lean`
+- `Research/Zpd/FzpdM2CoreWitness.lean`
 - `Research/Zpd/FzpdM2Deg3.lean`
+- `Research/Zpd/FzpdM2Deg3Sum.lean`
 - `Research/Zpd/FzpdM2Deg4Squarefree.lean`
+- `Research/Zpd/FzpdM2DiagSlices.lean`
 - `Research/Zpd/FzpdM2F0Form.lean`
 - `Research/Zpd/FzpdM2F2Extend.lean`
 - `Research/Zpd/FzpdM2G3Invariance.lean`
 - `Research/Zpd/FzpdM2Intersection.lean`
 - `Research/Zpd/FzpdM2LieBoundary.lean`
 - `Research/Zpd/FzpdM2LiePlane.lean`
+- `Research/Zpd/FzpdM2Monotonicity.lean`
+- `Research/Zpd/FzpdM2OrbitBridge.lean`
+- `Research/Zpd/FzpdM2OrbitDeg3.lean`
+- `Research/Zpd/FzpdM2OrbitFormula.lean`
+- `Research/Zpd/FzpdM2OrbitGF4.lean`
+- `Research/Zpd/FzpdM2OrbitInfrastructure.lean`
+- `Research/Zpd/FzpdM2OrbitPrimeCounts.lean`
 - `Research/Zpd/FzpdM2OrthMain.lean`
 - `Research/Zpd/FzpdM2OrthRel.lean`
 - `Research/Zpd/FzpdM2OrthSetup.lean`
 - `Research/Zpd/FzpdM2OrthTriple.lean`
+- `Research/Zpd/FzpdM2SliceAgreement.lean`
+- `Research/Zpd/FzpdM2SliceChain.lean`
+- `Research/Zpd/FzpdM2SlicePositivity.lean`
+- `Research/Zpd/FzpdM2Squarefree3.lean`
 - `Research/Zpd/FzpdM2Statements.lean`
 - `Research/Zpd/FzpdM2StatementsFixes.lean`
 - `Research/Zpd/FzpdM2Support.lean`
@@ -372,6 +389,7 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/FzpdM2SwarmLedgerBugs.lean`
 - `Research/Zpd/FzpdM2SwarmSymmetry.lean`
 - `Research/Zpd/FzpdM2SwarmWitness.lean`
+- `Research/Zpd/FzpdM2TraceExtension.lean`
 - `Research/Zpd/FzpdM2TraceIdentity.lean`
 - `Research/Zpd/FzpdM2V0Dim.lean`
 - `Research/Zpd/FzpdM2V0Eval.lean`
