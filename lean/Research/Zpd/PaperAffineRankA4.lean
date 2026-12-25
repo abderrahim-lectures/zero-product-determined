@@ -10,6 +10,11 @@ import Research.Zpd.AffineRankA4Statements
 import Research.Zpd.AffineRankA4Reductions
 import Research.Zpd.AffineRankA4Determinants
 import Research.Zpd.AffineRankA4Integrate
+import Research.Zpd.AffineRankA4NoS2
+import Research.Zpd.AffineRankA4Bound
+import Research.Zpd.AffineRankA4Slice
+import Research.Zpd.AffineRankA4NoS1
+import Research.Zpd.AffineRankA4Main
 
 /-!
 # Paper wrapper: `zpd-affine-rank-a4.tex`
@@ -25,10 +30,11 @@ and the `A_3` kernel dimension 23.  The faithful statement ledger and the
 proved conditional reductions live in `AffineRankA4Statements.lean`,
 `AffineRankA4Reductions.lean` and `AffineRankA4Integrate.lean`.
 
-The upper-bound/obstruction chain (`thm:affine-rank-bound`,
-`thm:pair-dichotomy`, `lem:slice-reduction`, `prop:no-s2`, `thm:no-s1`,
-`thm:a4-s0`, `lem:upper-41`, `cor:upper-41`, `thm:main-a4`) remains open in
-Lean and the exact gaps are recorded in `results/formalization-status.md`.
+Proposition `prop:no-s2` is proved in `AffineRankA4NoS2.lean` and exposed as
+`paper_prop_no_s2`.  The remaining upper-bound/obstruction chain
+(`thm:affine-rank-bound`, `thm:pair-dichotomy`, `lem:slice-reduction`,
+`thm:no-s1`, `thm:a4-s0`, `lem:upper-41`, `cor:upper-41`, `thm:main-a4`)
+still has open Lean gaps, recorded in `results/formalization-status.md`.
 -/
 
 namespace Zpd
@@ -161,6 +167,44 @@ theorem paper_cor_upper_41_of_lem_upper_41_full {K : Type*} [Field K]
     (h : _root_.ZpdPaperAudit.Statement_lem_upper_41 (K := K)) :
     _root_.ZpdPaperAudit.Statement_cor_upper_41 (K := K) :=
   _root_.ZpdPaperAudit.paper_cor_upper_41_of_lem_upper_41 h
+
+/-- Proposition `prop:no-s2`: no codimension-three affine subspace of
+`V_{K_i}` avoiding rank at most two has border image of dimension `s = 2`. -/
+theorem paper_prop_no_s2 {K : Type*} [Field K] :
+    _root_.ZpdPaperAudit.Statement_prop_no_s2 (K := K) :=
+  Zpd.A4Paper.paper_prop_no_s2
+
+ /-- Theorem `thm:affine-rank-bound` in the faithful statement ledger. -/
+theorem paper_thm_affine_rank_bound_full {K : Type*} [Field K] :
+    _root_.ZpdPaperAudit.Statement_thm_affine_rank_bound (K := K) :=
+  _root_.ZpdPaperAudit.paper_thm_affine_rank_bound
+
+/-- Lemma `lem:slice-reduction` in the faithful statement ledger. -/
+theorem paper_lem_slice_reduction_full {K : Type*} [Field K] :
+    _root_.ZpdPaperAudit.Statement_lem_slice_reduction (K := K) :=
+  _root_.ZpdPaperAudit.paper_lem_slice_reduction
+
+/-- Theorem `thm:no-s1` conditional on `thm:pair-dichotomy`. -/
+theorem paper_thm_no_s1_of_pair_dichotomy_full {K : Type*} [Field K]
+    (hpair : _root_.ZpdPaperAudit.Statement_pair_dichotomy (K := K)) :
+    _root_.ZpdPaperAudit.Statement_thm_no_s1 (K := K) :=
+  _root_.ZpdPaperAudit.paper_thm_no_s1_of_pair_dichotomy hpair
+
+/-- `thm:main-a4` conditional on `thm:no-s1`, `thm:a4-s0`, `cor:upper-41`. -/
+theorem paper_thm_main_a4_of {K : Type*} [Field K]
+    (hno_s1 : _root_.ZpdPaperAudit.Statement_thm_no_s1 (K := K))
+    (hs0 : _root_.ZpdPaperAudit.Statement_thm_a4_s0 (K := K))
+    (hcor : _root_.ZpdPaperAudit.Statement_cor_upper_41 (K := K)) :
+    _root_.ZpdPaperAudit.Statement_thm_main_a4 (K := K) :=
+  _root_.ZpdPaperAudit.paper_thm_main_a4_of hno_s1 hs0 hcor
+
+/-- The `𝔽₂` part of `thm:main-a4` conditional on `thm:no-s1` and the
+`K_3` codimension-three statement over `𝔽₂`. -/
+theorem paper_thm_main_a3_F2_of
+    (hno_s1 : _root_.ZpdPaperAudit.Statement_thm_no_s1 (K := ZMod 2))
+    (hs0 : _root_.ZpdPaperAudit.A3F2S0) :
+    _root_.ZpdPaperAudit.Statement_thm_main_a3_F2 :=
+  _root_.ZpdPaperAudit.paper_thm_main_a3_F2_of hno_s1 hs0
 
 end PaperAffineRankA4
 end Zpd

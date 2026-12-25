@@ -1,5 +1,5 @@
-# Lean archive
+# Lean formalization of zpd-affine-rank-a4
 
-No per-paper Lean declaration exists for `zpd-affine-rank-a4`.
-The programme foundation is `lean/Research/Zpd/Foundation.lean` in the research repository.
-The finite computations of this paper are certified by the exact checker published with the paper.
+The paper is formalized in part in the Lean library under `lean/Research/Zpd/`: `AffineRankA3.lean`, `AffineRankA4.lean`, `AffineRankA4Lower.lean`, `AffineRankA4Fibre.lean`, `AffineRankA4TwoSpace.lean`, `AffineRankA4Defs.lean`, `AffineRankA4Statements.lean`, `AffineRankA4Reductions.lean`, `AffineRankA4Determinants.lean`, `AffineRankA4Integrate.lean`, `AffineRankA4NoS2.lean`, the four new modules `AffineRankA4Bound.lean`, `AffineRankA4Slice.lean`, `AffineRankA4NoS1.lean` and `AffineRankA4Main.lean`, `AffineRankK3Data.lean` and the extended wrapper `PaperAffineRankA4.lean`. Of the seven theorem, proposition and corollary items, 2 are proved, 3 are partial and 2 are missing. The new modules prove `thm:affine-rank-bound` and `lem:slice-reduction` unconditionally over every field and formalize the implication chains from the remaining statements; `thm:pair-dichotomy`, `thm:a4-s0`, `lem:rank-one-plane`, `lem:upper-41` and the finite `F₂` codimension-three certificate for `K_3` remain unproved.
+
+The OMM reproduction `bash results/scripts/a4_repro.sh` audits 55 declarations (55 with axioms, 0 without); every axiom set lies inside `{propext, Classical.choice, Quot.sound}` with no `sorryAx`, and the targeted build exits 0. The full declaration map is in `ledger/projects/zpd-affine-rank-a4/formalization-debt.md`.
