@@ -1,3 +1,22 @@
 # Lean formalization of zpd-fzpd-m2
 
-No per-paper Lean declaration exists yet. The program foundation is `lean/Research/Zpd/Foundation.lean` in the research repository. It defines `IsZPDAlgebra`, the tensor criterion and the two-sided kernel criterion. The results of this paper are recorded in `ledger/projects/zpd-fzpd-m2/formalization-debt.md`; the finite certificates are published with the paper under `checks/zpd-fzpd-m2/` in the mirror repository.
+The paper is formalized in part in the Lean library under `lean/Research/Zpd/`: 15 modules cover the statement ledger, the proved items and supporting lemmas of v3. The current OMM status is 5 of the 36 numbered theorem, proposition and corollary items are proved, 31 are statement only, and 0 are partial.
+
+Proved items:
+
+- `thm:char2-family`: `Zpd.PaperFzpdM2.paper_thm_char2_family`, proved in `FzpdM2Char2.lean` as `Zpd.FZPDM2.char2_family_not_fzpd`.
+- `thm:lie-plane`: `Zpd.FZPDM2.LiePlane.paper_thm_lie_plane` in `FzpdM2LiePlane.lean`. The three boundary points are certified by the triangular 61-zero bit certificates `triCheck10_true`, `triCheck01_true` and `triCheck11_true` in `FzpdM2LieBoundary.lean`, and the negative family uses `FzpdM2SwarmWitness.lean`.
+- `cor:lie-count`: `Zpd.FZPDM2.LiePlane.paper_cor_lie_count` in `FzpdM2LiePlane.lean`, through `lieParamsEquiv` and `card_params` (the number of negative projective points is `q - 2`).
+- `cor:deg4-rf4`: `Zpd.PaperFzpdM2.paper_cor_deg4_rf4` in `PaperFzpdM2.lean`.
+- `thm:deg4-squarefree`: `Zpd.FzpdM2.Squarefree4.paper_thm_deg4_squarefree` in `FzpdM2Deg4Squarefree.lean`.
+
+Supporting lemmas proved: `lem:rank-criterion` as `paper_lem_rank_criterion` and `paper_lem_rank_criterion_dual` in `PaperFzpdM2.lean`; `lem:image-rank` as `Zpd.FZPDM2.PaperDeg3.paper_lem_image_rank` in `FzpdM2Deg3.lean`; `lem:monotonicity` as `paper_lem_monotonicity` in `PaperFzpdM2.lean`; the base-change and descent layer in `FzpdBaseChange.lean`; and the trace-zero rank helper in `FzpdM2LiePlane.lean`.
+
+Statement ledger:
+
+- `FzpdM2Statements.lean` defines the statement ledger for 35 numbered items and is kept byte-identical to its original bytes so the cached dependents stay valid. `FzpdM2StatementsFixes.lean` adds the missing `cor:char2-invariant` statement and corrects the Lean encoding of the orbit actions (`G_3 = S_3 × C_2`, `G_4 = S_4 × C_2`), the projective orbit counts (excluding the zero class, with the paper's numbers 129 and 691 unchanged) and the symmetry action. The paper's statements and numbers are unchanged; the defects were in the Lean statement ledger.
+- `FzpdM2SwarmBridge.lean`, `FzpdM2SwarmSymmetry.lean`, `FzpdM2SwarmLedgerBugs.lean`, `FzpdM2Cert.lean`, `FzpdM2Computation.lean` and `FzpdBaseChange.lean` hold the supporting layers: the bit certificate interface, the computational tooling, the permutation and symmetry actions, and the base-change model.
+
+The OMM reproduction command is `bash results/scripts/fzpd_m2_repro.sh`. It exits 0: the token scan is clean on five modules, the scoped `lake build` of `FzpdM2SwarmLedgerBugs`, `FzpdM2LiePlane`, `FzpdM2Deg4Squarefree`, `FzpdM2StatementsFixes` and `PaperFzpdM2` exits 0 (32 jobs), and `results/scripts/fzpd_m2_axioms.out` prints 62 audited declarations (64 lines, two wrapped) with every axiom set inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`.
+
+The public mirror copies the 15 modules byte-for-byte from the OMM project. The OMM build uses Lean `leanprover/lean4:v4.37.0` and Mathlib v4.37.0. The remaining 31 numbered items and the supporting lemmas not listed above are recorded in `ledger/projects/zpd-fzpd-m2/formalization-debt.md`. The finite certificates of the paper stay published under `checks/zpd-fzpd-m2/` in the mirror repository.
