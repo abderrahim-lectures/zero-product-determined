@@ -907,7 +907,7 @@ def main():
         links.append(f'<a href="https://github.com/abderrahim-lectures/zero-product-determined/blob/main/pdf/{esc(pdf)}" target="_blank" rel="noopener">PDF</a>')
         slug = re.sub(r"-v\d+\.pdf$", "", pdf)
         state, status = FORMALIZATION.get(slug, ("partial", "not recorded"))
-        paper_items.append(f'<li><strong>{render_mixed(title, cache)}</strong> — Abderrahim Adrabi. '
+        paper_items.append(f'<li><strong>{render_mixed(title, cache)}</strong><sup>†</sup> — Abderrahim Adrabi. '
                            + " · ".join(links)
                            + f' <span class="paper-status {state}">Lean formalization: {esc(status)}</span></li>')
     papers_html = '<ul class="paper-list">' + "".join(paper_items) + "</ul>"
@@ -1032,6 +1032,7 @@ def main():
   <h2>Papers</h2>
   <p class="sec-sub">The program papers with alphaXiv and PDF links. {n_formalized} of {len(PAPERS)} papers are fully formalized in Lean; the status after each paper lists the formalized theorem, proposition and corollary (T/P/C) items.</p>
   {papers_html}
+  <p class="sec-sub"><sup>†</sup> AI assisted, stated here for honesty. I set and directed the research roadmap. The AI, working in a private internal system, carried out the writing and the Lean formalization under my direction.</p>
 </div></section>
 
 <section id="timeline"><div class="wrap">
