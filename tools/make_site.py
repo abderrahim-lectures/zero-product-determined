@@ -1032,7 +1032,6 @@ def main():
   <h2>Papers</h2>
   <p class="sec-sub">The program papers with alphaXiv and PDF links. {n_formalized} of {len(PAPERS)} papers are fully formalized in Lean; the status after each paper lists the formalized theorem, proposition and corollary (T/P/C) items.</p>
   {papers_html}
-  <p class="sec-sub"><sup>†</sup> AI assisted, stated here for honesty. I set and directed the research roadmap. The AI, working in a private internal system, carried out the writing and the Lean formalization under my direction.</p>
 </div></section>
 
 <section id="timeline"><div class="wrap">
