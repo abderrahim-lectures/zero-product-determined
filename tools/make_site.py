@@ -956,7 +956,12 @@ def main():
             {"@type": "Person", "@id": SITE_URL + "#person", "name": "Abderrahim Adrabi",
              "url": SITE_URL,
              "sameAs": ["https://orcid.org/0000-0001-5003-4047", "https://github.com/abderrahim-lectures"],
-             "affiliation": {"@type": "CollegeOrUniversity", "name": "Mohammed V University in Rabat"}},
+             "affiliation": [
+                 {"@type": "CollegeOrUniversity",
+                  "name": "Faculty of Sciences, Mohammed V University in Rabat"},
+                 {"@type": "CollegeOrUniversity",
+                  "name": "Faculty of Educational Sciences, Mohammed V University in Rabat"},
+             ]},
             {"@type": "CollectionPage", "@id": SITE_URL + "#page", "url": SITE_URL,
              "name": TITLE, "description": META_DESC, "isPartOf": {"@id": SITE_URL + "#website"},
              "about": {"@type": "Thing", "name": "Zero-product-determined algebras"},
@@ -1003,7 +1008,7 @@ def main():
   <span class="eyebrow">Research program · 2026</span>
   <h1>{esc(TITLE)}</h1>
   <p class="sub">{esc(SUBTITLE)}</p>
-  <div class="authors">Abderrahim Adrabi <span>· Mohammed V University in Rabat</span></div>
+  <div class="authors">Abderrahim Adrabi <span>· Faculty of Sciences, Mohammed V University in Rabat · Faculty of Educational Sciences, Mohammed V University in Rabat</span></div>
   <div class="hero-actions">
     <a class="btn primary" href="#results">Results in simple terms</a>
     <a class="btn" href="#timeline">Timeline</a>
