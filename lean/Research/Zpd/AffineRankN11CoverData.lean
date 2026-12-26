@@ -1,3 +1,12 @@
+/-!
+# Compact no-cover CNF data for `zpd-affine-rank-n11`
+
+Data tables for the compact no-cover CNF encoding of `prop:no-cover`: the
+clause comparison list `cmpList` and the binary tree `NTree` used by the
+reflection lookup.  The module uses only Lean core (`Init`) and carries no
+axioms.
+-/
+
 set_option maxRecDepth 2000000
 namespace CoverBridge
 inductive NTree | leaf : Nat → NTree | node : NTree → NTree → NTree

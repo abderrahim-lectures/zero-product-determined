@@ -1,4 +1,13 @@
 import Research.Zpd.AffineRankN11CoverData
+
+/-!
+# Chunked no-cover clause data for `zpd-affine-rank-n11`
+
+Splits the clause comparison data of `AffineRankN11CoverData.lean` into the
+chunks used by the chunked reflection checks in
+`AffineRankN11CoverProof.lean`, so no single kernel reduction is too large.
+Pure Lean core; no axioms.
+-/
 set_option maxRecDepth 1000000
 namespace CoverBridge
 def cmpChunks : List (List Nat) := [

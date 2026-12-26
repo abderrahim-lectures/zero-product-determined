@@ -1,3 +1,12 @@
+/-!
+# Mask-based RUP step checker core for `zpd-affine-rank-n11`
+
+Small pure-`Init` types and functions for the mask-based reverse unit
+propagation checker: `Hint`, `Step`, the bit masks `litBit` and `negBit`,
+the hint loop `rupLoop`, and the step checker `rupCheck`.  The soundness
+proofs live in `AffineRankN11MaskSound.lean`.
+-/
+
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 namespace MaskN11
