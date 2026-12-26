@@ -1118,6 +1118,9 @@ def main():
         + sitemap_urls + "</urlset>\n", encoding="utf-8")
     print("wrote", out, f"{out.stat().st_size/1024:.0f} KB", "formulas", len(formulas),
           "refs", len(REFERENCES), "papers", n_papers, "lean", n_lean)
+    ctrl = [c for c in page if ord(c) < 32 and c not in "\n\r"]
+    if ctrl:
+        raise SystemExit(f"make_site: {len(ctrl)} control character(s) in docs/index.html; check single-backslash LaTeX escapes in make_site.py")
     bad = page.count("katex-error") + page.count('<mspace linebreak="newline"></mspace>')
     if bad:
         raise SystemExit(f"make_site: {bad} KaTeX error(s) in docs/index.html")
