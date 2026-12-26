@@ -907,7 +907,7 @@ def main():
         links.append(f'<a href="https://github.com/abderrahim-lectures/zero-product-determined/blob/main/pdf/{esc(pdf)}" target="_blank" rel="noopener">PDF</a>')
         slug = re.sub(r"-v\d+\.pdf$", "", pdf)
         state, status = FORMALIZATION.get(slug, ("partial", "not recorded"))
-        paper_items.append(f'<li><strong>{render_mixed(title, cache)}</strong><sup>†</sup> — Abderrahim Adrabi. '
+        paper_items.append(f'<li><strong>{render_mixed(title, cache)}</strong> — Abderrahim Adrabi. '
                            + " · ".join(links)
                            + f' <span class="paper-status {state}">Lean formalization: {esc(status)}</span></li>')
     papers_html = '<ul class="paper-list">' + "".join(paper_items) + "</ul>"
