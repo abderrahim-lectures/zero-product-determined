@@ -1,5 +1,5 @@
 \documentclass[]{interact}
-% Version: v1 (2026-12-23) — initial draft
+% Version: v2 (2026-12-26) — corrected the N_11 multiplication table and the s=1 quotient from the Lean formalization
 % Search skipped: elicit (no Elicit MCP tool is connected in this session; the prior-art sweep for the series is recorded with zpd-affine-rank-dim7)
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -28,8 +28,8 @@
 
 \allowdisplaybreaks
 \raggedbottom
-\newcommand{\paperversion}{1}
-\newcommand{\releaseDate}{2026/12/23}
+\newcommand{\paperversion}{2}
+\newcommand{\releaseDate}{2026/12/26}
 
 \begin{document}
 \title{Affine Rank Avoidance for the Nilpotent $(1,1)$ Algebra $N_{11}$ over $\mathbb F_2$}
@@ -91,7 +91,7 @@ Let $N_{11}$ be the associative $\mathbb Z$-algebra with basis $p_0,p_1,p_2,p_3,
 Among $p_0,\dots,p_5$ the nonzero products are
 \[
 p_0^2=p_2,\quad p_1^2=p_3,\quad p_1p_3=p_4,\quad p_1p_4=p_5,\\
-p_3p_1=p_4,\quad p_3p_4=p_5,\quad p_4p_1=p_5.
+p_3p_1=p_4,\quad p_3^2=p_5,\quad p_4p_1=p_5.
 \tag{1.1}
 \]
 For each pair $(i,j)$ in
@@ -339,15 +339,15 @@ There is no affine codimension-three subspace of $V_{K_{\mathrm{nf}}}$ over $\ma
 \begin{proof}
 Here $W=Kw_0$ is one-dimensional.
 Write $\pi_U(B)=\lambda(B)w_0$ with a nonzero linear form $\lambda\in U^*$, and write $\lambda=(\lambda_b,\lambda_c,\lambda_d)$.
-Let $q:\mathbb F_2^3\twoheadrightarrow\mathbb F_2^3/W\cong\mathbb F_2$ and let $\varphi=q\circ\pi_K$.
+Let $q:\mathbb F_2^3\twoheadrightarrow\mathbb F_2^3/W\cong\mathbb F_2^2$ and let $\varphi=q\circ\pi_K$.
 If $q(b)=0$, then $b\in W=\operatorname{im}\pi_U$.
 Choose $B\in U$ with $\pi_U(B)=b$.
 Then $(0,B)\in S$ has rank at most two, a contradiction; compare Lemma~\ref{lem:affine-fibre}.
-Hence $q(b)=1$ and
+Hence $q(b)\ne0$ and
 \[
-S_K=\{A\in K:\varphi(A)=1\}
+S_K=\{A\in K:\varphi(A)=q(b)\}
 \]
-is an affine hyperplane of dimension $30$.
+is an affine subspace of codimension two and dimension $29$.
 
 \begin{lemma}\label{lem:s1-rank-one}
 The set $S_K$ contains no rank-one matrix.

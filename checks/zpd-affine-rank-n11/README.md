@@ -25,3 +25,5 @@ It runs two checks:
 
 The certificate files are listed in `SHA256SUMS` together with all scripts in this directory.
 This check is a standalone archive and is not part of the Lean library in `lean/`.
+
+The Lean formalization of the paper is in `lean/Research/Zpd/`; its case $s=0$ certificate data `n11_cert_data.txt`, `n11_compact.cnf` and `n11_compact.lrat` are in that folder and are checked by `AffineRankN11CoverCert.lean` and `AffineRankN11CoverProof.lean`.

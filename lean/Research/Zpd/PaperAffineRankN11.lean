@@ -10,6 +10,7 @@ import Research.Zpd.AffineRankN11S1RankTwo
 import Research.Zpd.AffineRankN11S1Codim
 import Research.Zpd.AffineRankN11KernelBridge
 import Research.Zpd.AffineRankN11NoS2Unconditional
+import Research.Zpd.AffineRankN11CoverProof
 
 /-!
 # Paper wrapper: `zpd-affine-rank-n11.tex`
@@ -163,9 +164,28 @@ exception certificate bridge. -/
 theorem paper_lem_exceptions : ZpdAffineRank.N11.lem_exceptions :=
   ZpdAffineRank.N11.lem_exceptions_proved
 
+
+/-- Proposition `prop:no-cover`, proved unconditionally from the kernel-checked
+compact RUP certificate. -/
+theorem paper_prop_no_cover : ZpdAffineRank.N11.prop_no_cover :=
+  ZpdAffineRank.N11.prop_no_cover_proved
+
+/-- Corollary `cor:no-s0`, now unconditional. -/
+theorem paper_cor_no_s0 : ZpdAffineRank.N11.cor_no_s0 :=
+  ZpdAffineRank.N11.prop_no_cover_implies_cor_no_s0 paper_prop_no_cover
+
+/-- Proposition `prop:no-s1`, now unconditional. -/
+theorem paper_prop_no_s1 : ZpdAffineRank.N11.prop_no_s1 :=
+  paper_prop_no_s1_of_cover paper_prop_no_cover
+
 /-- Proposition `prop:no-s2`, proved unconditionally. -/
 theorem paper_prop_no_s2 : ZpdAffineRank.N11.prop_no_s2 :=
   ZpdAffineRank.N11.prop_no_s2_proved
+
+/-- Main theorem `thm:n11-main`, now proved unconditionally. -/
+theorem paper_thm_n11_main : ZpdAffineRank.N11.thm_n11_main :=
+  ZpdAffineRank.N11.thm_n11_main_of_upper paper_cor_no_s0 paper_prop_no_s1 paper_prop_no_s2
+
 
 /-- The main theorem `thm:n11-main` now depends only on `prop:no-cover`;
 every other input (including `prop:no-s2`) is proved unconditionally. -/
