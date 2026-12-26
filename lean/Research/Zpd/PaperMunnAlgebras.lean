@@ -46,6 +46,15 @@ namespace PaperMunnAlgebras
 
 universe u v w x
 
+/-- Example `ex:recall-cube-zpb`: an associative algebra all of whose
+triple products vanish is zero-product balanced. -/
+theorem paper_ex_recall_cube_zpb {K : Type u} [Field K] {A : Type v}
+    [NonUnitalRing A] [Module K A] [IsScalarTower K A A] [SMulCommClass K A A]
+    (hcube : ∀ a b c : A, a * b * c = 0) :
+    IsZeroProductBalanced (K := K) (A := A) :=
+  isZeroProductBalanced_of_triple_zero hcube fun a b c =>
+    (mul_assoc a b c).symm.trans (hcube a b c)
+
 /-! ## Core tensor criteria and defect formulas -/
 
 /-- Theorem `thm:reduction`: `M(B,P)` is zpd iff `ker \tilde F_P = Z_2(F_P)`. -/
@@ -766,6 +775,273 @@ theorem paper_cor_dual_counterexample {F : Type*} [Field F] :
     Module.finrank F (Z2Algebra (K := F)
       (A := MunnAmp.dualCounterMunn F)) = 976 :=
   MunnAmp.paper_cor_dual_counterexample (F := F)
+
+/-! ## Recalled separation example `ex:recall-gt-nonunital`
+
+The algebra `D ⊗_K N₃` is modeled as pairs `(d0, d1)` (coefficients of
+`x` and `x²`), embedded in `M₃(D)` by sending `x ↦ E₁₂ + E₂₃` and
+`x² ↦ E₁₃`.  The product is `(d0, d1) * (e0, e1) = (0, d0 e0)`. -/
+
+namespace GtRecall
+
+variable {K : Type*} [Field K]
+
+/-- The `3 × 3` matrix representing `d0 x + d1 x²` inside `M₃(D)`. -/
+def gtMat {D : Type*} [Ring D] (d0 d1 : D) : Matrix (Fin 3) (Fin 3) D :=
+  fun i j =>
+    if i = 0 ∧ j = 1 then d0
+    else if i = 1 ∧ j = 2 then d0
+    else if i = 0 ∧ j = 2 then d1
+    else 0
+
+/-- The nonunital algebra `D ⊗_K N₃` as a subalgebra of `M₃(D)`. -/
+def gtSubalgebra (D : Type*) [Ring D] [Algebra K D] :
+    NonUnitalSubalgebra K (Matrix (Fin 3) (Fin 3) D) where
+  carrier := Set.range (fun p : D × D => gtMat p.1 p.2)
+  add_mem' := by
+    rintro A B ⟨p, rfl⟩ ⟨q, rfl⟩
+    refine ⟨(p.1 + q.1, p.2 + q.2), ?_⟩
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [gtMat]
+  zero_mem' := by
+    refine ⟨(0, 0), ?_⟩
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [gtMat]
+  mul_mem' := by
+    rintro A B ⟨p, rfl⟩ ⟨q, rfl⟩
+    refine ⟨(0, p.1 * q.1), ?_⟩
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [gtMat, Matrix.mul_apply, Fin.sum_univ_three]
+  smul_mem' := by
+    rintro r A ⟨p, rfl⟩
+    refine ⟨(r • p.1, r • p.2), ?_⟩
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [gtMat]
+
+/-- The algebra `D ⊗_K N₃` of the recalled Gardella--Thiel example. -/
+abbrev GtAlg (K : Type*) (D : Type*) [Field K] [Ring D] [Algebra K D] : Type _ :=
+  ↥(gtSubalgebra (K := K) D)
+
+variable {D : Type*} [Ring D] [Algebra K D]
+
+/-- Construct `d0 x + d1 x² ∈ D ⊗_K N₃`. -/
+def gtMk (d0 d1 : D) : GtAlg K D :=
+  ⟨gtMat d0 d1, ⟨(d0, d1), rfl⟩⟩
+
+/-- Coefficient of `x`. -/
+def gtC0 (a : GtAlg K D) : D := (a : Matrix (Fin 3) (Fin 3) D) 0 1
+
+/-- Coefficient of `x²`. -/
+def gtC1 (a : GtAlg K D) : D := (a : Matrix (Fin 3) (Fin 3) D) 0 2
+
+@[simp] lemma gtMk_c0 (d0 d1 : D) :
+    gtC0 (K := K) (gtMk (K := K) d0 d1) = d0 := by
+  simp [gtC0, gtMk, gtMat]
+
+@[simp] lemma gtMk_c1 (d0 d1 : D) :
+    gtC1 (K := K) (gtMk (K := K) d0 d1) = d1 := by
+  simp [gtC1, gtMk, gtMat]
+
+lemma gt_eq_mk (a : GtAlg K D) :
+    a = gtMk (K := K) (gtC0 a) (gtC1 a) := by
+  rcases a with ⟨A, p, rfl⟩
+  apply Subtype.ext
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [gtC0, gtC1, gtMk, gtMat]
+
+lemma gtMk_zero : gtMk (K := K) (0 : D) (0 : D) = 0 := by
+  apply Subtype.ext
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [gtMk, gtMat]
+
+lemma gtMk_mul (a0 a1 b0 b1 : D) :
+    gtMk (K := K) a0 a1 * gtMk (K := K) b0 b1 =
+      gtMk (K := K) 0 (a0 * b0) := by
+  apply Subtype.ext
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [gtMk, gtMat, Matrix.mul_apply, Fin.sum_univ_three]
+
+lemma gt_mul (a b : GtAlg K D) :
+    a * b = gtMk (K := K) 0 (gtC0 a * gtC0 b) := by
+  conv_lhs => rw [gt_eq_mk a, gt_eq_mk b]
+  exact gtMk_mul _ _ _ _
+
+lemma gtC0_mul_eq_zero (a b : GtAlg K D) :
+    gtC0 (K := K) (a * b) = 0 := by
+  rw [gt_mul a b, gtMk_c0]
+
+lemma gt_triple_zero_left (a b c : GtAlg K D) : (a * b) * c = 0 := by
+  rw [gt_mul (a * b) c, gtC0_mul_eq_zero a b, zero_mul, gtMk_zero]
+
+lemma gt_triple_zero_right (a b c : GtAlg K D) : a * (b * c) = 0 := by
+  rw [gt_mul a (b * c), gtC0_mul_eq_zero b c, mul_zero, gtMk_zero]
+
+/-- `D ⊗_K N₃` is zero-product balanced: it even satisfies `A³ = 0`. -/
+theorem gt_zpb : IsZeroProductBalanced (K := K) (A := GtAlg K D) :=
+  isZeroProductBalanced_of_triple_zero
+    (fun a b c => gt_triple_zero_left a b c)
+    (fun a b c => gt_triple_zero_right a b c)
+
+/-- If a module has rank at least two, some vector is not a scalar multiple of `1`. -/
+lemma exists_not_mem_span_one {K D : Type*} [Field K] [Ring D] [Algebra K D]
+    (hdim : (2 : Cardinal) ≤ Module.rank K D) :
+    ∃ a : D, a ∉ Submodule.span K (Set.singleton (1 : D)) := by
+  by_contra h
+  simp only [not_exists, not_not] at h
+  have hle : Module.rank K D ≤ 1 :=
+    rank_le_one (1 : D) (fun w => by
+      have hw : w ∈ K ∙ (1 : D) := h w
+      exact (Submodule.mem_span_singleton).mp hw)
+  exact (not_le_of_gt Cardinal.one_lt_two) (le_trans hdim hle)
+
+/-- From `a ∉ K·1`, construct functionals `lam, mu` with `lam 1 = 1`,
+`lam a = 0`, `mu 1 = 0`, `mu a ≠ 0`. -/
+lemma dual_pair_of_not_mem_span_one {K D : Type*} [Field K] [Ring D] [Algebra K D]
+    {a : D} (ha : a ∉ Submodule.span K (Set.singleton (1 : D))) :
+    ∃ lam mu : D →ₗ[K] K, lam 1 = 1 ∧ lam a = 0 ∧ mu 1 = 0 ∧ mu a ≠ 0 := by
+  classical
+  have hone_ne : (1 : D) ≠ 0 := by
+    intro h1
+    have ha0 : a = 0 := by
+      calc a = a * 1 := (mul_one a).symm
+        _ = a * 0 := by rw [h1]
+        _ = 0 := mul_zero a
+    exact ha (by rw [ha0]; exact Submodule.zero_mem _)
+  obtain ⟨mu, hmua, hmuker⟩ := Submodule.exists_le_ker_of_notMem (K := K) (V := D)
+    (p := Submodule.span K (Set.singleton (1 : D))) ha
+  have hmu1 : mu 1 = 0 := hmuker (Submodule.mem_span_singleton_self (1 : D))
+  set v : Fin 2 → D := fun i => if i = 0 then a else 1
+  have hv0 : v 0 = a := by simp [v]
+  have hv1 : v 1 = 1 := by simp [v]
+  have hli : LinearIndependent K v := by
+    rw [linearIndependent_fin2]
+    constructor
+    · rw [hv1]
+      exact hone_ne
+    · intro c hc
+      rw [hv1, hv0] at hc
+      exact ha (by
+        rw [← hc]
+        exact Submodule.smul_mem _ c (Submodule.mem_span_singleton_self (1 : D)))
+  obtain ⟨psi, hpsi⟩ := Module.exists_dual_forall_apply_eq_one (K := K) (V := D)
+    (s := Set.univ) (v := v) hli.linearIndepOn_univ
+  have hpsia : psi a = 1 := by
+    simpa [v] using hpsi (0 : Fin 2) (Set.mem_univ _)
+  have hpsi1 : psi 1 = 1 := by
+    simpa [v] using hpsi (1 : Fin 2) (Set.mem_univ _)
+  let c : K := (mu a)⁻¹
+  let lam : D →ₗ[K] K := psi - c • mu
+  refine ⟨lam, mu, ?_, ?_, hmu1, hmua⟩
+  · simp [lam, hpsi1, hmu1]
+  · have hc : c * mu a = 1 := by
+      dsimp [c]
+      exact inv_mul_cancel₀ hmua
+    simp [lam, hpsia, hc]
+
+/-- Coordinate of `x` as a `K`-linear map. -/
+def gtC0Lin : GtAlg K D →ₗ[K] D where
+  toFun := gtC0
+  map_add' := by intro a b; rfl
+  map_smul' := by intro k a; rfl
+
+/-- The bilinear pairing `(a, b) ↦ lam(a₀) mu(b₀)`. -/
+def gtPhi (lam mu : D →ₗ[K] K) : GtAlg K D →ₗ[K] GtAlg K D →ₗ[K] K where
+  toFun a :=
+    { toFun := fun b => lam (gtC0Lin a) * mu (gtC0Lin b)
+      map_add' := by intro b₁ b₂; rw [map_add, map_add, mul_add]
+      map_smul' := by
+        intro k b
+        rw [map_smul, map_smul]
+        simp only [smul_eq_mul, RingHom.id_apply]
+        ring }
+  map_add' := by
+    intro a₁ a₂
+    ext b
+    simp only [LinearMap.coe_mk, AddHom.coe_mk, LinearMap.add_apply, gtC0Lin, map_add]
+    ring
+  map_smul' := by
+    intro k a
+    ext b
+    simp only [LinearMap.coe_mk, AddHom.coe_mk, LinearMap.smul_apply, gtC0Lin, map_smul,
+      smul_eq_mul, RingHom.id_apply]
+    ring
+
+@[simp] lemma gtPhi_apply (lam mu : D →ₗ[K] K) (a b : GtAlg K D) :
+    gtPhi lam mu a b = lam (gtC0 a) * mu (gtC0 b) := rfl
+
+lemma gtPhi_zero_of_mul_zero [NoZeroDivisors D]
+    (lam mu : D →ₗ[K] K) {a b : GtAlg K D} (hab : a * b = 0) :
+    gtPhi lam mu a b = 0 := by
+  have hcoord : gtC0 (K := K) a * gtC0 (K := K) b = 0 := by
+    have h1 : gtC1 (K := K) (a * b) = 0 := by
+      rw [hab]
+      rfl
+    rw [gt_mul a b, gtMk_c1] at h1
+    exact h1
+  rcases eq_zero_or_eq_zero_of_mul_eq_zero hcoord with h | h
+  · simp [gtPhi_apply, h]
+  · simp [gtPhi_apply, h]
+
+/-- `D ⊗_K N₃` is not zero product determined, for every unital
+zero-divisor-free `D` with `dim_K D ≥ 2` (including infinite-dimensional `D`). -/
+theorem gt_not_zpd [NoZeroDivisors D]
+    (hdim : (2 : Cardinal) ≤ Module.rank K D) :
+    ¬ IsZPDAlgebra (K := K) (A := GtAlg K D) := by
+  intro hzpd
+  obtain ⟨a, ha⟩ := exists_not_mem_span_one (K := K) (D := D) hdim
+  obtain ⟨lam, mu, hlam1, hlama, hmu1, hmua⟩ :=
+    dual_pair_of_not_mem_span_one (K := K) ha
+  let phi := gtPhi (K := K) (D := D) lam mu
+  have hzero : ∀ x y : GtAlg K D, x * y = 0 → phi x y = 0 :=
+    fun x y hxy => gtPhi_zero_of_mul_zero lam mu hxy
+  unfold IsZPDAlgebra IsZPD at hzpd
+  obtain ⟨tau, htau⟩ := hzpd phi hzero
+  have htau' : ∀ x y : GtAlg K D, phi x y = tau (x * y) := by
+    intro x y
+    simpa [mulBilin] using htau x y
+  have hprod1 : gtMk (K := K) a 0 * gtMk (K := K) 1 0 = gtMk (K := K) 0 a := by
+    rw [gt_mul, gtMk_c0, gtMk_c0, mul_one]
+  have hprod2 : gtMk (K := K) 1 0 * gtMk (K := K) a 0 = gtMk (K := K) 0 a := by
+    rw [gt_mul, gtMk_c0, gtMk_c0, one_mul]
+  have h1 : tau (gtMk (K := K) 0 a) = 0 := by
+    rw [← hprod1, ← htau' (gtMk (K := K) a 0) (gtMk (K := K) 1 0)]
+    simp [phi, gtPhi_apply, hmu1]
+  have h2 : tau (gtMk (K := K) 0 a) = mu a := by
+    rw [← hprod2, ← htau' (gtMk (K := K) 1 0) (gtMk (K := K) a 0)]
+    simp [phi, gtPhi_apply, hlam1]
+  have : mu a = 0 := by
+    rw [← h2, h1]
+  exact hmua this
+
+end GtRecall
+
+/-- Example `ex:recall-gt-nonunital` (zero-product balancedness part):
+`D ⊗_K N₃` satisfies `A³ = 0`, hence is zero-product balanced. -/
+theorem paper_ex_recall_gt_nonunital_zpb {K : Type*} [Field K]
+    {D : Type*} [Ring D] [Algebra K D] :
+    IsZeroProductBalanced (K := K) (A := GtRecall.GtAlg K D) :=
+  GtRecall.gt_zpb (K := K) (D := D)
+
+/-- Example `ex:recall-gt-nonunital` (failure part): for a unital
+zero-divisor-free `K`-algebra `D` with `dim_K D ≥ 2`, `D ⊗_K N₃` is not
+zero product determined. -/
+theorem paper_ex_recall_gt_nonunital_not_zpd {K : Type*} [Field K]
+    {D : Type*} [Ring D] [Algebra K D] [NoZeroDivisors D]
+    (hdim : (2 : Cardinal) ≤ Module.rank K D) :
+    ¬ IsZPDAlgebra (K := K) (A := GtRecall.GtAlg K D) :=
+  GtRecall.gt_not_zpd (K := K) (D := D) hdim
+
+/-- Example `ex:recall-gt-nonunital`: `D ⊗_K N₃` is zero-product balanced
+and not zero product determined. -/
+theorem paper_ex_recall_gt_nonunital {K : Type*} [Field K]
+    {D : Type*} [Ring D] [Algebra K D] [NoZeroDivisors D]
+    (hdim : (2 : Cardinal) ≤ Module.rank K D) :
+    IsZeroProductBalanced (K := K) (A := GtRecall.GtAlg K D) ∧
+      ¬ IsZPDAlgebra (K := K) (A := GtRecall.GtAlg K D) :=
+  ⟨paper_ex_recall_gt_nonunital_zpb (K := K) (D := D),
+    paper_ex_recall_gt_nonunital_not_zpd (K := K) (D := D) hdim⟩
 
 end PaperMunnAlgebras
 end Zpd

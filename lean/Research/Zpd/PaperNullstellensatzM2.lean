@@ -62,6 +62,34 @@ theorem paper_lem_pi23 {F : Type*} [Field F] (f g : P3 F)
 /-- Corollary `cor:pi23`: `PI_{2,3} = 0`. -/
 theorem paper_cor_pi23 (F : Type*) [Field F] : PI23 F = ⊥ := PI23_eq_bot F
 
+/-- Example `ex:pi2`, first evaluation.  The paper's `(E₁₁,E₁₂)` is
+`tr2 (E 0 0) (E 0 1)` in the zero-based `Fin 2` indexing used here. -/
+theorem paper_ex_pi2_eval_E11_E12 {F : Type*} [Field F] (f : M2Deg4.P2 F) :
+    M2Deg4.evalP2 f (M2Deg4.tr2 (E 0 0) (E 0 1)) =
+      f 0 • (E 0 1 : M2 F) :=
+  M2Deg4.evalP2_E00_E01 f
+
+/-- Example `ex:pi2`, second evaluation.  The paper's `(E₁₂,E₁₁)` is
+`tr2 (E 0 1) (E 0 0)` in the zero-based `Fin 2` indexing used here. -/
+theorem paper_ex_pi2_eval_E12_E11 {F : Type*} [Field F] (f : M2Deg4.P2 F) :
+    M2Deg4.evalP2 f (M2Deg4.tr2 (E 0 1) (E 0 0)) =
+      f 1 • (E 0 1 : M2 F) :=
+  M2Deg4.evalP2_E01_E00 f
+
+/-- Example `ex:pi2`: a polynomial identity has both coefficients zero.
+Here `f 0` is the coefficient `α` of `x₁x₂`, and `f 1` is `β`. -/
+theorem paper_ex_pi2_coefficients_eq_zero {F : Type*} [Field F]
+    (f : M2Deg4.P2 F) (hf : f ∈ M2Deg4.PI22 F) : f 0 = 0 ∧ f 1 = 0 := by
+  have h0 := hf (M2Deg4.tr2 (E 0 0) (E 0 1))
+  rw [M2Deg4.evalP2_E00_E01] at h0
+  have h1 := hf (M2Deg4.tr2 (E 0 1) (E 0 0))
+  rw [M2Deg4.evalP2_E01_E00] at h1
+  exact ⟨smul_E_eq_zero h0, smul_E_eq_zero h1⟩
+
+/-- Example `ex:pi2`: `PI_{2,2} = 0`. -/
+theorem paper_ex_pi2 (F : Type*) [Field F] : M2Deg4.PI22 F = ⊥ :=
+  M2Deg4.PI22_eq_bot F
+
 /-- Theorem `thm:m3`: the degree-three Nullstellensatz on `M_2(F)`. -/
 theorem paper_thm_m3 {F : Type*} [Field F] (f g : P3 F)
     (hZ : ZP3 f ⊆ ZP3 g) : ∃ lam : F, g = lam • f :=
