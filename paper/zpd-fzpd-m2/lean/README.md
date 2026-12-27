@@ -1,28 +1,37 @@
 # Lean formalization of zpd-fzpd-m2
 
-The paper is formalized in part in the Lean library under `lean/Research/Zpd/`: 48 modules cover the statement ledger, the proved items, the conditional reductions and supporting lemmas of v3. The current OMM status is 9 of the 36 numbered theorem, proposition and corollary items proved, 2 have conditional reductions only (`thm:core-reduction` and `cor:f2-trace-extension`), and 25 are statement only.
+The public library has 206 modules for paper v3. They prove 19 of the 36 numbered theorem, proposition and corollary items. Two items have conditional reductions. One item is partial, and 14 remain statement only.
 
 Proved items:
 
-- `thm:char2-family`: `Zpd.PaperFzpdM2.paper_thm_char2_family`, proved in `FzpdM2Char2.lean` as `Zpd.FZPDM2.char2_family_not_fzpd`.
-- `thm:lie-plane`: `Zpd.FZPDM2.LiePlane.paper_thm_lie_plane` in `FzpdM2LiePlane.lean`. The three boundary points are certified by the triangular 61-zero bit certificates `triCheck10_true`, `triCheck01_true` and `triCheck11_true` in `FzpdM2LieBoundary.lean`, and the negative family uses `FzpdM2SwarmWitness.lean`.
-- `cor:lie-count`: `Zpd.FZPDM2.LiePlane.paper_cor_lie_count` in `FzpdM2LiePlane.lean`, through `lieParamsEquiv` and `card_params` (the number of negative projective points is `q - 2`).
-- `cor:deg4-rf4`: `Zpd.PaperFzpdM2.paper_cor_deg4_rf4` in `PaperFzpdM2.lean`.
-- `thm:deg4-squarefree`: `Zpd.FzpdM2.Squarefree4.paper_thm_deg4_squarefree` in `FzpdM2Deg4Squarefree.lean`.
-- `prop:f2-extend` (corrected form): `Zpd.FZPDM2.ExtensionCert.paper_prop_f2_extend : Statement_f2_extend_fixed` in `FzpdM2F2Extend.lean`; 58 zero-tensor certificates for the two exceptional degree-three orbits plus two `t`-dependent zeros with diagonal `t+t^2=t(t+1)`.
-- `thm:squarefree`: `Zpd.FzpdM2.paper_thm_squarefree : Statement_squarefree` in `FzpdM2Squarefree3.lean`; the degree-8 determinant `D3Poly` and `deltaPoly` give divisibility by `D3Poly`; the `RankThreeDense3` hypothesis is accepted but unused (a redundant strengthening).
-- `prop:core-not-enough`: `Zpd.FzpdM2.paper_prop_core_not_enough : Statement_core_not_enough` in `FzpdM2CoreNotEnough.lean`, with the 81-triple quotient certificate `CoreNotEnough.coreLemma4_coreNotEnough` in `FzpdM2CoreLem.lean` and the explicit zero-preserving witness `CoreNotEnoughProto2.core_not_isFZPD4` in `FzpdM2CoreWitness.lean`.
-- `prop:orbit-deg3` (corrected form): `Zpd.FzpdM2.paper_prop_orbit_deg3 : Statement_orbit_deg3_fixed` in `FzpdM2OrbitDeg3.lean`, with the corrected `G_3 = S_3 × C_2` action, Burnside/cycle-index fixed-point sums in `FzpdM2OrbitInfrastructure.lean`, `FzpdM2OrbitBridge.lean`, `FzpdM2OrbitFormula.lean`, `FzpdM2OrbitPrimeCounts.lean` and `FzpdM2OrbitGF4.lean`, and the projective orbit counts `12, 51, 145, 388` for `q = 2, 3, 4, 5`.
+- `thm:char2-family`: `Zpd.PaperFzpdM2.paper_thm_char2_family`.
+- `cor:deg4-rf4`: `Zpd.PaperFzpdM2.paper_cor_deg4_rf4`.
+- `thm:lie-plane`: `Zpd.FZPDM2.LiePlane.paper_thm_lie_plane`.
+- `cor:lie-count`: `Zpd.FZPDM2.LiePlane.paper_cor_lie_count`.
+- `thm:deg4-squarefree`: `Zpd.FzpdM2.Squarefree4.paper_thm_deg4_squarefree`.
+- `prop:f2-extend`, corrected form: `Zpd.FZPDM2.ExtensionCert.paper_prop_f2_extend`.
+- `thm:squarefree`: `Zpd.FzpdM2.paper_thm_squarefree`.
+- `prop:core-not-enough`: `Zpd.FzpdM2.paper_prop_core_not_enough`.
+- `prop:orbit-deg3`, corrected form: `Zpd.FzpdM2.paper_prop_orbit_deg3`.
+- `thm:f2-deg3`, corrected form: `Zpd.FZPDM2.F2CensusM10.paper_f2_deg3_fixed`.
+- `prop:s4plus`: `Zpd.FzpdM2.S4plusM4.paper_prop_s4plus`.
+- `thm:zero-trace-pair`: `Zpd.FzpdM2.ZeroTrace.paper_thm_zero_trace_pair`.
+- `prop:orbit-deg4`, corrected form: `Zpd.FzpdM2.paper_prop_orbit_deg4`.
+- `thm:theoremB`: `Zpd.FzpdM2.TheoremB.paper_theoremB`.
+- `cor:theoremB-consequence`: `Zpd.FzpdM2.TheoremB.paper_theoremB_consequence`.
+- `prop:trace-zero-odd`: `Zpd.FZPDM2.TraceZeroOdd.paper_prop_trace_zero_odd`.
+- `cor:positive-odd`: `Zpd.FzpdM2.PositiveOdd.paper_cor_positive_odd`.
+- `thm:deg4-regular-zero`: `Zpd.FzpdM2.RegularZero.paper_deg4_regular_zero`.
+- `prop:examples-f4`: `Zpd.FzpdM2.ExamplesF4.paper_prop_examples_f4`.
 
-Supporting lemmas proved: `lem:rank-criterion` as `paper_lem_rank_criterion` and `paper_lem_rank_criterion_dual` in `PaperFzpdM2.lean`; `lem:image-rank` as `Zpd.FZPDM2.PaperDeg3.paper_lem_image_rank` in `FzpdM2Deg3.lean`; `lem:monotonicity` as `paper_lem_monotonicity` in `PaperFzpdM2.lean`; the base-change and descent layer in `FzpdBaseChange.lean`; the trace-zero rank helper in `FzpdM2LiePlane.lean`; the P89 batch `lem:symmetry` (corrected), `lem:deg4-trace-equiv`, `lem:deg4-scalar`, `lem:v0-criterion`, `lem:trace-identity`, `lem:orth-triple`, `lem:F0-form`, `lem:intersection` and `lem:v0-dim`; and the P97 batch with corrected `lem:diagonal-slices` as `Zpd.FzpdM2.DiagSlices.paper_lem_diagonal_slices_fixed : Statement_diagonal_slices_fixed` in `FzpdM2DiagSlices.lean`, plus the exact ledger `Statement_monotonicity` (`Zpd.FZPDM2.Monotonicity.statement_monotonicity_proof` in `FzpdM2Monotonicity.lean`).
+The corrected `prop:orbit-deg4` gives 981225500 projective classes over `F_3` and 488696076899 over `F_4`. The word-space supporting lemma is `Zpd.FzpdM2.WordSpace.paper_word_space`. It supports Theorem B and its consequence.
 
-Conditional reductions: `paper_lem_deg3_negative_sum_of_uniform` (`FzpdM2Deg3Sum.lean`), `paper_lem_slice_positivity_of_negative_sum` (`FzpdM2SlicePositivity.lean`), `slice_agreement_of_positivity` and `paper_lem_slice_agreement_of_slice_positivity` (`FzpdM2SliceAgreement.lean`, `FzpdM2SliceChain.lean`), `paper_thm_core_reduction` and `paper_thm_core_reduction_of_uniform` (`FzpdM2CoreReduction.lean`, `FzpdM2SliceChain.lean`), and `paper_cor_f2_trace_extension_of_f2_trace_zero` (`FzpdM2TraceExtension.lean`). These are recorded as conditional and are not counted as full numbered proofs.
+`thm:f4-lift` has its injectivity conjunct proved as `Zpd.FzpdM2.F4Lift.paper_thm_f4_lift_distinct`. The exact count 432 remains open. `thm:f2-deg4` has its total orbit count 178216 proved, while the negative count 467 remains open. `thm:v0-f3` has total count 129 proved, while the negative count 13 remains open. `prop:examples-f3` has its `fC` clause proved as `Zpd.FzpdM2.ExamplesF3.FC.example_fC`, while `fs3`, `fs6` and `fdense` remain open. The conditional items are `thm:core-reduction` and `cor:f2-trace-extension`.
 
-Statement ledger:
+`FzpdM2StatementsFixes.lean` corrects the orbit actions, zero-class handling, symmetry action and diagonal-slice word order. The literal old `Statement_f2_deg3` is disproved in `FzpdM2Deg3F2Counterexample.lean`. The paper's statements, numbers and version are unchanged.
 
-- `FzpdM2Statements.lean` defines the statement ledger for 35 numbered items and is kept byte-identical at 50083 bytes so the cached dependents stay valid. `FzpdM2StatementsFixes.lean` adds the missing `cor:char2-invariant` statement and corrects the Lean encoding of the orbit actions (`G_3 = S_3 × C_2`, `G_4 = S_4 × C_2`), the projective orbit counts (excluding the zero class, with the paper's numbers 129 and 691 unchanged), the symmetry action and the diagonal-slice word order: the literal `Statement_diagonal_slices` fails for 56 of 63 nonzero forms over `F₂` because the ledger paired `S i` with `Zpd.w i` while `alpha` and `Kspace` use the paper lexicographic order; `Statement_diagonal_slices_fixed` uses `Zpd.w (lexInv3 i)` and passes all 63. The paper's statements and numbers are unchanged; the defects were in the Lean statement ledger.
-- `FzpdM2SwarmBridge.lean`, `FzpdM2SwarmSymmetry.lean`, `FzpdM2SwarmLedgerBugs.lean`, `FzpdM2Cert.lean`, `FzpdM2Computation.lean` and `FzpdBaseChange.lean` hold the supporting layers: the bit certificate interface, the computational tooling, the permutation and symmetry actions, and the base-change model.
+The OMM reproduction command is `bash results/scripts/fzpd_m2_repro.sh`. It exits 0. It scans 189 modules and builds 418 jobs. Its audit covers 4309 declarations. Every axiom set lies inside `{propext, Classical.choice, Quot.sound}`, with no `sorryAx`.
 
-The OMM reproduction command is `bash results/scripts/fzpd_m2_repro.sh`. It exits 0: the token scan is clean on 38 modules, the scoped `lake build` exits 0 (102 jobs), and `results/scripts/fzpd_m2_axioms.out` prints 721 audited declarations (703 with axioms, 18 without) with every axiom set inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`.
+The loop downloaded all 158 modules added after P97. A local source scan found no forbidden proof placeholders. The downloaded audit parsed to 4309 declarations with the same axiom bound. Forty-eight new files are byte-identical to OMM. One hundred eight new files have only an added module docstring. Two new modules also replace four bare terminal `simp` lines with `simp only`. Including the earlier `FzpdM2CoreWitness.lean`, 109 public files have comment-only additions.
 
-The public mirror copies the 48 modules from the OMM project; `FzpdM2CoreWitness.lean` carries an added module docstring. The OMM build uses Lean `leanprover/lean4:v4.37.0` and Mathlib v4.37.0. The remaining 25 numbered items, the 2 conditional items and the supporting lemmas not listed above are recorded in `ledger/projects/zpd-fzpd-m2/formalization-debt.md`. The finite certificates of the paper stay published under `checks/zpd-fzpd-m2/` in the mirror repository.
+The finite certificates of the paper are under `checks/zpd-fzpd-m2/`. The remaining declaration gaps are recorded in `ledger/projects/zpd-fzpd-m2/formalization-debt.md`.
