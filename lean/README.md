@@ -43,7 +43,7 @@ The program Lean foundation lives in the research repository at `lean/Research/Z
 
 `lean/Research/Zpd/AffineRankMonomialBase.lean` and the other 77 `AffineRankMonomial*.lean` modules, with the paper wrapper `PaperAffineRankMonomial.lean`, formalize `zpd-affine-rank-monomial` v2 in full over the fields used by the paper: all 18 labelled items have proofs, including `paper_lem_kernel_model`, `paper_lem_free_coords`, `paper_lem_lower_40`, `paper_lem_lower_41`, `paper_lem_rankone`, `paper_lem_rankone_V`, `paper_codim2_char2`, `paper_lem_cover11`, `paper_upper41_char2_proved`, `paper_lem_no_border_hit`, `paper_lem_s0_reduction`, `paper_lem_compression`, `paper_prop_s0`, `paper_prop_s1`, `paper_prop_s2`, `paper_f2_upper_proved`, `paper_monomial_main_proved` and `paper_monomial_main_iso_proved`. The paper's border lemma is corrected: `AffineRankMonomialBorder.lean` proves the true first clause `paper_lem_border_first_clause` and the counterexample `border_affine_meets_UB_false`, and `AffineRankMonomialNoBorder7.lean` proves the corrected `no_border_hit_F2`. `AffineRankMonomialGeneralField.lean` proves the slice-hitting property `exists_rank_le_two_hit`, `sliceConstOnZ_of_char2` and the characteristic-two form of `lem:codim2`. The OMM audit covers 2290 declarations (2125 with axioms and 165 without); every axiom set lies inside `{propext, Classical.choice, Quot.sound}` with no `sorryAx` (`bash results/scripts/p65_repro.sh`). The four certificate files `s0min.cnf`, `s0min.lrat`, `z_W_1.cnf` and `z_W_1.cnf.lrat` under `lean/Research/Zpd/` are read by `include_str` in `AffineRankMonomialS0MaskLRAT.lean` and `AffineRankMonomialS1ZeroCore.lean`, and they stay in the same folder as those modules.
 
-The 206 modules for `zpd-fzpd-m2` v3 prove 19 of its 36 numbered items. The proved items are `thm:char2-family`, `cor:deg4-rf4`, `thm:lie-plane`, `cor:lie-count`, `thm:deg4-squarefree`, corrected `prop:f2-extend`, `thm:squarefree`, `prop:core-not-enough`, corrected `prop:orbit-deg3`, corrected `thm:f2-deg3`, `prop:s4plus`, `thm:zero-trace-pair`, corrected `prop:orbit-deg4`, `thm:theoremB`, `cor:theoremB-consequence`, `prop:trace-zero-odd`, `cor:positive-odd`, `thm:deg4-regular-zero` and `prop:examples-f4`. Two items have conditional reductions. `thm:f4-lift` has its injectivity conjunct proved, while the count 432 remains open. Fourteen items remain statement only. This group includes `thm:v0-f3`, whose total count 129 is proved while the negative count 13 remains open, and `prop:examples-f3`, whose `fC` clause is proved while three forms remain open. The group also includes `thm:f2-deg4`, whose total orbit count is proved while the negative count 467 remains open. The word-space supporting lemma is also proved. The corrected orbit statements exclude the zero class and use the paper's group actions. The paper's statements, numbers and version are unchanged. The OMM reproduction `bash results/scripts/fzpd_m2_repro.sh` exits 0. It scans 189 modules and builds 418 jobs. The audit covers 4309 declarations. Every axiom set lies inside `{propext, Classical.choice, Quot.sound}`, with no `sorryAx`.
+The 227 modules for `zpd-fzpd-m2` v3 prove 20 of its 36 numbered items. The proved items are `thm:char2-family`, `cor:deg4-rf4`, `thm:lie-plane`, `cor:lie-count`, `thm:deg4-squarefree`, corrected `prop:f2-extend`, `thm:squarefree`, `prop:core-not-enough`, corrected `prop:orbit-deg3`, corrected `thm:f2-deg3`, `prop:s4plus`, `thm:zero-trace-pair`, corrected `prop:orbit-deg4`, `thm:theoremB`, `cor:theoremB-consequence`, `prop:trace-zero-odd`, `cor:positive-odd`, `thm:deg4-regular-zero`, `prop:examples-f4` and `cor:char2-invariant` (P112, 21 `FzpdM2Char2Inv*` modules, 194 audited declarations). Two items have conditional reductions. `thm:f4-lift` has its injectivity conjunct proved, while the count 432 remains open. Thirteen items remain statement only. This group includes `thm:v0-f3`, whose total count 129 is proved while the negative count 13 remains open, and `prop:examples-f3`, whose `fC` clause is proved while three forms remain open. The group also includes `thm:f2-deg4`, whose total orbit count is proved while the negative count 467 remains open. The word-space supporting lemma is also proved. The corrected orbit statements exclude the zero class and use the paper's group actions. The paper's statements, numbers and version are unchanged. The OMM reproduction `bash results/scripts/fzpd_m2_repro.sh` exits 0. It scans 189 modules and builds 418 jobs. The audit covers 4309 declarations. Every axiom set lies inside `{propext, Classical.choice, Quot.sound}`, with no `sorryAx`.
 
 This public folder mirrors the Lean modules for the program papers under `lean/Research/Zpd/`.
 
@@ -54,6 +54,8 @@ The standalone files under `checks/` are archives outside this Lean library; eac
 `lean/Research/Zpd/PaperNullstellensatzM2PartitionKernel.lean`, `PaperNullstellensatzM2MultilinearZeroLocus.lean`, `PaperNullstellensatzM2MatrixUnitCore.lean`, `PaperNullstellensatzM2StaircaseBlocks.lean`, `PaperNullstellensatzM2PencilTrails.lean`, `PaperNullstellensatzM2PencilRanks.lean`, `PaperNullstellensatzM2PencilUnits.lean`, `PaperNullstellensatzM2PencilForm.lean`, `PaperNullstellensatzM2PartitionPencil.lean`, `PaperNullstellensatzM2ActiveGraph.lean`, `PaperNullstellensatzM2SingletonCover.lean` and `PaperNullstellensatzM2TotalSumReduction.lean` (P111) prove the staircase pencil `partitionProp_of_zeroLocus` (full `PartitionProp f g d` from `ZPm f ⊆ ZPm g` over every field), the nonzero-total-sum closures `exists_smul_of_partitionProp_of_sum_f_ne_zero`, `..._sum_g_ne_zero` and `..._totals_ne_zero`, and the source reduction `paper_thm_source_of_zeroTotal` to the explicit predicate `ZeroTotalSourceProperty` (both coefficient total sums zero). The twelve-module package contains 139 explicit declarations, audited locally and in OMM with every axiom set inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`; `lake build Research.Zpd.PaperNullstellensatzM2TotalSumReduction` and `lake build Research.Zpd.PaperNullstellensatzM2` exit 0 at Lean 4.37.0 and Mathlib v4.37.0. `thm:source` remains statement only (10/11).
 
 P113 `chat-fe8e5e515d` adds twelve canonical modules `PaperNullstellensatzM2Coarsening.lean`, `PaperNullstellensatzM2MiddleLevel.lean`, `PaperNullstellensatzM2ZeroTotalInterface.lean`, `PaperNullstellensatzM2SourceReduction.lean`, `PaperNullstellensatzM2ParityCover.lean`, `PaperNullstellensatzM2ParityIntegration.lean`, `PaperNullstellensatzM2GridDeletion.lean`, `PaperNullstellensatzM2RetainedDeletion.lean`, `PaperNullstellensatzM2StaircaseKeys.lean`, `PaperNullstellensatzM2StaircaseErase.lean`, `PaperNullstellensatzM2StaircaseDeletion.lean` and `PaperNullstellensatzM2BlockAscent.lean`: 106 explicit declarations, every axiom set inside `{propext, Classical.choice, Quot.sound}`, no `sorryAx`, token scan clean, scoped canonical builds exit 0, and the local audit output matches the OMM `p113_axioms.out` byte for byte. `immediateDeletionProperty_of_gridDeletion` proves `ImmediateDeletionProperty` over every field, and `paper_thm_source_of_sourceMiddle_unconditional` derives `paper_thm_source_statement` from `SourceZeroTotalMiddleConnected` alone; `SmallDetectedSourceProperty` and the parity-cover modules close the small-detected cases (`|T| ≤ 3` at the even boundary, `|T| ≤ 4` at the odd boundary); `MiddleConnected` plus detected immediate deletion implies `ActiveConnected`; and `paper_thm_source_of_boundary` reduces the source theorem to `m = 2d - 4` and `m = 2d - 5` with `k = floor((m+5)/2)`. `thm:source` remains statement only (10/11).
+
+The paper `zpd-connected-space` v1 is formalized in `ConnectedSpace.lean` (namespace `Zpd.ConnectedSpace`, 49 explicit declarations): the cutoff lemma, the multiplier lemma, the idempotent lemma for `R`, zero product determination of `D` and `A`, the idempotent lemma for `A`, infinite-dimensionality, the main theorem and the generation corollary. It builds with `lake build Research.Zpd.ConnectedSpace` at Lean 4.37.0 and Mathlib v4.37.0 (exit 0); every axiom set lies inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx` occurs. The boundary theorem `thm:cs-boundary` is not yet formalized.
 
 ## Modules
 
@@ -237,6 +239,7 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/BalancedTensorTsrc.lean`
 - `Research/Zpd/Basic.lean`
 - `Research/Zpd/CentralIdempotentDecomp.lean`
+- `Research/Zpd/ConnectedSpace.lean`
 - `Research/Zpd/Dim7Alg.lean`
 - `Research/Zpd/Dim7Assembly.lean`
 - `Research/Zpd/Dim7Bridge.lean`
@@ -386,6 +389,27 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/FzpdM2Cert.lean`
 - `Research/Zpd/FzpdM2Cert4.lean`
 - `Research/Zpd/FzpdM2Char2.lean`
+- `Research/Zpd/FzpdM2Char2InvAction.lean`
+- `Research/Zpd/FzpdM2Char2InvCertAB.lean`
+- `Research/Zpd/FzpdM2Char2InvCertCB.lean`
+- `Research/Zpd/FzpdM2Char2InvCertCheck.lean`
+- `Research/Zpd/FzpdM2Char2InvCertData.lean`
+- `Research/Zpd/FzpdM2Char2InvCertYA.lean`
+- `Research/Zpd/FzpdM2Char2InvCertYA0.lean`
+- `Research/Zpd/FzpdM2Char2InvCertYA1.lean`
+- `Research/Zpd/FzpdM2Char2InvCertYA2.lean`
+- `Research/Zpd/FzpdM2Char2InvCertYA3.lean`
+- `Research/Zpd/FzpdM2Char2InvCertYA4.lean`
+- `Research/Zpd/FzpdM2Char2InvCertYA5.lean`
+- `Research/Zpd/FzpdM2Char2InvCertYA6.lean`
+- `Research/Zpd/FzpdM2Char2InvCertYA7.lean`
+- `Research/Zpd/FzpdM2Char2InvCoordinates.lean`
+- `Research/Zpd/FzpdM2Char2InvField.lean`
+- `Research/Zpd/FzpdM2Char2InvFinal.lean`
+- `Research/Zpd/FzpdM2Char2InvLegacy.lean`
+- `Research/Zpd/FzpdM2Char2InvQuotient.lean`
+- `Research/Zpd/FzpdM2Char2InvTransformCheck.lean`
+- `Research/Zpd/FzpdM2Char2InvWordIdent.lean`
 - `Research/Zpd/FzpdM2Computation.lean`
 - `Research/Zpd/FzpdM2CoreLem.lean`
 - `Research/Zpd/FzpdM2CoreNotEnough.lean`

@@ -1,6 +1,6 @@
 # Lean formalization of zpd-fzpd-m2
 
-The public library has 206 modules for paper v3. They prove 19 of the 36 numbered theorem, proposition and corollary items. Two items have conditional reductions. One item is partial, and 14 remain statement only.
+The public library has 227 modules for paper v3. They prove 20 of the 36 numbered theorem, proposition and corollary items. Two items have conditional reductions. One item is partial, and 13 remain statement only.
 
 Proved items:
 
@@ -23,6 +23,7 @@ Proved items:
 - `cor:positive-odd`: `Zpd.FzpdM2.PositiveOdd.paper_cor_positive_odd`.
 - `thm:deg4-regular-zero`: `Zpd.FzpdM2.RegularZero.paper_deg4_regular_zero`.
 - `prop:examples-f4`: `Zpd.FzpdM2.ExamplesF4.paper_prop_examples_f4`.
+- `cor:char2-invariant` (P112): `Zpd.FzpdM2.Char2Invariant.paper_char2_invariant` (21 `FzpdM2Char2Inv*` modules, 194 audited declarations).
 
 The corrected `prop:orbit-deg4` gives 981225500 projective classes over `F_3` and 488696076899 over `F_4`. The word-space supporting lemma is `Zpd.FzpdM2.WordSpace.paper_word_space`. It supports Theorem B and its consequence.
 
@@ -30,7 +31,7 @@ The corrected `prop:orbit-deg4` gives 981225500 projective classes over `F_3` an
 
 `FzpdM2StatementsFixes.lean` corrects the orbit actions, zero-class handling, symmetry action and diagonal-slice word order. The literal old `Statement_f2_deg3` is disproved in `FzpdM2Deg3F2Counterexample.lean`. The paper's statements, numbers and version are unchanged.
 
-The OMM reproduction command is `bash results/scripts/fzpd_m2_repro.sh`. It exits 0. It scans 189 modules and builds 418 jobs. Its audit covers 4309 declarations. Every axiom set lies inside `{propext, Classical.choice, Quot.sound}`, with no `sorryAx`.
+The OMM reproduction command is `bash results/scripts/fzpd_m2_repro.sh`. It exits 0. It scans 210 modules and builds 460 jobs. Its audit covers 4543 lines and 4503 declarations. Every axiom set lies inside `{propext, Classical.choice, Quot.sound}`, with no `sorryAx`.
 
 The loop downloaded all 158 modules added after P97. A local source scan found no forbidden proof placeholders. The downloaded audit parsed to 4309 declarations with the same axiom bound. Forty-eight new files are byte-identical to OMM. One hundred eight new files have only an added module docstring. Two new modules also replace four bare terminal `simp` lines with `simp only`. Including the earlier `FzpdM2CoreWitness.lean`, 109 public files have comment-only additions.
 
