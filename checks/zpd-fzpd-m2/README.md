@@ -5,7 +5,7 @@ Exact certificates and standalone checkers for the paper
 
 ## Dependencies
 
-Python 3, SymPy (checked with SymPy 1.14.0), NumPy, a C compiler (gcc with OpenMP) and a C++ compiler (g++). No Lean or Mathlib is needed.
+Python 3, SymPy (checked with SymPy 1.14.0), NumPy, a C compiler (gcc with OpenMP), a C++ compiler (g++) and `sha256sum` from coreutils. No Lean or Mathlib is needed.
 The checkers use exact finite-field arithmetic over $\mathbb F_2$, $\mathbb F_3$, $\mathbb F_4$ and $\mathbb F_5$, exact integer linear algebra, exact symbolic arithmetic over $\mathbb F_2[t]$, and C programs for the exhaustive rank scans.
 The compiled C helpers and intermediate scans are written under `.scratch/` in this directory and removed at the end of the successful run.
 
