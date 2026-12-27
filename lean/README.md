@@ -61,6 +61,8 @@ P115 `chat-54a9a2f600` adds eight canonical modules `PaperNullstellensatzM2LowBo
 
 P116 `chat-5a143ef815` adds six canonical modules `PaperNullstellensatzM2OddGapGeneral.lean`, `PaperNullstellensatzM2ResidualRunCover.lean`, `PaperNullstellensatzM2FieldExtension.lean`, `PaperNullstellensatzM2BlockScalar.lean`, `PaperNullstellensatzM2TwoColorResidual.lean` and `PaperNullstellensatzM2TopStratum.lean`: 173 explicit declarations (162 with axiom set exactly `{propext, Classical.choice, Quot.sound}`, 11 axiom-free), no `sorryAx`, token scan clean, scoped canonical builds exit 0, and the local axiom audit matches the OMM `p116_axioms.out` byte for byte. `exists_partSum_ne_zero_two_mul_card_le_outside_add_oddGapCount` proves the unconditional all-field odd-gap bound; `exists_isolating_union_of_residual_apply_ne_zero_of_runCoverBound_eq` and `exists_distance_two_commonNeighbor_obstruction_of_residual_runCover_eq` give the residual run-cover equality case and its distance-two common-neighbour obstruction; `detected_scalarExtend_iff`, `middleConnected_scalarExtend_iff` and `paper_thm_source_of_infiniteFields` show that scalar extension preserves and reflects the block conditions and reduces `thm:source` to the even-boundary predicate over infinite fields; `apply_eq_of_sameBlock_of_runCoverBound` gives block-scalar propagation; `twoColor_residual_decomposition` and `union_card_ge_of_twoColor_residual_detected` give the two-color residual identities and `d ≤ |U ∪ V|`; and `middleConnected_of_topExpansion` reduces the entire even top stratum `t = q` to the cube-filtration expansion statement (every zero-total vector with no detected set of size `< q` has a finite standard-slot top-cube expansion with distinct ordered `slotKey`s). A claimed `F_2` top-cube obstruction at `m=6, q=3` was an artifact of a non-canonical Python block key; under the canonical key the four-cube sum has 16 detected sets and is connected. `thm:source` remains statement only (10/11); the remaining inputs are the cube-filtration expansion at `m = 2q`, the intermediate even strata `4 ≤ t < q` (first at `m=10, q=5, t=4`), or a new proof of Theorem 4.5.
 
+P117 `chat-9a92d261aa` adds seven canonical modules `PaperNullstellensatzM2EvenBoundaryEquivalence.lean`, `PaperNullstellensatzM2RunGap.lean`, `PaperNullstellensatzM2RunCoverParity.lean`, `PaperNullstellensatzM2CubeFiltration.lean`, `PaperNullstellensatzM2TopExpansionBase.lean`, `PaperNullstellensatzM2TopExpansion.lean` and `PaperNullstellensatzM2TopStratumClosure.lean`: 160 explicit declarations (143 with axiom set exactly `{propext, Classical.choice, Quot.sound}`, 7 with `{propext}`, 1 with `{propext, Quot.sound}`, 9 axiom-free), no `sorryAx`, token scan clean, scoped canonical builds exit 0, and the local axiom audit matches the OMM `p117_axioms.out` byte for byte. `topCubeSpan_eq_lowMarginalSubmodule` and `exists_topExpansion_of_lowMarginalKernel` prove the top-stratum cube expansion over every field, and `middleConnected_of_not_detected_card_lt` closes the even top stratum `t = q`. `paper_thm_source_of_le_six` proves the corrected source theorem over every field for all `d ≤ 6`. `lowMarginKernel_le_cubeSpan` and `cubeSpan_le_lowMarginKernel` prove `K_{<t} = C_t` over every field; `activeConnected_iff_middleConnected_even` and `middleConnected_iff_detectedUnionConnected_even` give the even-boundary equivalences; `two_mul_runCoverBound_add_oddGapCount`, `runCoverBound_eq_card_add_sum_gapVector_div_two` and `oddGapCount_add_four_le_card_of_residual_apply_ne_zero` give the run-gap and parity identities. The canonical `Detected α U := ∃ σ, partSum α U σ ≠ 0` makes the reported `F_2, m=4, q=2` counterexample void. `thm:source` remains statement only (10/11); the remaining gap is the intermediate even strata `4 ≤ t < q` (first at `(m,q,t)=(10,5,4)`), or a new proof of Theorem 4.5.
+
 The paper `zpd-connected-space` v1 is formalized in `ConnectedSpace.lean` (namespace `Zpd.ConnectedSpace`, 49 explicit declarations): the cutoff lemma, the multiplier lemma, the idempotent lemma for `R`, zero product determination of `D` and `A`, the idempotent lemma for `A`, infinite-dimensionality, the main theorem and the generation corollary. It builds with `lake build Research.Zpd.ConnectedSpace` at Lean 4.37.0 and Mathlib v4.37.0 (exit 0); every axiom set lies inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx` occurs. The boundary theorem `thm:cs-boundary` is not yet formalized.
 
 ## Modules
@@ -687,7 +689,9 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/PaperNullstellensatzM2BlockAscent.lean`
 - `Research/Zpd/PaperNullstellensatzM2BlockScalar.lean`
 - `Research/Zpd/PaperNullstellensatzM2Coarsening.lean`
+- `Research/Zpd/PaperNullstellensatzM2CubeFiltration.lean`
 - `Research/Zpd/PaperNullstellensatzM2DetectedUnion.lean`
+- `Research/Zpd/PaperNullstellensatzM2EvenBoundaryEquivalence.lean`
 - `Research/Zpd/PaperNullstellensatzM2EvenExchange.lean`
 - `Research/Zpd/PaperNullstellensatzM2ExchangeBridge.lean`
 - `Research/Zpd/PaperNullstellensatzM2FieldExtension.lean`
@@ -714,7 +718,9 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/PaperNullstellensatzM2RetainedDeletion.lean`
 - `Research/Zpd/PaperNullstellensatzM2ResidualGap.lean`
 - `Research/Zpd/PaperNullstellensatzM2ResidualRunCover.lean`
+- `Research/Zpd/PaperNullstellensatzM2RunGap.lean`
 - `Research/Zpd/PaperNullstellensatzM2RunCover.lean`
+- `Research/Zpd/PaperNullstellensatzM2RunCoverParity.lean`
 - `Research/Zpd/PaperNullstellensatzM2SingletonCover.lean`
 - `Research/Zpd/PaperNullstellensatzM2SourceReduction.lean`
 - `Research/Zpd/PaperNullstellensatzM2SourcePencil.lean`
@@ -726,7 +732,10 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/PaperNullstellensatzM2Suspension.lean`
 - `Research/Zpd/PaperNullstellensatzM2TotalSum.lean`
 - `Research/Zpd/PaperNullstellensatzM2TotalSumReduction.lean`
+- `Research/Zpd/PaperNullstellensatzM2TopExpansion.lean`
+- `Research/Zpd/PaperNullstellensatzM2TopExpansionBase.lean`
 - `Research/Zpd/PaperNullstellensatzM2TopStratum.lean`
+- `Research/Zpd/PaperNullstellensatzM2TopStratumClosure.lean`
 - `Research/Zpd/PaperNullstellensatzM2TranspositionSync.lean`
 - `Research/Zpd/PaperNullstellensatzM2TwoColorResidual.lean`
 - `Research/Zpd/PaperNullstellensatzM2TwoWordMiddle.lean`
