@@ -53,7 +53,7 @@ The standalone files under `checks/` are archives outside this Lean library; eac
 
 `lean/Research/Zpd/PaperNullstellensatzM2PartitionKernel.lean`, `PaperNullstellensatzM2MultilinearZeroLocus.lean`, `PaperNullstellensatzM2MatrixUnitCore.lean`, `PaperNullstellensatzM2StaircaseBlocks.lean`, `PaperNullstellensatzM2PencilTrails.lean`, `PaperNullstellensatzM2PencilRanks.lean`, `PaperNullstellensatzM2PencilUnits.lean`, `PaperNullstellensatzM2PencilForm.lean`, `PaperNullstellensatzM2PartitionPencil.lean`, `PaperNullstellensatzM2ActiveGraph.lean`, `PaperNullstellensatzM2SingletonCover.lean` and `PaperNullstellensatzM2TotalSumReduction.lean` (P111) prove the staircase pencil `partitionProp_of_zeroLocus` (full `PartitionProp f g d` from `ZPm f ⊆ ZPm g` over every field), the nonzero-total-sum closures `exists_smul_of_partitionProp_of_sum_f_ne_zero`, `..._sum_g_ne_zero` and `..._totals_ne_zero`, and the source reduction `paper_thm_source_of_zeroTotal` to the explicit predicate `ZeroTotalSourceProperty` (both coefficient total sums zero). The twelve-module package contains 139 explicit declarations, audited locally and in OMM with every axiom set inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`; `lake build Research.Zpd.PaperNullstellensatzM2TotalSumReduction` and `lake build Research.Zpd.PaperNullstellensatzM2` exit 0 at Lean 4.37.0 and Mathlib v4.37.0. `thm:source` remains statement only (10/11).
 
-P113 `chat-fe8e5e515d` adds four canonical modules `PaperNullstellensatzM2Coarsening.lean`, `PaperNullstellensatzM2MiddleLevel.lean`, `PaperNullstellensatzM2ZeroTotalInterface.lean` and `PaperNullstellensatzM2BlockAscent.lean`: 39 explicit declarations, every axiom set inside `{propext, Classical.choice, Quot.sound}`, no `sorryAx`, token scan clean, scoped canonical builds exit 0, and the local audit output matches the OMM `p113_axioms.out` byte for byte. `Zpd.PaperM2.PartitionKernel.partSum_proportional_of_subset`, `Detected.mono` and `partitionProp_of_maximal_source` give the coarsening and maximal-partition reductions over every field; `MiddleStep`, `MiddleConnected`, `DetectedSubsetCover` and `ImmediateDetectedDeletion` prove unconditionally that `MiddleConnected` together with detected immediate deletion implies `ActiveConnected`; `Zpd.PaperM2.Integration.SourceZeroTotalActive`, `SourceZeroTotalMiddleConnected` and `ImmediateDeletionProperty` isolate the residual predicates, and `paper_thm_source_of_sourceActive` and `paper_thm_source_of_sourceMiddle` derive `paper_thm_source_statement` from either route; `Zpd.PaperM2.BlockAscent.blockEmb` and `paper_thm_source_of_boundary` reduce the source theorem to the boundary families `m = 2d - 4` and `m = 2d - 5` with `k = floor((m+5)/2)`. `thm:source` remains statement only (10/11).
+P113 `chat-fe8e5e515d` adds twelve canonical modules `PaperNullstellensatzM2Coarsening.lean`, `PaperNullstellensatzM2MiddleLevel.lean`, `PaperNullstellensatzM2ZeroTotalInterface.lean`, `PaperNullstellensatzM2SourceReduction.lean`, `PaperNullstellensatzM2ParityCover.lean`, `PaperNullstellensatzM2ParityIntegration.lean`, `PaperNullstellensatzM2GridDeletion.lean`, `PaperNullstellensatzM2RetainedDeletion.lean`, `PaperNullstellensatzM2StaircaseKeys.lean`, `PaperNullstellensatzM2StaircaseErase.lean`, `PaperNullstellensatzM2StaircaseDeletion.lean` and `PaperNullstellensatzM2BlockAscent.lean`: 106 explicit declarations, every axiom set inside `{propext, Classical.choice, Quot.sound}`, no `sorryAx`, token scan clean, scoped canonical builds exit 0, and the local audit output matches the OMM `p113_axioms.out` byte for byte. `immediateDeletionProperty_of_gridDeletion` proves `ImmediateDeletionProperty` over every field, and `paper_thm_source_of_sourceMiddle_unconditional` derives `paper_thm_source_statement` from `SourceZeroTotalMiddleConnected` alone; `SmallDetectedSourceProperty` and the parity-cover modules close the small-detected cases (`|T| ≤ 3` at the even boundary, `|T| ≤ 4` at the odd boundary); `MiddleConnected` plus detected immediate deletion implies `ActiveConnected`; and `paper_thm_source_of_boundary` reduces the source theorem to `m = 2d - 4` and `m = 2d - 5` with `k = floor((m+5)/2)`. `thm:source` remains statement only (10/11).
 
 ## Modules
 
@@ -653,17 +653,25 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/PaperNullstellensatzM2ActiveGraph.lean`
 - `Research/Zpd/PaperNullstellensatzM2BlockAscent.lean`
 - `Research/Zpd/PaperNullstellensatzM2Coarsening.lean`
+- `Research/Zpd/PaperNullstellensatzM2GridDeletion.lean`
 - `Research/Zpd/PaperNullstellensatzM2MatrixUnitCore.lean`
 - `Research/Zpd/PaperNullstellensatzM2MiddleLevel.lean`
 - `Research/Zpd/PaperNullstellensatzM2MultilinearZeroLocus.lean`
+- `Research/Zpd/PaperNullstellensatzM2ParityCover.lean`
+- `Research/Zpd/PaperNullstellensatzM2ParityIntegration.lean`
 - `Research/Zpd/PaperNullstellensatzM2PartitionKernel.lean`
 - `Research/Zpd/PaperNullstellensatzM2PartitionPencil.lean`
 - `Research/Zpd/PaperNullstellensatzM2PencilForm.lean`
 - `Research/Zpd/PaperNullstellensatzM2PencilRanks.lean`
 - `Research/Zpd/PaperNullstellensatzM2PencilTrails.lean`
 - `Research/Zpd/PaperNullstellensatzM2PencilUnits.lean`
+- `Research/Zpd/PaperNullstellensatzM2RetainedDeletion.lean`
 - `Research/Zpd/PaperNullstellensatzM2SingletonCover.lean`
+- `Research/Zpd/PaperNullstellensatzM2SourceReduction.lean`
 - `Research/Zpd/PaperNullstellensatzM2StaircaseBlocks.lean`
+- `Research/Zpd/PaperNullstellensatzM2StaircaseDeletion.lean`
+- `Research/Zpd/PaperNullstellensatzM2StaircaseErase.lean`
+- `Research/Zpd/PaperNullstellensatzM2StaircaseKeys.lean`
 - `Research/Zpd/PaperNullstellensatzM2TotalSum.lean`
 - `Research/Zpd/PaperNullstellensatzM2TotalSumReduction.lean`
 - `Research/Zpd/PaperNullstellensatzM2ZeroTotalInterface.lean`
