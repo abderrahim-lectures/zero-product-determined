@@ -1,6 +1,6 @@
 # Lean formalization of zpd-fzpd-m2
 
-The public library has 229 modules for paper v3. They prove 21 of the 36 numbered theorem, proposition and corollary items. Two items have conditional reductions. One item is partial, and 12 remain statement only.
+The public library has 299 modules for paper v3: the 229 modules covered through P112 and the 70 added by P120. They prove 27 of the 36 numbered theorem, proposition and corollary items. One item has a conditional reduction, 4 are partial, and 4 remain statement only.
 
 Proved items:
 
@@ -25,14 +25,20 @@ Proved items:
 - `prop:examples-f4`: `Zpd.FzpdM2.ExamplesF4.paper_prop_examples_f4`.
 - `cor:char2-invariant` (P112): `Zpd.FzpdM2.Char2Invariant.paper_char2_invariant` (21 `FzpdM2Char2Inv*` modules, 194 audited declarations).
 - `prop:char2-all` (P112): `Zpd.FzpdM2.Char2All.paper_prop_char2_all` (2 `FzpdM2Char2All*` modules, 78 audited declarations).
+- `prop:trace-zero-char2` (P120): `Zpd.FzpdM2.TraceZeroChar2.paper_prop_trace_zero_char2` (four `TraceZeroChar2*` modules, 57 declarations).
+- `prop:char3-all` (P120): `Zpd.FzpdM2.Char3Cert.paper_prop_char3_all` (63 characteristic-three modules); re-exported as `Zpd.FzpdM2.Final.paper_prop_char3_all`.
+- `thm:uniform-deg3`, corrected form (P120): `Zpd.FzpdM2.Final.paper_thm_uniform_deg3`.
+- `thm:core-reduction` (P120): `Zpd.FzpdM2.Final.paper_thm_core_reduction`.
+- `cor:deg4-regular-zero-positive` (P120): `Zpd.FzpdM2.Final.paper_cor_deg4_regular_zero_positive`.
+- `thm:small-fields-deg3` (P120): `Zpd.FzpdM2.Final.paper_thm_small_fields_deg3`.
 
 The corrected `prop:orbit-deg4` gives 981225500 projective classes over `F_3` and 488696076899 over `F_4`. The word-space supporting lemma is `Zpd.FzpdM2.WordSpace.paper_word_space`. It supports Theorem B and its consequence.
 
-`thm:f4-lift` has its injectivity conjunct proved as `Zpd.FzpdM2.F4Lift.paper_thm_f4_lift_distinct`. The exact count 432 remains open. `thm:f2-deg4` has its total orbit count 178216 proved, while the negative count 467 remains open. `thm:v0-f3` has total count 129 proved, while the negative count 13 remains open. `prop:examples-f3` has its `fC` clause proved as `Zpd.FzpdM2.ExamplesF3.FC.example_fC`, while `fs3`, `fs6` and `fdense` remain open. The conditional items are `thm:core-reduction` and `cor:f2-trace-extension`.
+`thm:f4-lift` has its injectivity conjunct proved as `Zpd.FzpdM2.F4Lift.paper_thm_f4_lift_distinct`. The exact count 432 remains open. `thm:f2-deg4` has its total orbit count 178216 proved, while the negative count 467 remains open. `thm:v0-f3` has total count 129 proved, while the negative count 13 remains open. `prop:examples-f3` has its `fC` clause proved as `Zpd.FzpdM2.ExamplesF3.FC.example_fC`, while `fs3`, `fs6` and `fdense` remain open. The conditional item is `cor:f2-trace-extension`. The statement-only items are `thm:v0-f4`, `thm:support3-f3`, `thm:support4-f3` and `thm:f2-trace-zero`.
 
 `FzpdM2StatementsFixes.lean` corrects the orbit actions, zero-class handling, symmetry action and diagonal-slice word order. The literal old `Statement_f2_deg3` is disproved in `FzpdM2Deg3F2Counterexample.lean`. The paper's statements, numbers and version are unchanged.
 
-The OMM reproduction command is `bash results/scripts/fzpd_m2_repro.sh`. It exits 0. It scans 212 modules and builds 464 jobs. Its audit covers 4621 lines and 4581 declarations. Every axiom set lies inside `{propext, Classical.choice, Quot.sound}`, with no `sorryAx`.
+The OMM reproduction command is `bash results/scripts/fzpd_m2_repro.sh`. It exits 0. The P120 final audit has 5479 `#print axioms` commands and 5541 lines (5348 with axioms, 131 without). Every axiom set lies inside `{propext, Classical.choice, Quot.sound}`, with no `sorryAx`.
 
 The loop downloaded all 158 modules added after P97. A local source scan found no forbidden proof placeholders. The downloaded audit parsed to 4309 declarations with the same axiom bound. Forty-eight new files are byte-identical to OMM. One hundred eight new files have only an added module docstring. Two new modules also replace four bare terminal `simp` lines with `simp only`. Including the earlier `FzpdM2CoreWitness.lean`, 109 public files have comment-only additions.
 
