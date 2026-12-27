@@ -51,6 +51,8 @@ Toolchain: Lean `leanprover/lean4:v4.37.0`, Mathlib `v4.37.0`, TauCeti `v4.37.0`
 
 The standalone files under `checks/` are archives outside this Lean library; each one runs with its stated dependency and is listed in `checks/README.md`. The remaining paper results and the exact declaration status are recorded in the research ledger under `ledger/projects/<paper>/formalization-debt.md`, and each paper folder carries a Lean README that states the same status.
 
+`lean/Research/Zpd/PaperNullstellensatzM2PartitionKernel.lean`, `PaperNullstellensatzM2MultilinearZeroLocus.lean`, `PaperNullstellensatzM2MatrixUnitCore.lean`, `PaperNullstellensatzM2StaircaseBlocks.lean`, `PaperNullstellensatzM2PencilTrails.lean`, `PaperNullstellensatzM2PencilRanks.lean`, `PaperNullstellensatzM2PencilUnits.lean`, `PaperNullstellensatzM2PencilForm.lean`, `PaperNullstellensatzM2PartitionPencil.lean`, `PaperNullstellensatzM2ActiveGraph.lean`, `PaperNullstellensatzM2SingletonCover.lean` and `PaperNullstellensatzM2TotalSumReduction.lean` (P111) prove the staircase pencil `partitionProp_of_zeroLocus` (full `PartitionProp f g d` from `ZPm f ⊆ ZPm g` over every field), the nonzero-total-sum closures `exists_smul_of_partitionProp_of_sum_f_ne_zero`, `..._sum_g_ne_zero` and `..._totals_ne_zero`, and the source reduction `paper_thm_source_of_zeroTotal` to the explicit predicate `ZeroTotalSourceProperty` (both coefficient total sums zero). The twelve-module package contains 139 explicit declarations, audited locally and in OMM with every axiom set inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx`; `lake build Research.Zpd.PaperNullstellensatzM2TotalSumReduction` and `lake build Research.Zpd.PaperNullstellensatzM2` exit 0 at Lean 4.37.0 and Mathlib v4.37.0. `thm:source` remains statement only (10/11).
+
 ## Modules
 
 All formalized Lean modules for the programme are mirrored in this folder. Each module starts with a module docstring and carries docstrings or comments beside its definitions, lemmas and proofs so a reader can follow the statement and proof structure. All six numbered examples of the nineteen papers have Lean declarations by P67: `ex:39` and `ex:313` in `PaperChar2.lean`, `ex:pi2` in `PaperNullstellensatzM2.lean`, `ex:matrix-fail` in `PaperBalancedTensorRing.lean`, and `ex:recall-cube-zpb`, `ex:recall-gt-nonunital` in `PaperMunnAlgebras.lean`.
@@ -646,7 +648,19 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/PaperMunnAlgebras.lean`
 - `Research/Zpd/PaperNonunitalMatrix.lean`
 - `Research/Zpd/PaperNullstellensatzM2.lean`
+- `Research/Zpd/PaperNullstellensatzM2ActiveGraph.lean`
+- `Research/Zpd/PaperNullstellensatzM2MatrixUnitCore.lean`
+- `Research/Zpd/PaperNullstellensatzM2MultilinearZeroLocus.lean`
+- `Research/Zpd/PaperNullstellensatzM2PartitionKernel.lean`
+- `Research/Zpd/PaperNullstellensatzM2PartitionPencil.lean`
+- `Research/Zpd/PaperNullstellensatzM2PencilForm.lean`
+- `Research/Zpd/PaperNullstellensatzM2PencilRanks.lean`
+- `Research/Zpd/PaperNullstellensatzM2PencilTrails.lean`
+- `Research/Zpd/PaperNullstellensatzM2PencilUnits.lean`
+- `Research/Zpd/PaperNullstellensatzM2SingletonCover.lean`
+- `Research/Zpd/PaperNullstellensatzM2StaircaseBlocks.lean`
 - `Research/Zpd/PaperNullstellensatzM2TotalSum.lean`
+- `Research/Zpd/PaperNullstellensatzM2TotalSumReduction.lean`
 - `Research/Zpd/PaperNullstellensatzM3Deg4.lean`
 - `Research/Zpd/PaperNullstellensatzM3Deg5.lean`
 - `Research/Zpd/PaperTruncatedCycle.lean`
