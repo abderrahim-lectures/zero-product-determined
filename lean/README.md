@@ -55,6 +55,8 @@ The standalone files under `checks/` are archives outside this Lean library; eac
 
 P113 `chat-fe8e5e515d` adds twelve canonical modules `PaperNullstellensatzM2Coarsening.lean`, `PaperNullstellensatzM2MiddleLevel.lean`, `PaperNullstellensatzM2ZeroTotalInterface.lean`, `PaperNullstellensatzM2SourceReduction.lean`, `PaperNullstellensatzM2ParityCover.lean`, `PaperNullstellensatzM2ParityIntegration.lean`, `PaperNullstellensatzM2GridDeletion.lean`, `PaperNullstellensatzM2RetainedDeletion.lean`, `PaperNullstellensatzM2StaircaseKeys.lean`, `PaperNullstellensatzM2StaircaseErase.lean`, `PaperNullstellensatzM2StaircaseDeletion.lean` and `PaperNullstellensatzM2BlockAscent.lean`: 106 explicit declarations, every axiom set inside `{propext, Classical.choice, Quot.sound}`, no `sorryAx`, token scan clean, scoped canonical builds exit 0, and the local audit output matches the OMM `p113_axioms.out` byte for byte. `immediateDeletionProperty_of_gridDeletion` proves `ImmediateDeletionProperty` over every field, and `paper_thm_source_of_sourceMiddle_unconditional` derives `paper_thm_source_statement` from `SourceZeroTotalMiddleConnected` alone; `SmallDetectedSourceProperty` and the parity-cover modules close the small-detected cases (`|T| ≤ 3` at the even boundary, `|T| ≤ 4` at the odd boundary); `MiddleConnected` plus detected immediate deletion implies `ActiveConnected`; and `paper_thm_source_of_boundary` reduces the source theorem to `m = 2d - 4` and `m = 2d - 5` with `k = floor((m+5)/2)`. `thm:source` remains statement only (10/11).
 
+P114 `chat-f4f8987c45` adds ten canonical modules `PaperNullstellensatzM2Suspension.lean`, `PaperNullstellensatzM2LabelInvariant.lean`, `PaperNullstellensatzM2TranspositionSync.lean`, `PaperNullstellensatzM2RunCover.lean`, `PaperNullstellensatzM2HubMiddle.lean`, `PaperNullstellensatzM2TwoWordMiddle.lean`, `PaperNullstellensatzM2HubIntegration.lean`, `PaperNullstellensatzM2PartitionGap.lean`, `PaperNullstellensatzM2EvenExchange.lean` and `PaperNullstellensatzM2ActiveRetraction.lean`: 122 explicit declarations (121 with standard axioms, one axiom-free definition), no `sorryAx`, token scan clean, scoped canonical builds exit 0, and the local axiom audit matches the OMM `p114_axioms.out` byte for byte. `paper_thm_source_of_evenBoundaryMiddle` reduces `thm:source` unconditionally to `EvenBoundaryMiddleConnected F d`, that is `SourceZeroTotalMiddleConnected F d (2*d - 4)` for all `d ≥ 2`, and `paper_thm_source_odd_of_evenBoundaryMiddle` covers the odd boundary. `exists_smul_of_supportRunCover` gives the support-sensitive run-cover criterion; `exists_pair_scalar_of_partitionProp_source` and `exists_smul_of_supportConnected_source` give transposition synchronization and connected-support closure; `exists_smul_of_labelInvariant` proves label-invariant synchronization; `middleConnected_of_detected_subset`, `DetectedHubSourceProperty` and the two-word family give the detected-hub reduction; and `minimal_detected_gap_obstruction` proves that a minimal detected set has no two adjacent empty skeleton gaps. Two exact obstructions are recorded: the one-point T-ward move is false at `(m,d)=(10,7)` over `F_2` and `F_5`, and the path-cover span route is false at `(m,d)=(12,8)`; an abstract exchange property alone does not imply connectivity at `q=4, m=8`. `thm:source` remains statement only (10/11); the remaining gap is the intermediate even strata `4 ≤ t < q` (first at `m=10, q=5, t=4`) or a new proof of Theorem 4.5.
+
 The paper `zpd-connected-space` v1 is formalized in `ConnectedSpace.lean` (namespace `Zpd.ConnectedSpace`, 49 explicit declarations): the cutoff lemma, the multiplier lemma, the idempotent lemma for `R`, zero product determination of `D` and `A`, the idempotent lemma for `A`, infinite-dimensionality, the main theorem and the generation corollary. It builds with `lake build Research.Zpd.ConnectedSpace` at Lean 4.37.0 and Mathlib v4.37.0 (exit 0); every axiom set lies inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx` occurs. The boundary theorem `thm:cs-boundary` is not yet formalized.
 
 ## Modules
@@ -677,14 +679,20 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/PaperNonunitalMatrix.lean`
 - `Research/Zpd/PaperNullstellensatzM2.lean`
 - `Research/Zpd/PaperNullstellensatzM2ActiveGraph.lean`
+- `Research/Zpd/PaperNullstellensatzM2ActiveRetraction.lean`
 - `Research/Zpd/PaperNullstellensatzM2BlockAscent.lean`
 - `Research/Zpd/PaperNullstellensatzM2Coarsening.lean`
+- `Research/Zpd/PaperNullstellensatzM2EvenExchange.lean`
 - `Research/Zpd/PaperNullstellensatzM2GridDeletion.lean`
+- `Research/Zpd/PaperNullstellensatzM2HubIntegration.lean`
+- `Research/Zpd/PaperNullstellensatzM2HubMiddle.lean`
+- `Research/Zpd/PaperNullstellensatzM2LabelInvariant.lean`
 - `Research/Zpd/PaperNullstellensatzM2MatrixUnitCore.lean`
 - `Research/Zpd/PaperNullstellensatzM2MiddleLevel.lean`
 - `Research/Zpd/PaperNullstellensatzM2MultilinearZeroLocus.lean`
 - `Research/Zpd/PaperNullstellensatzM2ParityCover.lean`
 - `Research/Zpd/PaperNullstellensatzM2ParityIntegration.lean`
+- `Research/Zpd/PaperNullstellensatzM2PartitionGap.lean`
 - `Research/Zpd/PaperNullstellensatzM2PartitionKernel.lean`
 - `Research/Zpd/PaperNullstellensatzM2PartitionPencil.lean`
 - `Research/Zpd/PaperNullstellensatzM2PencilForm.lean`
@@ -692,14 +700,18 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/PaperNullstellensatzM2PencilTrails.lean`
 - `Research/Zpd/PaperNullstellensatzM2PencilUnits.lean`
 - `Research/Zpd/PaperNullstellensatzM2RetainedDeletion.lean`
+- `Research/Zpd/PaperNullstellensatzM2RunCover.lean`
 - `Research/Zpd/PaperNullstellensatzM2SingletonCover.lean`
 - `Research/Zpd/PaperNullstellensatzM2SourceReduction.lean`
 - `Research/Zpd/PaperNullstellensatzM2StaircaseBlocks.lean`
 - `Research/Zpd/PaperNullstellensatzM2StaircaseDeletion.lean`
 - `Research/Zpd/PaperNullstellensatzM2StaircaseErase.lean`
 - `Research/Zpd/PaperNullstellensatzM2StaircaseKeys.lean`
+- `Research/Zpd/PaperNullstellensatzM2Suspension.lean`
 - `Research/Zpd/PaperNullstellensatzM2TotalSum.lean`
 - `Research/Zpd/PaperNullstellensatzM2TotalSumReduction.lean`
+- `Research/Zpd/PaperNullstellensatzM2TranspositionSync.lean`
+- `Research/Zpd/PaperNullstellensatzM2TwoWordMiddle.lean`
 - `Research/Zpd/PaperNullstellensatzM2ZeroTotalInterface.lean`
 - `Research/Zpd/PaperNullstellensatzM3Deg4.lean`
 - `Research/Zpd/PaperNullstellensatzM3Deg5.lean`
