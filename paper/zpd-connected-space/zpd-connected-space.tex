@@ -1,5 +1,5 @@
 \documentclass[]{interact}
-% Version: v1 (2026-12-27) — unital zero product determined matrix algebras over connected spaces
+% Version: v2 (2026-12-27) — record the full Lean formalization of the boundary theorem in ConnectedSpaceSharp
 % Search skipped: elicit (no Elicit MCP tool is connected in this session)
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -28,7 +28,7 @@
 
 \allowdisplaybreaks
 \raggedbottom
-\newcommand{\paperversion}{1}
+\newcommand{\paperversion}{2}
 \newcommand{\releaseDate}{2026/12/27}
 
 \begin{document}
@@ -436,13 +436,22 @@ It defines the algebra $R=C_c(X,F)$, the matrix algebra $D=M_2(R)$, and the unit
 It proves the cutoff lemma and the multiplier lemma.
 It proves the idempotent lemma for $R$, and the zero product determined lemmas for $D$ and $A$.
 It proves the idempotent lemma for $A$, the infinite-dimensionality corollary, the main theorem, and the generation corollary.
-The module contains 49 explicit declarations.
+The module \texttt{ConnectedSpace} contains 49 explicit declarations.
 The audit command \texttt{\#print axioms} checks every declaration, and every axiom set lies inside $\{\mathrm{propext}, \mathrm{Classical.choice}, \mathrm{Quot.sound}\}$.
 There is no \texttt{sorry} and no added axiom.
 The build command is \texttt{lake build Research.Zpd.ConnectedSpace}.
 The module builds with Lean 4.37.0 and Mathlib v4.37.0.
 The checks require no finite computation.
-The proof of the boundary theorem in Section~\ref{sec:boundary} is complete in this paper, and its formalization is not yet part of the module. % claim-ok: description of the published verification path
+The proof of the boundary theorem in Section~\ref{sec:boundary} is complete in this paper. % claim-ok: description of the published verification path
+The boundary theorem is formalized in the Lean 4 module \texttt{ConnectedSpaceSharp} of the program Lean library.
+This module imports \texttt{ConnectedSpace} and adds 21 explicit declarations.
+It defines the condition that $X$ has no nonempty compact open-and-closed subset.
+It proves the three statements of Theorem~\ref{thm:cs-boundary}.
+It also derives Theorem~\ref{thm:cs-main} from Theorem~\ref{thm:cs-boundary}.
+The build command is \texttt{lake build Research.Zpd.ConnectedSpaceSharp}.
+The audit command \texttt{\#print axioms} checks every declaration, and every axiom set lies inside $\{\mathrm{propext}, \mathrm{Classical.choice}, \mathrm{Quot.sound}\}$.
+There is no \texttt{sorry} and no added axiom.
+All results of this paper now have a Lean declaration.
 
 \begin{thebibliography}{99}
 

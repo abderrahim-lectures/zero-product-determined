@@ -5,4 +5,4 @@ $bibtex_use = 0;
 @default_files = ('zpd-connected-space.tex');
 $clean_ext = 'aux log out toc bbl blg bcf run.xml';
 $out_dir = 'build';
-$jobname = 'zpd-connected-space-v1';
+$jobname = 'zpd-connected-space-v2';
