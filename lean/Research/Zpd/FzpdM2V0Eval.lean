@@ -1,11 +1,11 @@
+import Research.Zpd.FzpdM2V0Words
+
 /-!
 # Evaluation of contracted quartic forms
 
 This file rewrites a single contraction of a quartic form as evaluation of the
 contracted ternary form `contractPerm`, which is needed for `lem:v0-dim`.
 -/
-
-import Research.Zpd.FzpdM2V0Words
 
 open scoped BigOperators
 open Matrix

@@ -1,15 +1,15 @@
+import Research.Zpd.Dim8FactorReduction
+import Research.Zpd.Dim8BlocksForward
+import Research.Zpd.Dim8BlocksMain
+import Research.Zpd.Dim8BlocksHigh
+import Research.Zpd.Dim8CensusCounting
+
 /-!
 # Main census proof for eight-dimensional non-split algebras
 
 This file assembles the forward main census and the cardinal count from the
 block exclusion lemmas and the semisimple quotient dichotomy.
 -/
-
-import Research.Zpd.Dim8FactorReduction
-import Research.Zpd.Dim8BlocksForward
-import Research.Zpd.Dim8BlocksMain
-import Research.Zpd.Dim8BlocksHigh
-import Research.Zpd.Dim8CensusCounting
 
 open scoped TensorProduct
 open LinearMap

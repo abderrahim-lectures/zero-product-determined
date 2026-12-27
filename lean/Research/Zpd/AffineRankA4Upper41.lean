@@ -1,13 +1,13 @@
+import Research.Zpd.AffineRankA4Statements
+import Research.Zpd.AffineRankA4
+import Research.Zpd.AffineRankA4Reductions
+
 /-!
 # Upper bound 41 for the A_3 and A_4 affine rank problem
 
 This file proves `lem:upper-41`: no affine codimension-two subspace avoids
 rank at most two in `V_{K_3}` or `V_{K_4}`, giving the upper bound 41.
 -/
-
-import Research.Zpd.AffineRankA4Statements
-import Research.Zpd.AffineRankA4
-import Research.Zpd.AffineRankA4Reductions
 
 open Matrix ZpdAffineRank
 open scoped BigOperators Matrix

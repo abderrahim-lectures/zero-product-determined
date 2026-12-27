@@ -1,3 +1,5 @@
+import Research.Zpd.FzpdM2V0Eval
+
 /-!
 # Semantic characterization of `V_0`
 
@@ -5,8 +7,6 @@ This file proves that a quartic form is scalar-blind (`MemV0`) exactly when all
 its contraction coefficients vanish.  It isolates each coefficient with the
 matrix-unit triple `x12`, completing the semantic step of `lem:v0-dim`.
 -/
-
-import Research.Zpd.FzpdM2V0Eval
 
 open scoped BigOperators
 open Matrix
