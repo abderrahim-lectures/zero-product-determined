@@ -1,3 +1,5 @@
+import Mathlib.Tactic.Sat.FromLRAT
+
 /-!
 # Streaming LRAT checker for the A_3 over F_2 certificate
 
@@ -5,8 +7,6 @@ This file defines the streaming LRAT elaborator that reads `a3f2pruned.cnf`
 and `a3f2pruned.lrat`, adds one theorem per addition line, and ends with
 `A3F2Cert.cert.refute`.
 -/
-
-import Mathlib.Tactic.Sat.FromLRAT
 
 set_option maxHeartbeats 0
 set_option maxRecDepth 1000000

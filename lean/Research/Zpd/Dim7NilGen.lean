@@ -1,3 +1,6 @@
+import Research.Zpd.NilFromAGen
+import Research.Zpd.Dim7GenAssembly
+
 /-!
 # Generic nilpotent classification for `Alg7Gen`
 
@@ -5,9 +8,6 @@ This file ports `ZpdDim7Classification.thm_nilpotent` to the `K`-valued
 `Alg7Gen` encoding: every nilpotent algebra in the decomposition class is
 isomorphic to one of the five nilpotent models.
 -/
-
-import Research.Zpd.NilFromAGen
-import Research.Zpd.Dim7GenAssembly
 
 set_option maxHeartbeats 4000000
 

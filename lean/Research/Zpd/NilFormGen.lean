@@ -1,12 +1,12 @@
+import Research.Zpd.NilBridgeGen
+import Research.Zpd.Dim7NilFormTransport
+
 /-!
 # Form transport for the generic nilpotent models
 
 This file transports the trilinear form equivalences to the `K`-valued
 `Alg7Gen` encoding, completing the generic nilpotent classification bridge.
 -/
-
-import Research.Zpd.NilBridgeGen
-import Research.Zpd.Dim7NilFormTransport
 
 set_option maxHeartbeats 4000000
 

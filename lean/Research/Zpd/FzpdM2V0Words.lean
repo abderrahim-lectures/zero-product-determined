@@ -1,3 +1,6 @@
+import Research.Zpd.FzpdM2Statements
+import Research.Zpd.FzpdM2Deg3
+
 /-!
 # Word contractions for the scalar-blind space `V_0`
 
@@ -5,9 +8,6 @@ This file starts the proof of `lem:v0-dim`.  It defines the contraction maps
 `redIdx i` on the 24 quartic words and proves `word4_contract`: contracting a
 quartic word at slot `i` produces the tabulated ternary word.
 -/
-
-import Research.Zpd.FzpdM2Statements
-import Research.Zpd.FzpdM2Deg3
 
 open scoped BigOperators
 open Matrix

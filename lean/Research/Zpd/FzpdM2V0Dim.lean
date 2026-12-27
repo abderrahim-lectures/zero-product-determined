@@ -1,3 +1,5 @@
+import Research.Zpd.FzpdM2V0Semantic
+
 /-!
 # Dimension of the scalar-blind space `V_0`
 
@@ -6,8 +8,6 @@ coordinates describes every scalar-blind quartic form, giving the linear
 equivalence `v0LinearEquiv`, `finrank V0Space = 9` over every field, and
 `s4Coeff ∈ V0Space`.
 -/
-
-import Research.Zpd.FzpdM2V0Semantic
 
 open scoped BigOperators
 open Matrix

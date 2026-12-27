@@ -1,3 +1,6 @@
+import Research.Zpd.Dim7NilBridge
+import Research.Zpd.Dim7GenModels
+
 /-!
 # Trilinear models for `Alg7Gen`
 
@@ -5,9 +8,6 @@ This file defines the nilpotent trilinear model `IsNilModel` for the `K`-valued
 `Alg7Gen` encoding and proves the basic closure lemmas used by the generic
 nilpotent classification.
 -/
-
-import Research.Zpd.Dim7NilBridge
-import Research.Zpd.Dim7GenModels
 
 set_option maxHeartbeats 4000000
 
