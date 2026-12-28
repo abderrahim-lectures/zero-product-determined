@@ -47,3 +47,18 @@ python3 p23_check.py
 ```
 
 The command prints `ALL P23 CERTIFICATES VERIFIED` and exits with code 0. It checks the 24 words and the sign vector of the standard polynomial against the Lean module `lean/Research/Zpd/MultilinearNullstellensatzM2Deg4.lean`, rebuilds the 24x24 matrix-unit evaluation matrix, verifies the 23x23 integer minor of determinant -1 for $\operatorname{PI}_{2,4}=Fs_4$, and matches the 23 Lean evaluation rows to the selected certificate rows.
+
+## P129 parity archive
+
+The subdirectory `p129_parity/` holds the P129 endpoint-parity and 96-word
+limitation certificates. Dependencies: Python 3 standard library only.
+Run from that directory:
+
+```bash
+bash run_checks.sh
+```
+
+It verifies the 96-word signed-cube vector, the six minimal parity covers, the
+full `PartitionProp` rank 459 / nullity 1 over F2, F3, F5 and F7, and the
+35/35 split-two label-pattern census. These are limitation certificates, not a
+proof of `PartitionLemma` or `thm:source`.
