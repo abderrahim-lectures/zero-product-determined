@@ -323,7 +323,7 @@ The site shows the program results and a short trial log of each OMM trial and i
 
 ## Build
 
-The PDF viewer supports highlights and other PDF.js annotations. It saves the annotated PDF bytes in IndexedDB under `zpd-pdf-annotations`, with a separate record for each paper. Reloading or reopening the same paper restores those edits. `Clear local annotations` deletes only the current paper's saved copy and reloads the original PDF. No annotation data is sent to a server. If storage fails, the first Close warns and a second Close explicitly discards unsaved changes.
+The PDF viewer supports highlights and other PDF.js annotations. It saves the annotated PDF bytes in IndexedDB under `zpd-pdf-annotations`, with a separate record for each paper. Reloading or reopening the same paper restores those edits. `Clear local annotations` deletes only the current paper's saved copy and reloads the original PDF. If another tab changes the same paper, reload before editing or clearing it there. No annotation data is sent to a server. If storage fails, the first Close warns and a second Close explicitly discards unsaved changes.
 
 ```bash
 python3 -I tools/make_site.py

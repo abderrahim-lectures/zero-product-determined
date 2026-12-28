@@ -5,6 +5,7 @@
   const DB_NAME = "zpd-pdf-annotations";
   const STORE_NAME = "documents";
   const requestedPdfUrl = new URLSearchParams(window.location.search).get("file");
+  if (!requestedPdfUrl) return;
   let pdfUrl = "";
   try {
     const parsed = new URL(requestedPdfUrl, window.location.href);
@@ -73,24 +74,45 @@
     return databaseRequest("readonly", store => store.get(pdfUrl));
   }
 
-  async function putSavedDocument(bytes) {
-    const current = await getSavedDocument();
-    if ((current?.writeId ?? null) !== baseWriteId) {
-      throw new Error("Annotations changed in another tab. Reload before editing.");
-    }
-    const writeId = crypto.randomUUID();
-    await databaseRequest("readwrite", store => store.put({
-      url: pdfUrl, bytes, writeId, cleared: false, updated: Date.now()
-    }, pdfUrl));
+  function newWriteId() {
+    if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
+    const words = new Uint32Array(4);
+    crypto.getRandomValues(words);
+    return Array.from(words, word => word.toString(16).padStart(8, "0")).join("");
+  }
+
+  async function writeSavedDocument(bytes, cleared) {
+    const database = await openDatabase();
+    const writeId = newWriteId();
+    await new Promise((resolve, reject) => {
+      const transaction = database.transaction(STORE_NAME, "readwrite");
+      const store = transaction.objectStore(STORE_NAME);
+      const request = store.get(pdfUrl);
+      let conflict = null;
+      request.onsuccess = () => {
+        const current = request.result;
+        if ((current?.writeId ?? null) !== baseWriteId) {
+          conflict = new Error("Annotations changed in another tab. Reload before editing.");
+          transaction.abort();
+          return;
+        }
+        const record = { url: pdfUrl, writeId, cleared, updated: Date.now() };
+        if (!cleared) record.bytes = bytes;
+        store.put(record, pdfUrl);
+      };
+      transaction.oncomplete = () => resolve();
+      transaction.onerror = () => reject(conflict || transaction.error);
+      transaction.onabort = () => reject(conflict || transaction.error || request.error);
+    });
     baseWriteId = writeId;
   }
 
-  async function clearSavedDocument() {
-    const writeId = crypto.randomUUID();
-    await databaseRequest("readwrite", store => store.put({
-      url: pdfUrl, writeId, cleared: true, updated: Date.now()
-    }, pdfUrl));
-    baseWriteId = writeId;
+  function putSavedDocument(bytes) {
+    return writeSavedDocument(bytes, false);
+  }
+
+  function clearSavedDocument() {
+    return writeSavedDocument(null, true);
   }
 
   async function saveLoop() {
@@ -224,6 +246,17 @@
         event.stopImmediatePropagation();
         if (type === "drop") setStatus("Open file is disabled in this embedded viewer.");
       }, true);
+    }
+    const parentDocument = parent.document;
+    if (!parentDocument.zpdPdfDropGuard) {
+      parentDocument.zpdPdfDropGuard = true;
+      for (const type of ["dragover", "drop"]) {
+        parentDocument.addEventListener(type, event => {
+          if (!Array.from(event.dataTransfer?.types || []).includes("Files")) return;
+          event.preventDefault();
+          if (type === "drop") setStatus("Open file is disabled in this embedded viewer.");
+        }, true);
+      }
     }
 
     const originalOpen = application.open.bind(application);

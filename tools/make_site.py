@@ -735,7 +735,18 @@ process.stdin.on('end', () => {
 
 
 def render_mixed(text, cache):
-    text = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"\1", text)
+    math_parts = []
+
+    def mask_math(match):
+        token = f"\x00{len(math_parts)}\x00"
+        math_parts.append((token, match.group(0)))
+        return token
+
+    masked = MATH_RE.sub(mask_math, text)
+    masked = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"\1", masked)
+    for token, formula in math_parts:
+        masked = masked.replace(token, formula, 1)
+    text = masked
     out, last = [], 0
     for m in MATH_RE.finditer(text):
         out.append(cite_tokens(md_text(text[last:m.start()]), cache))
@@ -748,11 +759,12 @@ def render_mixed(text, cache):
     return "".join(out).strip()
 
 
-def md_text(seg):
+def md_text(seg, allow_emphasis=True):
     seg = esc(seg)
     seg = seg.replace("&lt;em&gt;", "<em>").replace("&lt;/em&gt;", "</em>")
     seg = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", seg)
-    seg = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", seg)
+    if allow_emphasis:
+        seg = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", seg)
     seg = re.sub(r"`([^`]+)`", r"<code>\1</code>", seg)
     return seg
 
@@ -813,10 +825,11 @@ def check_katex_output(page, label):
         raise SystemExit(f"make_site: {bad} KaTeX error(s) in {label}")
 
 
-def plain_text(text):
+def plain_text(text, allow_emphasis=True):
     """Turn a result lead into readable text for titles and accessibility labels."""
     text = re.sub(r"\*\*(.+?)\*\*", r"\1", text)
-    text = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"\1", text)
+    if allow_emphasis:
+        text = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"\1", text)
     text = re.sub(r"`([^`]+)`", r"\1", text)
     text = re.sub(r"\[\[([^\]]+)\]\]", r"[\1]", text)
     text = re.sub(r"\\(?:operatorname|mathrm|text|mathcal)\s*\{([^{}]*)\}", r"\1", text)
@@ -845,7 +858,8 @@ def plain_text(text):
 
 
 def render_proof_text(text, cache):
-    return render_mixed(plain_text(text), cache)
+    plain = plain_text(text, allow_emphasis=False)
+    return cite_tokens(md_text(plain, allow_emphasis=False), cache)
 
 
 def result_list(items, cls, cache, mappings):

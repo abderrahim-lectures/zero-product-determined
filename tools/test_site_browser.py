@@ -281,6 +281,10 @@ class SiteBrowserTest(unittest.TestCase):
         self.assertIn("another tab", second.evaluate("document.getElementById('pdf-frame').contentWindow.zpdAnnotationState().saveError.message"))
         self.assertEqual(len(self.annotation_keys(first)), 1)
 
+        second.locator("#pdf-clear").click()
+        second.locator("#pdf-storage-status").filter(has_text="Could not clear").wait_for()
+        self.assertEqual(len(self.annotation_keys(first)), 1)
+
         first.locator("#pdf-clear").click()
         first.locator("#pdf-storage-status").filter(has_text="cleared").wait_for()
         second.evaluate("document.getElementById('pdf-frame').contentWindow.zpdFlushAnnotations().catch(() => {})")
@@ -295,6 +299,7 @@ class SiteBrowserTest(unittest.TestCase):
         viewer = self.open_pdf(first, 0)
         self.create_highlight(first, viewer, "ABSTRACT")
         geometry = self.annotation_geometry(first)
+        svg = self.highlight_svg(viewer)
         second, _ = self.new_page(context)
         second.add_init_script(
             "IDBObjectStore.prototype.get = function () { throw new Error('Read blocked'); };"
@@ -305,6 +310,11 @@ class SiteBrowserTest(unittest.TestCase):
         second_viewer.locator('.page[data-page-number="1"] > .textLayer span:not(:has(> span))').filter(has_text="KEYWORDS").first.dblclick(delay=100)
         second.locator("#pdf-storage-status").filter(has_text="Could not save").wait_for()
         self.assertEqual(self.annotation_geometry(first), geometry)
+        third, _ = self.new_page(context)
+        third.goto(self.base + "/index.html")
+        third_viewer = self.open_pdf(third, 0)
+        third_viewer.locator(".highlightEditor").first.wait_for()
+        self.assertEqual(self.highlight_svg(third_viewer), svg)
         context.close()
 
     def test_invalid_external_pdf_url_is_rejected(self):
@@ -316,6 +326,9 @@ class SiteBrowserTest(unittest.TestCase):
         page.wait_for_timeout(500)
         self.assertEqual(page.evaluate("typeof window.zpdFlushAnnotations"), "undefined")
         self.assertEqual(external, [])
+        for query in ("", "?file="):
+            page.goto(self.base + "/pdfjs/web/viewer.html" + query)
+            self.assertEqual(page.evaluate("typeof window.zpdFlushAnnotations"), "undefined")
         context.close()
 
     def test_inline_editor_escape_precedes_parent_close(self):
@@ -339,11 +352,41 @@ class SiteBrowserTest(unittest.TestCase):
         viewer = self.open_pdf(page, 0)
         self.assertTrue(viewer.locator("#secondaryOpenFile").is_hidden())
         viewer.locator("#fileInput").set_input_files(
-            "/home/adrabi/dev/ri-worktrees/zpd-pdf-proof-viewer/pdf/zpd-connected-space-v2.pdf"
+            str(REPO / "docs" / "pdf" / "zpd-connected-space-v2.pdf")
         )
         self.assertEqual(page.evaluate("document.getElementById('pdf-frame').contentWindow.PDFViewerApplication.pdfDocument.numPages"), 8)
         page.evaluate("document.getElementById('pdf-frame').contentDocument.dispatchEvent(new Event('drop', { bubbles: true }))")
         page.locator("#pdf-storage-status").filter(has_text="Open file is disabled").wait_for()
+        prevented = page.evaluate(
+            "() => { const transfer = new DataTransfer();"
+            " transfer.items.add(new File(['%PDF-1.4'], 'local.pdf', {type: 'application/pdf'}));"
+            " const event = new DragEvent('drop', {bubbles: true, cancelable: true, dataTransfer: transfer});"
+            " document.dispatchEvent(event); return event.defaultPrevented; }"
+        )
+        self.assertTrue(prevented)
+        self.assertTrue(page.url.endswith("/index.html"))
+        self.assertEqual(page.evaluate("document.getElementById('pdf-frame').contentWindow.PDFViewerApplication.pdfDocument.numPages"), 8)
+        self.assertEqual(errors, [])
+        context.close()
+
+    def test_annotations_work_on_plain_http_origins(self):
+        context = self.browser.new_context(viewport={"width": 1280, "height": 900})
+        origin = "http://insecure.test"
+
+        def serve_local(route):
+            response = route.fetch(url=route.request.url.replace(origin, self.base, 1))
+            route.fulfill(response=response)
+
+        context.route(origin + "/**", serve_local)
+        page, errors = self.new_page(context)
+        page.goto(origin + "/index.html")
+        self.assertFalse(page.evaluate("window.isSecureContext"))
+        viewer = self.open_pdf(page, 0)
+        self.create_highlight(page, viewer, "ABSTRACT")
+        self.assertEqual(viewer.locator(".highlightEditor").count(), 1)
+        page.locator("#pdf-clear").click()
+        page.locator("#pdf-storage-status").filter(has_text="cleared").wait_for()
+        self.assertEqual(self.annotation_keys(page), [])
         self.assertEqual(errors, [])
         context.close()
 

@@ -91,6 +91,16 @@ class SiteViewersTest(unittest.TestCase):
         upstream = (REPO / "docs" / "pdfjs" / "UPSTREAM.md").read_text(encoding="utf-8")
         self.assertIn("fcbe9ba21d9911843e3502adc178a7f549a524a4055f887bedc942e5490c6ba1", upstream)
 
+    def test_annotation_write_guards_are_atomic_and_portable(self):
+        persistence = (REPO / "docs" / "pdfjs" / "web" / "highlights.js").read_text(encoding="utf-8")
+        write_body = persistence.split("async function writeSavedDocument", 1)[1].split("function putSavedDocument", 1)[0]
+        self.assertIn('database.transaction(STORE_NAME, "readwrite")', write_body)
+        self.assertIn("store.get(pdfUrl)", write_body)
+        self.assertNotIn("getSavedDocument()", write_body)
+        self.assertIn("return writeSavedDocument(bytes, false)", persistence)
+        self.assertIn("return writeSavedDocument(null, true)", persistence)
+        self.assertIn("crypto.getRandomValues", persistence)
+
     def test_generator_publishes_every_pdf_version(self):
         stale = REPO / "docs" / "pdf" / "stale-version.pdf"
         stale.write_bytes(b"stale")
@@ -195,6 +205,14 @@ class ProofChainTest(unittest.TestCase):
     def test_katex_errors_are_rejected_on_any_generated_page(self):
         with self.assertRaises(SystemExit):
             self.site.check_katex_output('<span class="katex-error">bad</span>', "proof fixture")
+
+    def test_emphasis_never_removes_literal_proof_stars(self):
+        proof = self.site.render_proof_text("U=<q_10*,q_16*>; x*y=y*x", {})
+        self.assertEqual(proof.count("*"), 4)
+        self.assertIn("q₁₀*,q₁₆*", proof)
+        title = self.site.render_mixed("(*Paper $M_2(F)$* v1)", {})
+        self.assertNotIn("*", title)
+        self.assertIn("Paper M_2(F) v1", title)
 
     def test_dependencies_are_first_and_shared_nodes_appear_once(self):
         nodes = {
