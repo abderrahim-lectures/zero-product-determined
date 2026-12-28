@@ -676,7 +676,7 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
-def cite_tokens(text):
+def cite_tokens(text, cache=None):
     def repl(m):
         keys = m.group(1).split(",")
         parts = []
@@ -685,11 +685,12 @@ def cite_tokens(text):
             if not r:
                 parts.append(f"[{esc(k)}]")
                 continue
-            title = esc(re.sub(r"<[^>]+>", "", r["cite"]))
+            title = esc(plain_text(re.sub(r"<[^>]+>", "", r["cite"])))
+            label = render_mixed(r["label"], cache) if cache is not None else esc(r["label"])
             if r.get("url"):
-                parts.append(f'<a class="cite" href="{esc(r["url"])}" target="_blank" rel="noopener" title="{title}">[{esc(r["label"])}]</a>')
+                parts.append(f'<a class="cite" href="{esc(r["url"])}" target="_blank" rel="noopener" title="{title}">[{label}]</a>')
             else:
-                parts.append(f'<span class="cite" title="{title}">[{esc(r["label"])}]</span>')
+                parts.append(f'<span class="cite" title="{title}">[{label}]</span>')
         return " ".join(parts)
     return CITE_RE.sub(repl, text)
 
@@ -725,15 +726,16 @@ process.stdin.on('end', () => {
 
 
 def render_mixed(text, cache):
+    text = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"\1", text)
     out, last = [], 0
     for m in MATH_RE.finditer(text):
-        out.append(cite_tokens(md_text(text[last:m.start()])))
+        out.append(cite_tokens(md_text(text[last:m.start()]), cache))
         tex = m.group(1) if m.group(1) is not None else m.group(2)
         disp = m.group(1) is not None
         h = cache.get((tex, disp), esc(tex))
         out.append(('<div class="math-display">' + h + "</div>") if disp else h)
         last = m.end()
-    out.append(cite_tokens(md_text(text[last:])))
+    out.append(cite_tokens(md_text(text[last:]), cache))
     return "".join(out).strip()
 
 
@@ -826,11 +828,15 @@ def plain_text(text):
         table = subscript if match.group(1) == "_" else superscript
         return match.group(2).translate(table)
 
-    text = re.sub(r"([_^])\{?([A-Za-z0-9,+\-=()]+)\}?", convert_script, text)
+    text = re.sub(r"([_^])\{?([A-Za-z0-9,+\-=]+)\}?", convert_script, text)
     text = re.sub(r"\\([A-Za-z]+)", r"\1", text)
     text = text.replace("{", "").replace("}", "").replace("\\", "")
     text = text.replace("_", "").replace("^", "")
     return re.sub(r"\s+", " ", text.replace("$", "")).strip()
+
+
+def render_proof_text(text, cache):
+    return render_mixed(plain_text(text), cache)
 
 
 def result_list(items, cls, cache, mappings):
@@ -1089,7 +1095,8 @@ PDF_JS = r"""
     try{
       var app=viewerWindow().PDFViewerApplication;
       internalOverlay=!!(app&&(app.overlayManager.active||app.secondaryToolbar?.isOpen||
-        app.findBar?.opened||app.signaturePropertiesManager?.isOpen||app.editorUndoBar?.isOpen));
+        app.findBar?.opened||app.signaturePropertiesManager?.isOpen||app.editorUndoBar?.isOpen||
+        app.pdfViewer._layerProperties.annotationEditorUIManager?.hasSelection));
     }catch(e){}
     setTimeout(function(){
       if(internalOverlay) return;
@@ -1161,10 +1168,10 @@ def proof_page_html(group, item_text, entry, nodes, cache):
             raise SystemExit(f"make_site: {group}/{slug} has invalid question {question_id}")
         question_label = "Open question" if question.get("status") == "open" else "Original question"
         question_html = (f'<p class="proof-question"><strong>{question_label}.</strong> '
-                         f'{render_mixed(question["statement"], cache)}</p>')
+                         f'{render_proof_text(question["statement"], cache)}</p>')
         if question.get("task"):
             question_html += (f'<p class="proof-task"><strong>Missing step.</strong> '
-                              f'{render_mixed(question["task"], cache)}</p>')
+                              f'{render_proof_text(question["task"], cache)}</p>')
     steps = []
     for node in chain:
         status = node.get("status", "open")
@@ -1172,13 +1179,13 @@ def proof_page_html(group, item_text, entry, nodes, cache):
         lean = (f'<div class="proof-lean"><code>{esc(node["lean"])}</code></div>'
                 if node.get("lean") else "")
         task = (f'<p class="proof-task"><strong>Missing step.</strong> '
-                f'{render_mixed(node["task"], cache)}</p>' if node.get("task") else "")
+                f'{render_proof_text(node["task"], cache)}</p>' if node.get("task") else "")
         steps.append(
             f'<li id="step-{esc(node["id"])}"><div class="proof-step-head">'
             f'<span class="proof-kind">{esc(node.get("kind", "result"))}</span> '
-            f'<strong>{render_mixed(node.get("name", node["id"]), cache)}</strong> '
+            f'<strong>{render_proof_text(node.get("name", node["id"]), cache)}</strong> '
             f'<span class="badge {badge}">{esc(status)}</span></div>'
-            f'<p>{render_mixed(node.get("statement", ""), cache)}</p>{lean}{task}</li>'
+            f'<p>{render_proof_text(node.get("statement", ""), cache)}</p>{lean}{task}</li>'
         )
     chain_html = ('<ol class="proof-steps">' + "".join(steps) + "</ol>") if steps else (
         f'<p class="proof-empty">No completed proof chain is recorded for this {"open question" if group == "open" else "item"}.</p>')
@@ -1212,7 +1219,7 @@ def main():
     proof_nodes = load_proof_nodes(REPO / "tools" / "proof-data.json")
     proof_mappings = json.loads((REPO / "tools" / "result-proofs.json").read_text(encoding="utf-8"))
 
-    texts = [IDEA] + SIMPLE_PROVED + SIMPLE_REFUTED + TRIAL_LOG + [p[0] for p in PAPERS]
+    texts = [IDEA] + SIMPLE_PROVED + SIMPLE_REFUTED + SIMPLE_OPEN + TRIAL_LOG + [p[0] for p in PAPERS]
     texts += [n.get("name", "") + " " + n.get("statement", "") + " " + n.get("task", "")
               for n in proof_nodes.values()]
     texts += [t[1] + " " + t[2] for t in TIMELINE]

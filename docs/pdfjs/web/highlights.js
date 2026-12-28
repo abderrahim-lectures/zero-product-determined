@@ -4,7 +4,17 @@
 
   const DB_NAME = "zpd-pdf-annotations";
   const STORE_NAME = "documents";
-  const pdfUrl = new URLSearchParams(window.location.search).get("file");
+  const requestedPdfUrl = new URLSearchParams(window.location.search).get("file");
+  let pdfUrl = "";
+  try {
+    const parsed = new URL(requestedPdfUrl, window.location.href);
+    if (parsed.origin !== window.location.origin || !["http:", "https:"].includes(parsed.protocol)) {
+      throw new Error("Only same-origin HTTP(S) PDFs are supported");
+    }
+    pdfUrl = parsed.href;
+  } catch (_) {
+    pdfUrl = "";
+  }
   if (!pdfUrl) return;
 
   let databasePromise = null;
@@ -15,6 +25,8 @@
   let savePromise = null;
   let saveQueued = false;
   let clearing = false;
+  let restoreFailed = false;
+  let baseWriteId = null;
 
   function setStatus(text) {
     try {
@@ -61,18 +73,31 @@
     return databaseRequest("readonly", store => store.get(pdfUrl));
   }
 
-  function putSavedDocument(bytes) {
-    return databaseRequest("readwrite", store => store.put({ bytes, updated: Date.now() }, pdfUrl));
+  async function putSavedDocument(bytes) {
+    const current = await getSavedDocument();
+    if ((current?.writeId ?? null) !== baseWriteId) {
+      throw new Error("Annotations changed in another tab. Reload before editing.");
+    }
+    const writeId = crypto.randomUUID();
+    await databaseRequest("readwrite", store => store.put({
+      url: pdfUrl, bytes, writeId, cleared: false, updated: Date.now()
+    }, pdfUrl));
+    baseWriteId = writeId;
   }
 
-  function deleteSavedDocument() {
-    return databaseRequest("readwrite", store => store.delete(pdfUrl));
+  async function clearSavedDocument() {
+    const writeId = crypto.randomUUID();
+    await databaseRequest("readwrite", store => store.put({
+      url: pdfUrl, writeId, cleared: true, updated: Date.now()
+    }, pdfUrl));
+    baseWriteId = writeId;
   }
 
   async function saveLoop() {
     while (savedRevision < revision && !clearing) {
       const targetRevision = revision;
       try {
+        if (restoreFailed) throw new Error("Restore failed; saved annotations were left unchanged.");
         if (!pdfDocument) throw new Error("The PDF is not ready");
         const bytes = pdfDocument.annotationStorage.size > 0
           ? await pdfDocument.saveDocument()
@@ -144,10 +169,11 @@
     clearing = true;
     try {
       if (savePromise) await savePromise.catch(() => {});
-      await deleteSavedDocument();
+      await clearSavedDocument();
       revision = 0;
       savedRevision = 0;
       saveError = null;
+      restoreFailed = false;
       await PDFViewerApplication.open({ url: pdfUrl });
       setStatus("Local annotations cleared.");
     } finally {
@@ -180,24 +206,42 @@
     options.set("defaultUrl", "");
     options.set("disablePreferences", true);
     options.set("enableScripting", false);
+    options.set("sandboxBundleSrc", "");
     options.set("disableWorkerRendering", true);
     options.set("rendererSrc", "");
     options.set("annotationMode", 2);
     options.set("annotationEditorMode", 9);
     options.set("enableHighlightFloatingButton", true);
 
+    for (const id of ["secondaryOpenFile", "viewsManagerAddFileButton"]) {
+      const button = document.getElementById(id);
+      if (button) button.hidden = true;
+    }
+    for (const type of ["change", "fileinputchange", "dragover", "drop"]) {
+      document.addEventListener(type, event => {
+        if (type === "change" && event.target?.type !== "file") return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (type === "drop") setStatus("Open file is disabled in this embedded viewer.");
+      }, true);
+    }
+
     const originalOpen = application.open.bind(application);
     application.open = async function (args) {
       if (args && String(args.url) === pdfUrl && !clearing) {
         try {
           const saved = await getSavedDocument();
-          if (saved && saved.bytes) {
+          baseWriteId = saved?.writeId ?? null;
+          restoreFailed = false;
+          if (saved && saved.bytes && !saved.cleared) {
             setStatus("Local annotations restored.");
             return originalOpen({ ...args, data: saved.bytes });
           }
         } catch (error) {
+          restoreFailed = true;
+          baseWriteId = null;
           saveError = error;
-          setStatus("Could not restore local annotations.");
+          setStatus("Could not restore local annotations. New edits will not overwrite them.");
           console.error("ZPD annotation restore failed", error);
         }
       }

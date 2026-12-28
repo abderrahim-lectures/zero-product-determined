@@ -84,6 +84,12 @@ class SiteViewersTest(unittest.TestCase):
         self.assertIn("indexedDB.open", persistence)
         self.assertIn("zpdFlushAnnotations", persistence)
         self.assertIn("disablePreferences", persistence)
+        self.assertIn("sandboxBundleSrc", persistence)
+        self.assertIn("secondaryOpenFile", persistence)
+        self.assertNotIn("frame-ancestors", viewer)
+        self.assertIn("connect-src 'self'", viewer)
+        upstream = (REPO / "docs" / "pdfjs" / "UPSTREAM.md").read_text(encoding="utf-8")
+        self.assertIn("fcbe9ba21d9911843e3502adc178a7f549a524a4055f887bedc942e5490c6ba1", upstream)
 
     def test_generator_publishes_every_pdf_version(self):
         stale = REPO / "docs" / "pdf" / "stale-version.pdf"
@@ -152,6 +158,22 @@ class SiteViewersTest(unittest.TestCase):
             self.assertNotRegex(title, r"[_^]", path.name)
             self.assertNotRegex(description, r"[_^]", path.name)
             self.assertNotIn("mathbb", visible_heading, path.name)
+            self.assertNotIn("⁾", title, path.name)
+            self.assertNotIn("₍", title, path.name)
+            self.assertNotIn("⁾", visible_heading, path.name)
+            self.assertNotIn("₍", visible_heading, path.name)
+            self.assertNotIn("*", visible_heading, path.name)
+
+    def test_proof_pages_have_no_raw_tex_or_markdown(self):
+        for path in (REPO / "docs" / "proofs").glob("*.html"):
+            page = path.read_text(encoding="utf-8")
+            page = re.sub(r"<math\b.*?</math>", "", page, flags=re.S)
+            page = re.sub(r"<(style|script)\b.*?</\1>", "", page, flags=re.S)
+            text = unescape(re.sub(r"<[^>]+>", "", page))
+            self.assertNotIn("\\", text, path.name)
+            self.assertNotIn("mathbb", text, path.name)
+            self.assertNotIn("$", text, path.name)
+            self.assertNotRegex(text, r"(?:^|[\s(])\*(?!\s)([^*]*?\S)\*(?=\s|$)", path.name)
 
 
 class ProofChainTest(unittest.TestCase):

@@ -99,8 +99,8 @@ class SiteBrowserTest(unittest.TestCase):
             " request.onerror = () => reject(request.error);"
             " request.onsuccess = () => {"
             "   const database = request.result;"
-            "   const read = database.transaction('documents', 'readonly').objectStore('documents').getAllKeys();"
-            "   read.onsuccess = () => { database.close(); resolve(read.result.sort()); };"
+            "   const read = database.transaction('documents', 'readonly').objectStore('documents').getAll();"
+            "   read.onsuccess = () => { database.close(); resolve(read.result.filter(value => !value.cleared).map(value => value.url).sort()); };"
             "   read.onerror = () => { database.close(); reject(read.error); };"
             " }; })"
         )
@@ -263,6 +263,87 @@ class SiteBrowserTest(unittest.TestCase):
         self.assertTrue(page.locator("#pdf-dialog").is_visible())
         page.keyboard.press("Escape")
         page.locator("#pdf-dialog").wait_for(state="hidden", timeout=15000)
+        self.assertEqual(errors, [])
+        context.close()
+
+    def test_stale_tabs_cannot_overwrite_or_resurrect_annotations(self):
+        context = self.browser.new_context(viewport={"width": 1280, "height": 900})
+        first, _ = self.new_page(context)
+        second, _ = self.new_page(context)
+        first.goto(self.base + "/index.html")
+        second.goto(self.base + "/index.html")
+        first_viewer = self.open_pdf(first, 0)
+        second_viewer = self.open_pdf(second, 0)
+        self.create_highlight(first, first_viewer, "ABSTRACT")
+        second_viewer.locator('.page[data-page-number="1"] > .textLayer span:not(:has(> span))').filter(has_text="KEYWORDS").first.dblclick(delay=100)
+        second.locator("#pdf-storage-status").filter(has_text="Could not save").wait_for()
+        self.assertEqual(len(self.annotation_geometry(first)), 1)
+        self.assertIn("another tab", second.evaluate("document.getElementById('pdf-frame').contentWindow.zpdAnnotationState().saveError.message"))
+        self.assertEqual(len(self.annotation_keys(first)), 1)
+
+        first.locator("#pdf-clear").click()
+        first.locator("#pdf-storage-status").filter(has_text="cleared").wait_for()
+        second.evaluate("document.getElementById('pdf-frame').contentWindow.zpdFlushAnnotations().catch(() => {})")
+        self.assertEqual(self.annotation_keys(first), [])
+        self.assertIn("another tab", second.evaluate("document.getElementById('pdf-frame').contentWindow.zpdAnnotationState().saveError.message"))
+        context.close()
+
+    def test_restore_read_failure_cannot_overwrite_saved_annotations(self):
+        context = self.browser.new_context(viewport={"width": 1280, "height": 900})
+        first, _ = self.new_page(context)
+        first.goto(self.base + "/index.html")
+        viewer = self.open_pdf(first, 0)
+        self.create_highlight(first, viewer, "ABSTRACT")
+        geometry = self.annotation_geometry(first)
+        second, _ = self.new_page(context)
+        second.add_init_script(
+            "IDBObjectStore.prototype.get = function () { throw new Error('Read blocked'); };"
+        )
+        second.goto(self.base + "/index.html")
+        second_viewer = self.open_pdf(second, 0)
+        second.locator("#pdf-storage-status").filter(has_text="Could not restore").wait_for()
+        second_viewer.locator('.page[data-page-number="1"] > .textLayer span:not(:has(> span))').filter(has_text="KEYWORDS").first.dblclick(delay=100)
+        second.locator("#pdf-storage-status").filter(has_text="Could not save").wait_for()
+        self.assertEqual(self.annotation_geometry(first), geometry)
+        context.close()
+
+    def test_invalid_external_pdf_url_is_rejected(self):
+        context = self.browser.new_context()
+        page, _ = self.new_page(context)
+        external = []
+        page.on("request", lambda request: external.append(request.url) if request.url.startswith("https://example.com") else None)
+        page.goto(self.base + "/pdfjs/web/viewer.html?file=https%3A%2F%2Fexample.com%2Finvalid.pdf")
+        page.wait_for_timeout(500)
+        self.assertEqual(page.evaluate("typeof window.zpdFlushAnnotations"), "undefined")
+        self.assertEqual(external, [])
+        context.close()
+
+    def test_inline_editor_escape_precedes_parent_close(self):
+        context = self.browser.new_context(viewport={"width": 1280, "height": 900})
+        page, errors = self.new_page(context)
+        page.goto(self.base + "/index.html")
+        viewer = self.open_pdf(page, 0)
+        self.create_highlight(page, viewer, "ABSTRACT")
+        viewer.locator(".highlightEditor").first.focus()
+        page.keyboard.press("Escape")
+        self.assertTrue(page.locator("#pdf-dialog").is_visible())
+        page.keyboard.press("Escape")
+        page.locator("#pdf-dialog").wait_for(state="hidden", timeout=15000)
+        self.assertEqual(errors, [])
+        context.close()
+
+    def test_open_file_and_drop_paths_are_disabled(self):
+        context = self.browser.new_context(viewport={"width": 1280, "height": 900})
+        page, errors = self.new_page(context)
+        page.goto(self.base + "/index.html")
+        viewer = self.open_pdf(page, 0)
+        self.assertTrue(viewer.locator("#secondaryOpenFile").is_hidden())
+        viewer.locator("#fileInput").set_input_files(
+            "/home/adrabi/dev/ri-worktrees/zpd-pdf-proof-viewer/pdf/zpd-connected-space-v2.pdf"
+        )
+        self.assertEqual(page.evaluate("document.getElementById('pdf-frame').contentWindow.PDFViewerApplication.pdfDocument.numPages"), 8)
+        page.evaluate("document.getElementById('pdf-frame').contentDocument.dispatchEvent(new Event('drop', { bubbles: true }))")
+        page.locator("#pdf-storage-status").filter(has_text="Open file is disabled").wait_for()
         self.assertEqual(errors, [])
         context.close()
 
