@@ -43,7 +43,7 @@ The program Lean foundation lives in the research repository at `lean/Research/Z
 
 `lean/Research/Zpd/AffineRankMonomialBase.lean` and the other 77 `AffineRankMonomial*.lean` modules, with the paper wrapper `PaperAffineRankMonomial.lean`, formalize `zpd-affine-rank-monomial` v2 in full over the fields used by the paper: all 18 labelled items have proofs, including `paper_lem_kernel_model`, `paper_lem_free_coords`, `paper_lem_lower_40`, `paper_lem_lower_41`, `paper_lem_rankone`, `paper_lem_rankone_V`, `paper_codim2_char2`, `paper_lem_cover11`, `paper_upper41_char2_proved`, `paper_lem_no_border_hit`, `paper_lem_s0_reduction`, `paper_lem_compression`, `paper_prop_s0`, `paper_prop_s1`, `paper_prop_s2`, `paper_f2_upper_proved`, `paper_monomial_main_proved` and `paper_monomial_main_iso_proved`. The paper's border lemma is corrected: `AffineRankMonomialBorder.lean` proves the true first clause `paper_lem_border_first_clause` and the counterexample `border_affine_meets_UB_false`, and `AffineRankMonomialNoBorder7.lean` proves the corrected `no_border_hit_F2`. `AffineRankMonomialGeneralField.lean` proves the slice-hitting property `exists_rank_le_two_hit`, `sliceConstOnZ_of_char2` and the characteristic-two form of `lem:codim2`. The OMM audit covers 2290 declarations (2125 with axioms and 165 without); every axiom set lies inside `{propext, Classical.choice, Quot.sound}` with no `sorryAx` (`bash results/scripts/p65_repro.sh`). The four certificate files `s0min.cnf`, `s0min.lrat`, `z_W_1.cnf` and `z_W_1.cnf.lrat` under `lean/Research/Zpd/` are read by `include_str` in `AffineRankMonomialS0MaskLRAT.lean` and `AffineRankMonomialS1ZeroCore.lean`, and they stay in the same folder as those modules.
 
-The modules for `zpd-fzpd-m2` v3 prove 28 of its 36 numbered items (the P127 reproduction scan covers 336 modules). The proved items are `thm:char2-family`, `cor:deg4-rf4`, `thm:lie-plane`, `cor:lie-count`, `thm:deg4-squarefree`, corrected `prop:f2-extend`, `thm:squarefree`, `prop:core-not-enough`, corrected `prop:orbit-deg3`, corrected `thm:f2-deg3`, `prop:s4plus`, `thm:zero-trace-pair`, corrected `prop:orbit-deg4`, `thm:theoremB`, `cor:theoremB-consequence`, `prop:trace-zero-odd`, `cor:positive-odd`, `thm:deg4-regular-zero`, `prop:examples-f4`, `cor:char2-invariant` (21 `FzpdM2Char2Inv*` modules), `prop:char2-all` (2 `FzpdM2Char2All*` modules; 272 audited declarations in P112) and `prop:examples-f3` (P124). One item (`cor:f2-trace-extension`) has a conditional reduction. Six items are partial (`thm:f2-deg4`, `thm:f4-lift`, `thm:v0-f3`, `thm:v0-f4`, `thm:support3-f3`, `thm:support4-f3`) and one remains statement only (`thm:f2-trace-zero`). The partial items include `thm:f2-deg4` (total orbit count 178216 proved, negative 467 open), `thm:f4-lift` (injectivity proved; the exact count 432 reduces to binary 467 and rescued 35), `thm:v0-f3` (total count 129 proved, negative 13 open), `thm:v0-f4` (total count 691 proved, negative 230 open), `thm:support3-f3` (total count 8672 and lower bound 24 proved; exact count reduces to `Function.Surjective negativePoint`) and `thm:support4-f3` (total count 85008 and scalar-blind count 6 proved; full negative count 6 conditional on `MemV0`). The word-space supporting lemma is also proved. The corrected orbit statements exclude the zero class and use the paper's group actions. The paper's statements, numbers and version are unchanged. The OMM reproduction `bash results/scripts/fzpd_m2_repro.sh` exits 0. The P127 audit covers 9859 declarations and 9991 lines: 8551 exact standard, 847 `{propext}`, 68 `{propext, Classical.choice}`, 169 `{propext, Quot.sound}` and 224 axiom-free, with no `sorryAx`.
+The modules for `zpd-fzpd-m2` v3 prove 28 of its 36 numbered items (the P133 reproduction scan covers 371 modules). The proved items are `thm:char2-family`, `cor:deg4-rf4`, `thm:lie-plane`, `cor:lie-count`, `thm:deg4-squarefree`, corrected `prop:f2-extend`, `thm:squarefree`, `prop:core-not-enough`, corrected `prop:orbit-deg3`, corrected `thm:f2-deg3`, `prop:s4plus`, `thm:zero-trace-pair`, corrected `prop:orbit-deg4`, `thm:theoremB`, `cor:theoremB-consequence`, `prop:trace-zero-odd`, `cor:positive-odd`, `thm:deg4-regular-zero`, `prop:examples-f4`, `cor:char2-invariant` (21 `FzpdM2Char2Inv*` modules), `prop:char2-all` (2 `FzpdM2Char2All*` modules; 272 audited declarations in P112) and `prop:examples-f3` (P124). One item (`cor:f2-trace-extension`) has a conditional reduction. Six items are partial (`thm:f2-deg4`, `thm:f4-lift`, `thm:v0-f3`, `thm:v0-f4`, `thm:support3-f3`, `thm:support4-f3`) and one remains statement only (`thm:f2-trace-zero`). The partial items include `thm:f2-deg4` (total orbit count 178216 proved, negative 467 open), `thm:f4-lift` (injectivity proved; the exact count 432 reduces to binary 467 and rescued 35), `thm:v0-f3` (total count 129 proved, negative 13 open), `thm:v0-f4` (total count 691 proved, negative 230 open), `thm:support3-f3` (total count 8672 and lower bound 24 proved; exact count reduces to `Function.Surjective negativePoint`) and `thm:support4-f3` (total count 85008 and scalar-blind count 6 proved; full negative count 6 conditional on `MemV0`). The word-space supporting lemma is also proved. The corrected orbit statements exclude the zero class and use the paper's group actions. The paper's statements, numbers and version are unchanged. The OMM reproduction `bash results/scripts/fzpd_m2_repro.sh` exits 0. The P127 audit covers 9859 declarations and 9991 lines: 8551 exact standard, 847 `{propext}`, 68 `{propext, Classical.choice}`, 169 `{propext, Quot.sound}` and 224 axiom-free, with no `sorryAx`.
 
 P120 `chat-67ebc49f46` adds 70 canonical modules (`TraceZeroChar2Certificates.lean`, `TraceZeroChar2Reduction.lean`, `TraceZeroChar2Assembly.lean`, `TraceZeroChar2SliceFinal.lean`, `FzpdM2SmallFieldsReduction.lean`, `FzpdM2FinalAssembly.lean`, `FzpdM2RemainingFinal.lean` and the 63 characteristic-three modules `FzpdM2Char3*`, `FzpdM2F3*`): 894 declarations (898 new audit entries with four anonymous `CPoly` instances: 719 with axiom set exactly `{propext, Classical.choice, Quot.sound}`, 157 with `{propext}`, 6 with `{propext, Classical.choice}`, 16 axiom-free; no `sorryAx`), token scan clean on 282 modules and strict P120 scan clean on 70, scoped canonical builds exit 0, and final audit 5479 `#print axioms` commands and 5541 lines (5348 with axioms, 131 without). `Zpd.FzpdM2.TraceZeroChar2.paper_prop_trace_zero_char2` proves `prop:trace-zero-char2`; `Zpd.FzpdM2.Char3Cert.paper_prop_char3_all` and `Zpd.FzpdM2.Final.paper_prop_char3_all` prove `prop:char3-all`; `Zpd.FzpdM2.Final.paper_thm_uniform_deg3`, `paper_thm_core_reduction`, `paper_cor_deg4_regular_zero_positive` and `paper_thm_small_fields_deg3` close the degree-three assemblies. `zpd-fzpd-m2` reaches 27/36 proved, 1 conditional, 4 partial and 4 statement only. Five bare closing `norm_num` lines in three modules were replaced locally by explicit steps (`rfl`, `ring` and a `Nat.succ_ne_succ` term); the public modules carry those fixes.
 
@@ -83,6 +83,10 @@ P128 `chat-6102ba06b1` adds ten canonical modules: `PaperNullstellensatzM2Statem
 P129 `chat-31c7a10dce` adds eight canonical modules: `PaperNullstellensatzM2ProperSupportBase.lean`, `PaperNullstellensatzM2ProperZeroSplit.lean`, `PaperNullstellensatzM2SynchronizedBlocks.lean`, `PaperNullstellensatzM2GlobalCubeSign.lean`, `PaperNullstellensatzM2DepthThreeConnectivity.lean`, `PaperNullstellensatzM2ResidualMixed.lean`, `PaperNullstellensatzM2AlternatingParity.lean` and `PaperNullstellensatzM2FixedPointJoin.lean`: 93 explicit declarations (92 with axiom set exactly `{propext, Classical.choice, Quot.sound}`, one axiom-free — `LabelledJoin.joinMatrix`; no `sorryAx`), token scan clean including `norm_num` and `field_simp`, scoped canonical builds exit 0, and the local axiom audit is byte-identical to OMM `p129_axioms.out`. `ProperSupportBase` removes targets with fewer than sixteen support words and narrows the proper-support case to large genuinely mixed targets; `ProperZeroSplit` proves `DepthFourPartitionProperty F 5 ↔ ZeroFourFiveScalarSync F`; `SynchronizedBlocks` constructs synchronized complement bridges and excludes the four/four case; `GlobalCubeSign` packages signed cube terms and cancellation certificates; `DepthThreeConnectivity` identifies the depth-three and reduced zero-total predicates; `ResidualMixed` proves residual minimality and non-proportionality; `AlternatingParity` proves endpoint parity for balanced isolating pairs; `FixedPointJoin` proves fixed-point and labelled joining recurrences. `thm:source` remains statement only (10/11). The exact P129 parity and 96-word limitation certificates are published under `checks/zpd-nullstellensatz-m2/p129_parity/`.
 
 P131 `chat-1f80e34d09` adds eight canonical modules: `PaperNullstellensatzM2HalfDetected.lean`, `PaperNullstellensatzM2SimultaneousResidual.lean`, `PaperNullstellensatzM2SynchronizedCommonWord.lean`, `PaperNullstellensatzM2DepthThreeLower.lean`, `PaperNullstellensatzM2LongJoin.lean`, `PaperNullstellensatzM2TargetIncidence.lean`, `PaperNullstellensatzM2ScalarCocycle.lean` and `PaperNullstellensatzM2OperatorFactorization.lean`: 140 explicit declarations (131 with axiom set exactly `{propext, Classical.choice, Quot.sound}`, 5 with `{propext, Quot.sound}`, 2 with `{propext}`, 2 axiom-free — `LongJoin.blockMatrix` and `LongJoin.boolJoinMatrix`; no `sorryAx`), token scan clean including `norm_num` and `field_simp`, scoped canonical builds exit 0, and the local axiom audit is byte-identical to OMM `p131_axioms.out`. `HalfDetected` proves `m + m / 2 < 2 * d → PartitionLemma F d m` including the zero-source case and source instances `(8,10)` and `(9,11)`; `SimultaneousResidual` aligns source/residual and source/target signed-cube cancellations at one word; `SynchronizedCommonWord` gives complement-block run-cover structure and the 78-pattern obstruction; `DepthThreeLower` reduces depth-three connectivity to the lower minimal-detected case and proves all zero-, one- and two-cube expansions; `LongJoin` proves arbitrary-type old-prefix/new-suffix joining with support-sensitive transposition bounds; `TargetIncidence` proves target-detection incidence, XOR support sizes at least 48 and the failure of the proposed support induction; `ScalarCocycle` proves common-isolation coefficient minors and a kernel-checked 1024-subset common-cover counterexample; `OperatorFactorization` proves finite-evaluation-relation preservation equivalent to linear factorization and the `x ↦ x²` pointwise-upgrade counterexample. `thm:source` remains statement only (10/11). The P131 pattern census and depth-three nonvacuity certificates are published under `checks/zpd-nullstellensatz-m2/p131_certificates/`.
+
+P130 `chat-821d2fb831`, P132 `chat-ebf19e1950` and P133 `chat-9068bc4e03` add 35 canonical modules for `zpd-fzpd-m2` v3: five P130 modules (`FzpdM2Sum4Audit.lean`, `FzpdM2Support4PositiveCert.lean`, `F4LiftRescuedCount.lean`, `FzpdM2TraceZeroMasks.lean`, `FzpdM2V0F4NegativeBurnside.lean`; 120 declarations), four P132 modules (`FzpdM2TraceZeroCountBridge.lean`, `FzpdM2SaturatedCountGlue.lean`, `Support4CanonicalOrbit.lean`, `V0F4Projective.lean`; 84 declarations), and twenty-six P133 modules: 22 declarations in `FzpdM2SourceStatementAudit.lean`, 23 in `F2BinaryV0Split.lean`, 26 in `V0F4OrbitSaturation.lean` and `V0F4OrbitKey.lean`, 48 across `FzpdM2TraceZeroOrbitCore.lean`, `FzpdM2TraceZeroOrbitRaw.lean`, `FzpdM2TraceZeroOrbitChunk0.lean`–`FzpdM2TraceZeroOrbitChunk9.lean`, `FzpdM2TraceZeroOrbitDistinct.lean` and `FzpdM2TraceZeroOrbitAudit.lean`, 57 across `V0F3CensusData.lean`, `V0F3NegativeCore.lean`, `V0F3TensorCore.lean`, `V0F3Tensor81.lean`, `V0F3Neg068Data.lean`, `V0F3Neg068Block0000.lean` and `V0F3TensorAudit.lean`, and 6 in `FzpdM2ConjugationFZPD.lean` (182 declarations). The P133 report corrects the P130 declaration tally from 97 to 120: `9859 + 120 + 84 = 10063` and `10063 + 182 = 10245`. The final audit has 10245 `#print axioms` commands and 10497 lines: 8906 exact `[propext, Classical.choice, Quot.sound]`, 860 `[propext]`, 70 `[propext, Classical.choice]`, 170 `[propext, Quot.sound]` and 239 axiom-free, with no `sorryAx`. `FzpdM2SourceStatementAudit` proves the equivalence of the printed positive-orbit clauses with the fixed two-count statements; `F2BinaryV0Split` proves the scalar-blind split `g4NegOrbitCountPaper F = v0NegOrbitCountPaper F + Nat.card (OutsideV0NegativeOrbit F)` with the two explicit open inputs `13` and `454`; `V0F4OrbitSaturation` and `V0F4OrbitKey` give the finite saturation and computable quotient-key bridge; the `FzpdM2TraceZeroOrbit*` stack proves `negativeMasks_quotient_nodup` for the 467 masks; the `V0F3*` modules build full and 81-point tensor semantics; and `FzpdM2ConjugationFZPD` proves that simultaneous invertible conjugation preserves and reflects `f`-ZPD. The numbered status stays 28 of 36 proved, 1 conditional, 6 partial and 1 statement only. The strict token scan is clean on 35 modules, `check-explicit-proofs.sh` reports 0 violations, the 467-mask canonical-orbit certificate is rechecked independently in Python, and `bash results/scripts/fzpd_m2_repro.sh` exits 0 per the report. The P133 checks are published under `checks/zpd-fzpd-m2/p133_checks/`.
+
+P134 `chat-0b793361f7` adds fourteen canonical modules: `PaperNullstellensatzM2MiddlePartition.lean`, `PaperNullstellensatzM2SourceIntegration.lean`, `PaperNullstellensatzM2CycleDistance.lean`, `PaperNullstellensatzM2ComplementSync.lean`, `PaperNullstellensatzM2MixedDisconnection.lean`, `PaperNullstellensatzM2CubeTermCoherence.lean`, `PaperNullstellensatzM2CubeTransversalUnique.lean`, `PaperNullstellensatzM2ZeroFourFiveCubeCoherence.lean`, `PaperNullstellensatzM2FourCycleRepair.lean`, `PaperNullstellensatzM2FourCycleRepairGeneral.lean`, `PaperNullstellensatzM2OperatorZeroTotal.lean`, `PaperNullstellensatzM2HigherLongLower.lean`, `PaperNullstellensatzM2DepthThreeCancellation.lean` and `PaperNullstellensatzM2ThreeCubeCombination.lean`: 171 explicit declarations (166 with axiom set exactly `{propext, Classical.choice, Quot.sound}`, 2 with `{propext, Quot.sound}`, 1 with `{propext}`, 2 axiom-free — `JoinDistance.pairTranspositionGraph` and `JoinDistance.pairTranspositionGraph_mono_tail`; no `sorryAx`), token scan clean including `norm_num` and `field_simp`, scoped canonical builds exit 0, and the local axiom audit is byte-identical to OMM `p134_axioms.out`. `MiddlePartition` turns even-boundary middle connectivity into `PartitionProp` and zero-locus proportionality, including two-cube sums and distinct-depth families; `SourceIntegration` propagates `ZeroFourFiveScalarSync` or `DepthFourPartitionProperty F 5` to every matrix dimension for degrees at most ten and gives the unconditional source statement for `m ≤ 9` and for `8 ≤ d`, `m ≤ 10`; `CycleDistance` proves the exact minimal transposition distance `|supp f| - card cycleType` with an attaining factorization and a spanning-forest lower bound; `ComplementSync` splits the complement four/five bridge into a new source-minimal four-set with a different scalar or a synchronized minimal pair; `MixedDisconnection` proves every normalized zero-four/nonzero-five configuration is middle- and short-disconnected and zero-total, and builds a cross-support undetected separator in the uniform-target branch; `CubeTermCoherence` and `CubeTransversalUnique` give one coherent source/target expansion pair and unique cancelling transversals; `ZeroFourFiveCubeCoherence` combines those certificates; `FourCycleRepair` repairs the printed Case 1 four-cycle tuple over every field; `FourCycleRepairGeneral` extends the repair to every `d ≥ 4` with exact lens and cycle ranks; `OperatorZeroTotal` closes the zero-total finite-relation case; `HigherLongLower` and `DepthThreeCancellation` sharpen the depth-three reduction; `ThreeCubeCombination` proves detection union for three depth-three cubes without a common triple cover. `thm:source` remains statement only (10/11). The P134 transposition-distance and row-space checks are published under `checks/zpd-nullstellensatz-m2/p134_checks/`.
 
 P121 `chat-5645832f5b` formalizes the boundary theorem `thm:cs-boundary` in the canonical module `ConnectedSpaceSharp.lean` (namespace `Zpd.ConnectedSpaceSharp`, 21 explicit declarations, imports `Research.Zpd.ConnectedSpace`): 21 declarations audited, every axiom set exactly `{propext, Classical.choice, Quot.sound}`, no `sorryAx`, token scan clean, scoped canonical build exit 0, and the local axiom audit matches the OMM `axioms.out` byte for byte. It defines `NoNonemptyCompactClopen`, proves `R_idempotent_trivial_iff_noCompactClopen`, `A_idempotent_trivial_iff_R_idempotent_trivial`, `A_idempotent_trivial_iff_noCompactClopen` and `sharp_main_theorem`, derives `main_theorem_of_sharp`, and gives the disconnected example `realSumReal_main_theorem` for `ℝ ⊔ ℝ`.
 
@@ -415,6 +419,7 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/Dim8TriMixed.lean`
 - `Research/Zpd/Dim8TriMixedOp.lean`
 - `Research/Zpd/Dim8WedderburnMalcev.lean`
+- `Research/Zpd/F2BinaryV0Split.lean`
 - `Research/Zpd/F2NegCert.lean`
 - `Research/Zpd/F2NegStack.lean`
 - `Research/Zpd/F2NegTableData0.lean`
@@ -439,6 +444,7 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/F4LiftM3Defs.lean`
 - `Research/Zpd/F4LiftM3Transport.lean`
 - `Research/Zpd/F4LiftPositivity.lean`
+- `Research/Zpd/F4LiftRescuedCount.lean`
 - `Research/Zpd/Foundation.lean`
 - `Research/Zpd/FzpdBaseChange.lean`
 - `Research/Zpd/FzpdF4Arithmetic.lean`
@@ -484,6 +490,7 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/FzpdM2Char3Eval.lean`
 - `Research/Zpd/FzpdM2Char3Semantics.lean`
 - `Research/Zpd/FzpdM2Computation.lean`
+- `Research/Zpd/FzpdM2ConjugationFZPD.lean`
 - `Research/Zpd/FzpdM2CoreLem.lean`
 - `Research/Zpd/FzpdM2CoreNotEnough.lean`
 - `Research/Zpd/FzpdM2CoreReduction.lean`
@@ -949,14 +956,18 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/FzpdM2RegularZeroPresentation.lean`
 - `Research/Zpd/FzpdM2RemainingFinal.lean`
 - `Research/Zpd/FzpdM2S4plusM4.lean`
+- `Research/Zpd/FzpdM2SaturatedCountGlue.lean`
 - `Research/Zpd/FzpdM2SliceAgreement.lean`
 - `Research/Zpd/FzpdM2SliceChain.lean`
 - `Research/Zpd/FzpdM2SlicePositivity.lean`
 - `Research/Zpd/FzpdM2SmallFieldsReduction.lean`
+- `Research/Zpd/FzpdM2SourceStatementAudit.lean`
 - `Research/Zpd/FzpdM2Squarefree3.lean`
 - `Research/Zpd/FzpdM2Statements.lean`
 - `Research/Zpd/FzpdM2StatementsFixes.lean`
+- `Research/Zpd/FzpdM2Sum4Audit.lean`
 - `Research/Zpd/FzpdM2Support.lean`
+- `Research/Zpd/FzpdM2Support4PositiveCert.lean`
 - `Research/Zpd/FzpdM2SupportF3Counts.lean`
 - `Research/Zpd/FzpdM2SwarmBridge.lean`
 - `Research/Zpd/FzpdM2SwarmLedgerBugs.lean`
@@ -966,7 +977,23 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/FzpdM2TheoremBFinal.lean`
 - `Research/Zpd/FzpdM2TraceExtension.lean`
 - `Research/Zpd/FzpdM2TraceIdentity.lean`
+- `Research/Zpd/FzpdM2TraceZeroCountBridge.lean`
+- `Research/Zpd/FzpdM2TraceZeroMasks.lean`
 - `Research/Zpd/FzpdM2TraceZeroOdd.lean`
+- `Research/Zpd/FzpdM2TraceZeroOrbitAudit.lean`
+- `Research/Zpd/FzpdM2TraceZeroOrbitChunk0.lean`
+- `Research/Zpd/FzpdM2TraceZeroOrbitChunk1.lean`
+- `Research/Zpd/FzpdM2TraceZeroOrbitChunk2.lean`
+- `Research/Zpd/FzpdM2TraceZeroOrbitChunk3.lean`
+- `Research/Zpd/FzpdM2TraceZeroOrbitChunk4.lean`
+- `Research/Zpd/FzpdM2TraceZeroOrbitChunk5.lean`
+- `Research/Zpd/FzpdM2TraceZeroOrbitChunk6.lean`
+- `Research/Zpd/FzpdM2TraceZeroOrbitChunk7.lean`
+- `Research/Zpd/FzpdM2TraceZeroOrbitChunk8.lean`
+- `Research/Zpd/FzpdM2TraceZeroOrbitChunk9.lean`
+- `Research/Zpd/FzpdM2TraceZeroOrbitCore.lean`
+- `Research/Zpd/FzpdM2TraceZeroOrbitDistinct.lean`
+- `Research/Zpd/FzpdM2TraceZeroOrbitRaw.lean`
 - `Research/Zpd/FzpdM2V0Dim.lean`
 - `Research/Zpd/FzpdM2V0Eval.lean`
 - `Research/Zpd/FzpdM2V0F3Cert00.lean`
@@ -999,6 +1026,7 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/FzpdM2V0F4Data.lean`
 - `Research/Zpd/FzpdM2V0F4Enum.lean`
 - `Research/Zpd/FzpdM2V0F4Fixed.lean`
+- `Research/Zpd/FzpdM2V0F4NegativeBurnside.lean`
 - `Research/Zpd/FzpdM2V0F4Total.lean`
 - `Research/Zpd/FzpdM2V0Semantic.lean`
 - `Research/Zpd/FzpdM2V0Words.lean`
@@ -1101,15 +1129,20 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/PaperNullstellensatzM2CommonPencilObstruction.lean`
 - `Research/Zpd/PaperNullstellensatzM2ComplementBoundary.lean`
 - `Research/Zpd/PaperNullstellensatzM2ComplementScalar.lean`
+- `Research/Zpd/PaperNullstellensatzM2ComplementSync.lean`
 - `Research/Zpd/PaperNullstellensatzM2CubeBlockSign.lean`
 - `Research/Zpd/PaperNullstellensatzM2CubeFiltration.lean`
 - `Research/Zpd/PaperNullstellensatzM2CubeSurvival.lean`
+- `Research/Zpd/PaperNullstellensatzM2CubeTermCoherence.lean`
+- `Research/Zpd/PaperNullstellensatzM2CubeTransversalUnique.lean`
+- `Research/Zpd/PaperNullstellensatzM2CycleDistance.lean`
 - `Research/Zpd/PaperNullstellensatzM2DepthFourAudit.lean`
 - `Research/Zpd/PaperNullstellensatzM2DepthFourLower.lean`
 - `Research/Zpd/PaperNullstellensatzM2DepthFourMixed.lean`
 - `Research/Zpd/PaperNullstellensatzM2DepthFourReduction.lean`
 - `Research/Zpd/PaperNullstellensatzM2DepthFourResidual.lean`
 - `Research/Zpd/PaperNullstellensatzM2DepthFourResidualDescent.lean`
+- `Research/Zpd/PaperNullstellensatzM2DepthThreeCancellation.lean`
 - `Research/Zpd/PaperNullstellensatzM2DepthThreeConnectivity.lean`
 - `Research/Zpd/PaperNullstellensatzM2DepthThreeLower.lean`
 - `Research/Zpd/PaperNullstellensatzM2DetectedUnion.lean`
@@ -1121,12 +1154,15 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/PaperNullstellensatzM2FieldExtension.lean`
 - `Research/Zpd/PaperNullstellensatzM2FixedPointJoin.lean`
 - `Research/Zpd/PaperNullstellensatzM2ForwardResidualInduction.lean`
+- `Research/Zpd/PaperNullstellensatzM2FourCycleRepair.lean`
+- `Research/Zpd/PaperNullstellensatzM2FourCycleRepairGeneral.lean`
 - `Research/Zpd/PaperNullstellensatzM2GapCoverCounterexample.lean`
 - `Research/Zpd/PaperNullstellensatzM2GenericCombination.lean`
 - `Research/Zpd/PaperNullstellensatzM2GlobalCubeSign.lean`
 - `Research/Zpd/PaperNullstellensatzM2GridDeletion.lean`
 - `Research/Zpd/PaperNullstellensatzM2GroupAlgebra.lean`
 - `Research/Zpd/PaperNullstellensatzM2HalfDetected.lean`
+- `Research/Zpd/PaperNullstellensatzM2HigherLongLower.lean`
 - `Research/Zpd/PaperNullstellensatzM2HubIntegration.lean`
 - `Research/Zpd/PaperNullstellensatzM2HubMiddle.lean`
 - `Research/Zpd/PaperNullstellensatzM2IdentityGapCounterexample.lean`
@@ -1142,15 +1178,18 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/PaperNullstellensatzM2MatrixUnitCore.lean`
 - `Research/Zpd/PaperNullstellensatzM2MiddleGraph.lean`
 - `Research/Zpd/PaperNullstellensatzM2MiddleLevel.lean`
+- `Research/Zpd/PaperNullstellensatzM2MiddlePartition.lean`
 - `Research/Zpd/PaperNullstellensatzM2MiddleScalar.lean`
 - `Research/Zpd/PaperNullstellensatzM2MinimalComplement.lean`
 - `Research/Zpd/PaperNullstellensatzM2MixedDepthCubes.lean`
+- `Research/Zpd/PaperNullstellensatzM2MixedDisconnection.lean`
 - `Research/Zpd/PaperNullstellensatzM2MixedRankExact.lean`
 - `Research/Zpd/PaperNullstellensatzM2MixedRankScalar.lean`
 - `Research/Zpd/PaperNullstellensatzM2MultilinearZeroLocus.lean`
 - `Research/Zpd/PaperNullstellensatzM2NearTopOddGap.lean`
 - `Research/Zpd/PaperNullstellensatzM2OddGapGeneral.lean`
 - `Research/Zpd/PaperNullstellensatzM2OperatorFactorization.lean`
+- `Research/Zpd/PaperNullstellensatzM2OperatorZeroTotal.lean`
 - `Research/Zpd/PaperNullstellensatzM2ParityCover.lean`
 - `Research/Zpd/PaperNullstellensatzM2ParityIntegration.lean`
 - `Research/Zpd/PaperNullstellensatzM2PartitionGap.lean`
@@ -1177,6 +1216,7 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/PaperNullstellensatzM2SimultaneousResidual.lean`
 - `Research/Zpd/PaperNullstellensatzM2SingletonCover.lean`
 - `Research/Zpd/PaperNullstellensatzM2SourceGadgetAudit.lean`
+- `Research/Zpd/PaperNullstellensatzM2SourceIntegration.lean`
 - `Research/Zpd/PaperNullstellensatzM2SourcePencil.lean`
 - `Research/Zpd/PaperNullstellensatzM2SourceReduction.lean`
 - `Research/Zpd/PaperNullstellensatzM2SparseSupport.lean`
@@ -1193,6 +1233,7 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/PaperNullstellensatzM2SynchronizedBlocks.lean`
 - `Research/Zpd/PaperNullstellensatzM2SynchronizedCommonWord.lean`
 - `Research/Zpd/PaperNullstellensatzM2TargetIncidence.lean`
+- `Research/Zpd/PaperNullstellensatzM2ThreeCubeCombination.lean`
 - `Research/Zpd/PaperNullstellensatzM2ThreeCubeSign.lean`
 - `Research/Zpd/PaperNullstellensatzM2TopExpansion.lean`
 - `Research/Zpd/PaperNullstellensatzM2TopExpansionBase.lean`
@@ -1205,6 +1246,7 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/PaperNullstellensatzM2TwoCubeConnectivity.lean`
 - `Research/Zpd/PaperNullstellensatzM2TwoCubeSupport.lean`
 - `Research/Zpd/PaperNullstellensatzM2TwoWordMiddle.lean`
+- `Research/Zpd/PaperNullstellensatzM2ZeroFourFiveCubeCoherence.lean`
 - `Research/Zpd/PaperNullstellensatzM2ZeroTotalInterface.lean`
 - `Research/Zpd/PaperNullstellensatzM3Deg4.lean`
 - `Research/Zpd/PaperNullstellensatzM3Deg5.lean`
@@ -1213,6 +1255,7 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/R4Iso.lean`
 - `Research/Zpd/R4Structure.lean`
 - `Research/Zpd/Support3NegativeOrbit.lean`
+- `Research/Zpd/Support4CanonicalOrbit.lean`
 - `Research/Zpd/Support4Points.lean`
 - `Research/Zpd/Support4V0.lean`
 - `Research/Zpd/TraceZeroChar2Assembly.lean`
@@ -1223,6 +1266,16 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/TruncatedCycleExact.lean`
 - `Research/Zpd/TruncatedCyclePhi.lean`
 - `Research/Zpd/UniformDeg3Assembly.lean`
+- `Research/Zpd/V0F3CensusData.lean`
+- `Research/Zpd/V0F3Neg068Block0000.lean`
+- `Research/Zpd/V0F3Neg068Data.lean`
+- `Research/Zpd/V0F3NegativeCore.lean`
+- `Research/Zpd/V0F3Tensor81.lean`
+- `Research/Zpd/V0F3TensorAudit.lean`
+- `Research/Zpd/V0F3TensorCore.lean`
+- `Research/Zpd/V0F4OrbitKey.lean`
+- `Research/Zpd/V0F4OrbitSaturation.lean`
+- `Research/Zpd/V0F4Projective.lean`
 - `Research/Zpd/V0NegBlocks.lean`
 - `Research/Zpd/V0NegCore.lean`
 - `Research/Zpd/V0NegFactor.lean`

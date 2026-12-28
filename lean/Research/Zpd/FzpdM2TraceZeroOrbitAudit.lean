@@ -1,0 +1,52 @@
+import Research.Zpd.FzpdM2TraceZeroOrbitDistinct
+
+/-! Axiom audit for every new definition, lemma and theorem in the orbit-distinctness modules. -/
+
+#print axioms Zpd.FzpdM2.F2TraceZero.maskOfBits24
+#print axioms Zpd.FzpdM2.F2TraceZero.maskOfBits24_testBit
+#print axioms Zpd.FzpdM2.F2TraceZero.maskOfBits24_congr
+#print axioms Zpd.FzpdM2.F2TraceZero.maskOfCoeff
+#print axioms Zpd.FzpdM2.F2TraceZero.permuteMask
+#print axioms Zpd.FzpdM2.F2TraceZero.complementMask
+#print axioms Zpd.FzpdM2.F2TraceZero.explicitLinearSet
+#print axioms Zpd.FzpdM2.F2TraceZero.explicitOrbitSet
+#print axioms Zpd.FzpdM2.F2TraceZero.explicitOrbitSet_nonempty
+#print axioms Zpd.FzpdM2.F2TraceZero.explicitCanonical
+#print axioms Zpd.FzpdM2.F2TraceZero.explicitLinearList
+#print axioms Zpd.FzpdM2.F2TraceZero.explicitOrbitList
+#print axioms Zpd.FzpdM2.F2TraceZero.explicitOrbitList_ne_nil
+#print axioms Zpd.FzpdM2.F2TraceZero.explicitCanonicalFast
+#print axioms Zpd.FzpdM2.F2TraceZero.mem_explicitLinearSet_iff
+#print axioms Zpd.FzpdM2.F2TraceZero.mem_explicitOrbitSet_iff
+#print axioms Zpd.FzpdM2.F2TraceZero.explicitCanonicalFast_eq
+#print axioms Zpd.FzpdM2.F2TraceZero.min'_congr
+#print axioms Zpd.FzpdM2.F2TraceZero.semanticOrbitSet
+#print axioms Zpd.FzpdM2.F2TraceZero.semanticOrbitSet_nonempty
+#print axioms Zpd.FzpdM2.F2TraceZero.canonicalMask
+#print axioms Zpd.FzpdM2.F2TraceZero.actH4_mul_apply
+#print axioms Zpd.FzpdM2.F2TraceZero.g4IdxComp_one
+#print axioms Zpd.FzpdM2.F2TraceZero.g4IdxComp_inv
+#print axioms Zpd.FzpdM2.F2TraceZero.maskOfCoeff_actG4_inv
+#print axioms Zpd.FzpdM2.F2TraceZero.maskOfCoeff_add_s4
+#print axioms Zpd.FzpdM2.F2TraceZero.semanticOrbitSet_maskCoeff
+#print axioms Zpd.FzpdM2.F2TraceZero.canonicalMask_maskCoeff
+#print axioms Zpd.FzpdM2.F2TraceZero.semanticOrbitSet_actH4
+#print axioms Zpd.FzpdM2.F2TraceZero.canonicalMask_actH4
+#print axioms Zpd.FzpdM2.F2TraceZero.canonicalMask_eq_of_quotient_eq
+#print axioms Zpd.FzpdM2.F2TraceZero.negativeMasks_nodup_raw
+#print axioms Zpd.FzpdM2.F2TraceZero.negativeMasksChunk0_canonical_check
+#print axioms Zpd.FzpdM2.F2TraceZero.negativeMasksChunk1_canonical_check
+#print axioms Zpd.FzpdM2.F2TraceZero.negativeMasksChunk2_canonical_check
+#print axioms Zpd.FzpdM2.F2TraceZero.negativeMasksChunk3_canonical_check
+#print axioms Zpd.FzpdM2.F2TraceZero.negativeMasksChunk4_canonical_check
+#print axioms Zpd.FzpdM2.F2TraceZero.negativeMasksChunk5_canonical_check
+#print axioms Zpd.FzpdM2.F2TraceZero.negativeMasksChunk6_canonical_check
+#print axioms Zpd.FzpdM2.F2TraceZero.negativeMasksChunk7_canonical_check
+#print axioms Zpd.FzpdM2.F2TraceZero.negativeMasksChunk8_canonical_check
+#print axioms Zpd.FzpdM2.F2TraceZero.negativeMasksChunk9_canonical_check
+#print axioms Zpd.FzpdM2.F2TraceZero.negativeMasks_canonical_check_fast
+#print axioms Zpd.FzpdM2.F2TraceZero.negativeMasks_explicitCanonicalFast
+#print axioms Zpd.FzpdM2.F2TraceZero.negativeMasks_canonicalMask
+#print axioms Zpd.FzpdM2.F2TraceZero.negativeMasks_quotient_nodup
+#print axioms Zpd.FzpdM2.F2TraceZero.statement_f2_trace_zero_of_count_467_of_negative
+#print axioms Zpd.FzpdM2.F2TraceZero.statement_f2_trace_extension_of_count_467_of_negative
