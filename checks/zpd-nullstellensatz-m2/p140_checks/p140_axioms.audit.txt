@@ -1,0 +1,1172 @@
+Zpd.PaperM2.PartitionRelationSpace.BlockRelation.{u} {m : ℕ} {F : Type u} [Field F] (α : Equiv.Perm (Fin m) → F)
+  (U : Finset (Fin m)) (c : Equiv.Perm (Fin m) → F) : Prop
+'Zpd.PaperM2.PartitionRelationSpace.BlockRelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.PartitionRelationSpace.PreservesBlockRelations.{u} {m : ℕ} {F : Type u} [Field F]
+  (α β : Equiv.Perm (Fin m) → F) (d : ℕ) : Prop
+'Zpd.PaperM2.PartitionRelationSpace.PreservesBlockRelations' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.PartitionRelationSpace.sum_single_mul.{u} {m : ℕ} {F : Type u} [Field F] (p : Equiv.Perm (Fin m) → F)
+  (a : F) (σ : Equiv.Perm (Fin m)) : ∑ ρ, (fun₀ | σ => a) ρ * p ρ = a * p σ
+'Zpd.PaperM2.PartitionRelationSpace.sum_single_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.PartitionRelationSpace.sum_single_sub_single_mul.{u} {m : ℕ} {F : Type u} [Field F]
+  (p : Equiv.Perm (Fin m) → F) (a b : F) (σ τ : Equiv.Perm (Fin m)) :
+  ∑ ρ, ((fun₀ | σ => a) - fun₀ | τ => b) ρ * p ρ = a * p σ - b * p τ
+'Zpd.PaperM2.PartitionRelationSpace.sum_single_sub_single_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.PartitionRelationSpace.partitionProp_iff_preservesBlockRelations.{u} {m d : ℕ} {F : Type u} [Field F]
+  {α β : Equiv.Perm (Fin m) → F} :
+  Zpd.PaperM2.PartitionKernel.PartitionProp α β d ↔ Zpd.PaperM2.PartitionRelationSpace.PreservesBlockRelations α β d
+'Zpd.PaperM2.PartitionRelationSpace.partitionProp_iff_preservesBlockRelations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.PartitionRelationSpace.partSum_add_relation.{u} {m : ℕ} {F : Type u} [Field F]
+  (α β : Equiv.Perm (Fin m) → F) (U : Finset (Fin m)) (σ : Equiv.Perm (Fin m)) :
+  Zpd.PaperM2.PartitionKernel.partSum (α + β) U σ =
+    Zpd.PaperM2.PartitionKernel.partSum α U σ + Zpd.PaperM2.PartitionKernel.partSum β U σ
+'Zpd.PaperM2.PartitionRelationSpace.partSum_add_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.PartitionRelationSpace.partSum_smul_relation.{u} {m : ℕ} {F : Type u} [Field F] (a : F)
+  (α : Equiv.Perm (Fin m) → F) (U : Finset (Fin m)) (σ : Equiv.Perm (Fin m)) :
+  Zpd.PaperM2.PartitionKernel.partSum (a • α) U σ = a * Zpd.PaperM2.PartitionKernel.partSum α U σ
+'Zpd.PaperM2.PartitionRelationSpace.partSum_smul_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.PartitionRelationSpace.partitionTargetSubmodule.{u} {m : ℕ} {F : Type u} [Field F]
+  (α : Equiv.Perm (Fin m) → F) (d : ℕ) : Submodule F (Equiv.Perm (Fin m) → F)
+'Zpd.PaperM2.PartitionRelationSpace.partitionTargetSubmodule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.PartitionRelationSpace.mem_partitionTargetSubmodule.{u} {m d : ℕ} {F : Type u} [Field F]
+  (α β : Equiv.Perm (Fin m) → F) :
+  β ∈ Zpd.PaperM2.PartitionRelationSpace.partitionTargetSubmodule α d ↔ Zpd.PaperM2.PartitionKernel.PartitionProp α β d
+'Zpd.PaperM2.PartitionRelationSpace.mem_partitionTargetSubmodule' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.PartitionRelationSpace.partitionTargetSubmodule_self.{u} {m d : ℕ} {F : Type u} [Field F]
+  (α : Equiv.Perm (Fin m) → F) : α ∈ Zpd.PaperM2.PartitionRelationSpace.partitionTargetSubmodule α d
+'Zpd.PaperM2.PartitionRelationSpace.partitionTargetSubmodule_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.PartitionRelationSpace.ZeroAndCrossMultiplication.{u} {m : ℕ} {F : Type u} [Field F]
+  (α β : Equiv.Perm (Fin m) → F) (d : ℕ) : Prop
+'Zpd.PaperM2.PartitionRelationSpace.ZeroAndCrossMultiplication' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.PartitionRelationSpace.partitionProp_iff_zeroAndCrossMultiplication.{u} {m d : ℕ} {F : Type u} [Field F]
+  {α β : Equiv.Perm (Fin m) → F} :
+  Zpd.PaperM2.PartitionKernel.PartitionProp α β d ↔ Zpd.PaperM2.PartitionRelationSpace.ZeroAndCrossMultiplication α β d
+'Zpd.PaperM2.PartitionRelationSpace.partitionProp_iff_zeroAndCrossMultiplication' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.CommonMatchingTripleFree.evalList_eq_of_perm.{u} {F : Type u} [Field F] {m t : ℕ}
+  {Cs Ds : List (Zpd.PaperM2.GlobalCubeSign.CubeTerm F m t)} (hperm : Cs.Perm Ds) :
+  Zpd.PaperM2.GlobalCubeSign.evalList Cs = Zpd.PaperM2.GlobalCubeSign.evalList Ds
+'Zpd.PaperM2.CommonMatchingTripleFree.evalList_eq_of_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.CommonMatchingTripleFree.detected_evalList_iff_of_pairwise_ne_of_no_triple_common.{u} {F : Type u} [Field F]
+  {m t : ℕ} (Cs : List (Zpd.PaperM2.GlobalCubeSign.CubeTerm F m t)) (hcoeff : ∀ C ∈ Cs, C.coeff ≠ 0)
+  (hpair :
+    List.Pairwise
+      (fun C D =>
+        Zpd.PaperM2.PartitionKernel.cubePairs C.edges C.base ≠ Zpd.PaperM2.PartitionKernel.cubePairs D.edges D.base)
+      Cs)
+  (hno :
+    ∀ (U : Finset (Fin m)),
+      ∀ C ∈ Cs,
+        ∀ D ∈ Cs,
+          ∀ E ∈ Cs,
+            C ≠ D →
+              C ≠ E →
+                D ≠ E →
+                  ¬(Zpd.PaperM2.PartitionKernel.Detected (Zpd.PaperM2.CubeFiltration.cubeVec C.edges C.base) U ∧
+                      Zpd.PaperM2.PartitionKernel.Detected (Zpd.PaperM2.CubeFiltration.cubeVec D.edges D.base) U ∧
+                        Zpd.PaperM2.PartitionKernel.Detected (Zpd.PaperM2.CubeFiltration.cubeVec E.edges E.base) U))
+  (U : Finset (Fin m)) :
+  Zpd.PaperM2.PartitionKernel.Detected (Zpd.PaperM2.GlobalCubeSign.evalList Cs) U ↔
+    ∃ C ∈ Cs, Zpd.PaperM2.PartitionKernel.Detected (Zpd.PaperM2.GlobalCubeSign.eval C) U
+'Zpd.PaperM2.CommonMatchingTripleFree.detected_evalList_iff_of_pairwise_ne_of_no_triple_common' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.CommonMatchingTripleFree.matchingFamilyDetected_evalList_of_pairwise_ne_of_no_triple_common.{u} {F : Type u}
+  [Field F] {m t : ℕ} (Cs : List (Zpd.PaperM2.GlobalCubeSign.CubeTerm F m t)) (hcoeff : ∀ C ∈ Cs, C.coeff ≠ 0)
+  (hpair :
+    List.Pairwise
+      (fun C D =>
+        Zpd.PaperM2.PartitionKernel.cubePairs C.edges C.base ≠ Zpd.PaperM2.PartitionKernel.cubePairs D.edges D.base)
+      Cs)
+  (hno :
+    ∀ (U : Finset (Fin m)),
+      ∀ C ∈ Cs,
+        ∀ D ∈ Cs,
+          ∀ E ∈ Cs,
+            C ≠ D →
+              C ≠ E →
+                D ≠ E →
+                  ¬(Zpd.PaperM2.PartitionKernel.Detected (Zpd.PaperM2.CubeFiltration.cubeVec C.edges C.base) U ∧
+                      Zpd.PaperM2.PartitionKernel.Detected (Zpd.PaperM2.CubeFiltration.cubeVec D.edges D.base) U ∧
+                        Zpd.PaperM2.PartitionKernel.Detected (Zpd.PaperM2.CubeFiltration.cubeVec E.edges E.base) U)) :
+  Zpd.PaperM2.PartitionKernel.MatchingFamilyDetected (Zpd.PaperM2.GlobalCubeSign.evalList Cs)
+    (Finset.image (fun C => Zpd.PaperM2.PartitionKernel.cubePairs C.edges C.base) Cs.toFinset)
+'Zpd.PaperM2.CommonMatchingTripleFree.matchingFamilyDetected_evalList_of_pairwise_ne_of_no_triple_common' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.CommonMatchingTripleFree.middleConnected_evalList_of_pairwise_ne_of_no_triple_common.{u} {F : Type u}
+  [Field F] {q t : ℕ} (Cs : List (Zpd.PaperM2.GlobalCubeSign.CubeTerm F (2 * q) t)) (hcoeff : ∀ C ∈ Cs, C.coeff ≠ 0)
+  (hpair :
+    List.Pairwise
+      (fun C D =>
+        Zpd.PaperM2.PartitionKernel.cubePairs C.edges C.base ≠ Zpd.PaperM2.PartitionKernel.cubePairs D.edges D.base)
+      Cs)
+  (hno :
+    ∀ (U : Finset (Fin (2 * q))),
+      ∀ C ∈ Cs,
+        ∀ D ∈ Cs,
+          ∀ E ∈ Cs,
+            C ≠ D →
+              C ≠ E →
+                D ≠ E →
+                  ¬(Zpd.PaperM2.PartitionKernel.Detected (Zpd.PaperM2.CubeFiltration.cubeVec C.edges C.base) U ∧
+                      Zpd.PaperM2.PartitionKernel.Detected (Zpd.PaperM2.CubeFiltration.cubeVec D.edges D.base) U ∧
+                        Zpd.PaperM2.PartitionKernel.Detected (Zpd.PaperM2.CubeFiltration.cubeVec E.edges E.base) U)) :
+  Zpd.PaperM2.PartitionKernel.MiddleConnected (Zpd.PaperM2.GlobalCubeSign.evalList Cs) q (q + 1)
+'Zpd.PaperM2.CommonMatchingTripleFree.middleConnected_evalList_of_pairwise_ne_of_no_triple_common' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.CommonMatchingTripleFree.exists_smul_of_partitionProp_evalList_of_pairwise_ne_of_no_triple_common.{u}
+  {F : Type u} [Field F] {q t : ℕ} (hq : 1 ≤ q) (Cs : List (Zpd.PaperM2.GlobalCubeSign.CubeTerm F (2 * q) t))
+  {β : Equiv.Perm (Fin (2 * q)) → F}
+  (hP : Zpd.PaperM2.PartitionKernel.PartitionProp (Zpd.PaperM2.GlobalCubeSign.evalList Cs) β (q + 2))
+  (hcoeff : ∀ C ∈ Cs, C.coeff ≠ 0)
+  (hpair :
+    List.Pairwise
+      (fun C D =>
+        Zpd.PaperM2.PartitionKernel.cubePairs C.edges C.base ≠ Zpd.PaperM2.PartitionKernel.cubePairs D.edges D.base)
+      Cs)
+  (hno :
+    ∀ (U : Finset (Fin (2 * q))),
+      ∀ C ∈ Cs,
+        ∀ D ∈ Cs,
+          ∀ E ∈ Cs,
+            C ≠ D →
+              C ≠ E →
+                D ≠ E →
+                  ¬(Zpd.PaperM2.PartitionKernel.Detected (Zpd.PaperM2.CubeFiltration.cubeVec C.edges C.base) U ∧
+                      Zpd.PaperM2.PartitionKernel.Detected (Zpd.PaperM2.CubeFiltration.cubeVec D.edges D.base) U ∧
+                        Zpd.PaperM2.PartitionKernel.Detected (Zpd.PaperM2.CubeFiltration.cubeVec E.edges E.base) U)) :
+  ∃ lam, β = lam • Zpd.PaperM2.GlobalCubeSign.evalList Cs
+'Zpd.PaperM2.CommonMatchingTripleFree.exists_smul_of_partitionProp_evalList_of_pairwise_ne_of_no_triple_common' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.CommonMatchingTripleFree.exists_smul_of_zeroLocus_evalList_of_pairwise_ne_of_no_triple_common.{u}
+  {F : Type u} [Field F] {q t : ℕ} (hq : 1 ≤ q) (Cs : List (Zpd.PaperM2.GlobalCubeSign.CubeTerm F (2 * q) t))
+  {β : Equiv.Perm (Fin (2 * q)) → F}
+  (hZ :
+    Zpd.PaperM2.ZPm F (2 * q) (q + 2) (Zpd.PaperM2.GlobalCubeSign.evalList Cs) ⊆ Zpd.PaperM2.ZPm F (2 * q) (q + 2) β)
+  (hcoeff : ∀ C ∈ Cs, C.coeff ≠ 0)
+  (hpair :
+    List.Pairwise
+      (fun C D =>
+        Zpd.PaperM2.PartitionKernel.cubePairs C.edges C.base ≠ Zpd.PaperM2.PartitionKernel.cubePairs D.edges D.base)
+      Cs)
+  (hno :
+    ∀ (U : Finset (Fin (2 * q))),
+      ∀ C ∈ Cs,
+        ∀ D ∈ Cs,
+          ∀ E ∈ Cs,
+            C ≠ D →
+              C ≠ E →
+                D ≠ E →
+                  ¬(Zpd.PaperM2.PartitionKernel.Detected (Zpd.PaperM2.CubeFiltration.cubeVec C.edges C.base) U ∧
+                      Zpd.PaperM2.PartitionKernel.Detected (Zpd.PaperM2.CubeFiltration.cubeVec D.edges D.base) U ∧
+                        Zpd.PaperM2.PartitionKernel.Detected (Zpd.PaperM2.CubeFiltration.cubeVec E.edges E.base) U)) :
+  ∃ lam, β = lam • Zpd.PaperM2.GlobalCubeSign.evalList Cs
+'Zpd.PaperM2.CommonMatchingTripleFree.exists_smul_of_zeroLocus_evalList_of_pairwise_ne_of_no_triple_common' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.TensorEvaluation.evalPm_weightedFamily_sum_add_aux_of_mixed_sum_eq.{u, q} {m d : ℕ} {κ : Type q} [Fintype κ]
+  [Nonempty (Fin m)] {F : Type u} [Field F] (h : Equiv.Perm (Fin m) → F) (v : κ → Fin m → Matrix (Fin d) (Fin d) F)
+  (c : κ → F) (j : Fin m) (w : Fin m → Matrix (Fin d) (Fin d) F)
+  (hmixed :
+    ∀ (σ : Equiv.Perm (Fin m)),
+      (∑ s,
+          if ∃ i k, s i ≠ s k then
+            Zpd.PaperM2.wordEvalPm F m d σ fun i => if i = j then c (s i) • v (s i) i else v (s i) i
+          else 0) =
+        Zpd.PaperM2.wordEvalPm F m d σ w) :
+  (Zpd.PaperM2.evalPm F m d h fun i => ∑ k, if i = j then c k • v k i else v k i) =
+    ∑ k, c k • Zpd.PaperM2.evalPm F m d h (v k) + Zpd.PaperM2.evalPm F m d h w
+'Zpd.PaperM2.TensorEvaluation.evalPm_weightedFamily_sum_add_aux_of_mixed_sum_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.TensorEvaluation.evalPm_sum_eq_zero_of_mixed_sum_eq_aux.{u, q} {m d : ℕ} {κ : Type q} [Fintype κ]
+  [Nonempty (Fin m)] {F : Type u} [Field F] (f g : Equiv.Perm (Fin m) → F)
+  (hZ : Zpd.PaperM2.ZPm F m d f ⊆ Zpd.PaperM2.ZPm F m d g) (v : κ → Fin m → Matrix (Fin d) (Fin d) F) (c : κ → F)
+  (j : Fin m) (w : Fin m → Matrix (Fin d) (Fin d) F)
+  (hmixed :
+    ∀ (σ : Equiv.Perm (Fin m)),
+      (∑ s,
+          if ∃ i k, s i ≠ s k then
+            Zpd.PaperM2.wordEvalPm F m d σ fun i => if i = j then c (s i) • v (s i) i else v (s i) i
+          else 0) =
+        Zpd.PaperM2.wordEvalPm F m d σ w)
+  (hw : Zpd.PaperM2.evalPm F m d f w = 0) (ha : ∑ k, c k • Zpd.PaperM2.evalPm F m d f (v k) = 0) :
+  ∑ k, c k • Zpd.PaperM2.evalPm F m d g (v k) = 0
+'Zpd.PaperM2.TensorEvaluation.evalPm_sum_eq_zero_of_mixed_sum_eq_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.TensorEvaluation.pmTensorEval_sum_single_eq_zero_of_mixed_sum_eq_aux.{u, q} {m d : ℕ} {κ : Type q}
+  [Fintype κ] [Nonempty (Fin m)] {F : Type u} [Field F] (f g : Equiv.Perm (Fin m) → F)
+  (hZ : Zpd.PaperM2.ZPm F m d f ⊆ Zpd.PaperM2.ZPm F m d g) (v : κ → Fin m → Matrix (Fin d) (Fin d) F) (c : κ → F)
+  (j : Fin m) (w : Fin m → Matrix (Fin d) (Fin d) F)
+  (hmixed :
+    ∀ (σ : Equiv.Perm (Fin m)),
+      (∑ s,
+          if ∃ i k, s i ≠ s k then
+            Zpd.PaperM2.wordEvalPm F m d σ fun i => if i = j then c (s i) • v (s i) i else v (s i) i
+          else 0) =
+        Zpd.PaperM2.wordEvalPm F m d σ w)
+  (hw : Zpd.PaperM2.evalPm F m d f w = 0)
+  (ha :
+    (Zpd.PaperM2.TensorEvaluation.pmTensorEval f) (Zpd.PaperM2.TensorEvaluation.tupleTensor (∑ k, fun₀ | v k => c k)) =
+      0) :
+  (Zpd.PaperM2.TensorEvaluation.pmTensorEval g) (Zpd.PaperM2.TensorEvaluation.tupleTensor (∑ k, fun₀ | v k => c k)) = 0
+'Zpd.PaperM2.TensorEvaluation.pmTensorEval_sum_single_eq_zero_of_mixed_sum_eq_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.TensorEvaluation.exists_mixed_sum_aux_certificate_not_const :
+  ∃ v c j w,
+    (∀ (σ : Equiv.Perm (Fin 3)),
+        (∑ s,
+            if ∃ i k, s i ≠ s k then
+              Zpd.PaperM2.wordEvalPm (ZMod 2) 3 3 σ fun i => if i = j then c (s i) • v (s i) i else v (s i) i
+            else 0) =
+          Zpd.PaperM2.wordEvalPm (ZMod 2) 3 3 σ w) ∧
+      ∃ σ τ,
+        (∑ s,
+            if ∃ i k, s i ≠ s k then
+              Zpd.PaperM2.wordEvalPm (ZMod 2) 3 3 σ fun i => if i = j then c (s i) • v (s i) i else v (s i) i
+            else 0) ≠
+          ∑ s,
+            if ∃ i k, s i ≠ s k then
+              Zpd.PaperM2.wordEvalPm (ZMod 2) 3 3 τ fun i => if i = j then c (s i) • v (s i) i else v (s i) i
+            else 0
+'Zpd.PaperM2.TensorEvaluation.exists_mixed_sum_aux_certificate_not_const' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.RecursiveJointPrivacy.JointPositionPrivate.{u} {F : Type u} [Field F] {m t : ℕ}
+  (Cs : List (Zpd.PaperM2.GlobalCubeSign.CubeTerm F m t)) (U : Finset (Fin m)) (τ : Equiv.Perm (Fin m)) : Prop
+'Zpd.PaperM2.RecursiveJointPrivacy.JointPositionPrivate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.RecursiveJointPrivacy.SameBasePositionTerms.{u} {F : Type u} [Field F] {m t : ℕ}
+  (C : Zpd.PaperM2.GlobalCubeSign.CubeTerm F m t) (r : Fin m) (Cs : List (Zpd.PaperM2.GlobalCubeSign.CubeTerm F m t)) :
+  List (Zpd.PaperM2.GlobalCubeSign.CubeTerm F m t)
+'Zpd.PaperM2.RecursiveJointPrivacy.SameBasePositionTerms' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.RecursiveJointPrivacy.mem_sameBasePositionTerms.{u} {F : Type u} [Field F] {m t : ℕ}
+  {C D : Zpd.PaperM2.GlobalCubeSign.CubeTerm F m t} {r : Fin m}
+  {Cs : List (Zpd.PaperM2.GlobalCubeSign.CubeTerm F m t)} :
+  D ∈ Zpd.PaperM2.RecursiveJointPrivacy.SameBasePositionTerms C r Cs ↔
+    D ∈ Cs ∧ (Equiv.symm D.base) r = (Equiv.symm C.base) r
+'Zpd.PaperM2.RecursiveJointPrivacy.mem_sameBasePositionTerms' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.RecursiveJointPrivacy.jointPositionPrivate_sameBasePositionTerms_erase_unpaired_iff.{u} {F : Type u}
+  [Field F] {m t : ℕ} (C : Zpd.PaperM2.GlobalCubeSign.CubeTerm F m t)
+  (Cs : List (Zpd.PaperM2.GlobalCubeSign.CubeTerm F m t)) {U : Finset (Fin m)} {τ : Equiv.Perm (Fin m)} {r : Fin m}
+  (hrU : r ∈ U) (hτ : Zpd.PaperM2.CubeFiltration.cubeVec C.edges C.base τ ≠ 0)
+  (hfreeC : ∀ e ∈ C.edges, r ≠ C.base e.pos ∧ r ≠ C.base e.succ)
+  (hfree : ∀ D ∈ Cs, ∀ e ∈ D.edges, r ≠ D.base e.pos ∧ r ≠ D.base e.succ) :
+  Zpd.PaperM2.RecursiveJointPrivacy.JointPositionPrivate Cs U τ ↔
+    Zpd.PaperM2.RecursiveJointPrivacy.JointPositionPrivate
+      (Zpd.PaperM2.RecursiveJointPrivacy.SameBasePositionTerms C r Cs) (U.erase r) τ
+'Zpd.PaperM2.RecursiveJointPrivacy.jointPositionPrivate_sameBasePositionTerms_erase_unpaired_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.RecursiveJointPrivacy.detected_eval_add_evalList_of_unpairedErasePrivate.{u} {F : Type u} [Field F]
+  {m t : ℕ} (C : Zpd.PaperM2.GlobalCubeSign.CubeTerm F m t) (Cs : List (Zpd.PaperM2.GlobalCubeSign.CubeTerm F m t))
+  {U : Finset (Fin m)} {τ : Equiv.Perm (Fin m)} (r : Fin m) (hCcoeff : C.coeff ≠ 0)
+  (hCcover : Zpd.PaperM2.CubeFiltration.EdgeCover C.edges C.base U)
+  (hτ : Zpd.PaperM2.CubeFiltration.cubeVec C.edges C.base τ ≠ 0) (hrU : r ∈ U)
+  (hfreeC : ∀ e ∈ C.edges, r ≠ C.base e.pos ∧ r ≠ C.base e.succ)
+  (hfree : ∀ D ∈ Cs, ∀ e ∈ D.edges, r ≠ D.base e.pos ∧ r ≠ D.base e.succ)
+  (hrecursive :
+    Zpd.PaperM2.RecursiveJointPrivacy.JointPositionPrivate
+      (Zpd.PaperM2.RecursiveJointPrivacy.SameBasePositionTerms C r Cs) (U.erase r) τ) :
+  Zpd.PaperM2.PartitionKernel.Detected (Zpd.PaperM2.GlobalCubeSign.eval C + Zpd.PaperM2.GlobalCubeSign.evalList Cs) U
+'Zpd.PaperM2.RecursiveJointPrivacy.detected_eval_add_evalList_of_unpairedErasePrivate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.RecursiveJointPrivacy.jointPositionPrivate_base_of_unpaired_separation.{u} {F : Type u} [Field F] {m t : ℕ}
+  (C : Zpd.PaperM2.GlobalCubeSign.CubeTerm F m t) (Cs : List (Zpd.PaperM2.GlobalCubeSign.CubeTerm F m t))
+  {U : Finset (Fin m)} (R : Finset (Fin m)) (hRU : R ⊆ U)
+  (hfree : ∀ D ∈ Cs, ∀ r ∈ R, ∀ e ∈ D.edges, r ≠ D.base e.pos ∧ r ≠ D.base e.succ)
+  (hseparate : ∀ D ∈ Cs, ∃ r ∈ R, (Equiv.symm D.base) r ≠ (Equiv.symm C.base) r) :
+  Zpd.PaperM2.RecursiveJointPrivacy.JointPositionPrivate Cs U C.base
+'Zpd.PaperM2.RecursiveJointPrivacy.jointPositionPrivate_base_of_unpaired_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.RecursiveJointPrivacy.detected_eval_add_evalList_of_unpaired_base_separation.{u} {F : Type u} [Field F]
+  {m t : ℕ} (C : Zpd.PaperM2.GlobalCubeSign.CubeTerm F m t) (Cs : List (Zpd.PaperM2.GlobalCubeSign.CubeTerm F m t))
+  {U : Finset (Fin m)} (R : Finset (Fin m)) (hRU : R ⊆ U) (hCcoeff : C.coeff ≠ 0)
+  (hCcover : Zpd.PaperM2.CubeFiltration.EdgeCover C.edges C.base U)
+  (hfree : ∀ D ∈ Cs, ∀ r ∈ R, ∀ e ∈ D.edges, r ≠ D.base e.pos ∧ r ≠ D.base e.succ)
+  (hseparate : ∀ D ∈ Cs, ∃ r ∈ R, (Equiv.symm D.base) r ≠ (Equiv.symm C.base) r) :
+  Zpd.PaperM2.PartitionKernel.Detected (Zpd.PaperM2.GlobalCubeSign.eval C + Zpd.PaperM2.GlobalCubeSign.evalList Cs) U
+'Zpd.PaperM2.RecursiveJointPrivacy.detected_eval_add_evalList_of_unpaired_base_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.RecursiveJointPrivacy.middleConnected_eval_add_evalList_of_unpairedErasePrivate.{u} {F : Type u} [Field F]
+  {q t : ℕ} (C : Zpd.PaperM2.GlobalCubeSign.CubeTerm F (2 * q) t)
+  (Cs : List (Zpd.PaperM2.GlobalCubeSign.CubeTerm F (2 * q) t)) (P : Finset (Finset (Fin (2 * q)))) (r : Fin (2 * q))
+  (hmatch : ∀ D ∈ C :: Cs, Zpd.PaperM2.PartitionKernel.cubePairs D.edges D.base = P)
+  (hcoeff : ∀ D ∈ C :: Cs, D.coeff ≠ 0) (hfree : ∀ D ∈ C :: Cs, ∀ e ∈ D.edges, r ≠ D.base e.pos ∧ r ≠ D.base e.succ)
+  (hrecursive :
+    ∀ (U : Finset (Fin (2 * q))),
+      U.card = q →
+        Zpd.PaperM2.PartitionKernel.PairCover P U →
+          r ∈ U →
+            ∃ τ,
+              Zpd.PaperM2.CubeFiltration.cubeVec C.edges C.base τ ≠ 0 ∧
+                Zpd.PaperM2.RecursiveJointPrivacy.JointPositionPrivate
+                  (Zpd.PaperM2.RecursiveJointPrivacy.SameBasePositionTerms C r Cs) (U.erase r) τ) :
+  Zpd.PaperM2.PartitionKernel.MiddleConnected
+    (Zpd.PaperM2.GlobalCubeSign.eval C + Zpd.PaperM2.GlobalCubeSign.evalList Cs) q (q + 1)
+'Zpd.PaperM2.RecursiveJointPrivacy.middleConnected_eval_add_evalList_of_unpairedErasePrivate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.RecursiveJointPrivacy.middleConnected_eval_add_evalList_of_unpaired_base_separation.{u} {F : Type u}
+  [Field F] {q t : ℕ} (C : Zpd.PaperM2.GlobalCubeSign.CubeTerm F (2 * q) t)
+  (Cs : List (Zpd.PaperM2.GlobalCubeSign.CubeTerm F (2 * q) t)) (P : Finset (Finset (Fin (2 * q)))) (a : Fin (2 * q))
+  (hmatch : ∀ D ∈ C :: Cs, Zpd.PaperM2.PartitionKernel.cubePairs D.edges D.base = P)
+  (hcoeff : ∀ D ∈ C :: Cs, D.coeff ≠ 0)
+  (hseparate :
+    ∀ (U : Finset (Fin (2 * q))),
+      U.card = q →
+        Zpd.PaperM2.PartitionKernel.PairCover P U →
+          a ∈ U →
+            ∃ R ⊆ U,
+              (∀ D ∈ Cs, ∀ r ∈ R, ∀ e ∈ D.edges, r ≠ D.base e.pos ∧ r ≠ D.base e.succ) ∧
+                ∀ D ∈ Cs, ∃ r ∈ R, (Equiv.symm D.base) r ≠ (Equiv.symm C.base) r) :
+  Zpd.PaperM2.PartitionKernel.MiddleConnected
+    (Zpd.PaperM2.GlobalCubeSign.eval C + Zpd.PaperM2.GlobalCubeSign.evalList Cs) q (q + 1)
+'Zpd.PaperM2.RecursiveJointPrivacy.middleConnected_eval_add_evalList_of_unpaired_base_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.TwoCycleJoin.localFullCycle (n : ℕ) : Equiv.Perm (Fin n)
+'Zpd.PaperM2.TwoCycleJoin.localFullCycle' depends on axioms: [propext, Quot.sound]
+Zpd.PaperM2.TwoCycleJoin.oneLabel (n : ℕ) (hn : 2 ≤ n) : Fin n
+'Zpd.PaperM2.TwoCycleJoin.oneLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.TwoCycleJoin.localLensCycle {n : ℕ} (hn : 2 ≤ n) : Equiv.Perm (Fin n)
+'Zpd.PaperM2.TwoCycleJoin.localLensCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.TwoCycleJoin.localFullCycle_isCycle {n : ℕ} (hn : 2 ≤ n) :
+  (Zpd.PaperM2.TwoCycleJoin.localFullCycle n).IsCycle
+'Zpd.PaperM2.TwoCycleJoin.localFullCycle_isCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.TwoCycleJoin.identityLabels_eq_ofFn {n : ℕ} (hn : 2 ≤ n) :
+  Zpd.PaperM2.TwoCycleJoin.identityLabels n hn = List.ofFn ⇑1
+'Zpd.PaperM2.TwoCycleJoin.identityLabels_eq_ofFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.TwoCycleJoin.fullLabels_eq_ofFn {n : ℕ} (hn : 2 ≤ n) :
+  Zpd.PaperM2.TwoCycleJoin.fullLabels n hn = List.ofFn ⇑(Zpd.PaperM2.TwoCycleJoin.localFullCycle n)
+'Zpd.PaperM2.TwoCycleJoin.fullLabels_eq_ofFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.TwoCycleJoin.localFullCycle_zero {n : ℕ} (hn : 2 ≤ n) :
+  (Zpd.PaperM2.TwoCycleJoin.localFullCycle n) (Zpd.PaperM2.TwoCycleJoin.zeroLabel n hn) =
+    Zpd.PaperM2.TwoCycleJoin.terminalLabel n hn
+'Zpd.PaperM2.TwoCycleJoin.localFullCycle_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.TwoCycleJoin.localFullCycle_one {n : ℕ} (hn : 2 ≤ n) :
+  (Zpd.PaperM2.TwoCycleJoin.localFullCycle n) (Zpd.PaperM2.TwoCycleJoin.oneLabel n hn) =
+    Zpd.PaperM2.TwoCycleJoin.zeroLabel n hn
+'Zpd.PaperM2.TwoCycleJoin.localFullCycle_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.TwoCycleJoin.localFullCycle_terminal {n : ℕ} (hn : 2 ≤ n) :
+  (Zpd.PaperM2.TwoCycleJoin.localFullCycle n) (Zpd.PaperM2.TwoCycleJoin.terminalLabel n hn) = ⟨n - 2, ⋯⟩
+'Zpd.PaperM2.TwoCycleJoin.localFullCycle_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.TwoCycleJoin.val_add_one_lt {n : ℕ} (hn : 2 ≤ n) (i : Fin (n - 2)) : ↑i + 1 < n
+'Zpd.PaperM2.TwoCycleJoin.val_add_one_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.TwoCycleJoin.val_add_two_lt {n : ℕ} (hn : 2 ≤ n) (i : Fin (n - 2)) : ↑i + 2 < n
+'Zpd.PaperM2.TwoCycleJoin.val_add_two_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.TwoCycleJoin.localFullCycle_tail {n : ℕ} (hn : 2 ≤ n) (i : Fin (n - 2)) :
+  (Zpd.PaperM2.TwoCycleJoin.localFullCycle n) ⟨↑i + 2, ⋯⟩ = ⟨↑i + 1, ⋯⟩
+'Zpd.PaperM2.TwoCycleJoin.localFullCycle_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.TwoCycleJoin.localLensCycle_zero {n : ℕ} (hn : 2 ≤ n) :
+  (Zpd.PaperM2.TwoCycleJoin.localLensCycle hn) (Zpd.PaperM2.TwoCycleJoin.zeroLabel n hn) =
+    Zpd.PaperM2.TwoCycleJoin.zeroLabel n hn
+'Zpd.PaperM2.TwoCycleJoin.localLensCycle_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.TwoCycleJoin.localLensCycle_one {n : ℕ} (hn : 2 ≤ n) :
+  (Zpd.PaperM2.TwoCycleJoin.localLensCycle hn) (Zpd.PaperM2.TwoCycleJoin.oneLabel n hn) =
+    Zpd.PaperM2.TwoCycleJoin.terminalLabel n hn
+'Zpd.PaperM2.TwoCycleJoin.localLensCycle_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.TwoCycleJoin.localLensCycle_tail {n : ℕ} (hn : 2 ≤ n) (i : Fin (n - 2)) :
+  (Zpd.PaperM2.TwoCycleJoin.localLensCycle ⋯) ⟨↑i + 2, ⋯⟩ = ⟨↑i + 1, ⋯⟩
+'Zpd.PaperM2.TwoCycleJoin.localLensCycle_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.TwoCycleJoin.localLensCycle_ne_full {n : ℕ} (hn : 3 ≤ n) :
+  Zpd.PaperM2.TwoCycleJoin.localLensCycle ⋯ ≠ Zpd.PaperM2.TwoCycleJoin.localFullCycle n
+'Zpd.PaperM2.TwoCycleJoin.localLensCycle_ne_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.TwoCycleJoin.localLensCycle_ne_one {n : ℕ} (hn : 3 ≤ n) : Zpd.PaperM2.TwoCycleJoin.localLensCycle ⋯ ≠ 1
+'Zpd.PaperM2.TwoCycleJoin.localLensCycle_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.TwoCycleJoin.localLensCycle_shortened {n : ℕ} (hn : 3 ≤ n) :
+  Zpd.PaperM2.JoinDistance.ShortenedCycle (Zpd.PaperM2.TwoCycleJoin.localFullCycle n)
+    (Zpd.PaperM2.TwoCycleJoin.localLensCycle ⋯)
+'Zpd.PaperM2.TwoCycleJoin.localLensCycle_shortened' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.TwoCycleJoin.localLensCycle_choice {n : ℕ} (hn : 3 ≤ n) :
+  Zpd.PaperM2.JoinDistance.CycleLensChoice (Zpd.PaperM2.TwoCycleJoin.localFullCycle n)
+    (Zpd.PaperM2.TwoCycleJoin.localLensCycle ⋯)
+'Zpd.PaperM2.TwoCycleJoin.localLensCycle_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.TwoCycleJoin.lensLabels_eq_ofFn {n : ℕ} (hn : 3 ≤ n) :
+  Zpd.PaperM2.TwoCycleJoin.lensLabels n ⋯ = List.ofFn ⇑(Zpd.PaperM2.TwoCycleJoin.localLensCycle ⋯)
+'Zpd.PaperM2.TwoCycleJoin.lensLabels_eq_ofFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.TwoCycleJoin.ne_zero_terminal_of_injOn {d n : ℕ} (v : ℕ → Fin d) (hn : 2 ≤ n)
+  (hv : Set.InjOn v (Set.Iic (n / 2))) : v 0 ≠ v (n / 2)
+'Zpd.PaperM2.TwoCycleJoin.ne_zero_terminal_of_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.TwoCycleJoin.wordEvalPm_singleCycle_local_id.{u_1} {F : Type u_1} [Field F] {d n : ℕ} (v : ℕ → Fin d)
+  (γ : F) (hn : 2 ≤ n) (hv : v 0 ≠ v (n / 2)) :
+  Zpd.PaperM2.wordEvalPm F n d 1 (Zpd.PaperM2.TwoCycleJoin.singleCycle n v γ) = Zpd.PaperM2.mu F d (v 0) (v (n / 2))
+'Zpd.PaperM2.TwoCycleJoin.wordEvalPm_singleCycle_local_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.TwoCycleJoin.wordEvalPm_singleCycle_local_full.{u_1} {F : Type u_1} [Field F] {d n : ℕ} (v : ℕ → Fin d)
+  (γ : F) (hn : 2 ≤ n) (hv : v 0 ≠ v (n / 2)) :
+  Zpd.PaperM2.wordEvalPm F n d (Zpd.PaperM2.TwoCycleJoin.localFullCycle n)
+      (Zpd.PaperM2.TwoCycleJoin.singleCycle n v γ) =
+    γ • Zpd.PaperM2.mu F d (v 0) (v (n / 2))
+'Zpd.PaperM2.TwoCycleJoin.wordEvalPm_singleCycle_local_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.TwoCycleJoin.wordEvalPm_singleCycle_local_lens.{u_1} {F : Type u_1} [Field F] {d n : ℕ} (v : ℕ → Fin d)
+  (γ : F) (hn : 3 ≤ n) (hv : v 0 ≠ v (n / 2)) :
+  Zpd.PaperM2.wordEvalPm F n d (Zpd.PaperM2.TwoCycleJoin.localLensCycle ⋯)
+      (Zpd.PaperM2.TwoCycleJoin.singleCycle n v γ) =
+    γ • Zpd.PaperM2.mu F d (v 0) (v (n / 2))
+'Zpd.PaperM2.TwoCycleJoin.wordEvalPm_singleCycle_local_lens' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.TwoCycleJoin.wordEvalPm_singleCycle_eq_zero_of_ne_local.{u_1} {F : Type u_1} [Field F] {d n : ℕ}
+  (v : ℕ → Fin d) (γ : F) (hn : 3 ≤ n) (hv : Set.InjOn v (Set.Iic (n / 2))) (σ : Equiv.Perm (Fin n)) (hid : σ ≠ 1)
+  (hfull : σ ≠ Zpd.PaperM2.TwoCycleJoin.localFullCycle n) (hlens : σ ≠ Zpd.PaperM2.TwoCycleJoin.localLensCycle ⋯) :
+  Zpd.PaperM2.wordEvalPm F n d σ (Zpd.PaperM2.TwoCycleJoin.singleCycle n v γ) = 0
+'Zpd.PaperM2.TwoCycleJoin.wordEvalPm_singleCycle_eq_zero_of_ne_local' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.TwoCycleJoin.evalPm_singleCycle_eq_local_endpoints.{u_1} {F : Type u_1} [Field F] {d n : ℕ} (v : ℕ → Fin d)
+  (γ : F) (hn : 3 ≤ n) (hv : Set.InjOn v (Set.Iic (n / 2))) (δ : Equiv.Perm (Fin n) → F)
+  (hη : δ (Zpd.PaperM2.TwoCycleJoin.localLensCycle ⋯) = 0) :
+  Zpd.PaperM2.evalPm F n d δ (Zpd.PaperM2.TwoCycleJoin.singleCycle n v γ) =
+    (δ 1 + δ (Zpd.PaperM2.TwoCycleJoin.localFullCycle n) * γ) • Zpd.PaperM2.mu F d (v 0) (v (n / 2))
+'Zpd.PaperM2.TwoCycleJoin.evalPm_singleCycle_eq_local_endpoints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.TwoCycleJoin.lam_eq_id_localFullCycle_of_zeroLocus_singleCycle.{u_1} {F : Type u_1} [Field F] {d n : ℕ}
+  (v : ℕ → Fin d) (hn : 3 ≤ n) (hv : Set.InjOn v (Set.Iic (n / 2))) (α β lam : Equiv.Perm (Fin n) → F) (hαid : α 1 ≠ 0)
+  (hαfull : α (Zpd.PaperM2.TwoCycleJoin.localFullCycle n) ≠ 0)
+  (hαlens : α (Zpd.PaperM2.TwoCycleJoin.localLensCycle ⋯) = 0) (hβ : ∀ (σ : Equiv.Perm (Fin n)), β σ = lam σ * α σ)
+  (hZ : Zpd.PaperM2.ZPm F n d α ⊆ Zpd.PaperM2.ZPm F n d β) : lam 1 = lam (Zpd.PaperM2.TwoCycleJoin.localFullCycle n)
+'Zpd.PaperM2.TwoCycleJoin.lam_eq_id_localFullCycle_of_zeroLocus_singleCycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.TwoCycleJoin.eq_zero_of_minimal_scalar_pair_localLens.{u_1} {F : Type u_1} [Field F] {n : ℕ} (hn : 3 ≤ n)
+  (α lam : Equiv.Perm (Fin n) → F) (hαid : α 1 ≠ 0) (hαfull : α (Zpd.PaperM2.TwoCycleJoin.localFullCycle n) ≠ 0)
+  (hst : lam 1 ≠ lam (Zpd.PaperM2.TwoCycleJoin.localFullCycle n))
+  (hmin :
+    ∀ (π₁ π₂ : Equiv.Perm (Fin n)),
+      α π₁ ≠ 0 →
+        α π₂ ≠ 0 →
+          lam π₁ ≠ lam π₂ →
+            Zpd.PaperM2.JoinDistance.transpositionRank (Zpd.PaperM2.TwoCycleJoin.localFullCycle n) ≤
+              Zpd.PaperM2.JoinDistance.transpositionRank (π₂ * π₁⁻¹)) :
+  α (Zpd.PaperM2.TwoCycleJoin.localLensCycle ⋯) = 0
+'Zpd.PaperM2.TwoCycleJoin.eq_zero_of_minimal_scalar_pair_localLens' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.TwoCycleJoin.false_of_minimal_scalar_pair_singleCycle_exactDistance.{u_1} {F : Type u_1} [Field F] {d n : ℕ}
+  (v : ℕ → Fin d) (hn : 3 ≤ n) (hv : Set.InjOn v (Set.Iic (n / 2))) (α β lam : Equiv.Perm (Fin n) → F) (hαid : α 1 ≠ 0)
+  (hαfull : α (Zpd.PaperM2.TwoCycleJoin.localFullCycle n) ≠ 0)
+  (hst : lam 1 ≠ lam (Zpd.PaperM2.TwoCycleJoin.localFullCycle n))
+  (hmin :
+    ∀ (π₁ π₂ : Equiv.Perm (Fin n)),
+      α π₁ ≠ 0 →
+        α π₂ ≠ 0 →
+          lam π₁ ≠ lam π₂ →
+            Zpd.PaperM2.JoinDistance.transpositionRank (Zpd.PaperM2.TwoCycleJoin.localFullCycle n) ≤
+              Zpd.PaperM2.JoinDistance.transpositionRank (π₂ * π₁⁻¹))
+  (hβ : ∀ (σ : Equiv.Perm (Fin n)), β σ = lam σ * α σ) (hZ : Zpd.PaperM2.ZPm F n d α ⊆ Zpd.PaperM2.ZPm F n d β) : False
+'Zpd.PaperM2.TwoCycleJoin.false_of_minimal_scalar_pair_singleCycle_exactDistance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.TwoCycleJoin.false_of_minimal_scalar_pair_standardSingleCycle_exactDistance.{u_1} {F : Type u_1} [Field F]
+  {n d : ℕ} (hn : 3 ≤ n) (hm : n < 2 * d - 3) (α β lam : Equiv.Perm (Fin n) → F) (hαid : α 1 ≠ 0)
+  (hαfull : α (Zpd.PaperM2.TwoCycleJoin.localFullCycle n) ≠ 0)
+  (hst : lam 1 ≠ lam (Zpd.PaperM2.TwoCycleJoin.localFullCycle n))
+  (hmin :
+    ∀ (π₁ π₂ : Equiv.Perm (Fin n)),
+      α π₁ ≠ 0 →
+        α π₂ ≠ 0 →
+          lam π₁ ≠ lam π₂ →
+            Zpd.PaperM2.JoinDistance.transpositionRank (Zpd.PaperM2.TwoCycleJoin.localFullCycle n) ≤
+              Zpd.PaperM2.JoinDistance.transpositionRank (π₂ * π₁⁻¹))
+  (hβ : ∀ (σ : Equiv.Perm (Fin n)), β σ = lam σ * α σ) (hZ : Zpd.PaperM2.ZPm F n d α ⊆ Zpd.PaperM2.ZPm F n d β) : False
+'Zpd.PaperM2.TwoCycleJoin.false_of_minimal_scalar_pair_standardSingleCycle_exactDistance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.TargetFourCoefficientSeparator.evalList_eq_of_perm.{u} {F : Type u} [Field F] {m t : ℕ}
+  {Cs Ds : List (Zpd.PaperM2.GlobalCubeSign.CubeTerm F m t)} (h : Cs.Perm Ds) :
+  Zpd.PaperM2.GlobalCubeSign.evalList Cs = Zpd.PaperM2.GlobalCubeSign.evalList Ds
+'Zpd.PaperM2.TargetFourCoefficientSeparator.evalList_eq_of_perm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.TargetFourCoefficientSeparator.eq_eval_add_evalList_erase.{u} {F : Type u} [Field F] {m t : ℕ}
+  {α : Equiv.Perm (Fin m) → F} {Cs : List (Zpd.PaperM2.GlobalCubeSign.CubeTerm F m t)}
+  (hα : α = Zpd.PaperM2.GlobalCubeSign.evalList Cs) {C : Zpd.PaperM2.GlobalCubeSign.CubeTerm F m t} (hC : C ∈ Cs) :
+  α = Zpd.PaperM2.GlobalCubeSign.eval C + Zpd.PaperM2.GlobalCubeSign.evalList (Cs.erase C)
+'Zpd.PaperM2.TargetFourCoefficientSeparator.eq_eval_add_evalList_erase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.TargetFourCoefficientSeparator.exists_jointPosition_competitor_of_partSum_eq_zero.{u} {F : Type u} [Field F]
+  {m t : ℕ} {α : Equiv.Perm (Fin m) → F} {Cs : List (Zpd.PaperM2.GlobalCubeSign.CubeTerm F m t)}
+  (hα : α = Zpd.PaperM2.GlobalCubeSign.evalList Cs) {C : Zpd.PaperM2.GlobalCubeSign.CubeTerm F m t} (hCmem : C ∈ Cs)
+  (hCcoeff : C.coeff ≠ 0) {U : Finset (Fin m)} {τ : Equiv.Perm (Fin m)}
+  (hCcover : Zpd.PaperM2.CubeFiltration.EdgeCover C.edges C.base U)
+  (hτ : Zpd.PaperM2.CubeFiltration.cubeVec C.edges C.base τ ≠ 0)
+  (hzero : Zpd.PaperM2.PartitionKernel.partSum α U τ = 0) :
+  ∃ D ∈ Cs.erase C,
+    ∃ ρ,
+      D.coeff ≠ 0 ∧
+        Zpd.PaperM2.CubeFiltration.cubeVec D.edges D.base ρ ≠ 0 ∧
+          Zpd.PaperM2.PartitionKernel.SameBlock U τ ρ ∧
+            (∀ r ∈ U, (Equiv.symm ρ) r = (Equiv.symm τ) r) ∧
+              Zpd.PaperM2.PartitionKernel.partSum (Zpd.PaperM2.CubeFiltration.cubeVec D.edges D.base) U τ =
+                Zpd.PaperM2.CubeFiltration.cubeVec D.edges D.base ρ
+'Zpd.PaperM2.TargetFourCoefficientSeparator.exists_jointPosition_competitor_of_partSum_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.TargetFourCoefficientSeparator.exists_jointPosition_competitor_of_targetFour_separator.{u} {F : Type u}
+  [Field F] {α β : Equiv.Perm (Fin 10) → F} (hP : Zpd.PaperM2.PartitionKernel.PartitionProp α β 7) {C : Finset (Fin 10)}
+  {lam : F} (hCdet : Zpd.PaperM2.PartitionKernel.Detected α C)
+  (hC :
+    ∀ (ρ : Equiv.Perm (Fin 10)),
+      Zpd.PaperM2.PartitionKernel.partSum β C ρ = lam * Zpd.PaperM2.PartitionKernel.partSum α C ρ)
+  {Cs : List (Zpd.PaperM2.GlobalCubeSign.CubeTerm F 10 4)} (hα : α = Zpd.PaperM2.GlobalCubeSign.evalList Cs)
+  {E : Zpd.PaperM2.GlobalCubeSign.CubeTerm F 10 4} (hEmem : E ∈ Cs) (hEcoeff : E.coeff ≠ 0) {σ τ : Equiv.Perm (Fin 10)}
+  {U : Finset (Fin 10)} (hσrun : Zpd.PaperM2.PartitionKernel.runCoverBound σ C < 7)
+  (hτ : Zpd.PaperM2.PartitionKernel.residual α β lam τ ≠ 0) (hUcard : U.card < 7)
+  (hσisol : Zpd.PaperM2.PartitionKernel.Isolates U σ) (hτisol : Zpd.PaperM2.PartitionKernel.Isolates U τ)
+  (hEcover : Zpd.PaperM2.CubeFiltration.EdgeCover E.edges E.base U)
+  (hEσ : Zpd.PaperM2.CubeFiltration.cubeVec E.edges E.base σ ≠ 0) :
+  ∃ D ∈ Cs.erase E,
+    ∃ ρ,
+      D.coeff ≠ 0 ∧
+        Zpd.PaperM2.CubeFiltration.cubeVec D.edges D.base ρ ≠ 0 ∧
+          Zpd.PaperM2.PartitionKernel.SameBlock U σ ρ ∧
+            (∀ r ∈ U, (Equiv.symm ρ) r = (Equiv.symm σ) r) ∧
+              Zpd.PaperM2.PartitionKernel.partSum (Zpd.PaperM2.CubeFiltration.cubeVec D.edges D.base) U σ =
+                Zpd.PaperM2.CubeFiltration.cubeVec D.edges D.base ρ
+'Zpd.PaperM2.TargetFourCoefficientSeparator.exists_jointPosition_competitor_of_targetFour_separator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.TargetFourCoefficientSeparator.exists_jointPosition_competitors_of_targetFour_separator.{u} {F : Type u}
+  [Field F] {α β : Equiv.Perm (Fin 10) → F} (hP : Zpd.PaperM2.PartitionKernel.PartitionProp α β 7) {C : Finset (Fin 10)}
+  {lam : F} (hCdet : Zpd.PaperM2.PartitionKernel.Detected α C)
+  (hC :
+    ∀ (ρ : Equiv.Perm (Fin 10)),
+      Zpd.PaperM2.PartitionKernel.partSum β C ρ = lam * Zpd.PaperM2.PartitionKernel.partSum α C ρ)
+  {Cs Ds : List (Zpd.PaperM2.GlobalCubeSign.CubeTerm F 10 4)} (hα : α = Zpd.PaperM2.GlobalCubeSign.evalList Cs)
+  (hβ : β = Zpd.PaperM2.GlobalCubeSign.evalList Ds) {E G : Zpd.PaperM2.GlobalCubeSign.CubeTerm F 10 4} (hEmem : E ∈ Cs)
+  (hEcoeff : E.coeff ≠ 0) (hGmem : G ∈ Ds) (hGcoeff : G.coeff ≠ 0) {σ τ : Equiv.Perm (Fin 10)} {U : Finset (Fin 10)}
+  (hσrun : Zpd.PaperM2.PartitionKernel.runCoverBound σ C < 7) (hτ : Zpd.PaperM2.PartitionKernel.residual α β lam τ ≠ 0)
+  (hUcard : U.card < 7) (hσisol : Zpd.PaperM2.PartitionKernel.Isolates U σ)
+  (hτisol : Zpd.PaperM2.PartitionKernel.Isolates U τ) (hEcover : Zpd.PaperM2.CubeFiltration.EdgeCover E.edges E.base U)
+  (hGcover : Zpd.PaperM2.CubeFiltration.EdgeCover G.edges G.base U)
+  (hEσ : Zpd.PaperM2.CubeFiltration.cubeVec E.edges E.base σ ≠ 0)
+  (hGσ : Zpd.PaperM2.CubeFiltration.cubeVec G.edges G.base σ ≠ 0) :
+  α σ = 0 ∧
+    β σ = 0 ∧
+      (∃ D ∈ Cs.erase E,
+          ∃ ρ,
+            D.coeff ≠ 0 ∧
+              Zpd.PaperM2.CubeFiltration.cubeVec D.edges D.base ρ ≠ 0 ∧
+                Zpd.PaperM2.PartitionKernel.SameBlock U σ ρ ∧
+                  (∀ r ∈ U, (Equiv.symm ρ) r = (Equiv.symm σ) r) ∧
+                    Zpd.PaperM2.PartitionKernel.partSum (Zpd.PaperM2.CubeFiltration.cubeVec D.edges D.base) U σ =
+                      Zpd.PaperM2.CubeFiltration.cubeVec D.edges D.base ρ) ∧
+        ∃ H ∈ Ds.erase G,
+          ∃ ρ,
+            H.coeff ≠ 0 ∧
+              Zpd.PaperM2.CubeFiltration.cubeVec H.edges H.base ρ ≠ 0 ∧
+                Zpd.PaperM2.PartitionKernel.SameBlock U σ ρ ∧
+                  (∀ r ∈ U, (Equiv.symm ρ) r = (Equiv.symm σ) r) ∧
+                    Zpd.PaperM2.PartitionKernel.partSum (Zpd.PaperM2.CubeFiltration.cubeVec H.edges H.base) U σ =
+                      Zpd.PaperM2.CubeFiltration.cubeVec H.edges H.base ρ
+'Zpd.PaperM2.TargetFourCoefficientSeparator.exists_jointPosition_competitors_of_targetFour_separator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.TargetFourCoefficientSeparator.exists_ratio_separated_words_of_target_minimalDetected_four.{u} {F : Type u}
+  [Field F] {α β : Equiv.Perm (Fin 10) → F} (hP : Zpd.PaperM2.PartitionKernel.PartitionProp α β 7)
+  (hK : Zpd.PaperM2.CubeFiltrationKernel.LowMarginKernel α 4) {A T C : Finset (Fin 10)} {mu : F}
+  (hconfig : Zpd.PaperM2.ProperZeroSplit.ZeroFourFiveConfigurationAt α β A T mu)
+  (hCminβ : Zpd.PaperM2.PartitionKernel.MinimalDetected β C) (hCcard : C.card = 4) :
+  ∃ lamC σ τ,
+    lamC ≠ 0 ∧
+      Zpd.PaperM2.PartitionKernel.MinimalDetected α C ∧
+        (∀ (ρ : Equiv.Perm (Fin 10)),
+            Zpd.PaperM2.PartitionKernel.partSum β C ρ = lamC * Zpd.PaperM2.PartitionKernel.partSum α C ρ) ∧
+          α σ ≠ 0 ∧
+            β σ = lamC * α σ ∧
+              Zpd.PaperM2.PartitionKernel.runCoverBound σ C < 7 ∧
+                Zpd.PaperM2.PartitionKernel.residual α β lamC τ ≠ 0 ∧
+                  ∀ (U : Finset (Fin 10)),
+                    U.card < 7 → ¬(Zpd.PaperM2.PartitionKernel.Isolates U σ ∧ Zpd.PaperM2.PartitionKernel.Isolates U τ)
+'Zpd.PaperM2.TargetFourCoefficientSeparator.exists_ratio_separated_words_of_target_minimalDetected_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.TargetFourCoefficientSeparator.exists_ratio_separated_words_with_run_patterns_of_target_minimalDetected_four.{u}
+  {F : Type u} [Field F] {α β : Equiv.Perm (Fin 10) → F} (hP : Zpd.PaperM2.PartitionKernel.PartitionProp α β 7)
+  (hK : Zpd.PaperM2.CubeFiltrationKernel.LowMarginKernel α 4) {A T C : Finset (Fin 10)} {mu : F}
+  (hconfig : Zpd.PaperM2.ProperZeroSplit.ZeroFourFiveConfigurationAt α β A T mu)
+  (hCminβ : Zpd.PaperM2.PartitionKernel.MinimalDetected β C) (hCcard : C.card = 4) :
+  ∃ lamC D σ τ,
+    lamC ≠ 0 ∧
+      D ⊆ Cᶜ ∧
+        Zpd.PaperM2.PartitionKernel.MinimalDetected α D ∧
+          D.card = 5 ∧
+            (∀ (ρ : Equiv.Perm (Fin 10)),
+                Zpd.PaperM2.PartitionKernel.partSum β D ρ = lamC * Zpd.PaperM2.PartitionKernel.partSum α D ρ) ∧
+              Zpd.PaperM2.PartitionKernel.MinimalDetected α C ∧
+                (∀ (ρ : Equiv.Perm (Fin 10)),
+                    Zpd.PaperM2.PartitionKernel.partSum β C ρ = lamC * Zpd.PaperM2.PartitionKernel.partSum α C ρ) ∧
+                  α σ ≠ 0 ∧
+                    β σ = lamC * α σ ∧
+                      Zpd.PaperM2.PartitionKernel.runCoverBound σ C < 7 ∧
+                        Zpd.PaperM2.PartitionKernel.residual α β lamC τ ≠ 0 ∧
+                          Zpd.PaperM2.PartitionKernel.runCoverBound τ C = 7 ∧
+                            Zpd.PaperM2.PartitionKernel.oddGapCount C τ = 0 ∧
+                              Zpd.PaperM2.PartitionKernel.runCoverBound τ D = 7 ∧
+                                Zpd.PaperM2.PartitionKernel.oddGapCount D τ = 1 ∧
+                                  Zpd.PaperM2.PartitionKernel.runCoverBound τ Dᶜ = 7 ∧
+                                    Zpd.PaperM2.PartitionKernel.oddGapCount Dᶜ τ = 1 ∧
+                                      ∀ (U : Finset (Fin 10)),
+                                        U.card < 7 →
+                                          ¬(Zpd.PaperM2.PartitionKernel.Isolates U σ ∧
+                                              Zpd.PaperM2.PartitionKernel.Isolates U τ)
+'Zpd.PaperM2.TargetFourCoefficientSeparator.exists_ratio_separated_words_with_run_patterns_of_target_minimalDetected_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.joinEval.{u_1} {F : Type u_1} [Field F] {d : ℕ}
+  (x : ℕ → Matrix (Fin (d + 1)) (Fin (d + 1)) F) (w : List ℕ) : Matrix (Fin (d + 1)) (Fin (d + 1)) F
+'Zpd.PaperM2.SourceTranspositionJoin.joinEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.listProd_ofFn_eq_wordProd.{u_2} {M : Type u_2} [Monoid M] (m : ℕ) (x : Fin m → M) :
+  (List.ofFn x).prod = Zpd.PaperM2.wordProd m x
+'Zpd.PaperM2.SourceTranspositionJoin.listProd_ofFn_eq_wordProd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.vtx (d j : ℕ) : Fin (d + 1)
+'Zpd.PaperM2.SourceTranspositionJoin.vtx' depends on axioms: [propext]
+Zpd.PaperM2.SourceTranspositionJoin.joinMatrix.{u_1} {F : Type u_1} [Field F] (γ : F) (d i : ℕ) :
+  Matrix (Fin (d + 1)) (Fin (d + 1)) F
+'Zpd.PaperM2.SourceTranspositionJoin.joinMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.evalWord.{u_1} {F : Type u_1} [Field F] (γ : F) (d : ℕ) (w : List ℕ) :
+  Matrix (Fin (d + 1)) (Fin (d + 1)) F
+'Zpd.PaperM2.SourceTranspositionJoin.evalWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.vtx_eq_of_lt {d j : ℕ} (hj : j < d + 1) :
+  Zpd.PaperM2.SourceTranspositionJoin.vtx d j = ⟨j, hj⟩
+'Zpd.PaperM2.SourceTranspositionJoin.vtx_eq_of_lt' depends on axioms: [propext]
+Zpd.PaperM2.SourceTranspositionJoin.vtx_ne_vtx_of_lt {d a b : ℕ} (ha : a < d + 1) (hb : b < d + 1) (hab : a ≠ b) :
+  Zpd.PaperM2.SourceTranspositionJoin.vtx d a ≠ Zpd.PaperM2.SourceTranspositionJoin.vtx d b
+'Zpd.PaperM2.SourceTranspositionJoin.vtx_ne_vtx_of_lt' depends on axioms: [propext]
+Zpd.PaperM2.SourceTranspositionJoin.avoid_mu.{u_1} {F : Type u_1} [Field F] {d : ℕ} {a b c : Fin (d + 1)} (hac : a ≠ c)
+  (hbc : b ≠ c) : Zpd.PaperM2.RepairedJoinGadget.Avoid c (Zpd.PaperM2.mu F (d + 1) a b)
+'Zpd.PaperM2.SourceTranspositionJoin.avoid_mu' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.idWord : ℕ → List ℕ
+'Zpd.PaperM2.SourceTranspositionJoin.idWord' does not depend on any axioms
+Zpd.PaperM2.SourceTranspositionJoin.fullWord : ℕ → List ℕ
+'Zpd.PaperM2.SourceTranspositionJoin.fullWord' does not depend on any axioms
+Zpd.PaperM2.SourceTranspositionJoin.joinMatrix_base.{u_1} {F : Type u_1} [Field F] (γ : F) (i : Fin 4) :
+  Zpd.PaperM2.SourceTranspositionJoin.joinMatrix γ 2 ↑i = Zpd.PaperM2.RepairedJoinGadget.tuple γ i
+'Zpd.PaperM2.SourceTranspositionJoin.joinMatrix_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.evalWord_ofFn.{u_1} {F : Type u_1} [Field F] (γ : F) (d : ℕ) {m : ℕ}
+  (σ : Equiv.Perm (Fin m)) :
+  Zpd.PaperM2.SourceTranspositionJoin.evalWord γ d (List.ofFn fun i => ↑(σ i)) =
+    Zpd.PaperM2.wordEvalPm F m (d + 1) σ fun i => Zpd.PaperM2.SourceTranspositionJoin.joinMatrix γ d ↑i
+'Zpd.PaperM2.SourceTranspositionJoin.evalWord_ofFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.Complete (n : ℕ) (w : List ℕ) : Prop
+'Zpd.PaperM2.SourceTranspositionJoin.Complete' does not depend on any axioms
+Zpd.PaperM2.SourceTranspositionJoin.Complete.length {n : ℕ} {w : List ℕ}
+  (hw : Zpd.PaperM2.SourceTranspositionJoin.Complete n w) : w.length = n
+'Zpd.PaperM2.SourceTranspositionJoin.Complete.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.Complete.exists_perm {n : ℕ} {w : List ℕ}
+  (hw : Zpd.PaperM2.SourceTranspositionJoin.Complete n w) : ∃ σ, w = List.ofFn fun i => ↑(σ i)
+'Zpd.PaperM2.SourceTranspositionJoin.Complete.exists_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.Allowed : ℕ → List ℕ → Prop
+'Zpd.PaperM2.SourceTranspositionJoin.Allowed' does not depend on any axioms
+Zpd.PaperM2.SourceTranspositionJoin.allowed_idWord (k : ℕ) :
+  Zpd.PaperM2.SourceTranspositionJoin.Allowed k (Zpd.PaperM2.SourceTranspositionJoin.idWord k)
+'Zpd.PaperM2.SourceTranspositionJoin.allowed_idWord' does not depend on any axioms
+Zpd.PaperM2.SourceTranspositionJoin.allowed_fullWord (k : ℕ) :
+  Zpd.PaperM2.SourceTranspositionJoin.Allowed k (Zpd.PaperM2.SourceTranspositionJoin.fullWord k)
+'Zpd.PaperM2.SourceTranspositionJoin.allowed_fullWord' does not depend on any axioms
+Zpd.PaperM2.SourceTranspositionJoin.vtx_zero (d : ℕ) : Zpd.PaperM2.SourceTranspositionJoin.vtx d 0 = 0
+'Zpd.PaperM2.SourceTranspositionJoin.vtx_zero' depends on axioms: [propext]
+Zpd.PaperM2.SourceTranspositionJoin.vtx_one {d : ℕ} (hd : 2 ≤ d) : Zpd.PaperM2.SourceTranspositionJoin.vtx d 1 = 1
+'Zpd.PaperM2.SourceTranspositionJoin.vtx_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.base_wordEval_eq_zero.{u_1} {F : Type u_1} [Field F] (γ : F) {d : ℕ} (hd : 2 ≤ d)
+  (σ : Equiv.Perm (Fin 4)) (hσ : σ ≠ 1) (hρ : σ ≠ Zpd.PaperM2.RepairedJoinGadget.rho)
+  (hη : σ ≠ Zpd.PaperM2.RepairedJoinGadget.lens) :
+  (Zpd.PaperM2.wordEvalPm F 4 (d + 1) σ fun i => Zpd.PaperM2.SourceTranspositionJoin.joinMatrix γ d ↑i) = 0
+'Zpd.PaperM2.SourceTranspositionJoin.base_wordEval_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.ofFn_identity_four :
+  (List.ofFn fun i => ↑(1 i)) = Zpd.PaperM2.SourceTranspositionJoin.idWord 0
+'Zpd.PaperM2.SourceTranspositionJoin.ofFn_identity_four' depends on axioms: [Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.ofFn_rho_four :
+  (List.ofFn fun i => ↑(Zpd.PaperM2.RepairedJoinGadget.rho i)) = Zpd.PaperM2.SourceTranspositionJoin.fullWord 0
+'Zpd.PaperM2.SourceTranspositionJoin.ofFn_rho_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.ofFn_lens_four :
+  (List.ofFn fun i => ↑(Zpd.PaperM2.RepairedJoinGadget.lens i)) = [0, 1, 3, 2]
+'Zpd.PaperM2.SourceTranspositionJoin.ofFn_lens_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.allowed_zero_of_eval_ne_zero.{u_1} {F : Type u_1} [Field F] (γ : F) {d : ℕ}
+  (hd : 2 ≤ d) {w : List ℕ} (hw : Zpd.PaperM2.SourceTranspositionJoin.Complete 4 w)
+  (hprod : Zpd.PaperM2.SourceTranspositionJoin.evalWord γ d w ≠ 0) : Zpd.PaperM2.SourceTranspositionJoin.Allowed 0 w
+'Zpd.PaperM2.SourceTranspositionJoin.allowed_zero_of_eval_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.avoid_joinMatrix.{u_1} {F : Type u_1} [Field F] (γ : F) {d h i : ℕ} (hh : 2 ≤ h)
+  (hd : h ≤ d) (hi : i < 2 * h) :
+  Zpd.PaperM2.RepairedJoinGadget.Avoid (Zpd.PaperM2.SourceTranspositionJoin.vtx d h)
+    (Zpd.PaperM2.SourceTranspositionJoin.joinMatrix γ d i)
+'Zpd.PaperM2.SourceTranspositionJoin.avoid_joinMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.joinMatrix_firstNew.{u_1} {F : Type u_1} [Field F] (γ : F) (d h : ℕ) (hh : 2 ≤ h) :
+  Zpd.PaperM2.SourceTranspositionJoin.joinMatrix γ d (2 * h) =
+    Zpd.PaperM2.RepairedJoinGadget.step (Zpd.PaperM2.SourceTranspositionJoin.vtx d (h - 1))
+      (Zpd.PaperM2.SourceTranspositionJoin.vtx d h)
+'Zpd.PaperM2.SourceTranspositionJoin.joinMatrix_firstNew' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.joinMatrix_secondNew.{u_1} {F : Type u_1} [Field F] (γ : F) (d h : ℕ) (hh : 2 ≤ h) :
+  Zpd.PaperM2.SourceTranspositionJoin.joinMatrix γ d (2 * h + 1) =
+    Zpd.PaperM2.RepairedJoinGadget.step (Zpd.PaperM2.SourceTranspositionJoin.vtx d (h - 1))
+      (Zpd.PaperM2.SourceTranspositionJoin.vtx d h)
+'Zpd.PaperM2.SourceTranspositionJoin.joinMatrix_secondNew' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.avoid_evalWord_cons.{u_1} {F : Type u_1} [Field F] (γ : F) {d h : ℕ} (hh : 2 ≤ h)
+  (hd : h ≤ d) (a : ℕ) (p : List ℕ) :
+  (∀ i ∈ a :: p, i < 2 * h) →
+    Zpd.PaperM2.RepairedJoinGadget.Avoid (Zpd.PaperM2.SourceTranspositionJoin.vtx d h)
+      (Zpd.PaperM2.SourceTranspositionJoin.evalWord γ d (a :: p))
+'Zpd.PaperM2.SourceTranspositionJoin.avoid_evalWord_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.avoid_evalWord_of_complete.{u_1} {F : Type u_1} [Field F] (γ : F) {d h : ℕ}
+  (hh : 2 ≤ h) (hd : h ≤ d) {w : List ℕ} (hw : Zpd.PaperM2.SourceTranspositionJoin.Complete (2 * h) w) :
+  Zpd.PaperM2.RepairedJoinGadget.Avoid (Zpd.PaperM2.SourceTranspositionJoin.vtx d h)
+    (Zpd.PaperM2.SourceTranspositionJoin.evalWord γ d w)
+'Zpd.PaperM2.SourceTranspositionJoin.avoid_evalWord_of_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.splitNew (h i : ℕ) : ℕ ⊕ Bool
+'Zpd.PaperM2.SourceTranspositionJoin.splitNew' does not depend on any axioms
+Zpd.PaperM2.SourceTranspositionJoin.unsplitNew (h : ℕ) : ℕ ⊕ Bool → ℕ
+'Zpd.PaperM2.SourceTranspositionJoin.unsplitNew' does not depend on any axioms
+Zpd.PaperM2.SourceTranspositionJoin.unsplit_splitNew_of_lt {h i : ℕ} (hi : i < 2 * (h + 1)) :
+  Zpd.PaperM2.SourceTranspositionJoin.unsplitNew h (Zpd.PaperM2.SourceTranspositionJoin.splitNew h i) = i
+'Zpd.PaperM2.SourceTranspositionJoin.unsplit_splitNew_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.splitNew_first (h : ℕ) (hh : 2 ≤ h) :
+  Zpd.PaperM2.SourceTranspositionJoin.splitNew h (2 * h) = Sum.inr false
+'Zpd.PaperM2.SourceTranspositionJoin.splitNew_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.splitNew_second (h : ℕ) (hh : 2 ≤ h) :
+  Zpd.PaperM2.SourceTranspositionJoin.splitNew h (2 * h + 1) = Sum.inr true
+'Zpd.PaperM2.SourceTranspositionJoin.splitNew_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.mem_inl_splitNew {h a : ℕ} {w : List ℕ}
+  (ha : Sum.inl a ∈ List.map (Zpd.PaperM2.SourceTranspositionJoin.splitNew h) w) : a ∈ w ∧ a < 2 * h
+'Zpd.PaperM2.SourceTranspositionJoin.mem_inl_splitNew' depends on axioms: [propext, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.blockMatrix_splitNew.{u_1} {F : Type u_1} [Field F] (γ : F) {d h i : ℕ} (hh : 2 ≤ h)
+  (hi : i < 2 * (h + 1)) :
+  Zpd.PaperM2.LongJoin.blockMatrix (Zpd.PaperM2.SourceTranspositionJoin.joinMatrix γ d)
+      (Zpd.PaperM2.LongJoin.boolJoinMatrix
+        (Zpd.PaperM2.RepairedJoinGadget.step (Zpd.PaperM2.SourceTranspositionJoin.vtx d (h - 1))
+          (Zpd.PaperM2.SourceTranspositionJoin.vtx d h))
+        (Zpd.PaperM2.RepairedJoinGadget.step (Zpd.PaperM2.SourceTranspositionJoin.vtx d (h - 1))
+          (Zpd.PaperM2.SourceTranspositionJoin.vtx d h)))
+      (Zpd.PaperM2.SourceTranspositionJoin.splitNew h i) =
+    Zpd.PaperM2.SourceTranspositionJoin.joinMatrix γ d i
+'Zpd.PaperM2.SourceTranspositionJoin.blockMatrix_splitNew' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.blockProd_splitNew.{u_1} {F : Type u_1} [Field F] (γ : F) {d h : ℕ} (hh : 2 ≤ h)
+  {w : List ℕ} (hw : Zpd.PaperM2.SourceTranspositionJoin.Complete (2 * (h + 1)) w) :
+  Zpd.PaperM2.LongJoin.blockProd (Zpd.PaperM2.SourceTranspositionJoin.joinMatrix γ d)
+      (Zpd.PaperM2.LongJoin.boolJoinMatrix
+        (Zpd.PaperM2.RepairedJoinGadget.step (Zpd.PaperM2.SourceTranspositionJoin.vtx d (h - 1))
+          (Zpd.PaperM2.SourceTranspositionJoin.vtx d h))
+        (Zpd.PaperM2.RepairedJoinGadget.step (Zpd.PaperM2.SourceTranspositionJoin.vtx d (h - 1))
+          (Zpd.PaperM2.SourceTranspositionJoin.vtx d h)))
+      (List.map (Zpd.PaperM2.SourceTranspositionJoin.splitNew h) w) =
+    Zpd.PaperM2.SourceTranspositionJoin.evalWord γ d w
+'Zpd.PaperM2.SourceTranspositionJoin.blockProd_splitNew' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.exists_old_prefix_new_suffix_on.{u_1, u_2, u_3} {F : Type u_1} [Field F]
+  {α : Type u_2} {β : Type u_3} {d : ℕ} {b : Fin d} {x : α → Matrix (Fin d) (Fin d) F}
+  {y : β → Matrix (Fin d) (Fin d) F} {w : List (α ⊕ β)}
+  (hOld : ∀ (a : α), Sum.inl a ∈ w → Zpd.PaperM2.RepairedJoinGadget.Avoid b (x a))
+  (hNew : ∀ (c : β), Zpd.PaperM2.LongJoin.ColumnSupport b (y c)) (hprod : Zpd.PaperM2.LongJoin.blockProd x y w ≠ 0) :
+  ∃ P N,
+    w = List.map Sum.inl P ++ List.map Sum.inr N ∧
+      Zpd.PaperM2.LongJoin.blockProd x y w = (List.map x P).prod * (List.map y N).prod
+'Zpd.PaperM2.SourceTranspositionJoin.exists_old_prefix_new_suffix_on' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.exists_complete_split_of_eval_ne_zero.{u_1} {F : Type u_1} [Field F] (γ : F)
+  {d h : ℕ} (hh : 2 ≤ h) (hd : h ≤ d) {w : List ℕ} (hw : Zpd.PaperM2.SourceTranspositionJoin.Complete (2 * (h + 1)) w)
+  (hprod : Zpd.PaperM2.SourceTranspositionJoin.evalWord γ d w ≠ 0) :
+  ∃ P N,
+    Zpd.PaperM2.SourceTranspositionJoin.evalWord γ d w =
+        (List.map (Zpd.PaperM2.SourceTranspositionJoin.joinMatrix γ d) P).prod *
+          (List.map
+              (Zpd.PaperM2.LongJoin.boolJoinMatrix
+                (Zpd.PaperM2.RepairedJoinGadget.step (Zpd.PaperM2.SourceTranspositionJoin.vtx d (h - 1))
+                  (Zpd.PaperM2.SourceTranspositionJoin.vtx d h))
+                (Zpd.PaperM2.RepairedJoinGadget.step (Zpd.PaperM2.SourceTranspositionJoin.vtx d (h - 1))
+                  (Zpd.PaperM2.SourceTranspositionJoin.vtx d h)))
+              N).prod ∧
+      Zpd.PaperM2.SourceTranspositionJoin.Complete (2 * h) P ∧
+        N.Nodup ∧
+          (∀ (c : Bool), c ∈ N) ∧
+            w = P ++ List.map (fun c => Zpd.PaperM2.SourceTranspositionJoin.unsplitNew h (Sum.inr c)) N
+'Zpd.PaperM2.SourceTranspositionJoin.exists_complete_split_of_eval_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.bool_pair_of_nodup_of_forall_mem {N : List Bool} (hN : N.Nodup)
+  (hall : ∀ (c : Bool), c ∈ N) : N = [false, true] ∨ N = [true, false]
+'Zpd.PaperM2.SourceTranspositionJoin.bool_pair_of_nodup_of_forall_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.allowed_of_eval_ne_zero.{u_1} {F : Type u_1} [Field F] (γ : F) (k : ℕ) {d : ℕ} :
+  k + 2 ≤ d →
+    ∀ {w : List ℕ},
+      Zpd.PaperM2.SourceTranspositionJoin.Complete (2 * (k + 2)) w →
+        Zpd.PaperM2.SourceTranspositionJoin.evalWord γ d w ≠ 0 → Zpd.PaperM2.SourceTranspositionJoin.Allowed k w
+'Zpd.PaperM2.SourceTranspositionJoin.allowed_of_eval_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.complete_append_pair {n : ℕ} {w : List ℕ}
+  (hw : Zpd.PaperM2.SourceTranspositionJoin.Complete n w) :
+  Zpd.PaperM2.SourceTranspositionJoin.Complete (n + 2) (w ++ [n, n + 1])
+'Zpd.PaperM2.SourceTranspositionJoin.complete_append_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.Complete.of_perm {n : ℕ} {w v : List ℕ} (p : w.Perm v)
+  (hw : Zpd.PaperM2.SourceTranspositionJoin.Complete n w) : Zpd.PaperM2.SourceTranspositionJoin.Complete n v
+'Zpd.PaperM2.SourceTranspositionJoin.Complete.of_perm' depends on axioms: [propext, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.complete_append_reverse {n : ℕ} {w : List ℕ}
+  (hw : Zpd.PaperM2.SourceTranspositionJoin.Complete n w) :
+  Zpd.PaperM2.SourceTranspositionJoin.Complete (n + 2) (w ++ [n + 1, n])
+'Zpd.PaperM2.SourceTranspositionJoin.complete_append_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.complete_idWord (k : ℕ) :
+  Zpd.PaperM2.SourceTranspositionJoin.Complete (2 * (k + 2)) (Zpd.PaperM2.SourceTranspositionJoin.idWord k)
+'Zpd.PaperM2.SourceTranspositionJoin.complete_idWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.complete_fullWord (k : ℕ) :
+  Zpd.PaperM2.SourceTranspositionJoin.Complete (2 * (k + 2)) (Zpd.PaperM2.SourceTranspositionJoin.fullWord k)
+'Zpd.PaperM2.SourceTranspositionJoin.complete_fullWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.evalWord_id_zero.{u_1} {F : Type u_1} [Field F] (γ : F) {d : ℕ} (hd : 2 ≤ d) :
+  Zpd.PaperM2.SourceTranspositionJoin.evalWord γ d (Zpd.PaperM2.SourceTranspositionJoin.idWord 0) =
+    γ •
+      Zpd.PaperM2.mu F (d + 1) (Zpd.PaperM2.SourceTranspositionJoin.vtx d 0)
+        (Zpd.PaperM2.SourceTranspositionJoin.vtx d 1)
+'Zpd.PaperM2.SourceTranspositionJoin.evalWord_id_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.evalWord_full_zero.{u_1} {F : Type u_1} [Field F] (γ : F) {d : ℕ} (hd : 2 ≤ d) :
+  Zpd.PaperM2.SourceTranspositionJoin.evalWord γ d (Zpd.PaperM2.SourceTranspositionJoin.fullWord 0) =
+    Zpd.PaperM2.mu F (d + 1) (Zpd.PaperM2.SourceTranspositionJoin.vtx d 0) (Zpd.PaperM2.SourceTranspositionJoin.vtx d 1)
+'Zpd.PaperM2.SourceTranspositionJoin.evalWord_full_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.evalWord_append_first.{u_1} {F : Type u_1} [Field F] (γ : F) {d h : ℕ} (hh : 2 ≤ h)
+  (hd : h ≤ d) {w : List ℕ} (hw : Zpd.PaperM2.SourceTranspositionJoin.Complete (2 * h) w) :
+  Zpd.PaperM2.SourceTranspositionJoin.evalWord γ d (w ++ [2 * h, 2 * h + 1]) =
+    Zpd.PaperM2.SourceTranspositionJoin.evalWord γ d w *
+      Zpd.PaperM2.mu F (d + 1) (Zpd.PaperM2.SourceTranspositionJoin.vtx d (h - 1))
+        (Zpd.PaperM2.SourceTranspositionJoin.vtx d h)
+'Zpd.PaperM2.SourceTranspositionJoin.evalWord_append_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.evalWord_append_second.{u_1} {F : Type u_1} [Field F] (γ : F) {d h : ℕ} (hh : 2 ≤ h)
+  (hd : h ≤ d) {w : List ℕ} (hw : Zpd.PaperM2.SourceTranspositionJoin.Complete (2 * h) w) :
+  Zpd.PaperM2.SourceTranspositionJoin.evalWord γ d (w ++ [2 * h + 1, 2 * h]) =
+    Zpd.PaperM2.SourceTranspositionJoin.evalWord γ d w *
+      Zpd.PaperM2.mu F (d + 1) (Zpd.PaperM2.SourceTranspositionJoin.vtx d (h - 1))
+        (Zpd.PaperM2.SourceTranspositionJoin.vtx d h)
+'Zpd.PaperM2.SourceTranspositionJoin.evalWord_append_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.evalWord_id.{u_1} {F : Type u_1} [Field F] (γ : F) (k : ℕ) {d : ℕ} :
+  k + 2 ≤ d →
+    Zpd.PaperM2.SourceTranspositionJoin.evalWord γ d (Zpd.PaperM2.SourceTranspositionJoin.idWord k) =
+      γ •
+        Zpd.PaperM2.mu F (d + 1) (Zpd.PaperM2.SourceTranspositionJoin.vtx d 0)
+          (Zpd.PaperM2.SourceTranspositionJoin.vtx d (k + 1))
+'Zpd.PaperM2.SourceTranspositionJoin.evalWord_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.evalWord_full.{u_1} {F : Type u_1} [Field F] (γ : F) (k : ℕ) {d : ℕ} :
+  k + 2 ≤ d →
+    Zpd.PaperM2.SourceTranspositionJoin.evalWord γ d (Zpd.PaperM2.SourceTranspositionJoin.fullWord k) =
+      Zpd.PaperM2.mu F (d + 1) (Zpd.PaperM2.SourceTranspositionJoin.vtx d 0)
+        (Zpd.PaperM2.SourceTranspositionJoin.vtx d (k + 1))
+'Zpd.PaperM2.SourceTranspositionJoin.evalWord_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.evalWord_full_ne_zero.{u_1} {F : Type u_1} [Field F] (γ : F) {k d : ℕ}
+  (hd : k + 2 ≤ d) :
+  Zpd.PaperM2.SourceTranspositionJoin.evalWord γ d (Zpd.PaperM2.SourceTranspositionJoin.fullWord k) ≠ 0
+'Zpd.PaperM2.SourceTranspositionJoin.evalWord_full_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.evalWord_id_ne_zero.{u_1} {F : Type u_1} [Field F] (γ : F) (hγ : γ ≠ 0) {k d : ℕ}
+  (hd : k + 2 ≤ d) : Zpd.PaperM2.SourceTranspositionJoin.evalWord γ d (Zpd.PaperM2.SourceTranspositionJoin.idWord k) ≠ 0
+'Zpd.PaperM2.SourceTranspositionJoin.evalWord_id_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.wordPerm (n : ℕ) (w : List ℕ) : Equiv.Perm (Fin n)
+'Zpd.PaperM2.SourceTranspositionJoin.wordPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.wordPerm_spec {n : ℕ} {w : List ℕ}
+  (hw : Zpd.PaperM2.SourceTranspositionJoin.Complete n w) :
+  w = List.ofFn fun i => ↑((Zpd.PaperM2.SourceTranspositionJoin.wordPerm n w) i)
+'Zpd.PaperM2.SourceTranspositionJoin.wordPerm_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.perm_eq_of_value_words {n : ℕ} {σ τ : Equiv.Perm (Fin n)}
+  (h : (List.ofFn fun i => ↑(σ i)) = List.ofFn fun i => ↑(τ i)) : σ = τ
+'Zpd.PaperM2.SourceTranspositionJoin.perm_eq_of_value_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.swapWord (p : ℕ × ℕ) (w : List ℕ) : List ℕ
+'Zpd.PaperM2.SourceTranspositionJoin.swapWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.swapWords : List (ℕ × ℕ) → List ℕ → List ℕ
+'Zpd.PaperM2.SourceTranspositionJoin.swapWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.finOfNat (n a : ℕ) [NeZero n] : Fin n
+'Zpd.PaperM2.SourceTranspositionJoin.finOfNat' depends on axioms: [propext]
+Zpd.PaperM2.SourceTranspositionJoin.finOfNat_eq {n a : ℕ} [NeZero n] (ha : a < n) :
+  Zpd.PaperM2.SourceTranspositionJoin.finOfNat n a = ⟨a, ha⟩
+'Zpd.PaperM2.SourceTranspositionJoin.finOfNat_eq' depends on axioms: [propext]
+Zpd.PaperM2.SourceTranspositionJoin.finOfNat_ne {n a b : ℕ} [NeZero n] (ha : a < n) (hb : b < n) (hab : a ≠ b) :
+  Zpd.PaperM2.SourceTranspositionJoin.finOfNat n a ≠ Zpd.PaperM2.SourceTranspositionJoin.finOfNat n b
+'Zpd.PaperM2.SourceTranspositionJoin.finOfNat_ne' depends on axioms: [propext]
+Zpd.PaperM2.SourceTranspositionJoin.finSwapPair (n : ℕ) [NeZero n] (p : ℕ × ℕ) : Equiv.Perm (Fin n)
+'Zpd.PaperM2.SourceTranspositionJoin.finSwapPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.finSwapPair_val {n : ℕ} [NeZero n] {p : ℕ × ℕ} (hp : p.1 < n ∧ p.2 < n)
+  (x : Fin n) : ↑((Zpd.PaperM2.SourceTranspositionJoin.finSwapPair n p) x) = (Equiv.swap p.1 p.2) ↑x
+'Zpd.PaperM2.SourceTranspositionJoin.finSwapPair_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.swap_lt_iff {n a b i : ℕ} (ha : a < n) (hb : b < n) : (Equiv.swap a b) i < n ↔ i < n
+'Zpd.PaperM2.SourceTranspositionJoin.swap_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.complete_swapWord {n : ℕ} {p : ℕ × ℕ} {w : List ℕ} (hp : p.1 < n ∧ p.2 < n)
+  (hw : Zpd.PaperM2.SourceTranspositionJoin.Complete n w) :
+  Zpd.PaperM2.SourceTranspositionJoin.Complete n (Zpd.PaperM2.SourceTranspositionJoin.swapWord p w)
+'Zpd.PaperM2.SourceTranspositionJoin.complete_swapWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.wordPerm_swapWord {n : ℕ} [NeZero n] {p : ℕ × ℕ} {w : List ℕ}
+  (hw : Zpd.PaperM2.SourceTranspositionJoin.Complete n w) (hp : p.1 < n ∧ p.2 < n) :
+  Zpd.PaperM2.SourceTranspositionJoin.wordPerm n (Zpd.PaperM2.SourceTranspositionJoin.swapWord p w) =
+    Zpd.PaperM2.SourceTranspositionJoin.finSwapPair n p * Zpd.PaperM2.SourceTranspositionJoin.wordPerm n w
+'Zpd.PaperM2.SourceTranspositionJoin.wordPerm_swapWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.complete_swapWords {n : ℕ} {ps : List (ℕ × ℕ)} {w : List ℕ}
+  (hw : Zpd.PaperM2.SourceTranspositionJoin.Complete n w) (hp : ∀ p ∈ ps, p.1 < n ∧ p.2 < n) :
+  Zpd.PaperM2.SourceTranspositionJoin.Complete n (Zpd.PaperM2.SourceTranspositionJoin.swapWords ps w)
+'Zpd.PaperM2.SourceTranspositionJoin.complete_swapWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.wordPerm_swapWords {n : ℕ} [NeZero n] {ps : List (ℕ × ℕ)} {w : List ℕ}
+  (hw : Zpd.PaperM2.SourceTranspositionJoin.Complete n w) (hp : ∀ p ∈ ps, p.1 < n ∧ p.2 < n) :
+  Zpd.PaperM2.SourceTranspositionJoin.wordPerm n (Zpd.PaperM2.SourceTranspositionJoin.swapWords ps w) =
+    (List.map (Zpd.PaperM2.SourceTranspositionJoin.finSwapPair n) ps).prod *
+      Zpd.PaperM2.SourceTranspositionJoin.wordPerm n w
+'Zpd.PaperM2.SourceTranspositionJoin.wordPerm_swapWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.transpositionDistance_wordPerm_swapWords {n : ℕ} [NeZero n] {ps : List (ℕ × ℕ)}
+  {w : List ℕ} (hw : Zpd.PaperM2.SourceTranspositionJoin.Complete n w) (hp : ∀ p ∈ ps, p.1 < n ∧ p.2 < n)
+  (hne : ∀ p ∈ ps, p.1 ≠ p.2) :
+  Zpd.PaperM2.JoinDistance.transpositionDistance (Zpd.PaperM2.SourceTranspositionJoin.wordPerm n w)
+      (Zpd.PaperM2.SourceTranspositionJoin.wordPerm n (Zpd.PaperM2.SourceTranspositionJoin.swapWords ps w)) ≤
+    ps.length
+'Zpd.PaperM2.SourceTranspositionJoin.transpositionDistance_wordPerm_swapWords' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.complete_lens_zero : Zpd.PaperM2.SourceTranspositionJoin.Complete 4 [0, 1, 3, 2]
+'Zpd.PaperM2.SourceTranspositionJoin.complete_lens_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.Allowed.complete {k : ℕ} {w : List ℕ}
+  (hw : Zpd.PaperM2.SourceTranspositionJoin.Allowed k w) : Zpd.PaperM2.SourceTranspositionJoin.Complete (2 * (k + 2)) w
+'Zpd.PaperM2.SourceTranspositionJoin.Allowed.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.GoodSwaps (n : ℕ) (ps : List (ℕ × ℕ)) : Prop
+'Zpd.PaperM2.SourceTranspositionJoin.GoodSwaps' does not depend on any axioms
+Zpd.PaperM2.SourceTranspositionJoin.goodSwaps_nil (n : ℕ) : Zpd.PaperM2.SourceTranspositionJoin.GoodSwaps n []
+'Zpd.PaperM2.SourceTranspositionJoin.goodSwaps_nil' depends on axioms: [propext]
+Zpd.PaperM2.SourceTranspositionJoin.goodSwaps_pair {n a b : ℕ} (ha : a < n) (hb : b < n) (hab : a ≠ b) :
+  Zpd.PaperM2.SourceTranspositionJoin.GoodSwaps n [(a, b)]
+'Zpd.PaperM2.SourceTranspositionJoin.goodSwaps_pair' depends on axioms: [propext]
+Zpd.PaperM2.SourceTranspositionJoin.goodSwaps_append {n : ℕ} {ps qs : List (ℕ × ℕ)}
+  (hps : Zpd.PaperM2.SourceTranspositionJoin.GoodSwaps n ps)
+  (hqs : Zpd.PaperM2.SourceTranspositionJoin.GoodSwaps n qs) :
+  Zpd.PaperM2.SourceTranspositionJoin.GoodSwaps n (ps ++ qs)
+'Zpd.PaperM2.SourceTranspositionJoin.goodSwaps_append' depends on axioms: [propext]
+Zpd.PaperM2.SourceTranspositionJoin.goodSwaps_lift {n N : ℕ} {ps : List (ℕ × ℕ)} (hN : n ≤ N)
+  (hps : Zpd.PaperM2.SourceTranspositionJoin.GoodSwaps n ps) : Zpd.PaperM2.SourceTranspositionJoin.GoodSwaps N ps
+'Zpd.PaperM2.SourceTranspositionJoin.goodSwaps_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.goodSwaps_add_new_pair {n : ℕ} {ps : List (ℕ × ℕ)}
+  (hps : Zpd.PaperM2.SourceTranspositionJoin.GoodSwaps n ps) :
+  Zpd.PaperM2.SourceTranspositionJoin.GoodSwaps (n + 2) (ps ++ [(n, n + 1)])
+'Zpd.PaperM2.SourceTranspositionJoin.goodSwaps_add_new_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.swapWords_append_fresh {n : ℕ} {ps : List (ℕ × ℕ)} {w v : List ℕ}
+  (hp : ∀ p ∈ ps, p.1 < n ∧ p.2 < n) (hv : ∀ x ∈ v, n ≤ x) :
+  Zpd.PaperM2.SourceTranspositionJoin.swapWords ps (w ++ v) = Zpd.PaperM2.SourceTranspositionJoin.swapWords ps w ++ v
+'Zpd.PaperM2.SourceTranspositionJoin.swapWords_append_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.swapWords_append_program (ps qs : List (ℕ × ℕ)) (w : List ℕ) :
+  Zpd.PaperM2.SourceTranspositionJoin.swapWords (ps ++ qs) w =
+    Zpd.PaperM2.SourceTranspositionJoin.swapWords ps (Zpd.PaperM2.SourceTranspositionJoin.swapWords qs w)
+'Zpd.PaperM2.SourceTranspositionJoin.swapWords_append_program' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.swapWord_eq_self {p : ℕ × ℕ} {w : List ℕ} (hw : ∀ x ∈ w, x ≠ p.1 ∧ x ≠ p.2) :
+  Zpd.PaperM2.SourceTranspositionJoin.swapWord p w = w
+'Zpd.PaperM2.SourceTranspositionJoin.swapWord_eq_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.swapWord_forward_pair (n : ℕ) :
+  Zpd.PaperM2.SourceTranspositionJoin.swapWord (n, n + 1) [n, n + 1] = [n + 1, n]
+'Zpd.PaperM2.SourceTranspositionJoin.swapWord_forward_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.swapWord_reverse_pair (n : ℕ) :
+  Zpd.PaperM2.SourceTranspositionJoin.swapWord (n, n + 1) [n + 1, n] = [n, n + 1]
+'Zpd.PaperM2.SourceTranspositionJoin.swapWord_reverse_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.fresh_pair (n x : ℕ) : x ∈ [n, n + 1] → n ≤ x
+'Zpd.PaperM2.SourceTranspositionJoin.fresh_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.fresh_reverse_pair (n x : ℕ) : x ∈ [n + 1, n] → n ≤ x
+'Zpd.PaperM2.SourceTranspositionJoin.fresh_reverse_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.old_ne_new {n : ℕ} {w : List ℕ}
+  (hw : Zpd.PaperM2.SourceTranspositionJoin.Complete n w) (x : ℕ) : x ∈ w → x ≠ n ∧ x ≠ n + 1
+'Zpd.PaperM2.SourceTranspositionJoin.old_ne_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.swapWord_old_forward {n : ℕ} {w : List ℕ}
+  (hw : Zpd.PaperM2.SourceTranspositionJoin.Complete n w) :
+  Zpd.PaperM2.SourceTranspositionJoin.swapWord (n, n + 1) (w ++ [n, n + 1]) = w ++ [n + 1, n]
+'Zpd.PaperM2.SourceTranspositionJoin.swapWord_old_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.swapWord_old_reverse {n : ℕ} {w : List ℕ}
+  (hw : Zpd.PaperM2.SourceTranspositionJoin.Complete n w) :
+  Zpd.PaperM2.SourceTranspositionJoin.swapWord (n, n + 1) (w ++ [n + 1, n]) = w ++ [n, n + 1]
+'Zpd.PaperM2.SourceTranspositionJoin.swapWord_old_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.exists_swaps_to_id {k : ℕ} {w : List ℕ}
+  (hw : Zpd.PaperM2.SourceTranspositionJoin.Allowed k w) :
+  ∃ ps,
+    Zpd.PaperM2.SourceTranspositionJoin.swapWords ps w = Zpd.PaperM2.SourceTranspositionJoin.idWord k ∧
+      Zpd.PaperM2.SourceTranspositionJoin.GoodSwaps (2 * (k + 2)) ps ∧
+        ps.length ≤ k + 2 ∧ (w ≠ Zpd.PaperM2.SourceTranspositionJoin.fullWord k → ps.length < k + 2)
+'Zpd.PaperM2.SourceTranspositionJoin.exists_swaps_to_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.exists_swaps_to_full {k : ℕ} {w : List ℕ}
+  (hw : Zpd.PaperM2.SourceTranspositionJoin.Allowed k w) :
+  ∃ ps,
+    Zpd.PaperM2.SourceTranspositionJoin.swapWords ps w = Zpd.PaperM2.SourceTranspositionJoin.fullWord k ∧
+      Zpd.PaperM2.SourceTranspositionJoin.GoodSwaps (2 * (k + 2)) ps ∧
+        ps.length ≤ k + 2 ∧ (w ≠ Zpd.PaperM2.SourceTranspositionJoin.idWord k → ps.length < k + 2)
+'Zpd.PaperM2.SourceTranspositionJoin.exists_swaps_to_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.ofFn_one_values (n : ℕ) : (List.ofFn fun i => ↑(1 i)) = List.range n
+'Zpd.PaperM2.SourceTranspositionJoin.ofFn_one_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.range_idWord (k : ℕ) :
+  List.range (2 * (k + 2)) = Zpd.PaperM2.SourceTranspositionJoin.idWord k
+'Zpd.PaperM2.SourceTranspositionJoin.range_idWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.wordPerm_idWord (k : ℕ) :
+  Zpd.PaperM2.SourceTranspositionJoin.wordPerm (2 * (k + 2)) (Zpd.PaperM2.SourceTranspositionJoin.idWord k) = 1
+'Zpd.PaperM2.SourceTranspositionJoin.wordPerm_idWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.strict_lens_of_allowed {k : ℕ} {w : List ℕ}
+  (hw : Zpd.PaperM2.SourceTranspositionJoin.Allowed k w) (hid : w ≠ Zpd.PaperM2.SourceTranspositionJoin.idWord k)
+  (hfull : w ≠ Zpd.PaperM2.SourceTranspositionJoin.fullWord k) :
+  Zpd.PaperM2.JoinDistance.transpositionDistance (Zpd.PaperM2.SourceTranspositionJoin.wordPerm (2 * (k + 2)) w) 1 <
+      k + 2 ∧
+    Zpd.PaperM2.JoinDistance.transpositionDistance (Zpd.PaperM2.SourceTranspositionJoin.wordPerm (2 * (k + 2)) w)
+        (Zpd.PaperM2.SourceTranspositionJoin.wordPerm (2 * (k + 2)) (Zpd.PaperM2.SourceTranspositionJoin.fullWord k)) <
+      k + 2
+'Zpd.PaperM2.SourceTranspositionJoin.strict_lens_of_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.pairProgram (k : ℕ) : List (ℕ × ℕ)
+'Zpd.PaperM2.SourceTranspositionJoin.pairProgram' does not depend on any axioms
+Zpd.PaperM2.SourceTranspositionJoin.pairProgram_succ (k : ℕ) :
+  Zpd.PaperM2.SourceTranspositionJoin.pairProgram (k + 1) =
+    Zpd.PaperM2.SourceTranspositionJoin.pairProgram k ++ [(2 * (k + 2), 2 * (k + 2) + 1)]
+'Zpd.PaperM2.SourceTranspositionJoin.pairProgram_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.pairProgram_length (k : ℕ) :
+  (Zpd.PaperM2.SourceTranspositionJoin.pairProgram k).length = k + 2
+'Zpd.PaperM2.SourceTranspositionJoin.pairProgram_length' depends on axioms: [propext]
+Zpd.PaperM2.SourceTranspositionJoin.goodSwaps_pairProgram (k : ℕ) :
+  Zpd.PaperM2.SourceTranspositionJoin.GoodSwaps (2 * (k + 2)) (Zpd.PaperM2.SourceTranspositionJoin.pairProgram k)
+'Zpd.PaperM2.SourceTranspositionJoin.goodSwaps_pairProgram' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.swapWords_pairProgram_id (k : ℕ) :
+  Zpd.PaperM2.SourceTranspositionJoin.swapWords (Zpd.PaperM2.SourceTranspositionJoin.pairProgram k)
+      (Zpd.PaperM2.SourceTranspositionJoin.idWord k) =
+    Zpd.PaperM2.SourceTranspositionJoin.fullWord k
+'Zpd.PaperM2.SourceTranspositionJoin.swapWords_pairProgram_id' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.wordPerm_full_eq_pairProgram (k : ℕ) :
+  Zpd.PaperM2.SourceTranspositionJoin.wordPerm (2 * (k + 2)) (Zpd.PaperM2.SourceTranspositionJoin.fullWord k) =
+    (List.map (Zpd.PaperM2.SourceTranspositionJoin.finSwapPair (2 * (k + 2)))
+        (Zpd.PaperM2.SourceTranspositionJoin.pairProgram k)).prod
+'Zpd.PaperM2.SourceTranspositionJoin.wordPerm_full_eq_pairProgram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.pairProgram_four_nodup {k : ℕ} (i j : Fin (k + 2)) (hij : i < j) :
+  [2 * ↑i, 2 * ↑i + 1, 2 * ↑j, 2 * ↑j + 1].Nodup
+'Zpd.PaperM2.SourceTranspositionJoin.pairProgram_four_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.disjoint_pairProgram_indices {k : ℕ} (i j : Fin (k + 2)) (hij : i < j) :
+  (Zpd.PaperM2.SourceTranspositionJoin.finSwapPair (2 * (k + 2)) (2 * ↑i, 2 * ↑i + 1)).Disjoint
+    (Zpd.PaperM2.SourceTranspositionJoin.finSwapPair (2 * (k + 2)) (2 * ↑j, 2 * ↑j + 1))
+'Zpd.PaperM2.SourceTranspositionJoin.disjoint_pairProgram_indices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.pairwise_pairProgram (k : ℕ) :
+  List.Pairwise Equiv.Perm.Disjoint
+    (List.map (Zpd.PaperM2.SourceTranspositionJoin.finSwapPair (2 * (k + 2)))
+      (Zpd.PaperM2.SourceTranspositionJoin.pairProgram k))
+'Zpd.PaperM2.SourceTranspositionJoin.pairwise_pairProgram' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.transpositionRank_finSwapPair {n : ℕ} [NeZero n] {p : ℕ × ℕ}
+  (hp : p.1 < n ∧ p.2 < n) (hne : p.1 ≠ p.2) :
+  Zpd.PaperM2.JoinDistance.transpositionRank (Zpd.PaperM2.SourceTranspositionJoin.finSwapPair n p) = 1
+'Zpd.PaperM2.SourceTranspositionJoin.transpositionRank_finSwapPair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.sum_transpositionRank_swapProgram {n : ℕ} [NeZero n] {ps : List (ℕ × ℕ)}
+  (hps : Zpd.PaperM2.SourceTranspositionJoin.GoodSwaps n ps) :
+  (List.map Zpd.PaperM2.JoinDistance.transpositionRank
+        (List.map (Zpd.PaperM2.SourceTranspositionJoin.finSwapPair n) ps)).sum =
+    ps.length
+'Zpd.PaperM2.SourceTranspositionJoin.sum_transpositionRank_swapProgram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.transpositionRank_pairProgram (k : ℕ) :
+  Zpd.PaperM2.JoinDistance.transpositionRank
+      (List.map (Zpd.PaperM2.SourceTranspositionJoin.finSwapPair (2 * (k + 2)))
+          (Zpd.PaperM2.SourceTranspositionJoin.pairProgram k)).prod =
+    k + 2
+'Zpd.PaperM2.SourceTranspositionJoin.transpositionRank_pairProgram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.transpositionDistance_one_full (k : ℕ) :
+  Zpd.PaperM2.JoinDistance.transpositionDistance 1
+      (Zpd.PaperM2.SourceTranspositionJoin.wordPerm (2 * (k + 2)) (Zpd.PaperM2.SourceTranspositionJoin.fullWord k)) =
+    k + 2
+'Zpd.PaperM2.SourceTranspositionJoin.transpositionDistance_one_full' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.complete_ofFn {n : ℕ} (σ : Equiv.Perm (Fin n)) :
+  Zpd.PaperM2.SourceTranspositionJoin.Complete n (List.ofFn fun i => ↑(σ i))
+'Zpd.PaperM2.SourceTranspositionJoin.complete_ofFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.wordPerm_ofFn {n : ℕ} (σ : Equiv.Perm (Fin n)) :
+  Zpd.PaperM2.SourceTranspositionJoin.wordPerm n (List.ofFn fun i => ↑(σ i)) = σ
+'Zpd.PaperM2.SourceTranspositionJoin.wordPerm_ofFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.wordEval_wordPerm.{u_1} {F : Type u_1} [Field F] (γ : F) {d n : ℕ} {w : List ℕ}
+  (hw : Zpd.PaperM2.SourceTranspositionJoin.Complete n w) :
+  (Zpd.PaperM2.wordEvalPm F n (d + 1) (Zpd.PaperM2.SourceTranspositionJoin.wordPerm n w) fun i =>
+      Zpd.PaperM2.SourceTranspositionJoin.joinMatrix γ d ↑i) =
+    Zpd.PaperM2.SourceTranspositionJoin.evalWord γ d w
+'Zpd.PaperM2.SourceTranspositionJoin.wordEval_wordPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.strict_lens_of_wordEval_ne_zero.{u_1} {F : Type u_1} [Field F] (γ : F) {k d : ℕ}
+  (hd : k + 2 ≤ d) (σ : Equiv.Perm (Fin (2 * (k + 2))))
+  (hprod :
+    (Zpd.PaperM2.wordEvalPm F (2 * (k + 2)) (d + 1) σ fun i => Zpd.PaperM2.SourceTranspositionJoin.joinMatrix γ d ↑i) ≠
+      0)
+  (hid : σ ≠ 1)
+  (hfull :
+    σ ≠ Zpd.PaperM2.SourceTranspositionJoin.wordPerm (2 * (k + 2)) (Zpd.PaperM2.SourceTranspositionJoin.fullWord k)) :
+  Zpd.PaperM2.JoinDistance.transpositionDistance σ 1 < k + 2 ∧
+    Zpd.PaperM2.JoinDistance.transpositionDistance σ
+        (Zpd.PaperM2.SourceTranspositionJoin.wordPerm (2 * (k + 2)) (Zpd.PaperM2.SourceTranspositionJoin.fullWord k)) <
+      k + 2
+'Zpd.PaperM2.SourceTranspositionJoin.strict_lens_of_wordEval_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.wordEval_id.{u_1} {F : Type u_1} [Field F] (γ : F) {k d : ℕ} (hd : k + 2 ≤ d) :
+  (Zpd.PaperM2.wordEvalPm F (2 * (k + 2)) (d + 1) 1 fun i => Zpd.PaperM2.SourceTranspositionJoin.joinMatrix γ d ↑i) =
+    γ •
+      Zpd.PaperM2.mu F (d + 1) (Zpd.PaperM2.SourceTranspositionJoin.vtx d 0)
+        (Zpd.PaperM2.SourceTranspositionJoin.vtx d (k + 1))
+'Zpd.PaperM2.SourceTranspositionJoin.wordEval_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.wordEval_full.{u_1} {F : Type u_1} [Field F] (γ : F) {k d : ℕ} (hd : k + 2 ≤ d) :
+  (Zpd.PaperM2.wordEvalPm F (2 * (k + 2)) (d + 1)
+      (Zpd.PaperM2.SourceTranspositionJoin.wordPerm (2 * (k + 2)) (Zpd.PaperM2.SourceTranspositionJoin.fullWord k))
+      fun i => Zpd.PaperM2.SourceTranspositionJoin.joinMatrix γ d ↑i) =
+    Zpd.PaperM2.mu F (d + 1) (Zpd.PaperM2.SourceTranspositionJoin.vtx d 0)
+      (Zpd.PaperM2.SourceTranspositionJoin.vtx d (k + 1))
+'Zpd.PaperM2.SourceTranspositionJoin.wordEval_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.one_ne_full (k : ℕ) :
+  1 ≠ Zpd.PaperM2.SourceTranspositionJoin.wordPerm (2 * (k + 2)) (Zpd.PaperM2.SourceTranspositionJoin.fullWord k)
+'Zpd.PaperM2.SourceTranspositionJoin.one_ne_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.evalPm_eq_endpoint_of_extra.{u_1} {F : Type u_1} [Field F] (γ : F) {k d : ℕ}
+  (hd : k + 2 ≤ d) (δ : Equiv.Perm (Fin (2 * (k + 2))) → F)
+  (hzero :
+    ∀ (η : Equiv.Perm (Fin (2 * (k + 2)))),
+      η ≠ 1 →
+        η ≠
+            Zpd.PaperM2.SourceTranspositionJoin.wordPerm (2 * (k + 2))
+              (Zpd.PaperM2.SourceTranspositionJoin.fullWord k) →
+          (δ η •
+              Zpd.PaperM2.wordEvalPm F (2 * (k + 2)) (d + 1) η fun i =>
+                Zpd.PaperM2.SourceTranspositionJoin.joinMatrix γ d ↑i) =
+            0) :
+  (Zpd.PaperM2.evalPm F (2 * (k + 2)) (d + 1) δ fun i => Zpd.PaperM2.SourceTranspositionJoin.joinMatrix γ d ↑i) =
+    (δ 1 * γ +
+        δ
+          (Zpd.PaperM2.SourceTranspositionJoin.wordPerm (2 * (k + 2))
+            (Zpd.PaperM2.SourceTranspositionJoin.fullWord k))) •
+      Zpd.PaperM2.mu F (d + 1) (Zpd.PaperM2.SourceTranspositionJoin.vtx d 0)
+        (Zpd.PaperM2.SourceTranspositionJoin.vtx d (k + 1))
+'Zpd.PaperM2.SourceTranspositionJoin.evalPm_eq_endpoint_of_extra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.SourceTranspositionJoin.false_of_minimal_scalar_pair_allTranspositions.{u_1} {F : Type u_1} [Field F]
+  {k d : ℕ} (hd : k + 2 ≤ d) (α β lam : Equiv.Perm (Fin (2 * (k + 2))) → F) (hσ : α 1 ≠ 0)
+  (hτ :
+    α (Zpd.PaperM2.SourceTranspositionJoin.wordPerm (2 * (k + 2)) (Zpd.PaperM2.SourceTranspositionJoin.fullWord k)) ≠ 0)
+  (hst :
+    lam 1 ≠
+      lam (Zpd.PaperM2.SourceTranspositionJoin.wordPerm (2 * (k + 2)) (Zpd.PaperM2.SourceTranspositionJoin.fullWord k)))
+  (hmin :
+    ∀ (π₁ π₂ : Equiv.Perm (Fin (2 * (k + 2)))),
+      α π₁ ≠ 0 → α π₂ ≠ 0 → lam π₁ ≠ lam π₂ → k + 2 ≤ Zpd.PaperM2.JoinDistance.transpositionDistance π₁ π₂)
+  (hβ : ∀ (η : Equiv.Perm (Fin (2 * (k + 2)))), β η = lam η * α η)
+  (hZ : Zpd.PaperM2.ZPm F (2 * (k + 2)) (d + 1) α ⊆ Zpd.PaperM2.ZPm F (2 * (k + 2)) (d + 1) β) : False
+'Zpd.PaperM2.SourceTranspositionJoin.false_of_minimal_scalar_pair_allTranspositions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

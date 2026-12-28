@@ -139,3 +139,14 @@ bash run_checks.sh
 ```
 
 It verifies the six-label joint-private certificate with block sums `(1,0,0)` over `F2`, `F3` and `F5`, the aggregate mixed-sum `F2` tensor-rank-two certificate and a nonzero-`K` rational certificate at source-range `(d,m) = (3,2)`, the `A,C,B,D` common-cover obstruction with 18 union-path edges and no independent four-set, an explicit five-cube `F2` source vector with supported-cover components `[50,1,1]` against short components `[52]` (refuting the unrestricted `SupportedMinimalConnected` reduction), and the exhaustive depth-four parity-separator census over all 3,628,800 words and 9,072,000 eligible matching-word pairs. These are finite evidence only, not a proof of `TargetMinimalFourExclusion`, `PartitionLemma` or `thm:source`.
+
+## P140 relation-space, auxiliary mixed-sum, separator and transposition checks
+
+ The subdirectory `p140_checks/` holds the P140 exact finite checks.
+Dependencies: Python 3 standard library, g++ (C++17) and sha256sum. Run from that directory:
+
+```bash
+bash run_checks.sh
+```
+
+It verifies the nonconstant auxiliary mixed-sum `F2` certificate, the five-cube staircase relation-space computation (support 32, 15066 relation rows of rank 31, restricted target nullity one), the complete 185-declaration axiom audit, the exhaustive low-run separator search over 15 matchings and 9,072,000 eligible matching-word pairs, and the same-target-set complement obstruction. These are finite evidence only, not a proof of `TargetMinimalFourExclusion`, `PartitionLemma` or `thm:source`.
