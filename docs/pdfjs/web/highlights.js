@@ -247,18 +247,6 @@
         if (type === "drop") setStatus("Open file is disabled in this embedded viewer.");
       }, true);
     }
-    const parentDocument = parent.document;
-    if (!parentDocument.zpdPdfDropGuard) {
-      parentDocument.zpdPdfDropGuard = true;
-      for (const type of ["dragover", "drop"]) {
-        parentDocument.addEventListener(type, event => {
-          if (!Array.from(event.dataTransfer?.types || []).includes("Files")) return;
-          event.preventDefault();
-          if (type === "drop") setStatus("Open file is disabled in this embedded viewer.");
-        }, true);
-      }
-    }
-
     const originalOpen = application.open.bind(application);
     application.open = async function (args) {
       if (args && String(args.url) === pdfUrl && !clearing) {

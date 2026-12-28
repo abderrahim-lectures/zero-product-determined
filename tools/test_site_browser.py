@@ -357,14 +357,30 @@ class SiteBrowserTest(unittest.TestCase):
         self.assertEqual(page.evaluate("document.getElementById('pdf-frame').contentWindow.PDFViewerApplication.pdfDocument.numPages"), 8)
         page.evaluate("document.getElementById('pdf-frame').contentDocument.dispatchEvent(new Event('drop', { bubbles: true }))")
         page.locator("#pdf-storage-status").filter(has_text="Open file is disabled").wait_for()
-        prevented = page.evaluate(
-            "() => { const transfer = new DataTransfer();"
-            " transfer.items.add(new File(['%PDF-1.4'], 'local.pdf', {type: 'application/pdf'}));"
-            " const event = new DragEvent('drop', {bubbles: true, cancelable: true, dataTransfer: transfer});"
-            " document.dispatchEvent(event); return event.defaultPrevented; }"
+
+        def parent_file_drop():
+            return page.evaluate(
+                "() => { const transfer = new DataTransfer();"
+                " transfer.items.add(new File(['%PDF-1.4'], 'local.pdf', {type: 'application/pdf'}));"
+                " const event = new DragEvent('drop', {bubbles: true, cancelable: true, dataTransfer: transfer});"
+                " document.dispatchEvent(event); return event.defaultPrevented; }"
+            )
+
+        self.assertTrue(parent_file_drop())
+        page.locator("#pdf-close").click()
+        page.locator("#pdf-dialog").wait_for(state="hidden")
+        viewer = self.open_pdf(page, 0)
+        self.assertTrue(parent_file_drop())
+
+        page.locator("#pdf-frame").evaluate(
+            "frame => new Promise(resolve => {"
+            " frame.addEventListener('load', () => resolve(true), {once: true});"
+            " frame.contentWindow.location.reload(); })"
         )
-        self.assertTrue(prevented)
+        viewer.locator('.page[data-page-number="1"] > .textLayer .endOfContent').wait_for(state="attached")
+        self.assertTrue(parent_file_drop())
         self.assertTrue(page.url.endswith("/index.html"))
+        self.assertIn("Open file is disabled", page.locator("#pdf-storage-status").text_content())
         self.assertEqual(page.evaluate("document.getElementById('pdf-frame').contentWindow.PDFViewerApplication.pdfDocument.numPages"), 8)
         self.assertEqual(errors, [])
         context.close()

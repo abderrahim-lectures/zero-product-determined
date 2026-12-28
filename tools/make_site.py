@@ -1130,6 +1130,13 @@ PDF_JS = r"""
   frame.addEventListener('load',function(){
     try{frame.contentDocument.addEventListener('keydown',escapePdf,true);}catch(e){}
   });
+  ['dragover','drop'].forEach(function(type){
+    document.addEventListener(type,function(event){
+      if(!Array.from(event.dataTransfer?.types||[]).includes('Files')) return;
+      event.preventDefault();
+      if(type==='drop') setStatus('Open file is disabled in this embedded viewer.');
+    },true);
+  });
   document.querySelectorAll('.pdf-link').forEach(function(link){
     link.addEventListener('click',function(event){
       if(typeof dialog.showModal!=='function') return;
