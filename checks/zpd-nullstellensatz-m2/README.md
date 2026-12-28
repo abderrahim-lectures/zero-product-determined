@@ -91,3 +91,21 @@ It verifies the transposition-distance formula on all permutations of `S4`,
 `S5` and `S6`, and reruns the exhaustive 16,383-cut `F2` row-space census at
 `m = 6`, `d = 5`, `u = 4` with 0 failures. These are finite evidence only, not
 a proof of `PartitionLemma` or `thm:source`.
+
+## P135 cycle-lens, separator and tensor checks
+
+The subdirectory `p135_checks/` holds the P135 exact finite checks.
+Dependencies: Python 3 standard library and a C++17 compiler (`g++`). Run
+from that directory:
+
+```bash
+bash run_checks.sh
+```
+
+It verifies 42 cycle-lens shortenings and 117 aligned products, an `F2`
+simple-tensor obstruction, 28 single-cycle gadget cases through degree 8, two
+multi-cycle obstructions, all 25,200 `(4,5,2)` separator-normalization set
+pairs, the exhaustive 5,400-cube top-cube separator certificate over all `10!`
+words, and the three abstract label/run-pattern obstructions. These are finite
+evidence only, not a proof of `PartitionLemma`, the general uniform-target
+separator or `thm:source`.
