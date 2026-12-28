@@ -1,3 +1,4 @@
+-- Aggregate module importing the F3 fast certificate modules FzpdM2F3FastCert00 through FzpdM2F3FastCert41.
 import Research.Zpd.FzpdM2Char3Assembly
 import Research.Zpd.FzpdM2F3FastCert00
 import Research.Zpd.FzpdM2F3FastCert01

@@ -1,3 +1,4 @@
+-- Dense F3 zero-vector certificates: zero_0 through zero_50 (evalVec αcode = zeroVec).
 import FzpdM2ExamplesF3FDenseData
 
 open scoped BigOperators

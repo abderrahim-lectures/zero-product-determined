@@ -1,3 +1,4 @@
+-- Polynomial identity test: dense_poly_identity and dense_poly_identity_zero over ZMod 3.
 import Mathlib
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 100000

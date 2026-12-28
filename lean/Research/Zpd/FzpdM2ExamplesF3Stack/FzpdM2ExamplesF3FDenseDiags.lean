@@ -1,3 +1,4 @@
+-- Dense F3 diagonal certificates: diag_0 through diag_250 and psi_diag for fastPsiTerms over ZMod 3.
 import FzpdM2ExamplesF3FDenseLaterDef
 
 open scoped BigOperators
