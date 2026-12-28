@@ -9,16 +9,28 @@ LAYOUT="$RESEARCH_IDEAS/tools/scripts/check-page-layout.mjs"
 PROOF_SOURCE="$RESEARCH_IDEAS/ledger/projects/zero-product-determined/axiom-path.json"
 
 cd "$REPO"
+
+# The layout check is mandatory; fail before rebuilding if its helper is missing.
+if [ ! -f "$LAYOUT" ]; then
+  echo "update_site.sh: layout checker not found at $LAYOUT; set RESEARCH_IDEAS to a checkout that contains tools/scripts/check-page-layout.mjs" >&2
+  exit 1
+fi
+
 if [ -f "$PROOF_SOURCE" ]; then
   cp "$PROOF_SOURCE" tools/proof-data.json
 fi
 python3 -I tools/make_site.py
-
-if [ -f "$LAYOUT" ]; then
-  node "$LAYOUT" docs/index.html
-fi
+PYTHONDONTWRITEBYTECODE=1 python3 -I -B tools/test_site_viewers.py
+node "$LAYOUT" docs/index.html
 
 if [ "${1:-}" = "--push" ]; then
+  PLAYWRIGHT_PYTHON="${PLAYWRIGHT_PYTHON:-/home/adrabi/dev/research-ideas/tools/graph-env/.venv/bin/python}"
+  if [ ! -x "$PLAYWRIGHT_PYTHON" ]; then
+    echo "update_site: Playwright Python is required before --push: $PLAYWRIGHT_PYTHON" >&2
+    exit 1
+  fi
+  PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-$HOME/.cache/ms-playwright}" \
+    PYTHONDONTWRITEBYTECODE=1 "$PLAYWRIGHT_PYTHON" -I -B tools/test_site_browser.py
   if [ -n "$(git status --porcelain)" ]; then
     git add README.md CONTRIBUTORS.md docs tools paper pdf checks lean
     if ! git diff --cached --quiet; then
