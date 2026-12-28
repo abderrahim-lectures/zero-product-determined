@@ -29,3 +29,13 @@ The command runs six exact checks and prints `ALL ZPD-FZPD-M2 CHECKS PASSED` wit
 The certificate files are `p34/data/v0_f3_classes.json`, `p34/data/v0_f4_classes.json`, `p34/data/f2_lifts_f4.json`, `p34/data/explicit_examples.json`, `p34/data/support3_f3_exact.json`, `p34/data/support4_f3_exact.json` and the files in `p40/data/`.
 
 The certificate files are listed in `SHA256SUMS` together with all scripts in this directory. This check is a standalone archive and is not part of the Lean library in `lean/`.
+
+## P133 orbit, artifact and audit checks
+
+The subdirectory `p133_checks/` holds the P133 exact finite checks and certificate data. Dependencies: Python 3 standard library only. Run from that directory:
+
+```bash
+bash run_checks.sh
+```
+
+It checks `SHA256SUMS`, recomputes the minimum of the 96-element affine orbit for each of the 467 recorded binary masks (using the 48 word permutations of `FzpdM2F2Deg4Orbits.lean`) and verifies that each mask is its own canonical form, evaluates mask `0x52753` at the four proposed rank witnesses and shows that the proposed `imageInv` is not a left inverse, and validates the 10245-declaration / 10497-line axiom audit tally. These are finite evidence only: they do not prove that the 467 masks are negative or exhaustive, and they do not prove `thm:f2-trace-zero`.
