@@ -123,7 +123,7 @@ Two papers need special handling:
 - `zpd-nullstellensatz-m2` uses the checked family of `PaperNullstellensatzM2*.lean` entry files.
 - `zpd-fzpd-m2` takes entry files from its proof records and the named assembly modules in `lean_metadata.py`.
 
-The generated set currently contains 1,508 source modules. The guard in `EXPECTED_MODULE_COUNT` prevents accidental scope changes.
+The generated set currently contains 1,517 source modules. The guard in `EXPECTED_MODULE_COUNT` prevents accidental scope changes.
 When new canonical modules are added, review the per-paper closure counts before changing this number.
 Exclude superseded table files through the entry-point selection rather than deleting their source history.
 
@@ -232,7 +232,7 @@ Keep titles and descriptions unique and readable without raw LaTeX.
 | `reference outside generated source set` | Add the owning entry module or correct the Lean reference path. |
 | `unresolved or ambiguous declaration` | Use the full namespace and check that the declaration exists outside comments. |
 | `ambiguous or missing bare import` | Use a qualified `Research.Zpd.*` import or place the dependency beside its importer. |
-| `expected 1508 modules` | Review every entry closure and the canonical source inventory before updating the expected count. |
+| `expected 1517 modules` | Review every entry closure and the canonical source inventory before updating the expected count. |
 | `stale paper index` | Rebuild the paper and `paper-items.json` after a source or PDF change. |
 | `PDF page mismatch` | Check that the auxiliary files and PDF belong to the same version. Review the extracted item heading. |
 | `invalid override` or `overrides name missing declarations` | Correct the full declaration name, paper slug, and label in `paper-declarations.json`. |

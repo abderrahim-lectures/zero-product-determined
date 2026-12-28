@@ -1,0 +1,138 @@
+{
+  "labels": 6,
+  "retained_U": [
+    0,
+    2
+  ],
+  "common_matching": [
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "cubes": [
+    {
+      "name": "C",
+      "base": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "name": "D",
+      "base": [
+        4,
+        5,
+        2,
+        3,
+        0,
+        1
+      ],
+      "edges": [
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "name": "E",
+      "base": [
+        0,
+        1,
+        4,
+        5,
+        2,
+        3
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    }
+  ],
+  "reference_word_C_base": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "reference_retained_positions": {
+    "0": 0,
+    "2": 2
+  },
+  "individual_position_images": {
+    "0": {
+      "source": [
+        0,
+        1
+      ],
+      "tail_union": [
+        0,
+        1,
+        4,
+        5
+      ]
+    },
+    "2": {
+      "source": [
+        2,
+        3
+      ],
+      "tail_union": [
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  "joint_private": true,
+  "single_private_position_for_a_retained_label": false,
+  "block_sums_over_Z": {
+    "C": 1,
+    "D": 0,
+    "E": 0
+  },
+  "field_checks": {
+    "F_2": {
+      "C_plus_D_plus_E_partSum_at_C_base": 1
+    },
+    "F_3": {
+      "C_plus_D_plus_E_partSum_at_C_base": 1
+    },
+    "F_5": {
+      "C_plus_D_plus_E_partSum_at_C_base": 1
+    }
+  }
+}
