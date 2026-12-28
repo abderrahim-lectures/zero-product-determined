@@ -5,6 +5,8 @@ Year: 2026.
 
 Website: <https://abderrahim-lectures.github.io/zero-product-determined/>
 
+Site development: see [DEVELOPMENT.md](DEVELOPMENT.md) for the generator modules, paper links, build commands, and tests.
+
 Supported by the Open Math Model (OMM) platform, team 1337_M4th.
 
 The program uses the Open Math OS project `zero-product-determined` and a durable 30-minute OMM research loop (crontab minutes 17 and 47). The first chats cover the reference map, the ranked questions and first papers, and the Lean foundation.
