@@ -6,8 +6,12 @@ set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 RESEARCH_IDEAS="${RESEARCH_IDEAS:-/home/adrabi/dev/ri-worktrees/zpd-loop}"
 LAYOUT="$RESEARCH_IDEAS/tools/scripts/check-page-layout.mjs"
+PROOF_SOURCE="$RESEARCH_IDEAS/ledger/projects/zero-product-determined/axiom-path.json"
 
 cd "$REPO"
+if [ -f "$PROOF_SOURCE" ]; then
+  cp "$PROOF_SOURCE" tools/proof-data.json
+fi
 python3 -I tools/make_site.py
 
 if [ -f "$LAYOUT" ]; then

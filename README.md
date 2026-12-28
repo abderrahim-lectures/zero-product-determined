@@ -309,19 +309,31 @@ The site shows the program results and a short trial log of each OMM trial and i
 - `pdf/` — published PDFs of the program papers.
 - `checks/` — exact certificates and standalone checkers for finite computations.
 - `lean/` — Lean formalization of the program results over Mathlib and TauCeti.
-- `docs/` — the static GitHub Pages site (`docs/index.html`).
-- `tools/make_site.py` — builds `docs/index.html` with pre-rendered KaTeX.
-- `tools/update_site.sh` — rebuilds the page, checks the layout and can push.
+- `docs/` — the static GitHub Pages site, with PDFs under `docs/pdf/` and ordered proof pages under `docs/proofs/`.
+- `tools/make_site.py` — builds the site with pre-rendered KaTeX and publishes the PDFs.
+- `tools/proof-data.json` — the current proof dependency data used by the proof pages.
+- `tools/result-proofs.json` — the curated mapping from every displayed result to its proof roots.
+- `tools/test_site_viewers.py` — generator, PDF and dependency-order checks.
+- `tools/test_site_browser.py` — real desktop and mobile PDF viewer checks.
+- `tools/update_site.sh` — syncs the current proof data, rebuilds the page, checks the layout and can push.
 
 ## Build
 
 ```bash
 python3 -I tools/make_site.py
+python3 -I tools/test_site_viewers.py
 node /home/adrabi/dev/ri-worktrees/zpd-loop/tools/scripts/check-page-layout.mjs docs/index.html
 bash tools/update_site.sh
 ```
 
-`tools/update_site.sh` regenerates the page and runs the width check at 1280, 900, 640 and 390 px.
+`tools/update_site.sh` syncs `tools/proof-data.json` from the current research worktree when that file is available. It then rebuilds the page and runs the width check at 1280, 900, 640 and 390 px. The curated `tools/result-proofs.json` stays in this repository, so `python3 -I tools/make_site.py` also works on a fresh clone.
+
+Run the desktop and mobile PDF interaction checks with the installed Playwright environment:
+
+```bash
+PLAYWRIGHT_BROWSERS_PATH=/home/adrabi/.cache/ms-playwright \
+  /home/adrabi/dev/research-ideas/tools/graph-env/.venv/bin/python -I -B tools/test_site_browser.py
+```
 
 ## References
 
