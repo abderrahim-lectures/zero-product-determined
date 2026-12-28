@@ -231,7 +231,7 @@ class SiteViewersTest(unittest.TestCase):
                 self.assertIn(f'id="{anchor}"', source.read_text(encoding="utf-8"), href)
 
         pages = list((REPO / "docs" / "code").glob("**/*.html"))
-        self.assertEqual(len(pages), 1117)
+        self.assertEqual(len(pages), 1528)
         for path in pages:
             text = path.read_text(encoding="utf-8")
             relative = path.relative_to(REPO / "docs").as_posix()
@@ -286,7 +286,7 @@ class SiteViewersTest(unittest.TestCase):
 
     def test_source_text_is_complete_and_repaired_targets_are_exact(self):
         pages = list((REPO / "docs" / "code" / "source").glob("**/*.html"))
-        self.assertEqual(len(pages), 1097)
+        self.assertEqual(len(pages), 1508)
         for path in pages:
             parser = SourceTextParser()
             text = path.read_text(encoding="utf-8")

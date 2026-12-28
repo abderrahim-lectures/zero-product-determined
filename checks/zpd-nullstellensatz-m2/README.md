@@ -109,3 +109,20 @@ pairs, the exhaustive 5,400-cube top-cube separator certificate over all `10!`
 words, and the three abstract label/run-pattern obstructions. These are finite
 evidence only, not a proof of `PartitionLemma`, the general uniform-target
 separator or `thm:source`.
+
+## P137 self-dual patterns, two-cycle and tensor-relation checks
+
+The subdirectory `p137_checks/` holds the P137 exact finite checks.
+Dependencies: Python 3 standard library only. Run from that directory:
+
+```bash
+bash run_checks.sh
+```
+
+It verifies the 2,619 self-dual target-minimal four-set patterns (1,107 with
+`|W| = 4` and 1,512 with `|W| = 5`), a 32-support `F3` four-cube long
+common-matching obstruction, ten disjoint-connector two-cycle cases through
+total degree 8 with 78 symbolic word certificates, all 256 coordinate-fiber
+relations in the `F2` obstruction, and a rank-two non-pure two-path relation.
+These are finite evidence only, not a proof of `TargetMinimalFourExclusion`,
+the zero-total tensor-kernel upgrade or `thm:source`.

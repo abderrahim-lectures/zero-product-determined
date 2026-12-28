@@ -39,3 +39,14 @@ bash run_checks.sh
 ```
 
 It checks `SHA256SUMS`, recomputes the minimum of the 96-element affine orbit for each of the 467 recorded binary masks (using the 48 word permutations of `FzpdM2F2Deg4Orbits.lean`) and verifies that each mask is its own canonical form, evaluates mask `0x52753` at the four proposed rank witnesses and shows that the proposed `imageInv` is not a left inverse, and validates the 10245-declaration / 10497-line axiom audit tally. These are finite evidence only: they do not prove that the 467 masks are negative or exhaustive, and they do not prove `thm:f2-trace-zero`.
+
+
+## P136 sliced mask certificate and audit checks
+
+The subdirectory `p136_checks/` holds the P136 exact finite checks and certificate data. Dependencies: Python 3 standard library only. Run from that directory:
+
+```bash
+bash run_checks.sh
+```
+
+It checks `SHA256SUMS`, verifies the `mask6_data.json` certificate for mask `0x6` (34432 zero quadruples, a twelve-monomial zero-preserving functional, output rank four, and all 4096 fourth-slot row-factor systems; the packed factor table has 16378 significant bits), and validates the 11373-declaration / 11683-line axiom audit tally and the package arithmetic. These are finite evidence only: they do not prove that the remaining 464 recorded masks are negative, that the 467 masks are exhaustive, or any open count, and they do not prove `thm:f2-trace-zero`.

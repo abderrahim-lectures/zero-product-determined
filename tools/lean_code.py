@@ -9,7 +9,12 @@ from pathlib import Path
 
 SITE_URL = "https://abderrahim-lectures.github.io/zero-product-determined/"
 REPOSITORY_URL = "https://github.com/abderrahim-lectures/zero-product-determined"
-EXPECTED_MODULE_COUNT = 1097
+EXPECTED_MODULE_COUNT = 1508
+P136_ENTRY_MODULES = [
+    "F2BatchAssembly.lean", "F2UniversalCore.lean", "F2V0Neg0C3.lean",
+    "F4LiftM6Transport.lean", "Support3CoverageGap.lean", "Support4ExampleOrbit.lean",
+    "V0F4TransversalStatus.lean",
+]
 LEAN_REF_RE = re.compile(r"(?:lean/Research/Zpd/)?([A-Za-z0-9_./-]+\.lean):([\w'.]+)")
 DECL_RE = re.compile(
     r"^\s*(?:@\[.*\]\s+)?(?:(?:private|protected|noncomputable|unsafe|partial)\s+)*"
@@ -172,10 +177,7 @@ class LeanCodeSite:
                 "by_basename": defaultdict(list),
             }
             basenames[path.stem].append(relative)
-        duplicates = {name: paths for name, paths in basenames.items() if len(paths) > 1}
-        if duplicates:
-            raise SystemExit("lean-code: duplicate module basenames: " + repr(duplicates))
-        self.basenames = {name: paths[0] for name, paths in basenames.items()}
+        self.basenames = dict(basenames)
         for relative, source in self.sources.items():
             self._scan_declarations(relative, source)
 
@@ -264,7 +266,15 @@ class LeanCodeSite:
         if name.startswith("Research.Zpd."):
             candidate = name[len("Research.Zpd."):].replace(".", "/") + ".lean"
         elif "." not in name:
-            candidate = self.basenames.get(name)
+            candidates = self.basenames.get(name, [])
+            parent = Path(importer).parent.as_posix()
+            local = [candidate for candidate in candidates if Path(candidate).parent.as_posix() == parent]
+            if len(local) == 1:
+                candidate = local[0]
+            elif len(candidates) == 1:
+                candidate = candidates[0]
+            else:
+                raise SystemExit(f"lean-code: ambiguous or missing bare import {importer}: {name}")
         else:
             raise SystemExit(f"lean-code: unsupported import {importer}: {name}")
         if candidate not in self.sources:
@@ -290,13 +300,14 @@ class LeanCodeSite:
         if slug == "zpd-nullstellensatz-m2":
             entries = sorted(path.relative_to(self.source_root).as_posix()
                              for path in self.source_root.glob("PaperNullstellensatzM2*.lean"))
-            if len(entries) != 139:
-                raise SystemExit(f"lean-code: expected 139 Nullstellensatz entry modules, found {len(entries)}")
+            if len(entries) != 149:
+                raise SystemExit(f"lean-code: expected 149 Nullstellensatz entry modules, found {len(entries)}")
             return entries
         if slug == "zpd-fzpd-m2":
             files = {match.group(1) for node in self.nodes.values() if node["id"].startswith("res_fzpd_")
                      for match in LEAN_REF_RE.finditer(node.get("lean", ""))}
             files.update(["FzpdM2FinalAssembly.lean", "FzpdM2ExamplesF3Complete.lean", "FzpdM2ExactCountCertificates.lean"])
+            files.update(P136_ENTRY_MODULES)
             return sorted(files)
         return [name + ".lean" for name in PAPER_ENTRIES[slug]]
 
