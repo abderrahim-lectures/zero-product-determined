@@ -62,3 +62,18 @@ It verifies the 96-word signed-cube vector, the six minimal parity covers, the
 full `PartitionProp` rank 459 / nullity 1 over F2, F3, F5 and F7, and the
 35/35 split-two label-pattern census. These are limitation certificates, not a
 proof of `PartitionLemma` or `thm:source`.
+
+## P131 pattern census and depth-three certificates
+
+The subdirectory `p131_certificates/` holds the P131 common-word pattern
+census and depth-three nonvacuity certificates. Dependencies: Python 3
+standard library only. Run from that directory:
+
+```bash
+bash run_checks.sh
+```
+
+It verifies the 35 one-block and 102 ordered disjoint two-block patterns with
+78 survivors, and the 52-word `F_2` depth-three vector with twelve detected
+triples and one middle component `[42]`. These are limitation and nonvacuity
+certificates, not a proof of `PartitionLemma` or `thm:source`.
