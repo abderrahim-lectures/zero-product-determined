@@ -3,11 +3,15 @@ import re
 
 SITE_URL = "https://abderrahim-lectures.github.io/zero-product-determined/"
 REPOSITORY_URL = "https://github.com/abderrahim-lectures/zero-product-determined"
-EXPECTED_MODULE_COUNT = 1524
+EXPECTED_MODULE_COUNT = 1832
 P136_ENTRY_MODULES = [
     "F2BatchAssembly.lean", "F2UniversalCore.lean", "F2V0Neg0C3.lean",
     "F4LiftM6Transport.lean", "Support3CoverageGap.lean", "Support4ExampleOrbit.lean",
     "V0F4TransversalStatus.lean",
+]
+P139_ENTRY_MODULES = [
+    "F2UniversalCoreMask7.lean", "F2TraceZeroCore81.lean", "F4LiftC3Transport.lean",
+    "V0F3Neg068Count.lean", "V0F4Positive0Final.lean",
 ]
 LEAN_REF_RE = re.compile(r"(?:lean/Research/Zpd/)?([A-Za-z0-9_./-]+\.lean):([\w'.]+)")
 DECL_RE = re.compile(

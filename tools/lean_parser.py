@@ -5,7 +5,8 @@ from pathlib import Path
 
 from lean_html import anchor_for
 from lean_metadata import (DECL_RE, EXPECTED_MODULE_COUNT, EXTERNAL_IMPORTS,
-                           IMPORT_RE, LEAN_REF_RE, P136_ENTRY_MODULES, PAPER_ENTRIES)
+                           IMPORT_RE, LEAN_REF_RE, P136_ENTRY_MODULES, P139_ENTRY_MODULES,
+                           PAPER_ENTRIES)
 from paper_docs import PaperDocumentation
 
 
@@ -172,6 +173,7 @@ class LeanSourceIndex:
                      for match in LEAN_REF_RE.finditer(node.get("lean", ""))}
             files.update(["FzpdM2FinalAssembly.lean", "FzpdM2ExamplesF3Complete.lean", "FzpdM2ExactCountCertificates.lean"])
             files.update(P136_ENTRY_MODULES)
+            files.update(P139_ENTRY_MODULES)
             return sorted(files)
         return [name + ".lean" for name in PAPER_ENTRIES[slug]]
 

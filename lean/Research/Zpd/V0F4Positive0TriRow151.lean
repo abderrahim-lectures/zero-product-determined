@@ -1,0 +1,19 @@
+import Research.Zpd.V0F4Positive0Data
+
+open scoped BigOperators
+open Matrix
+open Zpd Zpd.FzpdM2 Zpd.FZPDM2
+open Zpd.FZPDM2.OrbitDeg4M9
+open Zpd.FZPDM2.Bits4
+
+namespace Zpd.FZPDM2.V0F4.StatusCert
+open Zpd.FzpdM2.ExamplesF4Code
+open Zpd.FzpdM2.ExamplesF4
+set_option maxHeartbeats 0
+set_option maxRecDepth 1000000
+
+/-- Independently kernel-checked triangular row 151. -/
+lemma pos0TriRow151_true : F4LiftCount.TriRow pos0Zeros pos0Forms 151 = true := by
+  exact of_decide_eq_true rfl
+
+end Zpd.FZPDM2.V0F4.StatusCert

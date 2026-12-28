@@ -50,3 +50,13 @@ bash run_checks.sh
 ```
 
 It checks `SHA256SUMS`, verifies the `mask6_data.json` certificate for mask `0x6` (34432 zero quadruples, a twelve-monomial zero-preserving functional, output rank four, and all 4096 fourth-slot row-factor systems; the packed factor table has 16378 significant bits), and validates the 11373-declaration / 11683-line axiom audit tally and the package arithmetic. These are finite evidence only: they do not prove that the remaining 464 recorded masks are negative, that the 467 masks are exhaustive, or any open count, and they do not prove `thm:f2-trace-zero`.
+
+## P139 odd-sum, rescued-class, representative and audit checks
+
+The subdirectory `p139_checks/` holds the P139 exact finite checks and certificate data. Dependencies: Python 3 standard library and sha256sum. Run from that directory:
+
+```bash
+bash run_checks.sh
+```
+
+It checks `SHA256SUMS`, verifies the mask-`0x7` universal-prefix data (81 zero evaluations, 47 universal rows, 6561 inverse entries), the positive `V0/F4` representative-zero data (252 zeros, 31878 triangular pairings, 1761 dual terms, anti-diagonal 4x4 image matrix), and the five-package 950-declaration axiom audit (739 standard-triple, 31 `[propext]`, 170 `[propext, Classical.choice]`, 1 `[propext, Quot.sound]`, 9 axiom-free; no `sorryAx`). These are finite evidence only: they do not prove the remaining 690 `V0/F4` statuses, the counts 467, 432, 35, 13, 230, 24 and 6, or `thm:f2-trace-zero`.
