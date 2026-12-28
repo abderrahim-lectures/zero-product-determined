@@ -88,8 +88,12 @@ class PaperDocumentation:
         for relative, source in sources.items():
             source["paper_labels"] = {}
             source["paper_overrides"] = {}
+            source["declaration_notes"] = {}
             for full, (line, _anchor) in source["declarations"].items():
                 comment = re.sub(r"^\s*/--\s*", "", self._doc_comment(source["lines"], line))
+                note = re.sub(r"\s+", " ", re.sub(r"-/\s*$", "", comment)).strip()
+                if note:
+                    source["declaration_notes"][full] = note
                 labels = LABEL_RE.findall(comment)
                 own_item = OWN_ITEM_RE.match(comment)
                 if len(labels) == 1 and own_item and own_item.group(1) == labels[0]:
@@ -137,6 +141,33 @@ class PaperDocumentation:
     def attach_sources(self, sources):
         self._sources = sources
         self.scan(sources)
+
+    def note_for(self, relative, full, items):
+        override = self.overrides.get(relative + "::" + full, {})
+        if override.get("note"):
+            return override["note"]
+        note = self._sources[relative]["declaration_notes"].get(full)
+        if note:
+            return note
+        if items:
+            item = items[0]
+            return f"This declaration formalizes {item['kind']} {item['number']} in {item['slug']}."
+        line, _anchor = self._sources[relative]["declarations"][full]
+        raw = self._sources[relative]["lines"][line - 1]
+        match = re.search(r"\b(theorem|lemma|def|abbrev|instance|example|structure|inductive|class|opaque|axiom|constant)\b", raw)
+        kind = match.group(1) if match else "declaration"
+        name = full.rsplit(".", 1)[-1]
+        if kind in {"theorem", "lemma"}:
+            return f"Proof step {name}. Its exact statement and proof are shown in the source lines below."
+        if kind in {"def", "abbrev"}:
+            return f"Definition {name}. It introduces a notion used by the formal proof library."
+        if kind == "instance":
+            return f"Typeclass instance {name}. It supplies this construction to Lean's typeclass system."
+        if kind == "example":
+            return f"Example {name}. It checks the displayed statement in the proof library."
+        if kind in {"structure", "inductive", "class"}:
+            return f"Data definition {name}. It packages the data used by the formal proofs."
+        return f"Declaration {name}. Its exact statement is shown in the source lines below."
 
     def pdf_href(self, relative, item):
         page_path = "code/source/" + relative + ".html"

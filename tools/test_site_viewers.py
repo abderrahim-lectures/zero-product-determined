@@ -322,11 +322,13 @@ class SiteViewersTest(unittest.TestCase):
 
     def test_every_declaration_has_verified_paper_documentation_or_support_label(self):
         coverage = json.loads((REPO / "docs" / "code" / "coverage.json").read_text(encoding="utf-8"))
-        self.assertEqual(coverage, {"declarations": 31657, "paper_items": 499, "supporting": 31158})
+        self.assertEqual(coverage, {"declarations": 31657, "paper_items": 500, "supporting": 31157})
         totals = {"declarations": 0, "paper_items": 0, "supporting": 0}
+        note_count = 0
         for path in (REPO / "docs" / "code" / "source").glob("**/*.html"):
             text = path.read_text(encoding="utf-8")
             totals["declarations"] += text.count('class="decl-anchor"')
+            note_count += text.count('class="declaration-note"')
             totals["paper_items"] += text.count('class="paper-item-links"')
             totals["supporting"] += text.count('class="supporting-declaration"')
             for href in re.findall(r'class="paper-item-link" href="([^"]+)"', text):
@@ -334,12 +336,37 @@ class SiteViewersTest(unittest.TestCase):
                 self.assertTrue((path.parent / target).resolve().is_file(), href)
                 self.assertRegex(fragment, r"^page=[1-9][0-9]*$", href)
         self.assertEqual(totals, coverage)
+        self.assertEqual(note_count, coverage["declarations"])
         infinite = (REPO / "docs" / "code" / "source" / "PaperInfiniteUnital.lean.html").read_text(encoding="utf-8")
         self.assertIn('aria-label="Zpd.PaperInfiniteUnital.paper_thm_a01_main corresponds to Theorem 4.2, p. 4"', infinite)
         self.assertIn('href="../../pdf/zpd-infinite-unital-v1.pdf#page=4"', infinite)
         sharp = (REPO / "docs" / "code" / "source" / "ConnectedSpaceSharp.lean.html").read_text(encoding="utf-8")
         self.assertIn("4 declarations link to numbered paper items and PDF pages. 17 supporting declarations", sharp)
         self.assertIn("Zpd.ConnectedSpaceSharp.sharp_main_theorem corresponds to Theorem 5.1, p. 5", sharp)
+
+    def test_human_notes_and_pdf_item_navigation_cover_every_declaration(self):
+        foundation = (REPO / "docs" / "code" / "source" / "Foundation.lean.html").read_text(encoding="utf-8")
+        match = re.search(r'<span class="code-line" id="L73">(.*?)(?=<span class="code-line" id="L74">)', foundation, re.S)
+        self.assertTrue(match)
+        line = match.group(1)
+        self.assertIn("Zpd.IsZPDAlgebra corresponds to Definition 1.1, p. 1", line)
+        self.assertIn("every bilinear functional that vanishes on zero products factors through multiplication", line)
+        self.assertIn("An algebra is zero product determined", foundation)
+        spec = importlib.util.spec_from_file_location("lean_notes", REPO / "tools" / "lean_notes.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        self.assertEqual(module.reading_for_line("  intro x"), "Introduce hypotheses into the proof context.")
+        self.assertEqual(module.reading_for_line("  rw [foo]"), "Rewrite with the named lemmas.")
+        self.assertEqual(module.reading_for_line("  · exact h"), "Work on the next subgoal. Finish the current goal with this term.")
+        index = json.loads((REPO / "docs" / "code" / "paper-items.json").read_text(encoding="utf-8"))["items"]
+        self.assertEqual(len(index), 504)
+        zpd = next(item for item in index if item["slug"] == "zpd-char2-nonunital" and item["label"] == "def:zpd")
+        self.assertEqual(zpd["declarations"][0]["url"], "code/source/Foundation.lean.html#decl-0b8165cc1a4ba4a5f54a")
+        for item in index:
+            self.assertTrue(item["declarations"] or item["fallback"].startswith("code/"), item["label"])
+        viewer = (REPO / "docs" / "pdfjs" / "web" / "viewer.html").read_text(encoding="utf-8")
+        self.assertIn('src="paper-links.js"', viewer)
+        self.assertIn('href="paper-links.css"', viewer)
 
     def test_section_comments_cannot_attach_an_earlier_result(self):
         text = (REPO / "docs" / "code" / "source" / "PaperChar2.lean.html").read_text(encoding="utf-8")

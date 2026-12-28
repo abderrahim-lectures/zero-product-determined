@@ -160,7 +160,12 @@ A label shared by several relevant papers is skipped when its target is unclear.
 Use `tools/paper-declarations.json` for a mapping that has clear evidence but no immediate label in the doc comment.
 Its key is `<relative Lean path>::<full declaration name>`.
 Its value names the paper slug and exact label.
+An optional `note` gives a short human-language explanation from the paper or Lean source.
 The connected-space records use this file because their per-paper Lean README gives the exact result mapping.
+
+Every declaration also has a visible note. It comes from an override, the immediate source comment, or a supporting-role description.
+`tools/lean_notes.py` reads each code line literally and adds a plain-language reading of its syntax.
+These readings describe the source text and do not infer a new proof reason.
 
 Every declaration receives one of two displays:
 
@@ -196,6 +201,10 @@ Run the command without `--aux-root` for verification only.
 
 `site_assets.py` opens each paper through the PDF.js viewer under `docs/pdfjs/`.
 The direct PDF link remains available when JavaScript or the dialog API is unavailable.
+
+`docs/code/paper-items.json` lists every numbered paper item and its checked declaration anchors.
+`docs/pdfjs/web/paper-links.js` makes the item heading clickable.
+A direct declaration opens at its exact anchor. An item without a direct declaration opens its paper code index with an explanatory title.
 
 `docs/pdfjs/web/highlights.js` stores annotated PDF bytes in IndexedDB.
 The database key is the paper URL. Each paper has separate state.

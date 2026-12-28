@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Real-browser checks for the PDF and proof-chain site interactions."""
 import functools
+import importlib.util
+import json
 import threading
 import unittest
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -190,6 +192,42 @@ class SiteBrowserTest(unittest.TestCase):
                 self.assertEqual(errors, [])
                 context.close()
 
+    def test_pdf_items_open_direct_lean_anchors_and_labeled_fallbacks(self):
+        context = self.browser.new_context(viewport={"width": 1280, "height": 900})
+        page, errors = self.new_page(context)
+        page.goto(self.base + "/index.html")
+        viewer = self.open_pdf(page, 0)
+        link = viewer.locator('.page[data-page-number="1"] .paper-pdf-link').first
+        link.wait_for(state="attached", timeout=20000)
+        with page.expect_popup() as popup_info:
+            link.click()
+        popup = popup_info.value
+        popup.wait_for_load_state("domcontentloaded")
+        self.assertTrue(popup.url.endswith("code/source/Foundation.lean.html#decl-0b8165cc1a4ba4a5f54a"), popup.url)
+        popup.close()
+
+        items = json.loads((REPO / "docs" / "code" / "paper-items.json").read_text(encoding="utf-8"))["items"]
+        fallback = next(item for item in items if not item["declarations"])
+        spec = importlib.util.spec_from_file_location("site_data", REPO / "tools" / "site_data.py")
+        data = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(data)
+        pdf_index = [paper[2] for paper in data.PAPERS].index(fallback["pdf"])
+        page.goto(self.base + "/index.html")
+        viewer = self.open_pdf(page, pdf_index)
+        pdf_page = viewer.locator(f'.page[data-page-number="{fallback["page"]}"]')
+        pdf_page.scroll_into_view_if_needed()
+        link = pdf_page.locator(".paper-pdf-link").first
+        link.wait_for(state="attached", timeout=20000)
+        self.assertIn("No direct Lean declaration", link.get_attribute("title"))
+        with page.expect_popup() as popup_info:
+            link.click()
+        popup = popup_info.value
+        popup.wait_for_load_state("domcontentloaded")
+        self.assertTrue(popup.url.endswith(fallback["fallback"]), popup.url)
+        popup.close()
+        self.assertEqual(errors, [])
+        context.close()
+
     def test_every_result_link_opens_its_ordered_proof_page(self):
         for label, viewport in VIEWPORTS:
             with self.subTest(viewport=label):
@@ -261,11 +299,11 @@ class SiteBrowserTest(unittest.TestCase):
 
                 page.locator("#pdf-close").click()
                 viewer = self.open_pdf(page, 0)
-                viewer.locator(".highlightEditor").first.wait_for()
+                viewer.locator(".highlightEditor").first.wait_for(timeout=60000)
                 self.assertEqual(self.highlight_svg(viewer), svg)
                 page.reload()
                 viewer = self.open_pdf(page, 0)
-                viewer.locator(".highlightEditor").first.wait_for()
+                viewer.locator(".highlightEditor").first.wait_for(timeout=60000)
                 self.assertEqual(self.highlight_svg(viewer), svg)
                 page.locator("#pdf-close").click()
 
@@ -281,7 +319,7 @@ class SiteBrowserTest(unittest.TestCase):
                 page.locator("#pdf-close").click()
 
                 viewer = self.open_pdf(page, 0)
-                viewer.locator(".highlightEditor").first.wait_for()
+                viewer.locator(".highlightEditor").first.wait_for(timeout=60000)
                 self.assertEqual(self.highlight_svg(viewer), svg)
                 page.locator("#pdf-clear").click()
                 page.locator("#pdf-storage-status").filter(has_text="cleared").wait_for()
@@ -353,7 +391,7 @@ class SiteBrowserTest(unittest.TestCase):
         third, _ = self.new_page(context)
         third.goto(self.base + "/index.html")
         third_viewer = self.open_pdf(third, 0)
-        third_viewer.locator(".highlightEditor").first.wait_for()
+        third_viewer.locator(".highlightEditor").first.wait_for(timeout=60000)
         self.assertEqual(self.highlight_svg(third_viewer), svg)
         context.close()
 

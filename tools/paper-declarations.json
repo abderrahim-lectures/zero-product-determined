@@ -22,5 +22,6 @@
   "PaperAffineRankN11.lean::Zpd.PaperAffineRankN11.paper_thm_n11_main_of_cover_and_s2": {"slug": "zpd-affine-rank-n11", "label": "thm:n11-main"},
   "AffineRankN11NoS1.lean::ZpdAffineRank.N11.prop_no_s1_of_inputs": {"slug": "zpd-affine-rank-n11", "label": "prop:no-s1"},
   "AffineRankN11Corners.lean::ZpdAffineRank.N11.prop_no_cover_implies_cor_no_s0": {"slug": "zpd-affine-rank-n11", "label": "cor:no-s0"},
-  "PaperAffineRankMonomial.lean::ZpdAffineRank.Monomial.paper_monomial_main_final": {"slug": "zpd-affine-rank-monomial", "label": "thm:monomial-main"}
+  "PaperAffineRankMonomial.lean::ZpdAffineRank.Monomial.paper_monomial_main_final": {"slug": "zpd-affine-rank-monomial", "label": "thm:monomial-main"},
+  "Foundation.lean::Zpd.IsZPDAlgebra": {"slug": "zpd-char2-nonunital", "label": "def:zpd", "note": "Zero product determined: every bilinear functional that vanishes on zero products factors through multiplication."}
 }

@@ -1,0 +1,14 @@
+.paper-pdf-link {
+  display: inline-block;
+  z-index: 2;
+  background: rgba(7, 89, 133, 0);
+  border-bottom: 1px solid rgba(7, 89, 133, 0.45);
+  cursor: pointer;
+}
+
+.paper-pdf-link:hover,
+.paper-pdf-link:focus {
+  background: rgba(7, 89, 133, 0.12);
+  outline: 1px dotted currentColor;
+  outline-offset: 1px;
+}
