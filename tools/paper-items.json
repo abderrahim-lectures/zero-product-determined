@@ -1,0 +1,3188 @@
+{
+  "papers": [
+    {
+      "slug": "zpd-char2-nonunital",
+      "pdf": "zpd-char2-nonunital-v1.pdf",
+      "pdf_sha256": "aaf7ec16f2791ce195b347da694aa12dc686eb0663f1bd2db07a2a1b048084d9",
+      "tex_sha256": "a3251264d0c4d5f96597a71f66a570118d3b132f4d259a86e8b1f4161c7623e0",
+      "items": [
+        {
+          "label": "def:zpd",
+          "kind": "Definition",
+          "number": "1.1",
+          "page": 1
+        },
+        {
+          "label": "def:zlpd",
+          "kind": "Definition",
+          "number": "1.2",
+          "page": 2
+        },
+        {
+          "label": "def:zjpd",
+          "kind": "Definition",
+          "number": "1.3",
+          "page": 2
+        },
+        {
+          "label": "lem:char2-jordan-lie",
+          "kind": "Lemma",
+          "number": "2.1",
+          "page": 2
+        },
+        {
+          "label": "thm:comm-char2",
+          "kind": "Theorem",
+          "number": "2.2",
+          "page": 3
+        },
+        {
+          "label": "cor:dual-char2",
+          "kind": "Corollary",
+          "number": "2.3",
+          "page": 3
+        },
+        {
+          "label": "ex:39",
+          "kind": "Example",
+          "number": "2.4",
+          "page": 3
+        },
+        {
+          "label": "ex:313",
+          "kind": "Example",
+          "number": "2.5",
+          "page": 4
+        },
+        {
+          "label": "cor:217",
+          "kind": "Corollary",
+          "number": "2.6",
+          "page": 4
+        },
+        {
+          "label": "thm:matrix-char2",
+          "kind": "Theorem",
+          "number": "2.7",
+          "page": 4
+        },
+        {
+          "label": "rem:char2-incomparable",
+          "kind": "Remark",
+          "number": "2.8",
+          "page": 4
+        },
+        {
+          "label": "def:A",
+          "kind": "Definition",
+          "number": "3.1",
+          "page": 4
+        },
+        {
+          "label": "thm:nonunital-2d",
+          "kind": "Theorem",
+          "number": "3.2",
+          "page": 4
+        },
+        {
+          "label": "prop:upper-row-idempotent",
+          "kind": "Proposition",
+          "number": "3.3",
+          "page": 5
+        },
+        {
+          "label": "thm:315",
+          "kind": "Theorem",
+          "number": "3.4",
+          "page": 6
+        },
+        {
+          "label": "prop:unitization",
+          "kind": "Proposition",
+          "number": "3.5",
+          "page": 6
+        },
+        {
+          "label": "def:three-statements",
+          "kind": "Definition",
+          "number": "4.1",
+          "page": 6
+        },
+        {
+          "label": "thm:215",
+          "kind": "Theorem",
+          "number": "4.2",
+          "page": 7
+        },
+        {
+          "label": "thm:reduction",
+          "kind": "Theorem",
+          "number": "4.3",
+          "page": 7
+        },
+        {
+          "label": "cor:counterexample-reduction",
+          "kind": "Corollary",
+          "number": "4.4",
+          "page": 7
+        },
+        {
+          "label": "thm:227",
+          "kind": "Theorem",
+          "number": "4.5",
+          "page": 7
+        },
+        {
+          "label": "thm:jx",
+          "kind": "Theorem",
+          "number": "4.6",
+          "page": 7
+        },
+        {
+          "label": "cor:finite-dim",
+          "kind": "Corollary",
+          "number": "4.7",
+          "page": 8
+        },
+        {
+          "label": "rem:open-core",
+          "kind": "Remark",
+          "number": "4.8",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "slug": "zpd-lie-h2",
+      "pdf": "zpd-lie-h2-v1.pdf",
+      "pdf_sha256": "472d9b38e7161e8c36ab785d89d07abab6c584fad1573ba4a4c6d6ccbfcae248",
+      "tex_sha256": "3ffcc37675968607749b614f2aa1c3bf6fbe7b0dba45db443593246ca679c213",
+      "items": [
+        {
+          "label": "def:zpd",
+          "kind": "Definition",
+          "number": "1.1",
+          "page": 1
+        },
+        {
+          "label": "def:h2",
+          "kind": "Definition",
+          "number": "1.2",
+          "page": 1
+        },
+        {
+          "label": "rem:coboundary-cocycle",
+          "kind": "Remark",
+          "number": "1.3",
+          "page": 2
+        },
+        {
+          "label": "prop:abelian",
+          "kind": "Proposition",
+          "number": "2.1",
+          "page": 2
+        },
+        {
+          "label": "rem:abelian-separation",
+          "kind": "Remark",
+          "number": "2.2",
+          "page": 2
+        },
+        {
+          "label": "def:l4",
+          "kind": "Definition",
+          "number": "3.1",
+          "page": 3
+        },
+        {
+          "label": "prop:l4-h2",
+          "kind": "Proposition",
+          "number": "3.2",
+          "page": 3
+        },
+        {
+          "label": "lem:l4-commuting",
+          "kind": "Lemma",
+          "number": "3.3",
+          "page": 4
+        },
+        {
+          "label": "thm:l4-not-zpd",
+          "kind": "Theorem",
+          "number": "3.4",
+          "page": 4
+        },
+        {
+          "label": "rem:l4-separation",
+          "kind": "Remark",
+          "number": "3.5",
+          "page": 5
+        },
+        {
+          "label": "rem:independent",
+          "kind": "Remark",
+          "number": "3.6",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "slug": "zpd-nonunital-matrix",
+      "pdf": "zpd-nonunital-matrix-v2.pdf",
+      "pdf_sha256": "c86413eb1009f33ebbedc29e61cded19f379adad76e29332434e61c75ee0d92c",
+      "tex_sha256": "fef83dbc734ca560a5025c2acf7f4387c44d22a5432a55035b33dc6ce420951a",
+      "items": [
+        {
+          "label": "def:zpd",
+          "kind": "Definition",
+          "number": "1.1",
+          "page": 1
+        },
+        {
+          "label": "prop:tensor",
+          "kind": "Proposition",
+          "number": "1.2",
+          "page": 2
+        },
+        {
+          "label": "cor:217",
+          "kind": "Corollary",
+          "number": "1.3",
+          "page": 2
+        },
+        {
+          "label": "def:balanced",
+          "kind": "Definition",
+          "number": "1.4",
+          "page": 2
+        },
+        {
+          "label": "thm:gt38",
+          "kind": "Theorem",
+          "number": "1.5",
+          "page": 2
+        },
+        {
+          "label": "thm:rank-criterion",
+          "kind": "Theorem",
+          "number": "2.1",
+          "page": 3
+        },
+        {
+          "label": "cor:failure-certificate",
+          "kind": "Corollary",
+          "number": "2.2",
+          "page": 4
+        },
+        {
+          "label": "def:A",
+          "kind": "Definition",
+          "number": "3.1",
+          "page": 4
+        },
+        {
+          "label": "lem:rank",
+          "kind": "Lemma",
+          "number": "3.2",
+          "page": 5
+        },
+        {
+          "label": "thm:counterexample",
+          "kind": "Theorem",
+          "number": "3.3",
+          "page": 5
+        },
+        {
+          "label": "cor:dimension",
+          "kind": "Corollary",
+          "number": "3.4",
+          "page": 6
+        },
+        {
+          "label": "cor:tensor-rank",
+          "kind": "Corollary",
+          "number": "3.5",
+          "page": 6
+        },
+        {
+          "label": "cor:balanced-not-zpd",
+          "kind": "Corollary",
+          "number": "3.6",
+          "page": 6
+        },
+        {
+          "label": "cor:ideal-closure",
+          "kind": "Corollary",
+          "number": "4.1",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "slug": "zpd-minimal-nonunital",
+      "pdf": "zpd-minimal-nonunital-v2.pdf",
+      "pdf_sha256": "99fcfeb627c130249da6c59a4f6add2579aabacdaef76e65804aacb8aefc0d4c",
+      "tex_sha256": "0e63ed70caab82db0a711ebef64da9764719dd5d6552fa6725252c2fcac0054c",
+      "items": [
+        {
+          "label": "def:zpd",
+          "kind": "Definition",
+          "number": "1.1",
+          "page": 1
+        },
+        {
+          "label": "prop:tensor",
+          "kind": "Proposition",
+          "number": "1.2",
+          "page": 2
+        },
+        {
+          "label": "def:Rn",
+          "kind": "Definition",
+          "number": "1.3",
+          "page": 2
+        },
+        {
+          "label": "thm:recall-criterion",
+          "kind": "Theorem",
+          "number": "1.4",
+          "page": 2
+        },
+        {
+          "label": "thm:matrix-filtration",
+          "kind": "Theorem",
+          "number": "2.1",
+          "page": 3
+        },
+        {
+          "label": "cor:filtration-threshold",
+          "kind": "Corollary",
+          "number": "2.2",
+          "page": 3
+        },
+        {
+          "label": "thm:matrix-threshold",
+          "kind": "Theorem",
+          "number": "2.3",
+          "page": 3
+        },
+        {
+          "label": "thm:rubei",
+          "kind": "Theorem",
+          "number": "3.1",
+          "page": 4
+        },
+        {
+          "label": "thm:affine-rank",
+          "kind": "Theorem",
+          "number": "3.2",
+          "page": 4
+        },
+        {
+          "label": "lem:rank-recall",
+          "kind": "Lemma",
+          "number": "3.3",
+          "page": 5
+        },
+        {
+          "label": "thm:matrix-space",
+          "kind": "Theorem",
+          "number": "3.4",
+          "page": 5
+        },
+        {
+          "label": "thm:two-step",
+          "kind": "Theorem",
+          "number": "4.1",
+          "page": 6
+        },
+        {
+          "label": "cor:min-eight",
+          "kind": "Corollary",
+          "number": "4.2",
+          "page": 6
+        },
+        {
+          "label": "lem:peirce",
+          "kind": "Lemma",
+          "number": "4.3",
+          "page": 7
+        },
+        {
+          "label": "lem:peirce-defect",
+          "kind": "Lemma",
+          "number": "4.4",
+          "page": 8
+        },
+        {
+          "label": "lem:nilpotent-corners",
+          "kind": "Lemma",
+          "number": "4.5",
+          "page": 8
+        },
+        {
+          "label": "lem:no-idempotent",
+          "kind": "Lemma",
+          "number": "4.6",
+          "page": 9
+        },
+        {
+          "label": "thm:general-bounds",
+          "kind": "Theorem",
+          "number": "4.7",
+          "page": 9
+        },
+        {
+          "label": "lem:nilpotent-gen",
+          "kind": "Lemma",
+          "number": "4.10",
+          "page": 10
+        },
+        {
+          "label": "cor:two-gen",
+          "kind": "Corollary",
+          "number": "4.11",
+          "page": 10
+        },
+        {
+          "label": "thm:gen-rank",
+          "kind": "Theorem",
+          "number": "4.8",
+          "page": 10
+        },
+        {
+          "label": "cor:nzero-gen",
+          "kind": "Corollary",
+          "number": "4.9",
+          "page": 10
+        },
+        {
+          "label": "cor:two-gen-zpd",
+          "kind": "Corollary",
+          "number": "4.12",
+          "page": 11
+        },
+        {
+          "label": "thm:dmin-eight",
+          "kind": "Theorem",
+          "number": "4.13",
+          "page": 11
+        },
+        {
+          "label": "rem:certificates",
+          "kind": "Remark",
+          "number": "5.1",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "slug": "zpd-truncated-cycle",
+      "pdf": "zpd-truncated-cycle-v1.pdf",
+      "pdf_sha256": "cbcfaa6f4b4c41d766c804d087455c97fa7f599183ba3f4775aecf2de49db59e",
+      "tex_sha256": "9960577d69aef575b035645a677d6164a612744a73ff932bf81591feaa410568",
+      "items": [
+        {
+          "label": "def:zpd",
+          "kind": "Definition",
+          "number": "1.1",
+          "page": 1
+        },
+        {
+          "label": "def:2zpd",
+          "kind": "Definition",
+          "number": "1.2",
+          "page": 1
+        },
+        {
+          "label": "prop:recall-zpd-tensor",
+          "kind": "Proposition",
+          "number": "2.1",
+          "page": 2
+        },
+        {
+          "label": "lem:tensor-criterion",
+          "kind": "Lemma",
+          "number": "2.2",
+          "page": 3
+        },
+        {
+          "label": "thm:recall-idempotent-zpd",
+          "kind": "Theorem",
+          "number": "2.3",
+          "page": 3
+        },
+        {
+          "label": "def:Bq",
+          "kind": "Definition",
+          "number": "3.1",
+          "page": 3
+        },
+        {
+          "label": "lem:bq-structure",
+          "kind": "Lemma",
+          "number": "3.2",
+          "page": 4
+        },
+        {
+          "label": "lem:bq-idempotent-generated",
+          "kind": "Lemma",
+          "number": "3.3",
+          "page": 4
+        },
+        {
+          "label": "thm:bq-zpd",
+          "kind": "Theorem",
+          "number": "3.4",
+          "page": 5
+        },
+        {
+          "label": "lem:block-encoding",
+          "kind": "Lemma",
+          "number": "4.1",
+          "page": 6
+        },
+        {
+          "label": "lem:upper-idempotent",
+          "kind": "Lemma",
+          "number": "4.2",
+          "page": 7
+        },
+        {
+          "label": "thm:phi-vanishes",
+          "kind": "Theorem",
+          "number": "4.3",
+          "page": 7
+        },
+        {
+          "label": "prop:witness",
+          "kind": "Proposition",
+          "number": "5.1",
+          "page": 8
+        },
+        {
+          "label": "cor:bq-not-2zpd",
+          "kind": "Corollary",
+          "number": "5.2",
+          "page": 9
+        },
+        {
+          "label": "prop:multiplication",
+          "kind": "Proposition",
+          "number": "6.1",
+          "page": 9
+        },
+        {
+          "label": "prop:rank-t",
+          "kind": "Proposition",
+          "number": "6.2",
+          "page": 9
+        },
+        {
+          "label": "prop:w0-bound",
+          "kind": "Proposition",
+          "number": "6.3",
+          "page": 10
+        },
+        {
+          "label": "thm:exact-ranks",
+          "kind": "Theorem",
+          "number": "7.1",
+          "page": 11
+        },
+        {
+          "label": "rem:defect-scope",
+          "kind": "Remark",
+          "number": "7.2",
+          "page": 11
+        },
+        {
+          "label": "rem:certificates",
+          "kind": "Remark",
+          "number": "8.1",
+          "page": 12
+        }
+      ]
+    },
+    {
+      "slug": "zpd-nullstellensatz-m2",
+      "pdf": "zpd-nullstellensatz-m2-v3.pdf",
+      "pdf_sha256": "293ec3145b136953c11d82185897f96e4fb62785462beb78882898833b935450",
+      "tex_sha256": "098b71ffb2b3305a61e05fa6203e63ff1db5fcf35d9c7c175870654e04245f38",
+      "items": [
+        {
+          "label": "def:pi",
+          "kind": "Definition",
+          "number": "1.1",
+          "page": 2
+        },
+        {
+          "label": "thm:source",
+          "kind": "Theorem",
+          "number": "1.2",
+          "page": 2
+        },
+        {
+          "label": "rem:direction",
+          "kind": "Remark",
+          "number": "1.3",
+          "page": 2
+        },
+        {
+          "label": "def:N",
+          "kind": "Definition",
+          "number": "1.4",
+          "page": 2
+        },
+        {
+          "label": "lem:proportionality",
+          "kind": "Lemma",
+          "number": "2.1",
+          "page": 3
+        },
+        {
+          "label": "lem:pi23",
+          "kind": "Lemma",
+          "number": "2.2",
+          "page": 3
+        },
+        {
+          "label": "cor:pi23",
+          "kind": "Corollary",
+          "number": "2.3",
+          "page": 3
+        },
+        {
+          "label": "lem:adjacent",
+          "kind": "Lemma",
+          "number": "2.4",
+          "page": 4
+        },
+        {
+          "label": "lem:bridge",
+          "kind": "Lemma",
+          "number": "2.5",
+          "page": 4
+        },
+        {
+          "label": "lem:opposite",
+          "kind": "Lemma",
+          "number": "2.6",
+          "page": 4
+        },
+        {
+          "label": "thm:m3",
+          "kind": "Theorem",
+          "number": "2.7",
+          "page": 5
+        },
+        {
+          "label": "lem:bilinear",
+          "kind": "Lemma",
+          "number": "3.1",
+          "page": 5
+        },
+        {
+          "label": "lem:plane",
+          "kind": "Lemma",
+          "number": "3.2",
+          "page": 6
+        },
+        {
+          "label": "prop:constraints",
+          "kind": "Proposition",
+          "number": "3.3",
+          "page": 7
+        },
+        {
+          "label": "lem:lieplane",
+          "kind": "Lemma",
+          "number": "3.4",
+          "page": 7
+        },
+        {
+          "label": "ex:pi2",
+          "kind": "Example",
+          "number": "4.1",
+          "page": 8
+        },
+        {
+          "label": "lem:degree-two",
+          "kind": "Lemma",
+          "number": "4.2",
+          "page": 8
+        },
+        {
+          "label": "lem:pi24",
+          "kind": "Lemma",
+          "number": "4.3",
+          "page": 8
+        },
+        {
+          "label": "thm:sharp",
+          "kind": "Theorem",
+          "number": "4.4",
+          "page": 9
+        },
+        {
+          "label": "prop:pair",
+          "kind": "Proposition",
+          "number": "4.5",
+          "page": 9
+        },
+        {
+          "label": "lem:embedding",
+          "kind": "Lemma",
+          "number": "5.1",
+          "page": 10
+        },
+        {
+          "label": "cor:embedding-zero",
+          "kind": "Corollary",
+          "number": "5.2",
+          "page": 10
+        },
+        {
+          "label": "thm:all-d-m3",
+          "kind": "Theorem",
+          "number": "5.3",
+          "page": 10
+        },
+        {
+          "label": "cor:all-d-pi",
+          "kind": "Corollary",
+          "number": "5.4",
+          "page": 10
+        },
+        {
+          "label": "cor:all-d-n4",
+          "kind": "Corollary",
+          "number": "5.5",
+          "page": 10
+        },
+        {
+          "label": "lem:pi34-zero",
+          "kind": "Lemma",
+          "number": "6.1",
+          "page": 11
+        },
+        {
+          "label": "prop:no-lift",
+          "kind": "Proposition",
+          "number": "6.2",
+          "page": 11
+        },
+        {
+          "label": "rem:certificates",
+          "kind": "Remark",
+          "number": "7.1",
+          "page": 12
+        }
+      ]
+    },
+    {
+      "slug": "zpd-affine-rank-dim7",
+      "pdf": "zpd-affine-rank-dim7-v2.pdf",
+      "pdf_sha256": "44216805a4c0f8fc8353a244bb164168332bf00b5f2ed177219685bebc366c23",
+      "tex_sha256": "ea043c4734d7a95e901f4a4e90adf82f03558cb965b38455775c80c2f58644e5",
+      "items": [
+        {
+          "label": "def:zpd",
+          "kind": "Definition",
+          "number": "1.1",
+          "page": 1
+        },
+        {
+          "label": "def:decomposition",
+          "kind": "Definition",
+          "number": "1.2",
+          "page": 2
+        },
+        {
+          "label": "lem:left-right",
+          "kind": "Lemma",
+          "number": "2.1",
+          "page": 3
+        },
+        {
+          "label": "lem:affine-fibre",
+          "kind": "Lemma",
+          "number": "2.2",
+          "page": 3
+        },
+        {
+          "label": "thm:nonnilpotent",
+          "kind": "Theorem",
+          "number": "4.1",
+          "page": 3
+        },
+        {
+          "label": "def:eight-classes",
+          "kind": "Definition",
+          "number": "4.2",
+          "page": 6
+        },
+        {
+          "label": "lem:nilpotent-annihilator",
+          "kind": "Lemma",
+          "number": "5.1",
+          "page": 6
+        },
+        {
+          "label": "lem:graded-dimension",
+          "kind": "Lemma",
+          "number": "5.2",
+          "page": 7
+        },
+        {
+          "label": "lem:nilpotent-model",
+          "kind": "Lemma",
+          "number": "5.3",
+          "page": 8
+        },
+        {
+          "label": "thm:nilpotent",
+          "kind": "Theorem",
+          "number": "5.4",
+          "page": 9
+        },
+        {
+          "label": "thm:kernels",
+          "kind": "Theorem",
+          "number": "6.1",
+          "page": 10
+        },
+        {
+          "label": "lem:lower-A",
+          "kind": "Lemma",
+          "number": "7.1",
+          "page": 12
+        },
+        {
+          "label": "lem:lower-Ap",
+          "kind": "Lemma",
+          "number": "7.2",
+          "page": 12
+        },
+        {
+          "label": "lem:lower-B",
+          "kind": "Lemma",
+          "number": "7.3",
+          "page": 12
+        },
+        {
+          "label": "lem:lower-C",
+          "kind": "Lemma",
+          "number": "7.4",
+          "page": 13
+        },
+        {
+          "label": "lem:sparse",
+          "kind": "Lemma",
+          "number": "8.1",
+          "page": 13
+        },
+        {
+          "label": "thm:typeA",
+          "kind": "Theorem",
+          "number": "8.2",
+          "page": 14
+        },
+        {
+          "label": "lem:reciprocal",
+          "kind": "Lemma",
+          "number": "8.3",
+          "page": 14
+        },
+        {
+          "label": "thm:typeB",
+          "kind": "Theorem",
+          "number": "8.4",
+          "page": 15
+        },
+        {
+          "label": "thm:typeC",
+          "kind": "Theorem",
+          "number": "8.5",
+          "page": 16
+        },
+        {
+          "label": "thm:main",
+          "kind": "Theorem",
+          "number": "9.1",
+          "page": 18
+        },
+        {
+          "label": "prop:independence",
+          "kind": "Proposition",
+          "number": "9.2",
+          "page": 18
+        },
+        {
+          "label": "rem:certificates",
+          "kind": "Remark",
+          "number": "10.1",
+          "page": 19
+        }
+      ]
+    },
+    {
+      "slug": "zpd-nullstellensatz-m3-d5",
+      "pdf": "zpd-nullstellensatz-m3-d5-v1.pdf",
+      "pdf_sha256": "25c1cb28e0dec20903c94c32d60c9f2c28b60108f59a72e47f27bba01b288511",
+      "tex_sha256": "c6d06e75432d4df7d57e5d7f2a80f8aef03615c95fb6c8be0c6e7c9e6e018407",
+      "items": [
+        {
+          "label": "def:pi",
+          "kind": "Definition",
+          "number": "1.1",
+          "page": 2
+        },
+        {
+          "label": "def:nullstellensatz",
+          "kind": "Definition",
+          "number": "1.2",
+          "page": 2
+        },
+        {
+          "label": "lem:unit-product",
+          "kind": "Lemma",
+          "number": "2.1",
+          "page": 2
+        },
+        {
+          "label": "lem:chain",
+          "kind": "Lemma",
+          "number": "2.2",
+          "page": 3
+        },
+        {
+          "label": "prop:isolating",
+          "kind": "Proposition",
+          "number": "2.3",
+          "page": 3
+        },
+        {
+          "label": "thm:support-inclusion",
+          "kind": "Theorem",
+          "number": "3.1",
+          "page": 4
+        },
+        {
+          "label": "cor:pi35",
+          "kind": "Corollary",
+          "number": "3.2",
+          "page": 4
+        },
+        {
+          "label": "thm:support-zero",
+          "kind": "Theorem",
+          "number": "3.3",
+          "page": 4
+        },
+        {
+          "label": "thm:support-one",
+          "kind": "Theorem",
+          "number": "3.4",
+          "page": 4
+        },
+        {
+          "label": "rem:certificates",
+          "kind": "Remark",
+          "number": "4.1",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "slug": "zpd-dim8-nonsplit",
+      "pdf": "zpd-dim8-nonsplit-v2.pdf",
+      "pdf_sha256": "9f9a0a166defcb27edef2039cb5d721dc2321d747fa493822ad243e7e81d1e24",
+      "tex_sha256": "87abaf1b8d87c5252278a2620730ab8a3f895fdc791d4bdda0041800bc1de14c",
+      "items": [
+        {
+          "label": "def:zpd",
+          "kind": "Definition",
+          "number": "1.1",
+          "page": 1
+        },
+        {
+          "label": "def:2zpd",
+          "kind": "Definition",
+          "number": "1.2",
+          "page": 2
+        },
+        {
+          "label": "thm:idempotent-zpd",
+          "kind": "Theorem",
+          "number": "1.3",
+          "page": 2
+        },
+        {
+          "label": "thm:finite-idempotent",
+          "kind": "Theorem",
+          "number": "1.4",
+          "page": 2
+        },
+        {
+          "label": "thm:quotient-zpd",
+          "kind": "Corollary",
+          "number": "1.5",
+          "page": 2
+        },
+        {
+          "label": "thm:product-2zpd",
+          "kind": "Proposition",
+          "number": "1.6",
+          "page": 2
+        },
+        {
+          "label": "lem:quotient-semisimple",
+          "kind": "Lemma",
+          "number": "1.10",
+          "page": 3
+        },
+        {
+          "label": "thm:wedderburn-malcev",
+          "kind": "Theorem",
+          "number": "1.11",
+          "page": 3
+        },
+        {
+          "label": "thm:simple-separable",
+          "kind": "Theorem",
+          "number": "1.7",
+          "page": 3
+        },
+        {
+          "label": "thm:wedderburn-artin",
+          "kind": "Theorem",
+          "number": "1.8",
+          "page": 3
+        },
+        {
+          "label": "thm:radical-nilpotent",
+          "kind": "Proposition",
+          "number": "1.9",
+          "page": 3
+        },
+        {
+          "label": "lem:rank-identity",
+          "kind": "Lemma",
+          "number": "2.1",
+          "page": 3
+        },
+        {
+          "label": "lem:two-sided-criterion",
+          "kind": "Lemma",
+          "number": "2.2",
+          "page": 4
+        },
+        {
+          "label": "lem:local-zpd",
+          "kind": "Lemma",
+          "number": "2.3",
+          "page": 4
+        },
+        {
+          "label": "lem:quadratic",
+          "kind": "Lemma",
+          "number": "2.4",
+          "page": 4
+        },
+        {
+          "label": "lem:loop",
+          "kind": "Lemma",
+          "number": "2.5",
+          "page": 5
+        },
+        {
+          "label": "lem:mixed-pair",
+          "kind": "Lemma",
+          "number": "2.6",
+          "page": 5
+        },
+        {
+          "label": "prop:simple",
+          "kind": "Proposition",
+          "number": "3.1",
+          "page": 7
+        },
+        {
+          "label": "prop:blocks",
+          "kind": "Proposition",
+          "number": "3.2",
+          "page": 8
+        },
+        {
+          "label": "thm:main-census",
+          "kind": "Theorem",
+          "number": "3.3",
+          "page": 10
+        },
+        {
+          "label": "cor:counts",
+          "kind": "Corollary",
+          "number": "3.4",
+          "page": 10
+        },
+        {
+          "label": "cor:examples",
+          "kind": "Corollary",
+          "number": "3.5",
+          "page": 11
+        },
+        {
+          "label": "thm:d8",
+          "kind": "Theorem",
+          "number": "4.1",
+          "page": 11
+        },
+        {
+          "label": "thm:qd",
+          "kind": "Theorem",
+          "number": "4.2",
+          "page": 13
+        },
+        {
+          "label": "rem:char",
+          "kind": "Remark",
+          "number": "4.3",
+          "page": 15
+        },
+        {
+          "label": "rem:certificates",
+          "kind": "Remark",
+          "number": "5.1",
+          "page": 16
+        }
+      ]
+    },
+    {
+      "slug": "zpd-fzpd-m2",
+      "pdf": "zpd-fzpd-m2-v3.pdf",
+      "pdf_sha256": "18f252ec995d1a282457ee09b5aa75525a5356feeeebd0b0cf13ccf979676fc4",
+      "tex_sha256": "542382df2ae64d0b93dc394a430b5b52b9ecef6786c656b6b2e817503146c8d5",
+      "items": [
+        {
+          "label": "def:fzpd",
+          "kind": "Definition",
+          "number": "1.1",
+          "page": 2
+        },
+        {
+          "label": "lem:rank-criterion",
+          "kind": "Lemma",
+          "number": "2.1",
+          "page": 3
+        },
+        {
+          "label": "lem:image-rank",
+          "kind": "Lemma",
+          "number": "2.2",
+          "page": 3
+        },
+        {
+          "label": "lem:monotonicity",
+          "kind": "Lemma",
+          "number": "2.3",
+          "page": 4
+        },
+        {
+          "label": "lem:symmetry",
+          "kind": "Lemma",
+          "number": "2.4",
+          "page": 4
+        },
+        {
+          "label": "prop:orbit-deg3",
+          "kind": "Proposition",
+          "number": "2.5",
+          "page": 4
+        },
+        {
+          "label": "lem:recall-pi24",
+          "kind": "Lemma",
+          "number": "2.6",
+          "page": 5
+        },
+        {
+          "label": "prop:orbit-deg4",
+          "kind": "Proposition",
+          "number": "2.7",
+          "page": 5
+        },
+        {
+          "label": "thm:char2-family",
+          "kind": "Theorem",
+          "number": "3.1",
+          "page": 5
+        },
+        {
+          "label": "thm:lie-plane",
+          "kind": "Theorem",
+          "number": "3.2",
+          "page": 6
+        },
+        {
+          "label": "cor:lie-count",
+          "kind": "Corollary",
+          "number": "3.3",
+          "page": 6
+        },
+        {
+          "label": "thm:f2-deg3",
+          "kind": "Theorem",
+          "number": "3.4",
+          "page": 7
+        },
+        {
+          "label": "prop:f2-extend",
+          "kind": "Proposition",
+          "number": "3.5",
+          "page": 7
+        },
+        {
+          "label": "thm:small-fields-deg3",
+          "kind": "Theorem",
+          "number": "3.6",
+          "page": 7
+        },
+        {
+          "label": "thm:squarefree",
+          "kind": "Theorem",
+          "number": "3.7",
+          "page": 8
+        },
+        {
+          "label": "lem:trace-identity",
+          "kind": "Lemma",
+          "number": "4.1",
+          "page": 8
+        },
+        {
+          "label": "lem:orth-triple",
+          "kind": "Lemma",
+          "number": "4.2",
+          "page": 9
+        },
+        {
+          "label": "lem:F0-form",
+          "kind": "Lemma",
+          "number": "4.3",
+          "page": 9
+        },
+        {
+          "label": "prop:trace-zero-odd",
+          "kind": "Proposition",
+          "number": "4.4",
+          "page": 9
+        },
+        {
+          "label": "prop:trace-zero-char2",
+          "kind": "Proposition",
+          "number": "4.5",
+          "page": 10
+        },
+        {
+          "label": "lem:word-space",
+          "kind": "Lemma",
+          "number": "5.1",
+          "page": 11
+        },
+        {
+          "label": "lem:diagonal-slices",
+          "kind": "Lemma",
+          "number": "5.2",
+          "page": 11
+        },
+        {
+          "label": "lem:intersection",
+          "kind": "Lemma",
+          "number": "5.3",
+          "page": 12
+        },
+        {
+          "label": "thm:theoremB",
+          "kind": "Theorem",
+          "number": "5.4",
+          "page": 12
+        },
+        {
+          "label": "cor:theoremB-consequence",
+          "kind": "Corollary",
+          "number": "5.5",
+          "page": 12
+        },
+        {
+          "label": "thm:zero-trace-pair",
+          "kind": "Theorem",
+          "number": "5.6",
+          "page": 13
+        },
+        {
+          "label": "cor:positive-odd",
+          "kind": "Corollary",
+          "number": "5.7",
+          "page": 14
+        },
+        {
+          "label": "prop:char3-all",
+          "kind": "Proposition",
+          "number": "6.1",
+          "page": 14
+        },
+        {
+          "label": "lem:char2-quotient",
+          "kind": "Lemma",
+          "number": "7.1",
+          "page": 15
+        },
+        {
+          "label": "cor:char2-invariant",
+          "kind": "Corollary",
+          "number": "7.2",
+          "page": 15
+        },
+        {
+          "label": "prop:char2-all",
+          "kind": "Proposition",
+          "number": "7.3",
+          "page": 16
+        },
+        {
+          "label": "thm:uniform-deg3",
+          "kind": "Theorem",
+          "number": "7.4",
+          "page": 16
+        },
+        {
+          "label": "thm:f2-deg4",
+          "kind": "Theorem",
+          "number": "8.1",
+          "page": 17
+        },
+        {
+          "label": "prop:s4plus",
+          "kind": "Proposition",
+          "number": "8.2",
+          "page": 18
+        },
+        {
+          "label": "thm:f4-lift",
+          "kind": "Theorem",
+          "number": "8.3",
+          "page": 18
+        },
+        {
+          "label": "prop:examples-f3",
+          "kind": "Proposition",
+          "number": "8.4",
+          "page": 18
+        },
+        {
+          "label": "prop:examples-f4",
+          "kind": "Proposition",
+          "number": "8.5",
+          "page": 19
+        },
+        {
+          "label": "lem:v0-dim",
+          "kind": "Lemma",
+          "number": "8.6",
+          "page": 19
+        },
+        {
+          "label": "lem:v0-criterion",
+          "kind": "Lemma",
+          "number": "8.7",
+          "page": 19
+        },
+        {
+          "label": "thm:v0-f3",
+          "kind": "Theorem",
+          "number": "8.8",
+          "page": 19
+        },
+        {
+          "label": "thm:support3-f3",
+          "kind": "Theorem",
+          "number": "8.10",
+          "page": 20
+        },
+        {
+          "label": "thm:v0-f4",
+          "kind": "Theorem",
+          "number": "8.9",
+          "page": 20
+        },
+        {
+          "label": "thm:support4-f3",
+          "kind": "Theorem",
+          "number": "8.11",
+          "page": 21
+        },
+        {
+          "label": "lem:deg4-trace-equiv",
+          "kind": "Lemma",
+          "number": "9.1",
+          "page": 21
+        },
+        {
+          "label": "lem:deg4-scalar",
+          "kind": "Lemma",
+          "number": "9.2",
+          "page": 21
+        },
+        {
+          "label": "cor:deg4-rf4",
+          "kind": "Corollary",
+          "number": "9.3",
+          "page": 22
+        },
+        {
+          "label": "lem:deg3-negative-sum",
+          "kind": "Lemma",
+          "number": "9.4",
+          "page": 22
+        },
+        {
+          "label": "lem:slice-positivity",
+          "kind": "Lemma",
+          "number": "9.5",
+          "page": 22
+        },
+        {
+          "label": "lem:slice-agreement",
+          "kind": "Lemma",
+          "number": "9.6",
+          "page": 22
+        },
+        {
+          "label": "prop:core-not-enough",
+          "kind": "Proposition",
+          "number": "9.10",
+          "page": 23
+        },
+        {
+          "label": "thm:core-reduction",
+          "kind": "Theorem",
+          "number": "9.7",
+          "page": 23
+        },
+        {
+          "label": "thm:f2-trace-zero",
+          "kind": "Theorem",
+          "number": "9.8",
+          "page": 23
+        },
+        {
+          "label": "cor:f2-trace-extension",
+          "kind": "Corollary",
+          "number": "9.9",
+          "page": 23
+        },
+        {
+          "label": "thm:deg4-squarefree",
+          "kind": "Theorem",
+          "number": "10.1",
+          "page": 24
+        },
+        {
+          "label": "def:regular-zero",
+          "kind": "Definition",
+          "number": "10.2",
+          "page": 24
+        },
+        {
+          "label": "thm:deg4-regular-zero",
+          "kind": "Theorem",
+          "number": "10.3",
+          "page": 25
+        },
+        {
+          "label": "cor:deg4-regular-zero-positive",
+          "kind": "Corollary",
+          "number": "10.4",
+          "page": 25
+        },
+        {
+          "label": "rem:certificates",
+          "kind": "Remark",
+          "number": "11.1",
+          "page": 26
+        }
+      ]
+    },
+    {
+      "slug": "zpd-affine-rank-a5",
+      "pdf": "zpd-affine-rank-a5-v1.pdf",
+      "pdf_sha256": "fea2fcab63fbe94dbaff9ced87654c70f715c1b03834771f56ef56576d5ac9d0",
+      "tex_sha256": "968fdaa737be064183d1f38f1d9dfa103176660fb280e5b0a478178483846ac8",
+      "items": [
+        {
+          "label": "def:zpd",
+          "kind": "Definition",
+          "number": "1.1",
+          "page": 1
+        },
+        {
+          "label": "def:a5",
+          "kind": "Definition",
+          "number": "1.2",
+          "page": 2
+        },
+        {
+          "label": "thm:affine-rank-bound",
+          "kind": "Theorem",
+          "number": "2.1",
+          "page": 2
+        },
+        {
+          "label": "lem:a5-structure",
+          "kind": "Lemma",
+          "number": "2.2",
+          "page": 3
+        },
+        {
+          "label": "lem:a5-kernel",
+          "kind": "Lemma",
+          "number": "2.3",
+          "page": 3
+        },
+        {
+          "label": "lem:codim-reduction",
+          "kind": "Lemma",
+          "number": "2.4",
+          "page": 4
+        },
+        {
+          "label": "thm:lower",
+          "kind": "Theorem",
+          "number": "3.1",
+          "page": 4
+        },
+        {
+          "label": "lem:rank-one-fibre",
+          "kind": "Lemma",
+          "number": "4.1",
+          "page": 5
+        },
+        {
+          "label": "prop:reduction",
+          "kind": "Proposition",
+          "number": "4.2",
+          "page": 5
+        },
+        {
+          "label": "lem:no-rank-one-slice",
+          "kind": "Lemma",
+          "number": "4.3",
+          "page": 6
+        },
+        {
+          "label": "thm:no-s2",
+          "kind": "Theorem",
+          "number": "4.4",
+          "page": 6
+        },
+        {
+          "label": "lem:Etau",
+          "kind": "Lemma",
+          "number": "4.5",
+          "page": 6
+        },
+        {
+          "label": "thm:no-s1",
+          "kind": "Theorem",
+          "number": "4.6",
+          "page": 7
+        },
+        {
+          "label": "thm:no-s0",
+          "kind": "Theorem",
+          "number": "4.7",
+          "page": 8
+        },
+        {
+          "label": "thm:a5-main",
+          "kind": "Theorem",
+          "number": "5.1",
+          "page": 8
+        },
+        {
+          "label": "rem:a5-repro",
+          "kind": "Remark",
+          "number": "6.1",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "slug": "zpd-affine-rank-a4",
+      "pdf": "zpd-affine-rank-a4-v3.pdf",
+      "pdf_sha256": "7d2b46661e15a8a7599899c36bdd8b512ceecdac4adc59634f0d2bb0b0a77e31",
+      "tex_sha256": "ab651aa40b386446990269d4399d90923afe5c45f276decde62f87f20e0ce893",
+      "items": [
+        {
+          "label": "def:zpd",
+          "kind": "Definition",
+          "number": "1.1",
+          "page": 1
+        },
+        {
+          "label": "def:m",
+          "kind": "Definition",
+          "number": "1.2",
+          "page": 2
+        },
+        {
+          "label": "def:a3a4",
+          "kind": "Definition",
+          "number": "1.3",
+          "page": 2
+        },
+        {
+          "label": "def:kernels",
+          "kind": "Definition",
+          "number": "1.4",
+          "page": 2
+        },
+        {
+          "label": "lem:affine-fibre",
+          "kind": "Lemma",
+          "number": "2.1",
+          "page": 3
+        },
+        {
+          "label": "thm:affine-rank-bound",
+          "kind": "Theorem",
+          "number": "2.2",
+          "page": 3
+        },
+        {
+          "label": "lem:lower",
+          "kind": "Lemma",
+          "number": "2.3",
+          "page": 4
+        },
+        {
+          "label": "lem:rank-one-fibre",
+          "kind": "Lemma",
+          "number": "2.4",
+          "page": 4
+        },
+        {
+          "label": "lem:rank-one-bases",
+          "kind": "Lemma",
+          "number": "3.1",
+          "page": 5
+        },
+        {
+          "label": "thm:pair-dichotomy",
+          "kind": "Theorem",
+          "number": "3.2",
+          "page": 5
+        },
+        {
+          "label": "lem:outside-line",
+          "kind": "Lemma",
+          "number": "4.1",
+          "page": 6
+        },
+        {
+          "label": "lem:slice-reduction",
+          "kind": "Lemma",
+          "number": "5.1",
+          "page": 10
+        },
+        {
+          "label": "prop:no-s2",
+          "kind": "Proposition",
+          "number": "5.2",
+          "page": 10
+        },
+        {
+          "label": "thm:no-s1",
+          "kind": "Theorem",
+          "number": "5.3",
+          "page": 10
+        },
+        {
+          "label": "lem:rank-one-plane",
+          "kind": "Lemma",
+          "number": "6.1",
+          "page": 11
+        },
+        {
+          "label": "lem:rank-one-two-space",
+          "kind": "Lemma",
+          "number": "6.2",
+          "page": 11
+        },
+        {
+          "label": "thm:a4-s0",
+          "kind": "Theorem",
+          "number": "6.3",
+          "page": 11
+        },
+        {
+          "label": "lem:a3-avoid",
+          "kind": "Lemma",
+          "number": "7.1",
+          "page": 13
+        },
+        {
+          "label": "lem:a3-group",
+          "kind": "Lemma",
+          "number": "7.2",
+          "page": 14
+        },
+        {
+          "label": "thm:borel-fixed",
+          "kind": "Theorem",
+          "number": "7.3",
+          "page": 14
+        },
+        {
+          "label": "thm:a3-s0-infinite",
+          "kind": "Theorem",
+          "number": "7.4",
+          "page": 14
+        },
+        {
+          "label": "thm:seguins-equality",
+          "kind": "Theorem",
+          "number": "8.1",
+          "page": 15
+        },
+        {
+          "label": "lem:a3-caseB",
+          "kind": "Lemma",
+          "number": "8.2",
+          "page": 15
+        },
+        {
+          "label": "thm:a3-s0-small",
+          "kind": "Theorem",
+          "number": "8.3",
+          "page": 16
+        },
+        {
+          "label": "prop:a3-finite-reduction",
+          "kind": "Proposition",
+          "number": "8.4",
+          "page": 16
+        },
+        {
+          "label": "lem:lift-rank-two",
+          "kind": "Lemma",
+          "number": "9.1",
+          "page": 17
+        },
+        {
+          "label": "lem:allbad-Z",
+          "kind": "Lemma",
+          "number": "9.2",
+          "page": 17
+        },
+        {
+          "label": "thm:rational-hit",
+          "kind": "Theorem",
+          "number": "9.3",
+          "page": 18
+        },
+        {
+          "label": "cor:a3-all-fields",
+          "kind": "Corollary",
+          "number": "9.5",
+          "page": 21
+        },
+        {
+          "label": "lem:upper-41",
+          "kind": "Lemma",
+          "number": "10.1",
+          "page": 22
+        },
+        {
+          "label": "cor:upper-41",
+          "kind": "Corollary",
+          "number": "10.2",
+          "page": 22
+        },
+        {
+          "label": "thm:main-a4",
+          "kind": "Theorem",
+          "number": "10.3",
+          "page": 22
+        },
+        {
+          "label": "rem:open-a3",
+          "kind": "Remark",
+          "number": "10.4",
+          "page": 23
+        },
+        {
+          "label": "rem:certificates",
+          "kind": "Remark",
+          "number": "11.1",
+          "page": 23
+        }
+      ]
+    },
+    {
+      "slug": "zpd-affine-rank-n11",
+      "pdf": "zpd-affine-rank-n11-v2.pdf",
+      "pdf_sha256": "30369165f151b7bd8c5159a9b5695631317605755d6478824bc16075a3d82908",
+      "tex_sha256": "f8dba98262f9f85a977cf6aff89469b10a75a07c524d574ff81a60765650c77c",
+      "items": [
+        {
+          "label": "def:zpd",
+          "kind": "Definition",
+          "number": "1.1",
+          "page": 1
+        },
+        {
+          "label": "def:m",
+          "kind": "Definition",
+          "number": "1.2",
+          "page": 2
+        },
+        {
+          "label": "def:n11",
+          "kind": "Definition",
+          "number": "1.3",
+          "page": 2
+        },
+        {
+          "label": "lem:affine-fibre",
+          "kind": "Lemma",
+          "number": "2.1",
+          "page": 2
+        },
+        {
+          "label": "lem:kernel",
+          "kind": "Lemma",
+          "number": "2.2",
+          "page": 2
+        },
+        {
+          "label": "lem:lower",
+          "kind": "Lemma",
+          "number": "2.3",
+          "page": 3
+        },
+        {
+          "label": "lem:s3",
+          "kind": "Lemma",
+          "number": "3.1",
+          "page": 4
+        },
+        {
+          "label": "lem:kappa-128",
+          "kind": "Lemma",
+          "number": "4.1",
+          "page": 4
+        },
+        {
+          "label": "lem:highkill",
+          "kind": "Lemma",
+          "number": "4.2",
+          "page": 5
+        },
+        {
+          "label": "prop:no-cover",
+          "kind": "Proposition",
+          "number": "4.3",
+          "page": 5
+        },
+        {
+          "label": "cor:no-s0",
+          "kind": "Corollary",
+          "number": "4.4",
+          "page": 5
+        },
+        {
+          "label": "prop:no-s1",
+          "kind": "Proposition",
+          "number": "5.1",
+          "page": 6
+        },
+        {
+          "label": "lem:s1-rank-one",
+          "kind": "Lemma",
+          "number": "5.2",
+          "page": 6
+        },
+        {
+          "label": "prop:no-s2",
+          "kind": "Proposition",
+          "number": "6.1",
+          "page": 7
+        },
+        {
+          "label": "lem:s2-rank-one",
+          "kind": "Lemma",
+          "number": "6.2",
+          "page": 7
+        },
+        {
+          "label": "lem:exceptions",
+          "kind": "Lemma",
+          "number": "6.3",
+          "page": 8
+        },
+        {
+          "label": "thm:n11-main",
+          "kind": "Theorem",
+          "number": "7.1",
+          "page": 9
+        },
+        {
+          "label": "rem:certificates",
+          "kind": "Remark",
+          "number": "8.1",
+          "page": 9
+        }
+      ]
+    },
+    {
+      "slug": "zpd-balanced-tensor-ring",
+      "pdf": "zpd-balanced-tensor-ring-v3.pdf",
+      "pdf_sha256": "3609d537a5076e6f8862dd356386477a6f5a4894c5068542fcbb7ffeddabe41d",
+      "tex_sha256": "8ea4e4c377d80335b0e2f0a418d39cfdb77097177d25c5437362517a4a3cf671",
+      "items": [
+        {
+          "label": "def:zpd",
+          "kind": "Definition",
+          "number": "1.1",
+          "page": 2
+        },
+        {
+          "label": "def:balanced",
+          "kind": "Definition",
+          "number": "1.2",
+          "page": 2
+        },
+        {
+          "label": "def:R",
+          "kind": "Definition",
+          "number": "2.1",
+          "page": 3
+        },
+        {
+          "label": "lem:tensor-annihilation",
+          "kind": "Lemma",
+          "number": "2.2",
+          "page": 4
+        },
+        {
+          "label": "prop:ring-R",
+          "kind": "Proposition",
+          "number": "2.3",
+          "page": 4
+        },
+        {
+          "label": "thm:noncommutative-solution",
+          "kind": "Theorem",
+          "number": "2.4",
+          "page": 4
+        },
+        {
+          "label": "prop:general-family",
+          "kind": "Proposition",
+          "number": "2.5",
+          "page": 4
+        },
+        {
+          "label": "prop:gt24",
+          "kind": "Proposition",
+          "number": "2.6",
+          "page": 5
+        },
+        {
+          "label": "prop:zpd",
+          "kind": "Proposition",
+          "number": "2.7",
+          "page": 5
+        },
+        {
+          "label": "lem:bilinear-consequence",
+          "kind": "Lemma",
+          "number": "3.1",
+          "page": 5
+        },
+        {
+          "label": "rem:gt63",
+          "kind": "Remark",
+          "number": "3.2",
+          "page": 6
+        },
+        {
+          "label": "prop:quotients",
+          "kind": "Proposition",
+          "number": "3.3",
+          "page": 6
+        },
+        {
+          "label": "thm:field-algebras",
+          "kind": "Theorem",
+          "number": "3.4",
+          "page": 6
+        },
+        {
+          "label": "cor:field-rings",
+          "kind": "Corollary",
+          "number": "3.5",
+          "page": 7
+        },
+        {
+          "label": "thm:torsion-free",
+          "kind": "Theorem",
+          "number": "3.6",
+          "page": 7
+        },
+        {
+          "label": "thm:diagonal",
+          "kind": "Theorem",
+          "number": "3.7",
+          "page": 7
+        },
+        {
+          "label": "cor:finite",
+          "kind": "Corollary",
+          "number": "3.8",
+          "page": 8
+        },
+        {
+          "label": "prop:general-reduction",
+          "kind": "Proposition",
+          "number": "3.9",
+          "page": 8
+        },
+        {
+          "label": "lem:tensor-central",
+          "kind": "Lemma",
+          "number": "4.1",
+          "page": 9
+        },
+        {
+          "label": "lem:torsion-commutator-image",
+          "kind": "Lemma",
+          "number": "4.2",
+          "page": 10
+        },
+        {
+          "label": "thm:tensor-commutator-vanishing",
+          "kind": "Theorem",
+          "number": "4.3",
+          "page": 10
+        },
+        {
+          "label": "lem:primary-tensor-zero",
+          "kind": "Lemma",
+          "number": "4.4",
+          "page": 11
+        },
+        {
+          "label": "thm:abstract-tensor-criterion",
+          "kind": "Theorem",
+          "number": "4.5",
+          "page": 11
+        },
+        {
+          "label": "prop:abstract-tensor-counterexamples",
+          "kind": "Proposition",
+          "number": "4.6",
+          "page": 11
+        },
+        {
+          "label": "cor:torsion-free-abstract",
+          "kind": "Corollary",
+          "number": "4.7",
+          "page": 13
+        },
+        {
+          "label": "def:G-p-k",
+          "kind": "Definition",
+          "number": "5.1",
+          "page": 13
+        },
+        {
+          "label": "lem:Gpk-normal",
+          "kind": "Lemma",
+          "number": "5.2",
+          "page": 13
+        },
+        {
+          "label": "def:T-p-k-r",
+          "kind": "Definition",
+          "number": "5.3",
+          "page": 14
+        },
+        {
+          "label": "lem:Tpqr-properties",
+          "kind": "Lemma",
+          "number": "5.4",
+          "page": 15
+        },
+        {
+          "label": "lem:Tpqr-K",
+          "kind": "Lemma",
+          "number": "5.5",
+          "page": 15
+        },
+        {
+          "label": "lem:tensor-null",
+          "kind": "Lemma",
+          "number": "5.6",
+          "page": 15
+        },
+        {
+          "label": "thm:Tpqr-balanced",
+          "kind": "Theorem",
+          "number": "5.7",
+          "page": 15
+        },
+        {
+          "label": "prop:Up-coupled",
+          "kind": "Proposition",
+          "number": "5.10",
+          "page": 16
+        },
+        {
+          "label": "thm:Tpqr-square",
+          "kind": "Theorem",
+          "number": "5.8",
+          "page": 16
+        },
+        {
+          "label": "cor:Tpqr-nonisomorphic",
+          "kind": "Corollary",
+          "number": "5.9",
+          "page": 16
+        },
+        {
+          "label": "thm:Tsrc-ranks",
+          "kind": "Theorem",
+          "number": "5.11",
+          "page": 17
+        },
+        {
+          "label": "thm:reduced-classification",
+          "kind": "Theorem",
+          "number": "5.12",
+          "page": 17
+        },
+        {
+          "label": "rem:reduced-open",
+          "kind": "Remark",
+          "number": "5.13",
+          "page": 18
+        },
+        {
+          "label": "prop:finite-census",
+          "kind": "Proposition",
+          "number": "6.1",
+          "page": 18
+        },
+        {
+          "label": "ex:matrix-fail",
+          "kind": "Example",
+          "number": "6.2",
+          "page": 19
+        },
+        {
+          "label": "rem:repro",
+          "kind": "Remark",
+          "number": "7.1",
+          "page": 19
+        }
+      ]
+    },
+    {
+      "slug": "zpd-affine-rank-monomial",
+      "pdf": "zpd-affine-rank-monomial-v2.pdf",
+      "pdf_sha256": "4bcdc67bab5507dbf462de1cf8d5b2d0deb420bac1aec0a8ea1a220bd03106f4",
+      "tex_sha256": "7834ab74b986ce4b995e12c10abbd502915e7a188dd36c20a0c93cdb39206c8b",
+      "items": [
+        {
+          "label": "def:zpd",
+          "kind": "Definition",
+          "number": "1.1",
+          "page": 1
+        },
+        {
+          "label": "def:m",
+          "kind": "Definition",
+          "number": "1.2",
+          "page": 2
+        },
+        {
+          "label": "def:monomial",
+          "kind": "Definition",
+          "number": "1.3",
+          "page": 2
+        },
+        {
+          "label": "lem:kernel-model",
+          "kind": "Lemma",
+          "number": "2.1",
+          "page": 2
+        },
+        {
+          "label": "lem:free-coords",
+          "kind": "Lemma",
+          "number": "2.2",
+          "page": 3
+        },
+        {
+          "label": "lem:lower-40",
+          "kind": "Lemma",
+          "number": "2.3",
+          "page": 3
+        },
+        {
+          "label": "lem:lower-41",
+          "kind": "Lemma",
+          "number": "2.4",
+          "page": 3
+        },
+        {
+          "label": "lem:rankone",
+          "kind": "Lemma",
+          "number": "3.1",
+          "page": 4
+        },
+        {
+          "label": "lem:rankone-V",
+          "kind": "Lemma",
+          "number": "3.2",
+          "page": 4
+        },
+        {
+          "label": "lem:codim2",
+          "kind": "Lemma",
+          "number": "3.3",
+          "page": 4
+        },
+        {
+          "label": "lem:cover11",
+          "kind": "Lemma",
+          "number": "3.4",
+          "page": 6
+        },
+        {
+          "label": "thm:upper41",
+          "kind": "Theorem",
+          "number": "3.5",
+          "page": 7
+        },
+        {
+          "label": "lem:border",
+          "kind": "Lemma",
+          "number": "4.1",
+          "page": 7
+        },
+        {
+          "label": "lem:no-border-hit",
+          "kind": "Lemma",
+          "number": "4.2",
+          "page": 9
+        },
+        {
+          "label": "lem:s0-reduction",
+          "kind": "Lemma",
+          "number": "4.3",
+          "page": 9
+        },
+        {
+          "label": "prop:monomial-s0",
+          "kind": "Proposition",
+          "number": "4.4",
+          "page": 10
+        },
+        {
+          "label": "prop:monomial-s1",
+          "kind": "Proposition",
+          "number": "4.5",
+          "page": 10
+        },
+        {
+          "label": "lem:compression",
+          "kind": "Lemma",
+          "number": "4.6",
+          "page": 11
+        },
+        {
+          "label": "prop:monomial-s2",
+          "kind": "Proposition",
+          "number": "4.7",
+          "page": 11
+        },
+        {
+          "label": "thm:f2-upper",
+          "kind": "Theorem",
+          "number": "4.8",
+          "page": 12
+        },
+        {
+          "label": "thm:monomial-main",
+          "kind": "Theorem",
+          "number": "5.1",
+          "page": 12
+        },
+        {
+          "label": "rem:monomial-repro",
+          "kind": "Remark",
+          "number": "6.1",
+          "page": 13
+        }
+      ]
+    },
+    {
+      "slug": "zpd-nullstellensatz-m3-d4",
+      "pdf": "zpd-nullstellensatz-m3-d4-v1.pdf",
+      "pdf_sha256": "ff73a12196f2fb03c342f14d6d8d1725eb2051269cef6df1a8b56c5efd9bbb6e",
+      "tex_sha256": "ab92b00b6c8b1e437bcb6679b1afbd732adebe2b56182d3017aea1b67663b5e3",
+      "items": [
+        {
+          "label": "def:pi",
+          "kind": "Definition",
+          "number": "1.1",
+          "page": 2
+        },
+        {
+          "label": "def:nullstellensatz",
+          "kind": "Definition",
+          "number": "1.2",
+          "page": 2
+        },
+        {
+          "label": "def:N",
+          "kind": "Definition",
+          "number": "1.3",
+          "page": 2
+        },
+        {
+          "label": "thm:recall-d3",
+          "kind": "Theorem",
+          "number": "1.4",
+          "page": 2
+        },
+        {
+          "label": "cor:recall-n4",
+          "kind": "Corollary",
+          "number": "1.5",
+          "page": 2
+        },
+        {
+          "label": "lem:recall-unit-product",
+          "kind": "Lemma",
+          "number": "2.1",
+          "page": 3
+        },
+        {
+          "label": "lem:scalar-cancel",
+          "kind": "Lemma",
+          "number": "2.2",
+          "page": 3
+        },
+        {
+          "label": "lem:isolating",
+          "kind": "Lemma",
+          "number": "2.3",
+          "page": 3
+        },
+        {
+          "label": "lem:relabel",
+          "kind": "Lemma",
+          "number": "2.4",
+          "page": 4
+        },
+        {
+          "label": "lem:relabel-action",
+          "kind": "Lemma",
+          "number": "2.5",
+          "page": 4
+        },
+        {
+          "label": "thm:degree-four-support",
+          "kind": "Theorem",
+          "number": "2.6",
+          "page": 4
+        },
+        {
+          "label": "cor:pi34-zero",
+          "kind": "Corollary",
+          "number": "2.7",
+          "page": 4
+        },
+        {
+          "label": "lem:template-cert",
+          "kind": "Lemma",
+          "number": "3.1",
+          "page": 5
+        },
+        {
+          "label": "lem:pair-relation",
+          "kind": "Lemma",
+          "number": "3.2",
+          "page": 5
+        },
+        {
+          "label": "lem:pair-relation-general",
+          "kind": "Lemma",
+          "number": "3.3",
+          "page": 5
+        },
+        {
+          "label": "lem:connected-support",
+          "kind": "Lemma",
+          "number": "4.1",
+          "page": 6
+        },
+        {
+          "label": "lem:graph-census",
+          "kind": "Lemma",
+          "number": "4.2",
+          "page": 6
+        },
+        {
+          "label": "lem:four-word",
+          "kind": "Lemma",
+          "number": "5.1",
+          "page": 6
+        },
+        {
+          "label": "lem:seven-word",
+          "kind": "Lemma",
+          "number": "5.2",
+          "page": 7
+        },
+        {
+          "label": "thm:degree-four-main",
+          "kind": "Theorem",
+          "number": "6.1",
+          "page": 7
+        },
+        {
+          "label": "cor:n3-lower",
+          "kind": "Corollary",
+          "number": "6.2",
+          "page": 7
+        },
+        {
+          "label": "rem:checker",
+          "kind": "Remark",
+          "number": "7.1",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "slug": "zpd-infinite-unital",
+      "pdf": "zpd-infinite-unital-v1.pdf",
+      "pdf_sha256": "39f9d55332546bd37d5f27cb00ce9eca1ad633b42b6f33ff7aee77bf35b56ece",
+      "tex_sha256": "f2cf07de4b7317cecdcda0a3b72c5cea99c0ba6850e5a8e774da35e53d4c8ecb",
+      "items": [
+        {
+          "label": "def:a01-zpd",
+          "kind": "Definition",
+          "number": "2.1",
+          "page": 2
+        },
+        {
+          "label": "def:a01-zpb",
+          "kind": "Definition",
+          "number": "2.2",
+          "page": 2
+        },
+        {
+          "label": "prop:recall-factorization",
+          "kind": "Proposition",
+          "number": "2.3",
+          "page": 2
+        },
+        {
+          "label": "thm:recall-matrix-balanced",
+          "kind": "Theorem",
+          "number": "2.4",
+          "page": 2
+        },
+        {
+          "label": "lem:a01-cutoff",
+          "kind": "Lemma",
+          "number": "3.1",
+          "page": 2
+        },
+        {
+          "label": "lem:a01-annihilator",
+          "kind": "Lemma",
+          "number": "3.2",
+          "page": 3
+        },
+        {
+          "label": "lem:a01-unitization",
+          "kind": "Lemma",
+          "number": "3.3",
+          "page": 3
+        },
+        {
+          "label": "lem:a01-idempotents",
+          "kind": "Lemma",
+          "number": "4.1",
+          "page": 4
+        },
+        {
+          "label": "thm:a01-main",
+          "kind": "Theorem",
+          "number": "4.2",
+          "page": 4
+        },
+        {
+          "label": "cor:a01-not-generated",
+          "kind": "Corollary",
+          "number": "4.3",
+          "page": 4
+        },
+        {
+          "label": "cor:a01-infinite-dim",
+          "kind": "Corollary",
+          "number": "4.4",
+          "page": 4
+        },
+        {
+          "label": "rem:a01-scope",
+          "kind": "Remark",
+          "number": "4.5",
+          "page": 5
+        },
+        {
+          "label": "rem:a01-gt-example",
+          "kind": "Remark",
+          "number": "4.6",
+          "page": 5
+        },
+        {
+          "label": "rem:a01-checker",
+          "kind": "Remark",
+          "number": "5.1",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "slug": "zpd-zad-modules",
+      "pdf": "zpd-zad-modules-v1.pdf",
+      "pdf_sha256": "7b5b57cca789170495a6ed6b7feb1bace48135f9163be1f1ce79105178172859",
+      "tex_sha256": "72ecc4a323942fb72df849bbc18f59ee78c7a562d2ab9ed3f2750f7b2f603662",
+      "items": [
+        {
+          "label": "def:zad",
+          "kind": "Definition",
+          "number": "2.1",
+          "page": 2
+        },
+        {
+          "label": "lem:recall-kernel",
+          "kind": "Lemma",
+          "number": "2.2",
+          "page": 3
+        },
+        {
+          "label": "lem:recall-elementwise",
+          "kind": "Lemma",
+          "number": "2.3",
+          "page": 3
+        },
+        {
+          "label": "lem:recall-quotient",
+          "kind": "Lemma",
+          "number": "2.4",
+          "page": 3
+        },
+        {
+          "label": "lem:recall-direct-sum",
+          "kind": "Lemma",
+          "number": "2.5",
+          "page": 3
+        },
+        {
+          "label": "lem:recall-zpd-all",
+          "kind": "Lemma",
+          "number": "2.6",
+          "page": 3
+        },
+        {
+          "label": "lem:recall-annihilator",
+          "kind": "Lemma",
+          "number": "2.7",
+          "page": 3
+        },
+        {
+          "label": "thm:recall-irreducible",
+          "kind": "Theorem",
+          "number": "2.8",
+          "page": 3
+        },
+        {
+          "label": "thm:recall-idempotent",
+          "kind": "Theorem",
+          "number": "2.9",
+          "page": 3
+        },
+        {
+          "label": "def:zad-defect",
+          "kind": "Definition",
+          "number": "3.1",
+          "page": 4
+        },
+        {
+          "label": "thm:cyclic-criterion",
+          "kind": "Theorem",
+          "number": "3.2",
+          "page": 4
+        },
+        {
+          "label": "cor:cyclic-submodule",
+          "kind": "Corollary",
+          "number": "3.3",
+          "page": 4
+        },
+        {
+          "label": "prop:direct-sum-defect",
+          "kind": "Proposition",
+          "number": "3.4",
+          "page": 5
+        },
+        {
+          "label": "prop:sum-submodules",
+          "kind": "Proposition",
+          "number": "3.5",
+          "page": 5
+        },
+        {
+          "label": "cor:all-cyclic",
+          "kind": "Corollary",
+          "number": "3.6",
+          "page": 5
+        },
+        {
+          "label": "thm:local-modules",
+          "kind": "Theorem",
+          "number": "4.1",
+          "page": 5
+        },
+        {
+          "label": "cor:commutative-modules",
+          "kind": "Corollary",
+          "number": "4.2",
+          "page": 6
+        },
+        {
+          "label": "cor:commutative-all",
+          "kind": "Corollary",
+          "number": "4.3",
+          "page": 6
+        },
+        {
+          "label": "thm:truncated-modules",
+          "kind": "Theorem",
+          "number": "4.4",
+          "page": 7
+        },
+        {
+          "label": "cor:truncated-modules",
+          "kind": "Corollary",
+          "number": "4.5",
+          "page": 7
+        },
+        {
+          "label": "thm:semisimple-modules",
+          "kind": "Theorem",
+          "number": "4.6",
+          "page": 8
+        },
+        {
+          "label": "prop:end-criterion-fails",
+          "kind": "Proposition",
+          "number": "4.7",
+          "page": 8
+        },
+        {
+          "label": "thm:path-modules",
+          "kind": "Theorem",
+          "number": "5.1",
+          "page": 8
+        },
+        {
+          "label": "cor:incidence-modules",
+          "kind": "Corollary",
+          "number": "5.2",
+          "page": 9
+        },
+        {
+          "label": "cor:matrix-cycle-modules",
+          "kind": "Corollary",
+          "number": "5.3",
+          "page": 9
+        },
+        {
+          "label": "cor:munn-example",
+          "kind": "Corollary",
+          "number": "6.1",
+          "page": 9
+        },
+        {
+          "label": "thm:nonunital-decomposition",
+          "kind": "Theorem",
+          "number": "6.2",
+          "page": 10
+        },
+        {
+          "label": "cor:nonunital-regular",
+          "kind": "Corollary",
+          "number": "6.3",
+          "page": 10
+        },
+        {
+          "label": "prop:n2-first-failure",
+          "kind": "Proposition",
+          "number": "6.4",
+          "page": 10
+        },
+        {
+          "label": "prop:n2-supermodule",
+          "kind": "Proposition",
+          "number": "6.5",
+          "page": 11
+        },
+        {
+          "label": "cor:test-algebra",
+          "kind": "Corollary",
+          "number": "6.6",
+          "page": 12
+        },
+        {
+          "label": "thm:loop-arrow",
+          "kind": "Theorem",
+          "number": "7.1",
+          "page": 12
+        },
+        {
+          "label": "cor:loop-arrow-criterion",
+          "kind": "Corollary",
+          "number": "7.2",
+          "page": 13
+        },
+        {
+          "label": "cor:submodule-failure",
+          "kind": "Corollary",
+          "number": "7.3",
+          "page": 13
+        },
+        {
+          "label": "cor:submodule-minimal",
+          "kind": "Corollary",
+          "number": "7.4",
+          "page": 14
+        },
+        {
+          "label": "rem:checker",
+          "kind": "Remark",
+          "number": "8.1",
+          "page": 14
+        }
+      ]
+    },
+    {
+      "slug": "zpd-munn-algebras",
+      "pdf": "zpd-munn-algebras-v1.pdf",
+      "pdf_sha256": "24dcd94b1450a4949df1d79b76b6675e25ec9d0b95516ed5551331773e306d0d",
+      "tex_sha256": "0d0c1cc39336f1987f7e1b5317046a7b2de14e85ba251f4c1755d9bd5e4827c6",
+      "items": [
+        {
+          "label": "def:recall-munn",
+          "kind": "Definition",
+          "number": "2.1",
+          "page": 2
+        },
+        {
+          "label": "def:recall-zpd",
+          "kind": "Definition",
+          "number": "2.2",
+          "page": 3
+        },
+        {
+          "label": "def:recall-zpb",
+          "kind": "Definition",
+          "number": "2.3",
+          "page": 3
+        },
+        {
+          "label": "prop:recall-zpd-zpb",
+          "kind": "Proposition",
+          "number": "2.4",
+          "page": 3
+        },
+        {
+          "label": "thm:recall-idempotent",
+          "kind": "Theorem",
+          "number": "2.5",
+          "page": 3
+        },
+        {
+          "label": "ex:recall-cube-zpb",
+          "kind": "Example",
+          "number": "2.6",
+          "page": 3
+        },
+        {
+          "label": "ex:recall-gt-nonunital",
+          "kind": "Example",
+          "number": "2.7",
+          "page": 3
+        },
+        {
+          "label": "prop:recall-tensor-criterion",
+          "kind": "Proposition",
+          "number": "3.1",
+          "page": 4
+        },
+        {
+          "label": "thm:reduction",
+          "kind": "Theorem",
+          "number": "3.2",
+          "page": 4
+        },
+        {
+          "label": "thm:zpb-reduction",
+          "kind": "Theorem",
+          "number": "3.3",
+          "page": 5
+        },
+        {
+          "label": "thm:kernel-formulas",
+          "kind": "Theorem",
+          "number": "3.4",
+          "page": 6
+        },
+        {
+          "label": "thm:defect-formulas",
+          "kind": "Theorem",
+          "number": "3.5",
+          "page": 6
+        },
+        {
+          "label": "lem:witness-lifting",
+          "kind": "Lemma",
+          "number": "3.6",
+          "page": 6
+        },
+        {
+          "label": "rem:zero-sandwich",
+          "kind": "Remark",
+          "number": "3.7",
+          "page": 6
+        },
+        {
+          "label": "lem:scalar-matrix",
+          "kind": "Lemma",
+          "number": "4.1",
+          "page": 7
+        },
+        {
+          "label": "lem:scalar-form",
+          "kind": "Lemma",
+          "number": "4.2",
+          "page": 7
+        },
+        {
+          "label": "cor:field-case",
+          "kind": "Corollary",
+          "number": "4.3",
+          "page": 7
+        },
+        {
+          "label": "prop:lr-equivalence",
+          "kind": "Proposition",
+          "number": "4.4",
+          "page": 7
+        },
+        {
+          "label": "lem:hyperbolic",
+          "kind": "Lemma",
+          "number": "4.5",
+          "page": 8
+        },
+        {
+          "label": "thm:amplification-invertible",
+          "kind": "Theorem",
+          "number": "4.6",
+          "page": 8
+        },
+        {
+          "label": "thm:single-entry",
+          "kind": "Theorem",
+          "number": "4.7",
+          "page": 8
+        },
+        {
+          "label": "thm:field-extension",
+          "kind": "Theorem",
+          "number": "4.8",
+          "page": 9
+        },
+        {
+          "label": "lem:rank-one-block",
+          "kind": "Lemma",
+          "number": "4.10",
+          "page": 10
+        },
+        {
+          "label": "lem:idempotent-generation",
+          "kind": "Lemma",
+          "number": "4.9",
+          "page": 10
+        },
+        {
+          "label": "thm:semisimple",
+          "kind": "Theorem",
+          "number": "5.1",
+          "page": 10
+        },
+        {
+          "label": "cor:minimal-counterexample",
+          "kind": "Corollary",
+          "number": "5.2",
+          "page": 11
+        },
+        {
+          "label": "rem:semisimple-scope",
+          "kind": "Remark",
+          "number": "5.3",
+          "page": 12
+        },
+        {
+          "label": "prop:smith",
+          "kind": "Proposition",
+          "number": "6.1",
+          "page": 12
+        },
+        {
+          "label": "thm:admissible-forms",
+          "kind": "Theorem",
+          "number": "6.2",
+          "page": 13
+        },
+        {
+          "label": "thm:truncated-criterion",
+          "kind": "Theorem",
+          "number": "6.3",
+          "page": 14
+        },
+        {
+          "label": "thm:truncated-zpb",
+          "kind": "Theorem",
+          "number": "6.4",
+          "page": 15
+        },
+        {
+          "label": "rem:truncated-witnesses",
+          "kind": "Remark",
+          "number": "6.5",
+          "page": 16
+        },
+        {
+          "label": "rem:dual-example",
+          "kind": "Remark",
+          "number": "6.6",
+          "page": 16
+        },
+        {
+          "label": "rem:t4-example",
+          "kind": "Remark",
+          "number": "6.7",
+          "page": 16
+        },
+        {
+          "label": "lem:aii-zpd",
+          "kind": "Lemma",
+          "number": "7.1",
+          "page": 17
+        },
+        {
+          "label": "thm:aii-failure",
+          "kind": "Theorem",
+          "number": "7.2",
+          "page": 17
+        },
+        {
+          "label": "rem:aii-table",
+          "kind": "Remark",
+          "number": "7.3",
+          "page": 18
+        },
+        {
+          "label": "thm:amplification",
+          "kind": "Theorem",
+          "number": "8.1",
+          "page": 18
+        },
+        {
+          "label": "thm:non-zpd-counterexample",
+          "kind": "Theorem",
+          "number": "8.2",
+          "page": 19
+        },
+        {
+          "label": "cor:dual-counterexample",
+          "kind": "Corollary",
+          "number": "8.3",
+          "page": 19
+        },
+        {
+          "label": "cor:amplified-dual-criterion",
+          "kind": "Corollary",
+          "number": "8.4",
+          "page": 19
+        },
+        {
+          "label": "rem:amplified-more",
+          "kind": "Remark",
+          "number": "8.5",
+          "page": 20
+        },
+        {
+          "label": "thm:directed-unions",
+          "kind": "Theorem",
+          "number": "8.6",
+          "page": 20
+        },
+        {
+          "label": "cor:eventually-constant",
+          "kind": "Corollary",
+          "number": "8.7",
+          "page": 20
+        },
+        {
+          "label": "thm:amplified-colimit",
+          "kind": "Theorem",
+          "number": "8.8",
+          "page": 20
+        },
+        {
+          "label": "rem:p41-ring",
+          "kind": "Remark",
+          "number": "8.9",
+          "page": 21
+        }
+      ]
+    },
+    {
+      "slug": "zpd-connected-space",
+      "pdf": "zpd-connected-space-v2.pdf",
+      "pdf_sha256": "812217f2f9cb74793e0ce2f91b77a76790008ed6639f8626f5bb02a67544a4d4",
+      "tex_sha256": "aee57b0970a7206ea5749dcc2a6170a95928a7cf308748c6c869d34669fc52b1",
+      "items": [
+        {
+          "label": "def:cs-zpd",
+          "kind": "Definition",
+          "number": "2.1",
+          "page": 2
+        },
+        {
+          "label": "def:cs-zpb",
+          "kind": "Definition",
+          "number": "2.2",
+          "page": 2
+        },
+        {
+          "label": "prop:recall-factorization",
+          "kind": "Proposition",
+          "number": "2.3",
+          "page": 2
+        },
+        {
+          "label": "thm:recall-matrix-balanced",
+          "kind": "Theorem",
+          "number": "2.4",
+          "page": 2
+        },
+        {
+          "label": "lem:recall-unitization",
+          "kind": "Lemma",
+          "number": "2.5",
+          "page": 2
+        },
+        {
+          "label": "lem:cs-cutoff",
+          "kind": "Lemma",
+          "number": "3.1",
+          "page": 3
+        },
+        {
+          "label": "lem:cs-multiplier",
+          "kind": "Lemma",
+          "number": "3.2",
+          "page": 3
+        },
+        {
+          "label": "lem:cs-R-idem",
+          "kind": "Lemma",
+          "number": "4.1",
+          "page": 4
+        },
+        {
+          "label": "lem:cs-D-zpd",
+          "kind": "Lemma",
+          "number": "4.2",
+          "page": 4
+        },
+        {
+          "label": "lem:cs-A-zpd",
+          "kind": "Lemma",
+          "number": "4.3",
+          "page": 4
+        },
+        {
+          "label": "lem:cs-idem-A",
+          "kind": "Lemma",
+          "number": "4.4",
+          "page": 4
+        },
+        {
+          "label": "cor:cs-infinite-dim",
+          "kind": "Corollary",
+          "number": "4.5",
+          "page": 5
+        },
+        {
+          "label": "thm:cs-main",
+          "kind": "Theorem",
+          "number": "4.6",
+          "page": 5
+        },
+        {
+          "label": "cor:cs-not-generated",
+          "kind": "Corollary",
+          "number": "4.7",
+          "page": 5
+        },
+        {
+          "label": "thm:cs-boundary",
+          "kind": "Theorem",
+          "number": "5.1",
+          "page": 5
+        },
+        {
+          "label": "rem:cs-scope",
+          "kind": "Remark",
+          "number": "5.2",
+          "page": 6
+        }
+      ]
+    }
+  ]
+}

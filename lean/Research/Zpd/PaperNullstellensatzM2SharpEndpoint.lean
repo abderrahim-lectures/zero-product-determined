@@ -314,4 +314,3 @@ theorem exists_dual_isolating_residuals_of_target_minimalDetected_four_of_suppor
   exact ⟨lamC, hlamC, hCmin, hC, hsharpZero, hsharpC⟩
 
 end Zpd.PaperM2.SharpEndpoint
-

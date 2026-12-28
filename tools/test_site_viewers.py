@@ -320,6 +320,94 @@ class SiteViewersTest(unittest.TestCase):
             text = (REPO / "docs" / "code" / "source" / (relative + ".html")).read_text(encoding="utf-8")
             self.assertIn(f" · {count} declarations</span>", text, relative)
 
+    def test_every_declaration_has_verified_paper_documentation_or_support_label(self):
+        coverage = json.loads((REPO / "docs" / "code" / "coverage.json").read_text(encoding="utf-8"))
+        self.assertEqual(coverage, {"declarations": 31657, "paper_items": 499, "supporting": 31158})
+        totals = {"declarations": 0, "paper_items": 0, "supporting": 0}
+        for path in (REPO / "docs" / "code" / "source").glob("**/*.html"):
+            text = path.read_text(encoding="utf-8")
+            totals["declarations"] += text.count('class="decl-anchor"')
+            totals["paper_items"] += text.count('class="paper-item-links"')
+            totals["supporting"] += text.count('class="supporting-declaration"')
+            for href in re.findall(r'class="paper-item-link" href="([^"]+)"', text):
+                target, fragment = href.split("#", 1)
+                self.assertTrue((path.parent / target).resolve().is_file(), href)
+                self.assertRegex(fragment, r"^page=[1-9][0-9]*$", href)
+        self.assertEqual(totals, coverage)
+        infinite = (REPO / "docs" / "code" / "source" / "PaperInfiniteUnital.lean.html").read_text(encoding="utf-8")
+        self.assertIn('aria-label="Zpd.PaperInfiniteUnital.paper_thm_a01_main corresponds to Theorem 4.2, p. 4"', infinite)
+        self.assertIn('href="../../pdf/zpd-infinite-unital-v1.pdf#page=4"', infinite)
+        sharp = (REPO / "docs" / "code" / "source" / "ConnectedSpaceSharp.lean.html").read_text(encoding="utf-8")
+        self.assertIn("4 declarations link to numbered paper items and PDF pages. 17 supporting declarations", sharp)
+        self.assertIn("Zpd.ConnectedSpaceSharp.sharp_main_theorem corresponds to Theorem 5.1, p. 5", sharp)
+
+    def test_section_comments_cannot_attach_an_earlier_result(self):
+        text = (REPO / "docs" / "code" / "source" / "PaperChar2.lean.html").read_text(encoding="utf-8")
+        match = re.search(r'<span class="code-line" id="L735">(.*?)(?=<span class="code-line" id="L736">)', text, re.S)
+        self.assertTrue(match)
+        line = match.group(1)
+        self.assertIn('class="supporting-declaration"', line)
+        self.assertNotIn('class="paper-item-links"', line)
+        self.assertNotIn("prop:unitization", line)
+        self.assertNotIn("thm:matrix-char2", line)
+
+    def test_prerequisite_label_is_not_made_the_declarations_item(self):
+        text = (REPO / "docs" / "code" / "source" / "AffineRankA4Reductions.lean.html").read_text(encoding="utf-8")
+        match = re.search(r'<span class="code-line" id="L193">(.*?)(?=<span class="code-line" id="L194">)', text, re.S)
+        self.assertTrue(match)
+        line = match.group(1)
+        self.assertEqual(line.count('class="paper-item-links"'), 1)
+        self.assertIn("paper_cor_upper_41_of_lem_upper_41 corresponds to Corollary 10.2, p. 22", line)
+        self.assertNotIn("corresponds to Lemma 10.1", line)
+
+    def test_assumption_first_comments_need_an_explicit_conclusion_override(self):
+        text = (REPO / "docs" / "code" / "source" / "PaperAffineRankN11.lean.html").read_text(encoding="utf-8")
+        match = re.search(r'<span class="code-line" id="L140">(.*?)(?=<span class="code-line" id="L141">)', text, re.S)
+        self.assertTrue(match)
+        line = match.group(1)
+        self.assertIn("paper_thm_n11_main_of_upper corresponds to Theorem 7.1, p. 9", line)
+        self.assertNotIn("corresponds to Corollary 4.4", line)
+        monomial = (REPO / "docs" / "code" / "source" / "PaperAffineRankMonomial.lean.html").read_text(encoding="utf-8")
+        match = re.search(r'<span class="code-line" id="L489">(.*?)(?=<span class="code-line" id="L490">)', monomial, re.S)
+        self.assertTrue(match)
+        line = match.group(1)
+        self.assertIn('class="supporting-declaration"', line)
+        self.assertNotIn("corresponds to Proposition 4.7", line)
+
+    def test_override_values_and_unused_modules_are_rejected(self):
+        nodes = self.site.load_proof_nodes(REPO / "tools" / "proof-data.json")
+        code = self.site.LeanCodeSite(REPO, nodes, self.site.CSS, self.site.THEME_JS)
+        key = "FzpdM2Computation.lean::Zpd.FZPDM2.finrank_M2"
+        code.documentation.overrides = {key: {"slug": "no-such-paper", "label": "thm:no-such-item"}}
+        with self.assertRaises(SystemExit):
+            code.documentation.scan(code.sources)
+        code.documentation.overrides = {key: {"slug": "zpd-fzpd-m2", "label": "thm:uniform-deg3"}}
+        code.documentation.scan(code.sources)
+        with self.assertRaises(SystemExit):
+            code.documentation.validate_used(set(code.sources) - {"FzpdM2Computation.lean"})
+
+    def test_paper_item_index_matches_source_labels_and_pdf_pages(self):
+        spec = importlib.util.spec_from_file_location("paper_docs", REPO / "tools" / "paper_docs.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        documentation = module.PaperDocumentation(REPO)
+        self.assertEqual(documentation.verify_pdf_pages(), 504)
+
+    def test_generator_is_split_into_focused_modules(self):
+        required = {
+            "site_data.py", "site_render.py", "site_assets.py", "paper_code.py",
+            "home_page.py", "proof_pages.py", "publish.py", "lean_metadata.py",
+            "lean_html.py", "lean_parser.py", "lean_code.py", "paper_docs.py",
+        }
+        for name in required:
+            path = REPO / "tools" / name
+            self.assertTrue(path.is_file(), name)
+            self.assertLess(len(path.read_text(encoding="utf-8").splitlines()), 800, name)
+        self.assertLess(len((REPO / "tools" / "make_site.py").read_text(encoding="utf-8").splitlines()), 100)
+        self.assertLess(len((REPO / "tools" / "lean_code.py").read_text(encoding="utf-8").splitlines()), 250)
+        for name in ("PDF_JS", "cite_tokens", "esc", "html", "md_text", "proof_metadata", "shutil", "subprocess", "table"):
+            self.assertTrue(hasattr(self.site, name), name)
+
     def test_stale_code_pages_are_removed(self):
         stale = REPO / "docs" / "code" / "stale" / "index.html"
         stale.parent.mkdir(parents=True, exist_ok=True)

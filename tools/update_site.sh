@@ -19,7 +19,9 @@ fi
 if [ -f "$PROOF_SOURCE" ]; then
   cp "$PROOF_SOURCE" tools/proof-data.json
 fi
+python3 -I tools/build_paper_items.py
 python3 -I tools/make_site.py
+python3 -I tools/check_source_pages.py
 PYTHONDONTWRITEBYTECODE=1 python3 -I -B tools/test_site_viewers.py
 node "$LAYOUT" docs/index.html
 node "$LAYOUT" docs/code/zpd-fzpd-m2/index.html
@@ -35,7 +37,7 @@ if [ "${1:-}" = "--push" ]; then
   PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-$HOME/.cache/ms-playwright}" \
     PYTHONDONTWRITEBYTECODE=1 "$PLAYWRIGHT_PYTHON" -I -B tools/test_site_browser.py
   if [ -n "$(git status --porcelain)" ]; then
-    git add README.md CONTRIBUTORS.md docs tools paper pdf checks lean
+    git add README.md DEVELOPMENT.md CONTRIBUTORS.md docs tools paper pdf checks lean
     if ! git diff --cached --quiet; then
       git -c user.name="Abderrahim Adrabi" \
           -c user.email="184391033+abderrahim-lectures@users.noreply.github.com" \
