@@ -497,7 +497,7 @@ lemma isFZPD3_of_compactCert (ac : Fin 6 → Nat) (extra : Fin 18 → Trip3)
   have heq := Nat.le_antisymm hupper hge
   apply (isFZPDGen_iff_finrank_Ef (coeffP3 (αof ac))).mpr
   rw [heq, show rf (coeffP3 (αof ac)) = 4 from hrank]
-  rfl
+  exact of_decide_eq_true rfl
 
 /-- Positivity theorem packaged from a `CompactCert`: the three checked Boolean
 certificates supply the hypotheses of `isFZPD3_of_compactCert`. -/

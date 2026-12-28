@@ -297,7 +297,7 @@ lemma isFZPD3_of_repCert (c : RepCert) (hz : zeroCheck c = true)
   have heq := Nat.le_antisymm hupper hge
   apply (isFZPDGen_iff_finrank_Ef (coeffP3 (αof c.αcode))).mpr
   rw [heq, show rf (coeffP3 (αof c.αcode)) = 4 from hrank]
-  rfl
+  exact of_decide_eq_true rfl
 
 end Zpd.FzpdM2.Char3Cert
 

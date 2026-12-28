@@ -1,0 +1,282 @@
+import FzpdM2ExamplesF3FDenseZero0
+import FzpdM2ExamplesF3FDenseZero1
+import FzpdM2ExamplesF3FDenseZero2
+import FzpdM2ExamplesF3FDenseZero3
+import FzpdM2ExamplesF3FDenseZero4
+
+open scoped BigOperators
+open Matrix
+open Zpd Zpd.FzpdM2
+open Zpd.FzpdM2.Squarefree4
+open Zpd.FZPDM2.Bits4
+open Module
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 100000
+namespace Zpd.FzpdM2.ExamplesF3.FDense
+open Zpd.FzpdM2.ExamplesF3
+local notation "F3" => ZMod 3
+local notation "α" => fdensecoeff (ZMod 3)
+
+/-- All 251 stored tuples are zero tuples of the dense form. -/
+lemma evalVec_Z_zero (i : Fin N) : evalVec αcode (Zcodes i) = zeroVec := by
+  change Fin 251 at i
+  fin_cases i
+  · exact zero_0
+  · exact zero_1
+  · exact zero_2
+  · exact zero_3
+  · exact zero_4
+  · exact zero_5
+  · exact zero_6
+  · exact zero_7
+  · exact zero_8
+  · exact zero_9
+  · exact zero_10
+  · exact zero_11
+  · exact zero_12
+  · exact zero_13
+  · exact zero_14
+  · exact zero_15
+  · exact zero_16
+  · exact zero_17
+  · exact zero_18
+  · exact zero_19
+  · exact zero_20
+  · exact zero_21
+  · exact zero_22
+  · exact zero_23
+  · exact zero_24
+  · exact zero_25
+  · exact zero_26
+  · exact zero_27
+  · exact zero_28
+  · exact zero_29
+  · exact zero_30
+  · exact zero_31
+  · exact zero_32
+  · exact zero_33
+  · exact zero_34
+  · exact zero_35
+  · exact zero_36
+  · exact zero_37
+  · exact zero_38
+  · exact zero_39
+  · exact zero_40
+  · exact zero_41
+  · exact zero_42
+  · exact zero_43
+  · exact zero_44
+  · exact zero_45
+  · exact zero_46
+  · exact zero_47
+  · exact zero_48
+  · exact zero_49
+  · exact zero_50
+  · exact zero_51
+  · exact zero_52
+  · exact zero_53
+  · exact zero_54
+  · exact zero_55
+  · exact zero_56
+  · exact zero_57
+  · exact zero_58
+  · exact zero_59
+  · exact zero_60
+  · exact zero_61
+  · exact zero_62
+  · exact zero_63
+  · exact zero_64
+  · exact zero_65
+  · exact zero_66
+  · exact zero_67
+  · exact zero_68
+  · exact zero_69
+  · exact zero_70
+  · exact zero_71
+  · exact zero_72
+  · exact zero_73
+  · exact zero_74
+  · exact zero_75
+  · exact zero_76
+  · exact zero_77
+  · exact zero_78
+  · exact zero_79
+  · exact zero_80
+  · exact zero_81
+  · exact zero_82
+  · exact zero_83
+  · exact zero_84
+  · exact zero_85
+  · exact zero_86
+  · exact zero_87
+  · exact zero_88
+  · exact zero_89
+  · exact zero_90
+  · exact zero_91
+  · exact zero_92
+  · exact zero_93
+  · exact zero_94
+  · exact zero_95
+  · exact zero_96
+  · exact zero_97
+  · exact zero_98
+  · exact zero_99
+  · exact zero_100
+  · exact zero_101
+  · exact zero_102
+  · exact zero_103
+  · exact zero_104
+  · exact zero_105
+  · exact zero_106
+  · exact zero_107
+  · exact zero_108
+  · exact zero_109
+  · exact zero_110
+  · exact zero_111
+  · exact zero_112
+  · exact zero_113
+  · exact zero_114
+  · exact zero_115
+  · exact zero_116
+  · exact zero_117
+  · exact zero_118
+  · exact zero_119
+  · exact zero_120
+  · exact zero_121
+  · exact zero_122
+  · exact zero_123
+  · exact zero_124
+  · exact zero_125
+  · exact zero_126
+  · exact zero_127
+  · exact zero_128
+  · exact zero_129
+  · exact zero_130
+  · exact zero_131
+  · exact zero_132
+  · exact zero_133
+  · exact zero_134
+  · exact zero_135
+  · exact zero_136
+  · exact zero_137
+  · exact zero_138
+  · exact zero_139
+  · exact zero_140
+  · exact zero_141
+  · exact zero_142
+  · exact zero_143
+  · exact zero_144
+  · exact zero_145
+  · exact zero_146
+  · exact zero_147
+  · exact zero_148
+  · exact zero_149
+  · exact zero_150
+  · exact zero_151
+  · exact zero_152
+  · exact zero_153
+  · exact zero_154
+  · exact zero_155
+  · exact zero_156
+  · exact zero_157
+  · exact zero_158
+  · exact zero_159
+  · exact zero_160
+  · exact zero_161
+  · exact zero_162
+  · exact zero_163
+  · exact zero_164
+  · exact zero_165
+  · exact zero_166
+  · exact zero_167
+  · exact zero_168
+  · exact zero_169
+  · exact zero_170
+  · exact zero_171
+  · exact zero_172
+  · exact zero_173
+  · exact zero_174
+  · exact zero_175
+  · exact zero_176
+  · exact zero_177
+  · exact zero_178
+  · exact zero_179
+  · exact zero_180
+  · exact zero_181
+  · exact zero_182
+  · exact zero_183
+  · exact zero_184
+  · exact zero_185
+  · exact zero_186
+  · exact zero_187
+  · exact zero_188
+  · exact zero_189
+  · exact zero_190
+  · exact zero_191
+  · exact zero_192
+  · exact zero_193
+  · exact zero_194
+  · exact zero_195
+  · exact zero_196
+  · exact zero_197
+  · exact zero_198
+  · exact zero_199
+  · exact zero_200
+  · exact zero_201
+  · exact zero_202
+  · exact zero_203
+  · exact zero_204
+  · exact zero_205
+  · exact zero_206
+  · exact zero_207
+  · exact zero_208
+  · exact zero_209
+  · exact zero_210
+  · exact zero_211
+  · exact zero_212
+  · exact zero_213
+  · exact zero_214
+  · exact zero_215
+  · exact zero_216
+  · exact zero_217
+  · exact zero_218
+  · exact zero_219
+  · exact zero_220
+  · exact zero_221
+  · exact zero_222
+  · exact zero_223
+  · exact zero_224
+  · exact zero_225
+  · exact zero_226
+  · exact zero_227
+  · exact zero_228
+  · exact zero_229
+  · exact zero_230
+  · exact zero_231
+  · exact zero_232
+  · exact zero_233
+  · exact zero_234
+  · exact zero_235
+  · exact zero_236
+  · exact zero_237
+  · exact zero_238
+  · exact zero_239
+  · exact zero_240
+  · exact zero_241
+  · exact zero_242
+  · exact zero_243
+  · exact zero_244
+  · exact zero_245
+  · exact zero_246
+  · exact zero_247
+  · exact zero_248
+  · exact zero_249
+  · exact zero_250
+
+lemma evalMap_Z_zero (i : Fin N) : evalMap (coeffP4 α) (Ztuple i) = 0 := by
+  rw [evalMap_coeffP4_apply]
+  have h := matOfVec_evalVec αcode αcode_spec (Zcodes i)
+  rw [evalVec_Z_zero, matOfVec_zero] at h
+  exact h.symm
+
+end Zpd.FzpdM2.ExamplesF3.FDense

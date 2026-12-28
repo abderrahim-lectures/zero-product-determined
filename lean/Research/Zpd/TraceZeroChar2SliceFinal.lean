@@ -69,7 +69,7 @@ lemma cyclicTraceSum_e11Triple : cyclicTraceSum (e11Triple F) = 1 + 1 := by
     Matrix.head_cons, Matrix.tail_cons, Matrix.of_apply,
     Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk,
     Fin.isValue]
-  ring
+  simp only [zero_mul, mul_zero, zero_add, add_zero, mul_one, one_mul]
 
 #print axioms Zpd.FzpdM2.TraceZeroChar2.cyclicTraceSum_e11Triple
 
@@ -214,7 +214,7 @@ theorem exists_good_zero_h1 [CharP F 2] (A B C D : F)
           Matrix.cons_val, Matrix.head_cons, Matrix.tail_cons, Matrix.of_apply,
           Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk,
           Fin.isValue]
-        ring
+        simp only [zero_mul, mul_zero, zero_add, add_zero, mul_one, one_mul]
       rw [htrace]
       exact one_ne_zero
     · let z : Fin 3 → M2 F := Zpd.FZPDM2.PaperDeg3.trip3 (mat4 ((B + D) / B) 0 1 0)

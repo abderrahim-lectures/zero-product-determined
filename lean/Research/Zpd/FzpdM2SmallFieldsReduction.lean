@@ -144,7 +144,7 @@ theorem negProjCount3_galoisField_two_two_eq_two
   have hmore : MoreThanTwo (F := GaloisField 2 2) := by
     apply UniformAssembly.moreThanTwo_of_card_ne_two
     rw [natCard_galoisField_two_two]
-    exact Nat.succ_ne_succ.mpr (Nat.succ_ne_succ.mpr (Nat.succ_ne_zero 1))
+    exact of_decide_eq_true rfl
   calc
     negProjCount3 (GaloisField 2 2) = Fintype.card (GaloisField 2 2) - 2 :=
       negProjCount3_eq_card_sub_two (F := GaloisField 2 2) htrace2
