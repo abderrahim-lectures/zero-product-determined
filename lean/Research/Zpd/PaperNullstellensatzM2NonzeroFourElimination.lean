@@ -286,4 +286,3 @@ theorem target_detected_five_structure_of_complement_four
   exact ⟨hVminα, hVminβ, hV, hAV, hBV⟩
 
 end Zpd.PaperM2.NonzeroFourElimination
-

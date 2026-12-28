@@ -6,6 +6,7 @@ set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 RESEARCH_IDEAS="${RESEARCH_IDEAS:-/home/adrabi/dev/ri-worktrees/zpd-loop}"
 LAYOUT="$RESEARCH_IDEAS/tools/scripts/check-page-layout.mjs"
+PROOF_SOURCE="$RESEARCH_IDEAS/ledger/projects/zero-product-determined/axiom-path.json"
 
 cd "$REPO"
 
@@ -15,10 +16,21 @@ if [ ! -f "$LAYOUT" ]; then
   exit 1
 fi
 
+if [ -f "$PROOF_SOURCE" ]; then
+  cp "$PROOF_SOURCE" tools/proof-data.json
+fi
 python3 -I tools/make_site.py
+PYTHONDONTWRITEBYTECODE=1 python3 -I -B tools/test_site_viewers.py
 node "$LAYOUT" docs/index.html
 
 if [ "${1:-}" = "--push" ]; then
+  PLAYWRIGHT_PYTHON="${PLAYWRIGHT_PYTHON:-/home/adrabi/dev/research-ideas/tools/graph-env/.venv/bin/python}"
+  if [ ! -x "$PLAYWRIGHT_PYTHON" ]; then
+    echo "update_site: Playwright Python is required before --push: $PLAYWRIGHT_PYTHON" >&2
+    exit 1
+  fi
+  PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-$HOME/.cache/ms-playwright}" \
+    PYTHONDONTWRITEBYTECODE=1 "$PLAYWRIGHT_PYTHON" -I -B tools/test_site_browser.py
   if [ -n "$(git status --porcelain)" ]; then
     git add README.md CONTRIBUTORS.md docs tools paper pdf checks lean
     if ! git diff --cached --quiet; then

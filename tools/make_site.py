@@ -7,6 +7,7 @@ KaTeX JS is vendored in tools/vendor/katex.min.js; the HTML uses docs/assets/kat
 import html
 import json
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -687,7 +688,7 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
-def cite_tokens(text):
+def cite_tokens(text, cache=None):
     def repl(m):
         keys = m.group(1).split(",")
         parts = []
@@ -696,11 +697,12 @@ def cite_tokens(text):
             if not r:
                 parts.append(f"[{esc(k)}]")
                 continue
-            title = esc(re.sub(r"<[^>]+>", "", r["cite"]))
+            title = esc(plain_text(re.sub(r"<[^>]+>", "", r["cite"])))
+            label = render_mixed(r["label"], cache) if cache is not None else esc(r["label"])
             if r.get("url"):
-                parts.append(f'<a class="cite" href="{esc(r["url"])}" target="_blank" rel="noopener" title="{title}">[{esc(r["label"])}]</a>')
+                parts.append(f'<a class="cite" href="{esc(r["url"])}" target="_blank" rel="noopener" title="{title}">[{label}]</a>')
             else:
-                parts.append(f'<span class="cite" title="{title}">[{esc(r["label"])}]</span>')
+                parts.append(f'<span class="cite" title="{title}">[{label}]</span>')
         return " ".join(parts)
     return CITE_RE.sub(repl, text)
 
@@ -736,23 +738,36 @@ process.stdin.on('end', () => {
 
 
 def render_mixed(text, cache):
+    math_parts = []
+
+    def mask_math(match):
+        token = f"\x00{len(math_parts)}\x00"
+        math_parts.append((token, match.group(0)))
+        return token
+
+    masked = MATH_RE.sub(mask_math, text)
+    masked = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"\1", masked)
+    for token, formula in math_parts:
+        masked = masked.replace(token, formula, 1)
+    text = masked
     out, last = [], 0
     for m in MATH_RE.finditer(text):
-        out.append(cite_tokens(md_text(text[last:m.start()])))
+        out.append(cite_tokens(md_text(text[last:m.start()]), cache))
         tex = m.group(1) if m.group(1) is not None else m.group(2)
         disp = m.group(1) is not None
         h = cache.get((tex, disp), esc(tex))
         out.append(('<div class="math-display">' + h + "</div>") if disp else h)
         last = m.end()
-    out.append(cite_tokens(md_text(text[last:])))
+    out.append(cite_tokens(md_text(text[last:]), cache))
     return "".join(out).strip()
 
 
-def md_text(seg):
+def md_text(seg, allow_emphasis=True):
     seg = esc(seg)
     seg = seg.replace("&lt;em&gt;", "<em>").replace("&lt;/em&gt;", "</em>")
     seg = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", seg)
-    seg = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", seg)
+    if allow_emphasis:
+        seg = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", seg)
     seg = re.sub(r"`([^`]+)`", r"<code>\1</code>", seg)
     return seg
 
@@ -763,16 +778,115 @@ def table(headers, rows, cls="tbl"):
     return f'<div class="table-wrap"><table class="{cls}"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
 
 
-def result_list(items, cls, cache):
+def load_proof_nodes(path):
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    nodes = {}
+    for node in data["nodes"]:
+        node_id = node["id"]
+        if node_id in nodes:
+            raise SystemExit("make_site: duplicate proof node " + node_id)
+        nodes[node_id] = node
+    for node in nodes.values():
+        for dependency in node.get("depends_on", []) or []:
+            if dependency not in nodes:
+                raise SystemExit(f"make_site: {node['id']} depends on missing {dependency}")
+    return nodes
+
+
+def proof_chain(roots, nodes):
+    """Return the dependency closure in deterministic dependencies-first order."""
+    seen, active, ordered = set(), set(), []
+
+    def visit(node_id):
+        if node_id in seen:
+            return
+        if node_id in active:
+            raise SystemExit("make_site: dependency cycle at " + node_id)
+        node = nodes.get(node_id)
+        if node is None:
+            raise SystemExit("make_site: unknown proof node " + node_id)
+        if node.get("kind") == "reference":
+            return
+        active.add(node_id)
+        for dependency in node.get("depends_on", []) or []:
+            visit(dependency)
+        active.discard(node_id)
+        seen.add(node_id)
+        ordered.append(node)
+
+    for root in roots:
+        visit(root)
+    return ordered
+
+
+def check_katex_output(page, label):
+    control = [c for c in page if ord(c) < 32 and c not in "\n\r"]
+    if control:
+        raise SystemExit(f"make_site: {len(control)} control character(s) in {label}")
+    bad = page.count("katex-error") + page.count('<mspace linebreak="newline"></mspace>')
+    if bad:
+        raise SystemExit(f"make_site: {bad} KaTeX error(s) in {label}")
+
+
+def plain_text(text, allow_emphasis=True):
+    """Turn a result lead into readable text for titles and accessibility labels."""
+    text = re.sub(r"\*\*(.+?)\*\*", r"\1", text)
+    if allow_emphasis:
+        text = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"\1", text)
+    text = re.sub(r"`([^`]+)`", r"\1", text)
+    text = re.sub(r"\[\[([^\]]+)\]\]", r"[\1]", text)
+    text = re.sub(r"\\(?:operatorname|mathrm|text|mathcal)\s*\{([^{}]*)\}", r"\1", text)
+    for letter, symbol in (("F", "𝔽"), ("R", "ℝ"), ("C", "ℂ"), ("Q", "ℚ"), ("Z", "ℤ")):
+        text = re.sub(r"(?:\\mathbb|\bmathbb)\s*\{?" + letter + r"\}?", symbol, text)
+    replacements = {
+        r"\dim": "dim", r"\ker": "ker", r"\oplus": "⊕", r"\otimes": "⊗",
+        r"\times": "×", r"\ge": "≥", r"\le": "≤", r"\to": "→",
+        r"\Rightarrow": "⇒", r"\lambda": "λ", r"\varphi": "φ", r"\alpha": "α",
+        r"\beta": "β", r"\tau": "τ", r"\pi": "π", r"\infty": "∞",
+    }
+    for source, replacement in replacements.items():
+        text = text.replace(source, replacement)
+    subscript = str.maketrans("0123456789+-=()n", "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₙ")
+    superscript = str.maketrans("0123456789+-=()n", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿ")
+
+    def convert_script(match):
+        table = subscript if match.group(1) == "_" else superscript
+        return match.group(2).translate(table)
+
+    text = re.sub(r"([_^])\{?([A-Za-z0-9,+\-=]+)\}?", convert_script, text)
+    text = re.sub(r"\\([A-Za-z]+)", r"\1", text)
+    text = text.replace("{", "").replace("}", "").replace("\\", "")
+    text = text.replace("_", "").replace("^", "")
+    return re.sub(r"\s+", " ", text.replace("$", "")).strip()
+
+
+def render_proof_text(text, cache):
+    plain = plain_text(text, allow_emphasis=False)
+    return cite_tokens(md_text(plain, allow_emphasis=False), cache)
+
+
+def result_list(items, cls, cache, mappings):
+    if len(items) != len(mappings):
+        raise SystemExit(f"make_site: {cls} has {len(items)} results but {len(mappings)} mappings")
+    slugs = [entry["slug"] for entry in mappings]
+    if len(set(slugs)) != len(slugs):
+        raise SystemExit("make_site: duplicate result slug in " + cls)
     out = []
-    for t in items:
-        mm = re.match(r"^\*\*(.+?)\*\*:?\s*(.*)$", t, re.S)
-        if mm:
-            lead, body = mm.group(1), mm.group(2)
-        else:
-            lead, body = "", t
-        lead_html = f'<strong class="res-lead">{render_mixed(lead, cache)}</strong> ' if lead else ""
-        out.append(f"<li>{lead_html}{render_mixed(body, cache)}</li>")
+    for text, entry in zip(items, mappings):
+        slug = entry["slug"]
+        match = re.match(r"^\*\*(.+?)\*\*:?\s*(.*)$", text, re.S)
+        lead, body = (match.group(1), match.group(2)) if match else ("", text)
+        if lead != entry.get("lead"):
+            raise SystemExit(f"make_site: {cls}/{slug} is attached to the wrong result lead")
+        target = f"proofs/{cls}-{slug}.html"
+        lead_html = ""
+        if lead:
+            lead_html = (f'<strong class="res-lead"><a class="result-lead-link" '
+                         f'href="{target}">{render_mixed(lead, cache)}</a></strong> ')
+        out.append(
+            f'<li id="result-{cls}-{slug}">{lead_html}{render_mixed(body, cache)} '
+            f'<a class="proof-chain-link" href="{target}" aria-label="Proof chain: {esc(plain_text(lead or slug))}">proof chain</a></li>'
+        )
     return f'<ul class="res-list {cls}">' + "".join(out) + "</ul>"
 
 
@@ -878,6 +992,20 @@ tr:last-child td{border-bottom:0}
 .res-list.open li::marker{color:var(--open)}
 .res-lead{font-weight:600;color:var(--ink-strong)}
 .res-body{color:var(--body)}
+.result-lead-link{color:inherit}
+.result-lead-link:hover{color:var(--accent)}
+.proof-chain-link{font-size:11px;white-space:nowrap}
+.proof-chain-link::before{content:"[";color:var(--faint)}
+.proof-chain-link::after{content:"]";color:var(--faint)}
+.proof-result{margin:22px 0 26px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.proof-question,.proof-task,.proof-empty,.proof-gap{color:var(--muted);overflow-wrap:anywhere}
+.proof-gap{color:var(--warn)}
+.proof-steps{list-style:decimal;padding-left:24px;margin:20px 0 28px}
+.proof-steps>li{margin:0 0 22px;padding-left:4px;overflow-wrap:anywhere}
+.proof-steps>li::marker{color:var(--accent)}
+.proof-step-head{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.proof-kind{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.proof-lean{margin:6px 0;overflow-wrap:anywhere}
 .conc-list{list-style:disc;padding-left:20px;margin:0}
 .conc-list li{margin:0 0 12px;font-size:13.8px;color:var(--body);line-height:1.7}
 .conc-list li::marker{color:var(--faint)}
@@ -901,6 +1029,16 @@ tr:last-child td{border-bottom:0}
 .bullet-list strong{color:var(--ink-strong);font-weight:600}
 .paper-list{list-style:disc;padding-left:20px;margin:0 0 18px}.paper-list li{margin:0 0 10px;font-size:13.8px;color:var(--body);line-height:1.65}.paper-list li::marker{color:var(--accent)}.paper-list strong{color:var(--ink-strong);font-weight:600}
 .paper-status{font-size:11.5px;font-weight:500;color:var(--muted);margin-left:4px}.paper-status::before{content:"[";color:var(--faint);margin-right:1px}.paper-status::after{content:"]";color:var(--faint);margin-left:1px}.paper-status.complete{color:var(--ok)}.paper-status.partial{color:var(--open)}
+#pdf-dialog{display:flex;flex-direction:column;width:min(1100px,96vw);height:90vh;max-width:96vw;max-height:94vh;padding:0;border:1px solid var(--line-2);background:var(--bg);color:var(--ink)}
+#pdf-dialog:not([open]){display:none}
+#pdf-dialog::backdrop{background:rgba(0,0,0,.72)}
+.pdf-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px}
+.pdf-head strong{color:var(--ink-strong);overflow-wrap:anywhere}
+.pdf-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+#pdf-close,#pdf-clear{border:0;background:none;color:var(--accent);font:inherit;cursor:pointer;padding:0}
+#pdf-clear:disabled{color:var(--faint);cursor:wait}
+#pdf-storage-status{color:var(--muted);font-size:11px}
+#pdf-frame{display:block;flex:1;min-height:0;width:100%;height:auto;border:0;background:#fff}
 code{overflow-wrap:anywhere;color:var(--code);background:var(--code-bg);padding:1px 4px;border-radius:2px}
 .refs{list-style:none;margin:0;padding:0}
 .ref-item{border-bottom:1px solid var(--line);padding:12px 0}
@@ -915,7 +1053,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .omm b{color:var(--ink)}
 @media(max-width:900px){.hero{padding:56px 0 44px}}
-@media(max-width:640px){.wrap{padding:0 18px}.navlinks{gap:10px;font-size:11.5px}.hero{padding:44px 0 36px}section{padding:40px 0}h1{font-size:30px}}
+@media(max-width:640px){.wrap{padding:0 18px}.navlinks{gap:10px;font-size:11.5px}.hero{padding:44px 0 36px}section{padding:40px 0}h1{font-size:30px}#pdf-dialog{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh}.pdf-head{align-items:flex-start;flex-direction:column}.pdf-actions{width:100%;justify-content:space-between}}
 """
 
 
@@ -941,11 +1079,182 @@ THEME_JS = r"""
 })();
 """
 
+PDF_JS = r"""
+(function(){
+  var dialog=document.getElementById('pdf-dialog');
+  var frame=document.getElementById('pdf-frame');
+  var direct=document.getElementById('pdf-direct');
+  var title=document.getElementById('pdf-title');
+  var close=document.getElementById('pdf-close');
+  var clear=document.getElementById('pdf-clear');
+  var status=document.getElementById('pdf-storage-status');
+  var opener=null, closing=false, saveCloseFailed=false;
+  if(!dialog||!frame||!direct||!title||!close||!clear||!status) return;
+  function setStatus(text){status.textContent=text;}
+  function viewerWindow(){try{return frame.contentWindow;}catch(e){return null;}}
+  async function closePdf(force){
+    if(closing) return;
+    closing=true;
+    try{
+      var win=viewerWindow();
+      if(win&&typeof win.zpdFlushAnnotations==='function') await win.zpdFlushAnnotations();
+    }catch(error){
+      console.error('Could not save PDF annotations',error);
+      if(!force){
+        saveCloseFailed=true;
+        setStatus('Save failed. Select Close again to close without saving.');
+        closing=false;
+        return;
+      }
+    }
+    if(force){
+      var win=viewerWindow();
+      if(win&&typeof win.zpdDiscardChanges==='function') win.zpdDiscardChanges();
+    }
+    saveCloseFailed=false;
+    dialog.close();
+    closing=false;
+  }
+  function escapePdf(event){
+    if(event.key!=='Escape') return;
+    var internalOverlay=false;
+    try{
+      var app=viewerWindow().PDFViewerApplication;
+      internalOverlay=!!(app&&(app.overlayManager.active||app.secondaryToolbar?.isOpen||
+        app.findBar?.opened||app.signaturePropertiesManager?.isOpen||app.editorUndoBar?.isOpen||
+        app.pdfViewer._layerProperties.annotationEditorUIManager?.hasSelection));
+    }catch(e){}
+    setTimeout(function(){
+      if(internalOverlay) return;
+      closePdf(saveCloseFailed);
+    },0);
+  }
+  document.addEventListener('keydown',escapePdf,true);
+  frame.addEventListener('load',function(){
+    try{frame.contentDocument.addEventListener('keydown',escapePdf,true);}catch(e){}
+  });
+  ['dragover','drop'].forEach(function(type){
+    document.addEventListener(type,function(event){
+      if(!Array.from(event.dataTransfer?.types||[]).includes('Files')) return;
+      event.preventDefault();
+      if(type==='drop') setStatus('Open file is disabled in this embedded viewer.');
+    },true);
+  });
+  document.querySelectorAll('.pdf-link').forEach(function(link){
+    link.addEventListener('click',function(event){
+      if(typeof dialog.showModal!=='function') return;
+      event.preventDefault();
+      opener=link;
+      saveCloseFailed=false;
+      title.textContent=link.dataset.title+' — PDF';
+      frame.title=link.dataset.title+' PDF viewer';
+      direct.href=link.href;
+      var viewer=new URL('pdfjs/web/viewer.html',document.baseURI);
+      viewer.searchParams.set('file',new URL(link.dataset.pdf,document.baseURI).href);
+      frame.src=viewer.href;
+      setStatus('Highlights are saved in this browser.');
+      dialog.showModal();
+      close.focus();
+    });
+  });
+  close.addEventListener('click',function(){closePdf(saveCloseFailed);});
+  clear.addEventListener('click',async function(){
+    clear.disabled=true;
+    try{
+      var win=viewerWindow();
+      if(!win||typeof win.zpdClearAnnotations!=='function'){
+        setStatus('The PDF viewer is still loading. Try again.');
+      }else{
+        await win.zpdClearAnnotations();
+      }
+    }catch(error){
+      console.error('Could not clear PDF annotations',error);
+      setStatus('Could not clear local annotations.');
+    }finally{
+      clear.disabled=false;
+    }
+  });
+  dialog.addEventListener('cancel',function(event){event.preventDefault();closePdf(saveCloseFailed);});
+  dialog.addEventListener('click',function(event){if(event.target===dialog) closePdf(saveCloseFailed);});
+  dialog.addEventListener('close',function(){
+    frame.removeAttribute('src');
+    setStatus('');
+    if(opener) opener.focus();
+  });
+})();
+"""
+def proof_page_html(group, item_text, entry, nodes, cache):
+    slug, roots = entry["slug"], entry["roots"]
+    question_id, gap = entry.get("question"), entry.get("gap")
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug):
+        raise SystemExit("make_site: invalid result slug " + slug)
+    if group != "open" and not roots and not gap:
+        raise SystemExit(f"make_site: {group}/{slug} has neither proof roots nor a recorded data gap")
+    match = re.match(r"^\*\*(.+?)\*\*:?\s*(.*)$", item_text, re.S)
+    lead = match.group(1) if match else "Program result"
+    body = match.group(2) if match else item_text
+    chain = proof_chain(roots, nodes)
+    question_html = ""
+    if question_id:
+        question = nodes.get(question_id)
+        if question is None or question.get("kind") != "conjecture":
+            raise SystemExit(f"make_site: {group}/{slug} has invalid question {question_id}")
+        question_label = "Open question" if question.get("status") == "open" else "Original question"
+        question_html = (f'<p class="proof-question"><strong>{question_label}.</strong> '
+                         f'{render_proof_text(question["statement"], cache)}</p>')
+        if question.get("task"):
+            question_html += (f'<p class="proof-task"><strong>Missing step.</strong> '
+                              f'{render_proof_text(question["task"], cache)}</p>')
+    steps = []
+    for node in chain:
+        status = node.get("status", "open")
+        badge = "proved" if status == "proved" else "refuted" if status == "refuted" else "open"
+        lean = (f'<div class="proof-lean"><code>{esc(node["lean"])}</code></div>'
+                if node.get("lean") else "")
+        task = (f'<p class="proof-task"><strong>Missing step.</strong> '
+                f'{render_proof_text(node["task"], cache)}</p>' if node.get("task") else "")
+        steps.append(
+            f'<li id="step-{esc(node["id"])}"><div class="proof-step-head">'
+            f'<span class="proof-kind">{esc(node.get("kind", "result"))}</span> '
+            f'<strong>{render_proof_text(node.get("name", node["id"]), cache)}</strong> '
+            f'<span class="badge {badge}">{esc(status)}</span></div>'
+            f'<p>{render_proof_text(node.get("statement", ""), cache)}</p>{lean}{task}</li>'
+        )
+    chain_html = ('<ol class="proof-steps">' + "".join(steps) + "</ol>") if steps else (
+        f'<p class="proof-empty">No completed proof chain is recorded for this {"open question" if group == "open" else "item"}.</p>')
+    gap_html = (f'<p class="proof-gap"><strong>Claim not covered by the current proof data.</strong> '
+                f'{render_mixed(gap, cache)}</p>') if gap else ""
+    title = plain_text(lead)
+    page = f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light"><meta name="theme-color" content="#080c0a">
+<title>{esc(title)} — proofs</title><meta name="description" content="Ordered proof steps for {esc(title)}">
+<link rel="stylesheet" href="../assets/katex/katex.min.css"><style>{CSS}</style></head>
+<body><nav><div class="wrap"><a class="brand" href="../index.html#top"><span class="prompt">❯</span> zpd <span class="brand-dim">/ proof chain</span></a>
+<div class="navlinks"><a href="../index.html#result-{group}-{slug}">Back to result</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme">light</button></div></div></nav>
+<main class="proof-page" id="top"><section><div class="wrap">
+<span class="eyebrow">{esc(group)} · program dependency order</span>
+<h1>{render_mixed(lead, cache)}</h1>
+<div class="prose proof-result"><p><strong>{render_mixed(lead, cache)}</strong> {render_mixed(body, cache)}</p></div>
+{question_html}
+{gap_html}
+<h2>Proofs involved, in order</h2>
+<p class="sec-sub">Dependencies come before the results that use them. Shared steps appear once. This is the recorded program order.</p>
+{chain_html}
+<p><a class="btn" href="../index.html#result-{group}-{slug}">Back to the result</a></p>
+</div></section></main><script>{THEME_JS}</script></body></html>"""
+    return page.replace('href="#ref-', 'href="../index.html#ref-')
+
+
 def main():
     n_papers = len(list((REPO / "paper").glob("**/*.tex")))
     n_lean = len(list((REPO / "lean" / "Research").glob("**/*.lean")))
+    proof_nodes = load_proof_nodes(REPO / "tools" / "proof-data.json")
+    proof_mappings = json.loads((REPO / "tools" / "result-proofs.json").read_text(encoding="utf-8"))
 
-    texts = [IDEA] + SIMPLE_PROVED + SIMPLE_REFUTED + TRIAL_LOG + [p[0] for p in PAPERS]
+    texts = [IDEA] + SIMPLE_PROVED + SIMPLE_REFUTED + SIMPLE_OPEN + TRIAL_LOG + [p[0] for p in PAPERS]
+    texts += [n.get("name", "") + " " + n.get("statement", "") + " " + n.get("task", "")
+              for n in proof_nodes.values()]
     texts += [t[1] + " " + t[2] for t in TIMELINE]
     texts += [c[0] + " " + c[3] for c in CONJECTURES]
     texts += [d[0] + " " + d[1] for d in DEFS]
@@ -969,7 +1278,7 @@ def main():
     for title, axurl, pdf in PAPERS:
         links = []
         if axurl: links.append(f'<a href="{esc(axurl)}" target="_blank" rel="noopener">alphaXiv</a>')
-        links.append(f'<a href="https://github.com/abderrahim-lectures/zero-product-determined/blob/main/pdf/{esc(pdf)}" target="_blank" rel="noopener">PDF</a>')
+        links.append(f'<a class="pdf-link" href="pdf/{esc(pdf)}" data-pdf="pdf/{esc(pdf)}" data-title="{esc(plain_text(title))}" aria-label="Open PDF: {esc(plain_text(title))}">PDF</a>')
         slug = re.sub(r"-v\d+\.pdf$", "", pdf)
         state, status = FORMALIZATION.get(slug, ("partial", "not recorded"))
         paper_items.append(f'<li><strong>{render_mixed(title, cache)}</strong> — Abderrahim Adrabi. '
@@ -1009,7 +1318,7 @@ def main():
 
     paper_items = []
     for i, (ptitle, axurl, pdf) in enumerate(PAPERS, 1):
-        purl = axurl or f"https://github.com/abderrahim-lectures/zero-product-determined/blob/main/pdf/{pdf}"
+        purl = axurl or SITE_URL + "pdf/" + pdf
         plain = re.sub(r"\$[^$]*\$", "", ptitle).strip()
         paper_items.append({"@type": "ListItem", "position": i, "url": purl, "name": plain})
     json_ld = json.dumps({
@@ -1095,9 +1404,14 @@ def main():
 
 <section id="papers"><div class="wrap">
   <h2>Papers</h2>
-  <p class="sec-sub">The program papers with alphaXiv and PDF links. {n_formalized} of {len(PAPERS)} papers are fully formalized in Lean; the status after each paper lists the formalized theorem, proposition and corollary (T/P/C) items.</p>
+  <p class="sec-sub">The program papers with alphaXiv and PDF links. Select PDF to read or annotate a paper. Highlights and other annotations are saved in this browser and restored when you reopen it. Clear local annotations resets only the current paper. {n_formalized} of {len(PAPERS)} papers are fully formalized in Lean; the status after each paper lists the formalized theorem, proposition and corollary (T/P/C) items.</p>
   {papers_html}
 </div></section>
+
+<dialog id="pdf-dialog" aria-labelledby="pdf-title">
+  <div class="pdf-head"><strong id="pdf-title">Paper PDF</strong><div class="pdf-actions"><span id="pdf-storage-status" role="status" aria-live="polite"></span><button id="pdf-clear" type="button">Clear local annotations</button><a id="pdf-direct" href="#" target="_blank" rel="noopener">Direct PDF</a><button id="pdf-close" type="button" aria-label="Close PDF viewer">Close</button></div></div>
+  <iframe id="pdf-frame" title="Paper PDF viewer" loading="lazy"></iframe>
+</dialog>
 
 <section id="timeline"><div class="wrap">
   <h2>Timeline</h2>
@@ -1107,18 +1421,18 @@ def main():
 
 <section id="results"><div class="wrap">
   <h2>Results in simple terms</h2>
-  <p class="sec-sub">Program results in one bullet per paper. Each entry links to the published paper or checker.</p>
+  <p class="sec-sub">Program results in one bullet per paper. Select a result title or its proof chain link to see the proofs involved, in dependency order.</p>
   <ul class="res-jump">
     <li><a href="#res-proved">Proved <b>{len(SIMPLE_PROVED)}</b></a></li>
     <li><a href="#res-refuted">Refuted or corrected <b>{len(SIMPLE_REFUTED)}</b></a></li>
     <li><a href="#res-open">Still open <b>{len(SIMPLE_OPEN)}</b></a></li>
   </ul>
   <h3 class="res-heading proved" id="res-proved"><span class="res-dot"></span>Proved <span class="res-count">{len(SIMPLE_PROVED)}</span></h3>
-  {result_list(SIMPLE_PROVED, "proved", cache)}
+  {result_list(SIMPLE_PROVED, "proved", cache, proof_mappings["proved"])}
   <h3 class="res-heading refuted" id="res-refuted"><span class="res-dot"></span>Refuted or corrected <span class="res-count">{len(SIMPLE_REFUTED)}</span></h3>
-  {result_list(SIMPLE_REFUTED, "refuted", cache)}
+  {result_list(SIMPLE_REFUTED, "refuted", cache, proof_mappings["refuted"])}
   <h3 class="res-heading open" id="res-open"><span class="res-dot"></span>Still open <span class="res-count">{len(SIMPLE_OPEN)}</span></h3>
-  {result_list(SIMPLE_OPEN, "open", cache)}
+  {result_list(SIMPLE_OPEN, "open", cache, proof_mappings["open"])}
 </div></section>
 
 <section id="conjectures"><div class="wrap">
@@ -1177,25 +1491,43 @@ def main():
   <div><a href="https://github.com/abderrahim-lectures/zero-product-determined" target="_blank" rel="noopener">github.com/abderrahim-lectures/zero-product-determined</a></div>
 </div></footer>
 </body>
-<script>{THEME_JS}</script></html>
+<script>{THEME_JS}</script><script>{PDF_JS}</script></html>
 """
+    proof_dir = REPO / "docs" / "proofs"
+    proof_dir.mkdir(parents=True, exist_ok=True)
+    expected_proof_pages = set()
+    for group, items in (("proved", SIMPLE_PROVED), ("refuted", SIMPLE_REFUTED), ("open", SIMPLE_OPEN)):
+        for item_text, entry in zip(items, proof_mappings[group]):
+            filename = f"{group}-{entry['slug']}.html"
+            expected_proof_pages.add(filename)
+            proof_page = proof_page_html(group, item_text, entry, proof_nodes, cache)
+            check_katex_output(proof_page, "docs/proofs/" + filename)
+            (proof_dir / filename).write_text(proof_page, encoding="utf-8")
+    for stale in proof_dir.glob("*.html"):
+        if stale.name not in expected_proof_pages:
+            stale.unlink()
+
     out = REPO / "docs" / "index.html"
     out.write_text(page, encoding="utf-8")
+    published_pdf = REPO / "docs" / "pdf"
+    published_pdf.mkdir(parents=True, exist_ok=True)
+    source_pdf_names = {source.name for source in (REPO / "pdf").glob("*.pdf")}
+    for stale in published_pdf.glob("*.pdf"):
+        if stale.name not in source_pdf_names:
+            stale.unlink()
+    for source in sorted((REPO / "pdf").glob("*.pdf")):
+        shutil.copyfile(source, published_pdf / source.name)
     (REPO / "docs" / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8")
     pdf_urls = [SITE_URL + "pdf/" + f.name for f in sorted((REPO / "pdf").glob("*.pdf"))]
-    sitemap_urls = "".join(f"<url><loc>{html.escape(u)}</loc></url>" for u in [SITE_URL] + pdf_urls)
+    proof_urls = [SITE_URL + "proofs/" + name for name in sorted(expected_proof_pages)]
+    sitemap_urls = "".join(f"<url><loc>{html.escape(u)}</loc></url>" for u in [SITE_URL] + pdf_urls + proof_urls)
     (REPO / "docs" / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + sitemap_urls + "</urlset>\n", encoding="utf-8")
     print("wrote", out, f"{out.stat().st_size/1024:.0f} KB", "formulas", len(formulas),
           "refs", len(REFERENCES), "papers", n_papers, "lean", n_lean)
-    ctrl = [c for c in page if ord(c) < 32 and c not in "\n\r"]
-    if ctrl:
-        raise SystemExit(f"make_site: {len(ctrl)} control character(s) in docs/index.html; check single-backslash LaTeX escapes in make_site.py")
-    bad = page.count("katex-error") + page.count('<mspace linebreak="newline"></mspace>')
-    if bad:
-        raise SystemExit(f"make_site: {bad} KaTeX error(s) in docs/index.html")
+    check_katex_output(page, "docs/index.html")
     banned = ['class="card', 'class="cell', 'res-card', 'conc-card', 'taskbox', 'leanbox',
               'axiom path', 'axiom-path', 'recorded nodes', 'open nodes']
     found = [x for x in banned if x in page.lower()]
