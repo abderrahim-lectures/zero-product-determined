@@ -310,6 +310,7 @@ The site shows the program results and a short trial log of each OMM trial and i
 - `checks/` — exact certificates and standalone checkers for finite computations.
 - `lean/` — Lean formalization of the program results over Mathlib and TauCeti.
 - `docs/` — the static GitHub Pages site, with PDFs under `docs/pdf/` and ordered proof pages under `docs/proofs/`.
+- `docs/pdfjs/` — the vendored PDF.js 6.5.438 viewer and its browser-local annotation layer.
 - `tools/make_site.py` — builds the site with pre-rendered KaTeX and publishes the PDFs.
 - `tools/proof-data.json` — the current proof dependency data used by the proof pages.
 - `tools/result-proofs.json` — the curated mapping from every displayed result to its proof roots.
@@ -319,6 +320,8 @@ The site shows the program results and a short trial log of each OMM trial and i
 
 ## Build
 
+The PDF viewer supports highlights and other PDF.js annotations. It saves the annotated PDF bytes in IndexedDB under `zpd-pdf-annotations`, with a separate record for each paper. Reloading or reopening the same paper restores those edits. `Clear local annotations` deletes only the current paper's saved copy and reloads the original PDF. No annotation data is sent to a server. If storage fails, the first Close warns and a second Close explicitly discards unsaved changes.
+
 ```bash
 python3 -I tools/make_site.py
 python3 -I tools/test_site_viewers.py
@@ -326,7 +329,7 @@ node /home/adrabi/dev/ri-worktrees/zpd-loop/tools/scripts/check-page-layout.mjs 
 bash tools/update_site.sh
 ```
 
-`tools/update_site.sh` syncs `tools/proof-data.json` from the current research worktree when that file is available. It then rebuilds the page and runs the width check at 1280, 900, 640 and 390 px. The curated `tools/result-proofs.json` stays in this repository, so `python3 -I tools/make_site.py` also works on a fresh clone.
+`tools/update_site.sh` syncs `tools/proof-data.json` from the current research worktree when that file is available. It then rebuilds the page, runs `tools/test_site_viewers.py`, and checks the width at 1280, 900, 640 and 390 px. A push also requires `tools/test_site_browser.py`; set `PLAYWRIGHT_PYTHON` and `PLAYWRIGHT_BROWSERS_PATH` when they are outside the documented local paths. The curated `tools/result-proofs.json` stays in this repository, so `python3 -I tools/make_site.py` also works on a fresh clone.
 
 Run the desktop and mobile PDF interaction checks with the installed Playwright environment:
 

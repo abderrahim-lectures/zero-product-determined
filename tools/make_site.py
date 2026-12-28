@@ -793,14 +793,59 @@ def proof_chain(roots, nodes):
     return ordered
 
 
+def check_katex_output(page, label):
+    control = [c for c in page if ord(c) < 32 and c not in "\n\r"]
+    if control:
+        raise SystemExit(f"make_site: {len(control)} control character(s) in {label}")
+    bad = page.count("katex-error") + page.count('<mspace linebreak="newline"></mspace>')
+    if bad:
+        raise SystemExit(f"make_site: {bad} KaTeX error(s) in {label}")
+
+
+def plain_text(text):
+    """Turn a result lead into readable text for titles and accessibility labels."""
+    text = re.sub(r"\*\*(.+?)\*\*", r"\1", text)
+    text = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"\1", text)
+    text = re.sub(r"`([^`]+)`", r"\1", text)
+    text = re.sub(r"\[\[([^\]]+)\]\]", r"[\1]", text)
+    text = re.sub(r"\\(?:operatorname|mathrm|text|mathcal)\s*\{([^{}]*)\}", r"\1", text)
+    for letter, symbol in (("F", "𝔽"), ("R", "ℝ"), ("C", "ℂ"), ("Q", "ℚ"), ("Z", "ℤ")):
+        text = re.sub(r"(?:\\mathbb|\bmathbb)\s*\{?" + letter + r"\}?", symbol, text)
+    replacements = {
+        r"\dim": "dim", r"\ker": "ker", r"\oplus": "⊕", r"\otimes": "⊗",
+        r"\times": "×", r"\ge": "≥", r"\le": "≤", r"\to": "→",
+        r"\Rightarrow": "⇒", r"\lambda": "λ", r"\varphi": "φ", r"\alpha": "α",
+        r"\beta": "β", r"\tau": "τ", r"\pi": "π", r"\infty": "∞",
+    }
+    for source, replacement in replacements.items():
+        text = text.replace(source, replacement)
+    subscript = str.maketrans("0123456789+-=()n", "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₙ")
+    superscript = str.maketrans("0123456789+-=()n", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿ")
+
+    def convert_script(match):
+        table = subscript if match.group(1) == "_" else superscript
+        return match.group(2).translate(table)
+
+    text = re.sub(r"([_^])\{?([A-Za-z0-9,+\-=()]+)\}?", convert_script, text)
+    text = re.sub(r"\\([A-Za-z]+)", r"\1", text)
+    text = text.replace("{", "").replace("}", "").replace("\\", "")
+    text = text.replace("_", "").replace("^", "")
+    return re.sub(r"\s+", " ", text.replace("$", "")).strip()
+
+
 def result_list(items, cls, cache, mappings):
     if len(items) != len(mappings):
         raise SystemExit(f"make_site: {cls} has {len(items)} results but {len(mappings)} mappings")
+    slugs = [entry["slug"] for entry in mappings]
+    if len(set(slugs)) != len(slugs):
+        raise SystemExit("make_site: duplicate result slug in " + cls)
     out = []
     for text, entry in zip(items, mappings):
         slug = entry["slug"]
         match = re.match(r"^\*\*(.+?)\*\*:?\s*(.*)$", text, re.S)
         lead, body = (match.group(1), match.group(2)) if match else ("", text)
+        if lead != entry.get("lead"):
+            raise SystemExit(f"make_site: {cls}/{slug} is attached to the wrong result lead")
         target = f"proofs/{cls}-{slug}.html"
         lead_html = ""
         if lead:
@@ -808,7 +853,7 @@ def result_list(items, cls, cache, mappings):
                          f'href="{target}">{render_mixed(lead, cache)}</a></strong> ')
         out.append(
             f'<li id="result-{cls}-{slug}">{lead_html}{render_mixed(body, cache)} '
-            f'<a class="proof-chain-link" href="{target}" aria-label="Proof chain: {esc(lead or slug)}">proof chain</a></li>'
+            f'<a class="proof-chain-link" href="{target}" aria-label="Proof chain: {esc(plain_text(lead or slug))}">proof chain</a></li>'
         )
     return f'<ul class="res-list {cls}">' + "".join(out) + "</ul>"
 
@@ -957,8 +1002,10 @@ tr:last-child td{border-bottom:0}
 #pdf-dialog::backdrop{background:rgba(0,0,0,.72)}
 .pdf-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px}
 .pdf-head strong{color:var(--ink-strong);overflow-wrap:anywhere}
-.pdf-actions{display:flex;align-items:center;gap:12px;white-space:nowrap}
-#pdf-close{border:0;background:none;color:var(--accent);font:inherit;cursor:pointer;padding:0}
+.pdf-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+#pdf-close,#pdf-clear{border:0;background:none;color:var(--accent);font:inherit;cursor:pointer;padding:0}
+#pdf-clear:disabled{color:var(--faint);cursor:wait}
+#pdf-storage-status{color:var(--muted);font-size:11px}
 #pdf-frame{display:block;flex:1;min-height:0;width:100%;height:auto;border:0;background:#fff}
 code{overflow-wrap:anywhere;color:var(--code);background:var(--code-bg);padding:1px 4px;border-radius:2px}
 .refs{list-style:none;margin:0;padding:0}
@@ -1007,24 +1054,91 @@ PDF_JS = r"""
   var direct=document.getElementById('pdf-direct');
   var title=document.getElementById('pdf-title');
   var close=document.getElementById('pdf-close');
-  var opener=null;
-  if(!dialog||!frame||!direct||!title||!close) return;
+  var clear=document.getElementById('pdf-clear');
+  var status=document.getElementById('pdf-storage-status');
+  var opener=null, closing=false, saveCloseFailed=false;
+  if(!dialog||!frame||!direct||!title||!close||!clear||!status) return;
+  function setStatus(text){status.textContent=text;}
+  function viewerWindow(){try{return frame.contentWindow;}catch(e){return null;}}
+  async function closePdf(force){
+    if(closing) return;
+    closing=true;
+    try{
+      var win=viewerWindow();
+      if(win&&typeof win.zpdFlushAnnotations==='function') await win.zpdFlushAnnotations();
+    }catch(error){
+      console.error('Could not save PDF annotations',error);
+      if(!force){
+        saveCloseFailed=true;
+        setStatus('Save failed. Select Close again to close without saving.');
+        closing=false;
+        return;
+      }
+    }
+    if(force){
+      var win=viewerWindow();
+      if(win&&typeof win.zpdDiscardChanges==='function') win.zpdDiscardChanges();
+    }
+    saveCloseFailed=false;
+    dialog.close();
+    closing=false;
+  }
+  function escapePdf(event){
+    if(event.key!=='Escape') return;
+    var internalOverlay=false;
+    try{
+      var app=viewerWindow().PDFViewerApplication;
+      internalOverlay=!!(app&&(app.overlayManager.active||app.secondaryToolbar?.isOpen||
+        app.findBar?.opened||app.signaturePropertiesManager?.isOpen||app.editorUndoBar?.isOpen));
+    }catch(e){}
+    setTimeout(function(){
+      if(internalOverlay) return;
+      closePdf(saveCloseFailed);
+    },0);
+  }
+  document.addEventListener('keydown',escapePdf,true);
+  frame.addEventListener('load',function(){
+    try{frame.contentDocument.addEventListener('keydown',escapePdf,true);}catch(e){}
+  });
   document.querySelectorAll('.pdf-link').forEach(function(link){
     link.addEventListener('click',function(event){
       if(typeof dialog.showModal!=='function') return;
       event.preventDefault();
       opener=link;
+      saveCloseFailed=false;
       title.textContent=link.dataset.title+' — PDF';
       frame.title=link.dataset.title+' PDF viewer';
       direct.href=link.href;
-      frame.src=link.dataset.pdf;
+      var viewer=new URL('pdfjs/web/viewer.html',document.baseURI);
+      viewer.searchParams.set('file',new URL(link.dataset.pdf,document.baseURI).href);
+      frame.src=viewer.href;
+      setStatus('Highlights are saved in this browser.');
       dialog.showModal();
+      close.focus();
     });
   });
-  close.addEventListener('click',function(){dialog.close();});
-  dialog.addEventListener('click',function(event){if(event.target===dialog) dialog.close();});
+  close.addEventListener('click',function(){closePdf(saveCloseFailed);});
+  clear.addEventListener('click',async function(){
+    clear.disabled=true;
+    try{
+      var win=viewerWindow();
+      if(!win||typeof win.zpdClearAnnotations!=='function'){
+        setStatus('The PDF viewer is still loading. Try again.');
+      }else{
+        await win.zpdClearAnnotations();
+      }
+    }catch(error){
+      console.error('Could not clear PDF annotations',error);
+      setStatus('Could not clear local annotations.');
+    }finally{
+      clear.disabled=false;
+    }
+  });
+  dialog.addEventListener('cancel',function(event){event.preventDefault();closePdf(saveCloseFailed);});
+  dialog.addEventListener('click',function(event){if(event.target===dialog) closePdf(saveCloseFailed);});
   dialog.addEventListener('close',function(){
     frame.removeAttribute('src');
+    setStatus('');
     if(opener) opener.focus();
   });
 })();
@@ -1070,7 +1184,7 @@ def proof_page_html(group, item_text, entry, nodes, cache):
         f'<p class="proof-empty">No completed proof chain is recorded for this {"open question" if group == "open" else "item"}.</p>')
     gap_html = (f'<p class="proof-gap"><strong>Claim not covered by the current proof data.</strong> '
                 f'{render_mixed(gap, cache)}</p>') if gap else ""
-    title = re.sub(r"[*$]", "", lead)
+    title = plain_text(lead)
     page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light"><meta name="theme-color" content="#080c0a">
@@ -1080,7 +1194,7 @@ def proof_page_html(group, item_text, entry, nodes, cache):
 <div class="navlinks"><a href="../index.html#result-{group}-{slug}">Back to result</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme">light</button></div></div></nav>
 <main class="proof-page" id="top"><section><div class="wrap">
 <span class="eyebrow">{esc(group)} · program dependency order</span>
-<h1>{esc(title)}</h1>
+<h1>{render_mixed(lead, cache)}</h1>
 <div class="prose proof-result"><p><strong>{render_mixed(lead, cache)}</strong> {render_mixed(body, cache)}</p></div>
 {question_html}
 {gap_html}
@@ -1124,7 +1238,7 @@ def main():
     for title, axurl, pdf in PAPERS:
         links = []
         if axurl: links.append(f'<a href="{esc(axurl)}" target="_blank" rel="noopener">alphaXiv</a>')
-        links.append(f'<a class="pdf-link" href="pdf/{esc(pdf)}" data-pdf="pdf/{esc(pdf)}" data-title="{esc(title)}" aria-label="Open PDF: {esc(title)}">PDF</a>')
+        links.append(f'<a class="pdf-link" href="pdf/{esc(pdf)}" data-pdf="pdf/{esc(pdf)}" data-title="{esc(plain_text(title))}" aria-label="Open PDF: {esc(plain_text(title))}">PDF</a>')
         slug = re.sub(r"-v\d+\.pdf$", "", pdf)
         state, status = FORMALIZATION.get(slug, ("partial", "not recorded"))
         paper_items.append(f'<li><strong>{render_mixed(title, cache)}</strong> — Abderrahim Adrabi. '
@@ -1250,12 +1364,12 @@ def main():
 
 <section id="papers"><div class="wrap">
   <h2>Papers</h2>
-  <p class="sec-sub">The program papers with alphaXiv and PDF links. Select PDF to read the paper in the page viewer; the direct PDF link remains available in the viewer. {n_formalized} of {len(PAPERS)} papers are fully formalized in Lean; the status after each paper lists the formalized theorem, proposition and corollary (T/P/C) items.</p>
+  <p class="sec-sub">The program papers with alphaXiv and PDF links. Select PDF to read or annotate a paper. Highlights and other annotations are saved in this browser and restored when you reopen it. Clear local annotations resets only the current paper. {n_formalized} of {len(PAPERS)} papers are fully formalized in Lean; the status after each paper lists the formalized theorem, proposition and corollary (T/P/C) items.</p>
   {papers_html}
 </div></section>
 
 <dialog id="pdf-dialog" aria-labelledby="pdf-title">
-  <div class="pdf-head"><strong id="pdf-title">Paper PDF</strong><div class="pdf-actions"><a id="pdf-direct" href="#" target="_blank" rel="noopener">Direct PDF</a><button id="pdf-close" type="button" aria-label="Close PDF viewer">Close</button></div></div>
+  <div class="pdf-head"><strong id="pdf-title">Paper PDF</strong><div class="pdf-actions"><span id="pdf-storage-status" role="status" aria-live="polite"></span><button id="pdf-clear" type="button">Clear local annotations</button><a id="pdf-direct" href="#" target="_blank" rel="noopener">Direct PDF</a><button id="pdf-close" type="button" aria-label="Close PDF viewer">Close</button></div></div>
   <iframe id="pdf-frame" title="Paper PDF viewer" loading="lazy"></iframe>
 </dialog>
 
@@ -1347,6 +1461,7 @@ def main():
             filename = f"{group}-{entry['slug']}.html"
             expected_proof_pages.add(filename)
             proof_page = proof_page_html(group, item_text, entry, proof_nodes, cache)
+            check_katex_output(proof_page, "docs/proofs/" + filename)
             (proof_dir / filename).write_text(proof_page, encoding="utf-8")
     for stale in proof_dir.glob("*.html"):
         if stale.name not in expected_proof_pages:
@@ -1356,6 +1471,10 @@ def main():
     out.write_text(page, encoding="utf-8")
     published_pdf = REPO / "docs" / "pdf"
     published_pdf.mkdir(parents=True, exist_ok=True)
+    source_pdf_names = {source.name for source in (REPO / "pdf").glob("*.pdf")}
+    for stale in published_pdf.glob("*.pdf"):
+        if stale.name not in source_pdf_names:
+            stale.unlink()
     for source in sorted((REPO / "pdf").glob("*.pdf")):
         shutil.copyfile(source, published_pdf / source.name)
     (REPO / "docs" / "robots.txt").write_text(
@@ -1368,12 +1487,7 @@ def main():
         + sitemap_urls + "</urlset>\n", encoding="utf-8")
     print("wrote", out, f"{out.stat().st_size/1024:.0f} KB", "formulas", len(formulas),
           "refs", len(REFERENCES), "papers", n_papers, "lean", n_lean)
-    ctrl = [c for c in page if ord(c) < 32 and c not in "\n\r"]
-    if ctrl:
-        raise SystemExit(f"make_site: {len(ctrl)} control character(s) in docs/index.html; check single-backslash LaTeX escapes in make_site.py")
-    bad = page.count("katex-error") + page.count('<mspace linebreak="newline"></mspace>')
-    if bad:
-        raise SystemExit(f"make_site: {bad} KaTeX error(s) in docs/index.html")
+    check_katex_output(page, "docs/index.html")
     banned = ['class="card', 'class="cell', 'res-card', 'conc-card', 'taskbox', 'leanbox',
               'axiom path', 'axiom-path', 'recorded nodes', 'open nodes']
     found = [x for x in banned if x in page.lower()]

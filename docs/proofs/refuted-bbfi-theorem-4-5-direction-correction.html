@@ -146,8 +146,10 @@ tr:last-child td{border-bottom:0}
 #pdf-dialog::backdrop{background:rgba(0,0,0,.72)}
 .pdf-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px}
 .pdf-head strong{color:var(--ink-strong);overflow-wrap:anywhere}
-.pdf-actions{display:flex;align-items:center;gap:12px;white-space:nowrap}
-#pdf-close{border:0;background:none;color:var(--accent);font:inherit;cursor:pointer;padding:0}
+.pdf-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+#pdf-close,#pdf-clear{border:0;background:none;color:var(--accent);font:inherit;cursor:pointer;padding:0}
+#pdf-clear:disabled{color:var(--faint);cursor:wait}
+#pdf-storage-status{color:var(--muted);font-size:11px}
 #pdf-frame{display:block;flex:1;min-height:0;width:100%;height:auto;border:0;background:#fff}
 code{overflow-wrap:anywhere;color:var(--code);background:var(--code-bg);padding:1px 4px;border-radius:2px}
 .refs{list-style:none;margin:0;padding:0}
@@ -169,7 +171,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <div class="navlinks"><a href="../index.html#result-refuted-bbfi-theorem-4-5-direction-correction">Back to result</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme">light</button></div></div></nav>
 <main class="proof-page" id="top"><section><div class="wrap">
 <span class="eyebrow">refuted · program dependency order</span>
-<h1>A published direction is corrected (The Degree-Three Multilinear Nullstellensatz for Matrix Algebras).</h1>
+<h1>A published direction is corrected (<em>The Degree-Three Multilinear Nullstellensatz for Matrix Algebras</em>).</h1>
 <div class="prose proof-result"><p><strong>A published direction is corrected (<em>The Degree-Three Multilinear Nullstellensatz for Matrix Algebras</em>).</strong> Theorem 4.5 of Bajuk–Brešar–Fagundes–Ioppolo 2024 is printed as <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mi>λ</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">f=\lambda g</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">λ</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span>; the proof gives <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mi>λ</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">g=\lambda f</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">λ</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span></span></span></span> <a class="cite" href="https://www.alphaxiv.org/abs/2612.degree-three-multilinear-nullstellensatz-matrix-algebras" target="_blank" rel="noopener" title="A. Adrabi, The Degree-Three Multilinear Nullstellensatz for Matrix Algebras and the Sharp Bound $N(2)=4$, program paper v2 (2026).">[The Degree-Three Multilinear Nullstellensatz for Matrix Algebras and the Sharp Bound $N(2)=4$]</a>.</p></div>
 
 <p class="proof-gap"><strong>Claim not covered by the current proof data.</strong> No node records that BBFI 2024 Theorem 4.5 prints f = lambda g while its proof gives g = lambda f.</p>

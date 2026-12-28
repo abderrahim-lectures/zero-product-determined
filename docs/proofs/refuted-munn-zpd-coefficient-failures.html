@@ -146,8 +146,10 @@ tr:last-child td{border-bottom:0}
 #pdf-dialog::backdrop{background:rgba(0,0,0,.72)}
 .pdf-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px}
 .pdf-head strong{color:var(--ink-strong);overflow-wrap:anywhere}
-.pdf-actions{display:flex;align-items:center;gap:12px;white-space:nowrap}
-#pdf-close{border:0;background:none;color:var(--accent);font:inherit;cursor:pointer;padding:0}
+.pdf-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+#pdf-close,#pdf-clear{border:0;background:none;color:var(--accent);font:inherit;cursor:pointer;padding:0}
+#pdf-clear:disabled{color:var(--faint);cursor:wait}
+#pdf-storage-status{color:var(--muted);font-size:11px}
 #pdf-frame{display:block;flex:1;min-height:0;width:100%;height:auto;border:0;background:#fff}
 code{overflow-wrap:anywhere;color:var(--code);background:var(--code-bg);padding:1px 4px;border-radius:2px}
 .refs{list-style:none;margin:0;padding:0}
@@ -169,7 +171,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <div class="navlinks"><a href="../index.html#result-refuted-munn-zpd-coefficient-failures">Back to result</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme">light</button></div></div></nav>
 <main class="proof-page" id="top"><section><div class="wrap">
 <span class="eyebrow">refuted · program dependency order</span>
-<h1>A zero product determined coefficient algebra need not have only zero product determined Munn algebras (Zero Product Determined Munn Algebras v1).</h1>
+<h1>A zero product determined coefficient algebra need not have only zero product determined Munn algebras (<em>Zero Product Determined Munn Algebras</em> v1).</h1>
 <div class="prose proof-result"><p><strong>A zero product determined coefficient algebra need not have only zero product determined Munn algebras (<em>Zero Product Determined Munn Algebras</em> v1).</strong> Non-split semisimple, split-basic, amplified and matrix-unit coefficient algebras each admit a failing sandwich matrix; the report claim that every finite-dimensional semisimple algebra is zpd is corrected because a division factor of dimension greater than one fails <a class="cite" href="https://www.alphaxiv.org/abs/2612.zero-product-munn-algebras" target="_blank" rel="noopener" title="A. Adrabi, Zero Product Determined Munn Algebras, program paper v1 (2026).">[Zero Product Determined Munn Algebras]</a> <a class="cite" href="https://github.com/abderrahim-lectures/zero-product-determined/blob/main/checks/zpd-munn-algebras/README.md" target="_blank" rel="noopener" title="Exact checkers for Zero Product Determined Munn Algebras.">[Check: Zero Product Determined Munn Algebras]</a>.</p></div>
 
 <p class="proof-gap"><strong>Claim not covered by the current proof data.</strong> The graph does not record the earlier overstatement about every finite-dimensional semisimple algebra, and the semisimple correction concerns the matrix-block algebra.</p>

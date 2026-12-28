@@ -5,6 +5,7 @@ import threading
 import unittest
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 from playwright.sync_api import sync_playwright
 
 REPO = Path(__file__).resolve().parent.parent
@@ -50,7 +51,59 @@ class SiteBrowserTest(unittest.TestCase):
                 errors.append(request.url + ": " + (request.failure or "failed"))
 
         page.on("requestfailed", request_failed)
+        page.on("response", lambda response: errors.append(f"{response.status} {response.url}")
+                if response.status >= 400 else None)
         return page, errors
+
+    def open_pdf(self, page, index):
+        page.locator("a.pdf-link").nth(index).click()
+        viewer = page.frame_locator("#pdf-frame")
+        viewer.locator('.page[data-page-number="1"] > .textLayer .endOfContent').wait_for(
+            state="attached", timeout=20000
+        )
+        return viewer
+
+    def wait_for_saved(self, page):
+        page.wait_for_function(
+            "() => { const state = document.getElementById('pdf-frame').contentWindow.zpdAnnotationState(); "
+            "return state.revision > 0 && state.revision === state.savedRevision && !state.saveError; }",
+            timeout=20000,
+        )
+
+    def create_highlight(self, page, viewer, text):
+        target = viewer.locator(
+            '.page[data-page-number="1"] > .textLayer span:not(:has(> span))'
+        ).filter(has_text=text).first
+        target.dblclick(delay=100)
+        self.wait_for_saved(page)
+
+    def annotation_geometry(self, page):
+        return page.evaluate(
+            "() => { const app = document.getElementById('pdf-frame').contentWindow.PDFViewerApplication; "
+            "return [...app.pdfDocument.annotationStorage.serializable.map.values()]"
+            ".filter(value => value.annotationType === 9 && !value.deleted)"
+            ".map(value => ({annotationType: value.annotationType, pageIndex: value.pageIndex, "
+            "color: Array.from(value.color || []), quadPoints: Array.from(value.quadPoints || []), "
+            "outlines: value.outlines})); }"
+        )
+
+    def highlight_svg(self, viewer):
+        return viewer.locator('.page[data-page-number="1"] svg.highlight').evaluate_all(
+            "nodes => nodes.map(node => node.outerHTML.toLowerCase().replace(/path_\\d+/g, 'path'))"
+        )
+
+    def annotation_keys(self, page):
+        return page.evaluate(
+            "() => new Promise((resolve, reject) => {"
+            " const request = indexedDB.open('zpd-pdf-annotations', 1);"
+            " request.onerror = () => reject(request.error);"
+            " request.onsuccess = () => {"
+            "   const database = request.result;"
+            "   const read = database.transaction('documents', 'readonly').objectStore('documents').getAllKeys();"
+            "   read.onsuccess = () => { database.close(); resolve(read.result.sort()); };"
+            "   read.onerror = () => { database.close(); reject(read.error); };"
+            " }; })"
+        )
 
     def test_every_pdf_link_opens_and_closes_the_viewer(self):
         for label, viewport in VIEWPORTS:
@@ -75,8 +128,14 @@ class SiteBrowserTest(unittest.TestCase):
                         link.click()
                     dialog = page.locator("#pdf-dialog")
                     self.assertTrue(dialog.is_visible())
-                    self.assertEqual(page.locator("#pdf-frame").get_attribute("src"), expected)
+                    viewer_src = page.locator("#pdf-frame").get_attribute("src")
+                    self.assertTrue(urlparse(viewer_src).path.endswith("/pdfjs/web/viewer.html"))
+                    self.assertEqual(parse_qs(urlparse(viewer_src).query)["file"][0], self.base + "/" + expected)
                     self.assertTrue(page.locator("#pdf-direct").get_attribute("href").endswith(expected))
+                    viewer = page.frame_locator("#pdf-frame")
+                    viewer.locator('.page[data-page-number="1"] > .textLayer .endOfContent').wait_for(
+                        state="attached", timeout=20000
+                    )
                     response = page.request.get(self.base + "/" + expected)
                     self.assertEqual(response.status, 200)
                     self.assertIn("application/pdf", response.headers.get("content-type", ""))
@@ -84,8 +143,9 @@ class SiteBrowserTest(unittest.TestCase):
                         page.evaluate("document.documentElement.scrollWidth"),
                         viewport["width"],
                     )
+                    page.locator("#pdf-frame").click(position={"x": 40, "y": 40})
                     page.keyboard.press("Escape")
-                    self.assertFalse(dialog.is_visible())
+                    dialog.wait_for(state="hidden", timeout=15000)
                     self.assertTrue(link.evaluate("element => document.activeElement === element"))
                 self.assertEqual(errors, [])
                 context.close()
@@ -123,6 +183,107 @@ class SiteBrowserTest(unittest.TestCase):
                     )
                     page.go_back()
                     page.wait_for_load_state("domcontentloaded")
+                self.assertEqual(errors, [])
+                context.close()
+
+    def test_highlights_persist_by_document_and_clear_independently(self):
+        for label, viewport in VIEWPORTS:
+            with self.subTest(viewport=label):
+                context = self.browser.new_context(
+                    viewport=viewport,
+                    is_mobile=label == "phone",
+                    has_touch=label == "phone",
+                    device_scale_factor=1,
+                )
+                page, errors = self.new_page(context)
+                page.goto(self.base + "/index.html")
+                viewer = self.open_pdf(page, 0)
+                self.create_highlight(page, viewer, "ABSTRACT")
+                self.create_highlight(page, viewer, "KEYWORDS")
+                self.assertEqual(viewer.locator(".highlightEditor").count(), 2)
+
+                viewer.locator(".highlightEditor").first.focus()
+                page.keyboard.press("Enter")
+                delete = viewer.locator(".highlightEditor.selectedEditor button.deleteButton")
+                delete.wait_for(state="visible")
+                delete.focus()
+                page.keyboard.press("Space")
+                self.wait_for_saved(page)
+                self.assertEqual(viewer.locator(".highlightEditor").count(), 1)
+                geometry = self.annotation_geometry(page)
+                self.assertEqual(len(geometry), 1)
+                self.assertEqual(geometry[0]["annotationType"], 9)
+                self.assertEqual(geometry[0]["pageIndex"], 0)
+                self.assertEqual(len(geometry[0]["quadPoints"]), 8)
+                self.assertTrue(all(isinstance(point, (int, float)) for point in geometry[0]["quadPoints"]))
+                self.assertTrue(geometry[0]["outlines"])
+                svg = self.highlight_svg(viewer)
+
+                page.locator("#pdf-close").click()
+                viewer = self.open_pdf(page, 0)
+                viewer.locator(".highlightEditor").first.wait_for()
+                self.assertEqual(self.highlight_svg(viewer), svg)
+                page.reload()
+                viewer = self.open_pdf(page, 0)
+                viewer.locator(".highlightEditor").first.wait_for()
+                self.assertEqual(self.highlight_svg(viewer), svg)
+                page.locator("#pdf-close").click()
+
+                second = self.open_pdf(page, 1)
+                self.assertEqual(second.locator(".highlightEditor").count(), 0)
+                self.create_highlight(page, second, "KEYWORDS")
+                self.assertEqual(len(self.annotation_keys(page)), 2)
+                page.locator("#pdf-clear").click()
+                page.locator("#pdf-storage-status").filter(has_text="cleared").wait_for()
+                second.locator('.page[data-page-number="1"] > .textLayer .endOfContent').wait_for(state="attached")
+                self.assertEqual(second.locator(".highlightEditor").count(), 0)
+                self.assertEqual(len(self.annotation_keys(page)), 1)
+                page.locator("#pdf-close").click()
+
+                viewer = self.open_pdf(page, 0)
+                viewer.locator(".highlightEditor").first.wait_for()
+                self.assertEqual(self.highlight_svg(viewer), svg)
+                page.locator("#pdf-clear").click()
+                page.locator("#pdf-storage-status").filter(has_text="cleared").wait_for()
+                viewer.locator('.page[data-page-number="1"] > .textLayer .endOfContent').wait_for(state="attached")
+                self.assertEqual(viewer.locator(".highlightEditor").count(), 0)
+                self.assertEqual(self.annotation_keys(page), [])
+                self.assertEqual(errors, [])
+                context.close()
+
+    def test_internal_pdf_dialog_escape_precedes_parent_close(self):
+        context = self.browser.new_context(viewport={"width": 1280, "height": 900})
+        page, errors = self.new_page(context)
+        page.goto(self.base + "/index.html")
+        viewer = self.open_pdf(page, 0)
+        viewer.locator("#viewFindButton").click()
+        viewer.locator("#findInput").focus()
+        page.keyboard.press("Escape")
+        self.assertTrue(viewer.locator("#findbar").is_hidden())
+        self.assertTrue(page.locator("#pdf-dialog").is_visible())
+        page.keyboard.press("Escape")
+        page.locator("#pdf-dialog").wait_for(state="hidden", timeout=15000)
+        self.assertEqual(errors, [])
+        context.close()
+
+    def test_storage_failure_requires_an_explicit_discard_close(self):
+        context = self.browser.new_context(viewport={"width": 1280, "height": 900})
+        context.add_init_script(
+            "Object.defineProperty(window, 'indexedDB', { get() { throw new Error('IndexedDB blocked'); } });"
+        )
+        page, _errors = self.new_page(context)
+        page.goto(self.base + "/index.html")
+        viewer = self.open_pdf(page, 0)
+        target = viewer.locator('.page[data-page-number="1"] > .textLayer span:not(:has(> span))').filter(has_text="ABSTRACT").first
+        target.dblclick(delay=100)
+        page.locator("#pdf-storage-status").filter(has_text="Could not").wait_for()
+        page.locator("#pdf-close").click()
+        self.assertTrue(page.locator("#pdf-dialog").is_visible())
+        self.assertIn("Save failed", page.locator("#pdf-storage-status").text_content())
+        page.locator("#pdf-close").click()
+        page.locator("#pdf-dialog").wait_for(state="hidden")
+        context.close()
+
     def test_static_fallbacks_work_without_javascript(self):
         context = self.browser.new_context(
             viewport={"width": 390, "height": 844},
