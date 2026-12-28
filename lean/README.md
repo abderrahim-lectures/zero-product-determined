@@ -74,6 +74,7 @@ P122 `chat-76d8845af0` adds six canonical modules `PaperNullstellensatzM2Minimal
 P123 `chat-c17763a547` adds three canonical modules `PaperNullstellensatzM2PurePartition.lean`, `PaperNullstellensatzM2IdentityGapCounterexample.lean` and `PaperNullstellensatzM2IsolatingRowCounterexample.lean`: 23 explicit declarations (21 with axiom set exactly `{propext, Classical.choice, Quot.sound}`, 2 axiom-free `IdentityGapCounterexample.edgeTwelve` and `IsolatingRowCounterexample.edgeTwelve`, no `sorryAx`), token scan clean including `norm_num` and `field_simp`, scoped canonical builds exit 0, and the local axiom audit matches the OMM `p123_axioms.out` byte for byte. `PurePartition` proves the pure `PartitionLemma` wrappers `partitionLemma_of_sourceMiddle`, `partitionLemma_of_smallDetected` and `partitionLemma_evenBoundary_of_middle`, and the unconditional low-boundary instances `partitionLemma_five_six`, `partitionLemma_six_eight` and `partitionLemma_seven_nine`. `IdentityGapCounterexample` refutes the identity-reference two-word cover at `(8,12)` (`not_identityGapCover_eight_twelve`, `not_gapIsolatingCover_eight_twelve`) by a kernel-checked 2^12-subset certificate. `IsolatingRowCounterexample` refutes `IsolatingRowVanishing F 8 12` over every field (`not_isolatingRowVanishing_eight_twelve`) using a nonzero signed four-cube, so the isolating-row route is closed in the source range. An exact Python certificate shows that equal-depth four-cube detection union fails at `(10,5,4)`, so equal-depth multi-cube proofs must tolerate local cancellation. `thm:source` stays statement only (10/11).
 
 P125 `chat-8f88b9e4cd` adds four canonical modules `PaperNullstellensatzM2SupportedParityPath.lean`, `PaperNullstellensatzM2LowerStratum.lean`, `PaperNullstellensatzM2SupportSurgery.lean` and `PaperNullstellensatzM2DepthFourReduction.lean`: 53 explicit declarations, every axiom set exactly `{propext, Classical.choice, Quot.sound}`, no `sorryAx`, token scan clean including `norm_num` and `field_simp`, scoped canonical builds exit 0, and the local axiom audit matches the OMM `p125_axioms.out` byte for byte. `SupportedParityPath` proves that every parity cover is a minimum position cover isolating a word and connects all parity covers by detected middle steps, and `middlePath_of_minimalDetected_balanced` connects every inclusion-minimal detected balanced `q`-set to its complement. `LowerStratum` records the conditional `q - 1` stratum reduction and a limitation of lower-depth cube spans. `SupportSurgery` proves detection-hereditary gluing and reduces the zero-total even-boundary problem by support-cardinality induction to `MiddleSupportReduced`. `DepthFourReduction` proves `LowMarginKernel α 4 ↔ α ∈ cubeSpan F (2q) 4` and reduces `PartitionLemma F (q + 2) (2q)` to `DepthFourPartitionProperty F q` for `q ≥ 5`. A 52-word `F2` vector refutes `ReducedMatchingFamilyProperty F 4` (matching-family and matching-cube detection fail at `m = 8, q = 4`), so that route is a dead end; `thm:source` remains statement only (10/11).
+P126 `chat-cf3021cc49` adds eight canonical modules `PaperNullstellensatzM2ReducedPrefix.lean`, `PaperNullstellensatzM2DepthFourAudit.lean`, `PaperNullstellensatzM2KernelSummandGluing.lean`, `PaperNullstellensatzM2ComplementScalar.lean`, `PaperNullstellensatzM2DepthFourLower.lean`, `PaperNullstellensatzM2DepthFourResidual.lean`, `PaperNullstellensatzM2MiddleScalar.lean` and `PaperNullstellensatzM2DepthFourResidualDescent.lean`: 46 explicit declarations, every axiom set exactly `{propext, Classical.choice, Quot.sound}`, no `sorryAx`, token scan clean including `norm_num` and `field_simp`, scoped canonical builds exit 0, and the local axiom audit matches the OMM `p126_axioms.out` byte for byte. `ReducedPrefix` proves that the P125 support-surgery predicate `ReducedZeroTotalMiddleConnected` is equivalent to unrestricted zero-total middle connectivity, so it gives no smaller counterexample class. `DepthFourAudit` proves pure degree descent `PartitionLemma F d (m + 1) -> PartitionLemma F d m` and the final conditional assemblies for the even boundary, depth-four and reduced zero-total hypotheses. `KernelSummandGluing` proves detection-hereditary gluing of finite summands through shared detected hubs. `ComplementScalar` proves scalar equality for disjoint complementary detected sets at the first nonzero low-margin level and at `(m,d)=(10,7)`. `DepthFourLower` closes the all-minimal-four and no-minimal-four extremes at `q=5` and leaves the mixed minimal ranks four and five open. `DepthFourResidual` and `DepthFourResidualDescent` prove strict residual coefficient-support descent and low-margin residual inheritance, without a reverse `PartitionProp`. `MiddleScalar` transports scalar equality along supported middle paths. An exact `F2` three-cube vector at `q=5` (44 support words; 8 of 16 minimal detected 5-sets have no disjoint detected 4-set) refutes the direct disjoint-4 link while the 100-vertex middle graph stays connected. `thm:source` remains statement only (10/11); the remaining gap is the mixed-rank minimal-detected configuration at `q=5`, or `DepthFourPartitionProperty F q` for every `q >= 5`, or a new proof of Theorem 4.5 / infinite-field `PartitionLemma`.
 
 P121 `chat-5645832f5b` formalizes the boundary theorem `thm:cs-boundary` in the canonical module `ConnectedSpaceSharp.lean` (namespace `Zpd.ConnectedSpaceSharp`, 21 explicit declarations, imports `Research.Zpd.ConnectedSpace`): 21 declarations audited, every axiom set exactly `{propext, Classical.choice, Quot.sound}`, no `sorryAx`, token scan clean, scoped canonical build exit 0, and the local axiom audit matches the OMM `axioms.out` byte for byte. It defines `NoNonemptyCompactClopen`, proves `R_idempotent_trivial_iff_noCompactClopen`, `A_idempotent_trivial_iff_R_idempotent_trivial`, `A_idempotent_trivial_iff_noCompactClopen` and `sharp_main_theorem`, derives `main_theorem_of_sharp`, and gives the disconnected example `realSumReal_main_theorem` for `ℝ ⊔ ℝ`.
 
@@ -1043,10 +1044,15 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/PaperNullstellensatzM2Coarsening.lean`
 - `Research/Zpd/PaperNullstellensatzM2CommonPencilObstruction.lean`
 - `Research/Zpd/PaperNullstellensatzM2ComplementBoundary.lean`
+- `Research/Zpd/PaperNullstellensatzM2ComplementScalar.lean`
 - `Research/Zpd/PaperNullstellensatzM2CubeBlockSign.lean`
 - `Research/Zpd/PaperNullstellensatzM2CubeFiltration.lean`
 - `Research/Zpd/PaperNullstellensatzM2CubeSurvival.lean`
+- `Research/Zpd/PaperNullstellensatzM2DepthFourAudit.lean`
+- `Research/Zpd/PaperNullstellensatzM2DepthFourLower.lean`
 - `Research/Zpd/PaperNullstellensatzM2DepthFourReduction.lean`
+- `Research/Zpd/PaperNullstellensatzM2DepthFourResidual.lean`
+- `Research/Zpd/PaperNullstellensatzM2DepthFourResidualDescent.lean`
 - `Research/Zpd/PaperNullstellensatzM2DetectedUnion.lean`
 - `Research/Zpd/PaperNullstellensatzM2DirectAlgebra.lean`
 - `Research/Zpd/PaperNullstellensatzM2DistinctDepthCubes.lean`
@@ -1062,6 +1068,7 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/PaperNullstellensatzM2IdentityGapCounterexample.lean`
 - `Research/Zpd/PaperNullstellensatzM2IsolatingRowCounterexample.lean`
 - `Research/Zpd/PaperNullstellensatzM2IsolatingSpan.lean`
+- `Research/Zpd/PaperNullstellensatzM2KernelSummandGluing.lean`
 - `Research/Zpd/PaperNullstellensatzM2LabelInvariant.lean`
 - `Research/Zpd/PaperNullstellensatzM2LowBoundary.lean`
 - `Research/Zpd/PaperNullstellensatzM2LowerStratum.lean`
@@ -1070,6 +1077,7 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/PaperNullstellensatzM2MatrixUnitCore.lean`
 - `Research/Zpd/PaperNullstellensatzM2MiddleGraph.lean`
 - `Research/Zpd/PaperNullstellensatzM2MiddleLevel.lean`
+- `Research/Zpd/PaperNullstellensatzM2MiddleScalar.lean`
 - `Research/Zpd/PaperNullstellensatzM2MinimalComplement.lean`
 - `Research/Zpd/PaperNullstellensatzM2MixedDepthCubes.lean`
 - `Research/Zpd/PaperNullstellensatzM2MultilinearZeroLocus.lean`
@@ -1085,6 +1093,7 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/PaperNullstellensatzM2PencilTrails.lean`
 - `Research/Zpd/PaperNullstellensatzM2PencilUnits.lean`
 - `Research/Zpd/PaperNullstellensatzM2PurePartition.lean`
+- `Research/Zpd/PaperNullstellensatzM2ReducedPrefix.lean`
 - `Research/Zpd/PaperNullstellensatzM2RepresentationMarginals.lean`
 - `Research/Zpd/PaperNullstellensatzM2ResidualGap.lean`
 - `Research/Zpd/PaperNullstellensatzM2ResidualRunCover.lean`
