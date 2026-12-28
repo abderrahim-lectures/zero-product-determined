@@ -126,3 +126,16 @@ total degree 8 with 78 symbolic word certificates, all 256 coordinate-fiber
 relations in the `F2` obstruction, and a rank-two non-pure two-path relation.
 These are finite evidence only, not a proof of `TargetMinimalFourExclusion`,
 the zero-total tensor-kernel upgrade or `thm:source`.
+
+
+## P138 joint-position, mixed-sum, common-cover and source-only counterexample checks
+
+The subdirectory `p138_checks/` holds the P138 exact finite checks.
+Dependencies: Python 3 standard library, g++ (C++17 and C++20) and sha256sum.
+Run from that directory:
+
+```bash
+bash run_checks.sh
+```
+
+It verifies the six-label joint-private certificate with block sums `(1,0,0)` over `F2`, `F3` and `F5`, the aggregate mixed-sum `F2` tensor-rank-two certificate and a nonzero-`K` rational certificate at source-range `(d,m) = (3,2)`, the `A,C,B,D` common-cover obstruction with 18 union-path edges and no independent four-set, an explicit five-cube `F2` source vector with supported-cover components `[50,1,1]` against short components `[52]` (refuting the unrestricted `SupportedMinimalConnected` reduction), and the exhaustive depth-four parity-separator census over all 3,628,800 words and 9,072,000 eligible matching-word pairs. These are finite evidence only, not a proof of `TargetMinimalFourExclusion`, `PartitionLemma` or `thm:source`.

@@ -9,7 +9,7 @@ from pathlib import Path
 
 SITE_URL = "https://abderrahim-lectures.github.io/zero-product-determined/"
 REPOSITORY_URL = "https://github.com/abderrahim-lectures/zero-product-determined"
-EXPECTED_MODULE_COUNT = 1508
+EXPECTED_MODULE_COUNT = 1517
 P136_ENTRY_MODULES = [
     "F2BatchAssembly.lean", "F2UniversalCore.lean", "F2V0Neg0C3.lean",
     "F4LiftM6Transport.lean", "Support3CoverageGap.lean", "Support4ExampleOrbit.lean",
@@ -300,8 +300,8 @@ class LeanCodeSite:
         if slug == "zpd-nullstellensatz-m2":
             entries = sorted(path.relative_to(self.source_root).as_posix()
                              for path in self.source_root.glob("PaperNullstellensatzM2*.lean"))
-            if len(entries) != 149:
-                raise SystemExit(f"lean-code: expected 149 Nullstellensatz entry modules, found {len(entries)}")
+            if len(entries) != 158:
+                raise SystemExit(f"lean-code: expected 158 Nullstellensatz entry modules, found {len(entries)}")
             return entries
         if slug == "zpd-fzpd-m2":
             files = {match.group(1) for node in self.nodes.values() if node["id"].startswith("res_fzpd_")
