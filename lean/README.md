@@ -43,11 +43,13 @@ The program Lean foundation lives in the research repository at `lean/Research/Z
 
 `lean/Research/Zpd/AffineRankMonomialBase.lean` and the other 77 `AffineRankMonomial*.lean` modules, with the paper wrapper `PaperAffineRankMonomial.lean`, formalize `zpd-affine-rank-monomial` v2 in full over the fields used by the paper: all 18 labelled items have proofs, including `paper_lem_kernel_model`, `paper_lem_free_coords`, `paper_lem_lower_40`, `paper_lem_lower_41`, `paper_lem_rankone`, `paper_lem_rankone_V`, `paper_codim2_char2`, `paper_lem_cover11`, `paper_upper41_char2_proved`, `paper_lem_no_border_hit`, `paper_lem_s0_reduction`, `paper_lem_compression`, `paper_prop_s0`, `paper_prop_s1`, `paper_prop_s2`, `paper_f2_upper_proved`, `paper_monomial_main_proved` and `paper_monomial_main_iso_proved`. The paper's border lemma is corrected: `AffineRankMonomialBorder.lean` proves the true first clause `paper_lem_border_first_clause` and the counterexample `border_affine_meets_UB_false`, and `AffineRankMonomialNoBorder7.lean` proves the corrected `no_border_hit_F2`. `AffineRankMonomialGeneralField.lean` proves the slice-hitting property `exists_rank_le_two_hit`, `sliceConstOnZ_of_char2` and the characteristic-two form of `lem:codim2`. The OMM audit covers 2290 declarations (2125 with axioms and 165 without); every axiom set lies inside `{propext, Classical.choice, Quot.sound}` with no `sorryAx` (`bash results/scripts/p65_repro.sh`). The four certificate files `s0min.cnf`, `s0min.lrat`, `z_W_1.cnf` and `z_W_1.cnf.lrat` under `lean/Research/Zpd/` are read by `include_str` in `AffineRankMonomialS0MaskLRAT.lean` and `AffineRankMonomialS1ZeroCore.lean`, and they stay in the same folder as those modules.
 
-The modules for `zpd-fzpd-m2` v3 prove 28 of its 36 numbered items (the P124 reproduction scan covers 283 modules). The proved items are `thm:char2-family`, `cor:deg4-rf4`, `thm:lie-plane`, `cor:lie-count`, `thm:deg4-squarefree`, corrected `prop:f2-extend`, `thm:squarefree`, `prop:core-not-enough`, corrected `prop:orbit-deg3`, corrected `thm:f2-deg3`, `prop:s4plus`, `thm:zero-trace-pair`, corrected `prop:orbit-deg4`, `thm:theoremB`, `cor:theoremB-consequence`, `prop:trace-zero-odd`, `cor:positive-odd`, `thm:deg4-regular-zero`, `prop:examples-f4`, `cor:char2-invariant` (21 `FzpdM2Char2Inv*` modules), `prop:char2-all` (2 `FzpdM2Char2All*` modules; 272 audited declarations in P112) and `prop:examples-f3` (P124). One item (`cor:f2-trace-extension`) has a conditional reduction. Five items are partial (`thm:f2-deg4`, `thm:f4-lift`, `thm:v0-f3`, `thm:support3-f3`, `thm:support4-f3`) and two remain statement only (`thm:v0-f4`, `thm:f2-trace-zero`). The partial items include `thm:v0-f3` (total count 129 proved, negative 13 open), `thm:support3-f3` (total count 8672 proved, negative 24 open), `thm:support4-f3` (total count 85008 proved, negative 6 open) and `thm:f2-deg4` (total orbit count 178216 proved, negative 467 open). The word-space supporting lemma is also proved. The corrected orbit statements exclude the zero class and use the paper's group actions. The paper's statements, numbers and version are unchanged. The OMM reproduction `bash results/scripts/fzpd_m2_repro.sh` exits 0. It scans 189 modules and builds 418 jobs. The audit covers 4309 declarations. Every axiom set lies inside `{propext, Classical.choice, Quot.sound}`, with no `sorryAx`.
+The modules for `zpd-fzpd-m2` v3 prove 28 of its 36 numbered items (the P127 reproduction scan covers 336 modules). The proved items are `thm:char2-family`, `cor:deg4-rf4`, `thm:lie-plane`, `cor:lie-count`, `thm:deg4-squarefree`, corrected `prop:f2-extend`, `thm:squarefree`, `prop:core-not-enough`, corrected `prop:orbit-deg3`, corrected `thm:f2-deg3`, `prop:s4plus`, `thm:zero-trace-pair`, corrected `prop:orbit-deg4`, `thm:theoremB`, `cor:theoremB-consequence`, `prop:trace-zero-odd`, `cor:positive-odd`, `thm:deg4-regular-zero`, `prop:examples-f4`, `cor:char2-invariant` (21 `FzpdM2Char2Inv*` modules), `prop:char2-all` (2 `FzpdM2Char2All*` modules; 272 audited declarations in P112) and `prop:examples-f3` (P124). One item (`cor:f2-trace-extension`) has a conditional reduction. Six items are partial (`thm:f2-deg4`, `thm:f4-lift`, `thm:v0-f3`, `thm:v0-f4`, `thm:support3-f3`, `thm:support4-f3`) and one remains statement only (`thm:f2-trace-zero`). The partial items include `thm:f2-deg4` (total orbit count 178216 proved, negative 467 open), `thm:f4-lift` (injectivity proved; the exact count 432 reduces to binary 467 and rescued 35), `thm:v0-f3` (total count 129 proved, negative 13 open), `thm:v0-f4` (total count 691 proved, negative 230 open), `thm:support3-f3` (total count 8672 and lower bound 24 proved; exact count reduces to `Function.Surjective negativePoint`) and `thm:support4-f3` (total count 85008 and scalar-blind count 6 proved; full negative count 6 conditional on `MemV0`). The word-space supporting lemma is also proved. The corrected orbit statements exclude the zero class and use the paper's group actions. The paper's statements, numbers and version are unchanged. The OMM reproduction `bash results/scripts/fzpd_m2_repro.sh` exits 0. The P127 audit covers 9859 declarations and 9991 lines: 8551 exact standard, 847 `{propext}`, 68 `{propext, Classical.choice}`, 169 `{propext, Quot.sound}` and 224 axiom-free, with no `sorryAx`.
 
 P120 `chat-67ebc49f46` adds 70 canonical modules (`TraceZeroChar2Certificates.lean`, `TraceZeroChar2Reduction.lean`, `TraceZeroChar2Assembly.lean`, `TraceZeroChar2SliceFinal.lean`, `FzpdM2SmallFieldsReduction.lean`, `FzpdM2FinalAssembly.lean`, `FzpdM2RemainingFinal.lean` and the 63 characteristic-three modules `FzpdM2Char3*`, `FzpdM2F3*`): 894 declarations (898 new audit entries with four anonymous `CPoly` instances: 719 with axiom set exactly `{propext, Classical.choice, Quot.sound}`, 157 with `{propext}`, 6 with `{propext, Classical.choice}`, 16 axiom-free; no `sorryAx`), token scan clean on 282 modules and strict P120 scan clean on 70, scoped canonical builds exit 0, and final audit 5479 `#print axioms` commands and 5541 lines (5348 with axioms, 131 without). `Zpd.FzpdM2.TraceZeroChar2.paper_prop_trace_zero_char2` proves `prop:trace-zero-char2`; `Zpd.FzpdM2.Char3Cert.paper_prop_char3_all` and `Zpd.FzpdM2.Final.paper_prop_char3_all` prove `prop:char3-all`; `Zpd.FzpdM2.Final.paper_thm_uniform_deg3`, `paper_thm_core_reduction`, `paper_cor_deg4_regular_zero_positive` and `paper_thm_small_fields_deg3` close the degree-three assemblies. `zpd-fzpd-m2` reaches 27/36 proved, 1 conditional, 4 partial and 4 statement only. Five bare closing `norm_num` lines in three modules were replaced locally by explicit steps (`rfl`, `ring` and a `Nat.succ_ne_succ` term); the public modules carry those fixes.
 
 P124 `chat-d8d2a76c6e` adds 271 files for `zpd-fzpd-m2` v3: the wrapper `FzpdM2ExamplesF3Complete.lean` (3599 stack declarations plus the wrapper declaration `paper_prop_examples_f3_canonical`), the support-count module `FzpdM2SupportF3Counts.lean` (31 declarations), and the `FzpdM2ExamplesF3Stack/` directory (242 active modules plus 27 superseded `M11FS*Factor?Tables*.lean` data tables that are not imported or built). Every axiom set lies inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx` occurs; the final audit has 9110 `#print axioms` commands and 9180 lines (8905 with axioms, 205 without; 8010 exact standard, 820 `{propext}`, 59 `{propext, Classical.choice}`, 16 `{propext, Quot.sound}`), and the 3600 P124 entries split into 3088 exact standard, 434 `{propext}`, 4 `{propext, Quot.sound}` and 74 axiom-free. The strict token scan is clean on 275 modules, scoped canonical builds exit 0, and `bash results/scripts/fzpd_m2_repro.sh` exits 0. Four P120 modules received the bare-`norm_num` repairs. `prop:examples-f3` is proved; `thm:support3-f3` and `thm:support4-f3` prove their total counts `8672` and `85008` while the negative counts 24 and 6 remain open. The paper's statements, numbers and version are unchanged.
+
+P127 `chat-214477df1f` adds 53 canonical modules for `zpd-fzpd-m2` v3: 18 `FzpdM2V0F4*` modules, `Support4V0.lean`, `Support4Points.lean`, `Support3NegativeOrbit.lean`, 21 `F4Lift*` modules (including the 16 `F4LiftM3/Block*.lean` files), `F2NegCert.lean`, `F2NegStack.lean`, `F2NegTableData0.lean`, the seven `V0Neg*.lean` modules and `FzpdM2ExactCountCertificates.lean`; it also restores three earlier library modules missing from the mirror (`FzpdM2Deg3F2.lean`, `FzpdM2Deg3F2Cert.lean`, `FzpdM2OrbitDeg4FixedSpaceM9.lean`). The 749 P127 declarations split into 379 `V0F4`, 51 support-four, 20 support-three, 78 lift, 80 binary-negative, 97 `V0Neg` and 44 exact-count declarations. The final audit has 9859 `#print axioms` commands and 9991 lines: 8551 exact standard, 847 `{propext}`, 68 `{propext, Classical.choice}`, 169 `{propext, Quot.sound}` and 224 axiom-free, with no `sorryAx`. `thm:v0-f4` moves from statement-only to partial (total 691 proved, Burnside sum `99504 = 144 * 691`); `thm:support4-f3` proves the scalar-blind count 6 and lower bound; `thm:support3-f3` proves the lower bound 24 and the coverage reduction; `thm:f4-lift` reduces the count 432 to binary 467 and rescued 35; the seven `V0Neg*` modules add restricted-rank and five-independent-form infrastructure for `thm:v0-f3`. The status stays 28 of 36 proved, 1 conditional, 6 partial and 1 statement only. The strict token scan is clean on 53 modules, `bash results/scripts/fzpd_m2_repro.sh` exits 0, and two bare closing tactics in the restored `FzpdM2Deg3F2.lean` were replaced by explicit steps. The paper's statements, numbers and version are unchanged.
 
 This public folder mirrors the Lean modules for the program papers under `lean/Research/Zpd/`.
 
@@ -407,6 +409,30 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/Dim8TriMixed.lean`
 - `Research/Zpd/Dim8TriMixedOp.lean`
 - `Research/Zpd/Dim8WedderburnMalcev.lean`
+- `Research/Zpd/F2NegCert.lean`
+- `Research/Zpd/F2NegStack.lean`
+- `Research/Zpd/F2NegTableData0.lean`
+- `Research/Zpd/F4LiftCount.lean`
+- `Research/Zpd/F4LiftM3.lean`
+- `Research/Zpd/F4LiftM3/Block0.lean`
+- `Research/Zpd/F4LiftM3/Block1.lean`
+- `Research/Zpd/F4LiftM3/Block10.lean`
+- `Research/Zpd/F4LiftM3/Block11.lean`
+- `Research/Zpd/F4LiftM3/Block12.lean`
+- `Research/Zpd/F4LiftM3/Block13.lean`
+- `Research/Zpd/F4LiftM3/Block14.lean`
+- `Research/Zpd/F4LiftM3/Block15.lean`
+- `Research/Zpd/F4LiftM3/Block2.lean`
+- `Research/Zpd/F4LiftM3/Block3.lean`
+- `Research/Zpd/F4LiftM3/Block4.lean`
+- `Research/Zpd/F4LiftM3/Block5.lean`
+- `Research/Zpd/F4LiftM3/Block6.lean`
+- `Research/Zpd/F4LiftM3/Block7.lean`
+- `Research/Zpd/F4LiftM3/Block8.lean`
+- `Research/Zpd/F4LiftM3/Block9.lean`
+- `Research/Zpd/F4LiftM3Defs.lean`
+- `Research/Zpd/F4LiftM3Transport.lean`
+- `Research/Zpd/F4LiftPositivity.lean`
 - `Research/Zpd/Foundation.lean`
 - `Research/Zpd/FzpdBaseChange.lean`
 - `Research/Zpd/FzpdF4Arithmetic.lean`
@@ -457,10 +483,13 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/FzpdM2CoreReduction.lean`
 - `Research/Zpd/FzpdM2CoreWitness.lean`
 - `Research/Zpd/FzpdM2Deg3.lean`
+- `Research/Zpd/FzpdM2Deg3F2.lean`
+- `Research/Zpd/FzpdM2Deg3F2Cert.lean`
 - `Research/Zpd/FzpdM2Deg3F2Counterexample.lean`
 - `Research/Zpd/FzpdM2Deg3Sum.lean`
 - `Research/Zpd/FzpdM2Deg4Squarefree.lean`
 - `Research/Zpd/FzpdM2DiagSlices.lean`
+- `Research/Zpd/FzpdM2ExactCountCertificates.lean`
 - `Research/Zpd/FzpdM2ExamplesF3Base.lean`
 - `Research/Zpd/FzpdM2ExamplesF3Complete.lean`
 - `Research/Zpd/FzpdM2ExamplesF3Deg4Lite.lean`
@@ -891,6 +920,7 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/FzpdM2OrbitDeg3.lean`
 - `Research/Zpd/FzpdM2OrbitDeg4BridgeM9.lean`
 - `Research/Zpd/FzpdM2OrbitDeg4Eval.lean`
+- `Research/Zpd/FzpdM2OrbitDeg4FixedSpaceM9.lean`
 - `Research/Zpd/FzpdM2OrbitDeg4GF4TransferM9.lean`
 - `Research/Zpd/FzpdM2OrbitDeg4InfrastructureM9.lean`
 - `Research/Zpd/FzpdM2OrbitDeg4M2Action.lean`
@@ -946,6 +976,24 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/FzpdM2V0F3Enum.lean`
 - `Research/Zpd/FzpdM2V0F3Fixed.lean`
 - `Research/Zpd/FzpdM2V0F3Total.lean`
+- `Research/Zpd/FzpdM2V0F4Cert00.lean`
+- `Research/Zpd/FzpdM2V0F4Cert108.lean`
+- `Research/Zpd/FzpdM2V0F4Cert12.lean`
+- `Research/Zpd/FzpdM2V0F4Cert120.lean`
+- `Research/Zpd/FzpdM2V0F4Cert132.lean`
+- `Research/Zpd/FzpdM2V0F4Cert24.lean`
+- `Research/Zpd/FzpdM2V0F4Cert36.lean`
+- `Research/Zpd/FzpdM2V0F4Cert48.lean`
+- `Research/Zpd/FzpdM2V0F4Cert60.lean`
+- `Research/Zpd/FzpdM2V0F4Cert72.lean`
+- `Research/Zpd/FzpdM2V0F4Cert84.lean`
+- `Research/Zpd/FzpdM2V0F4Cert96.lean`
+- `Research/Zpd/FzpdM2V0F4Checker.lean`
+- `Research/Zpd/FzpdM2V0F4Core.lean`
+- `Research/Zpd/FzpdM2V0F4Data.lean`
+- `Research/Zpd/FzpdM2V0F4Enum.lean`
+- `Research/Zpd/FzpdM2V0F4Fixed.lean`
+- `Research/Zpd/FzpdM2V0F4Total.lean`
 - `Research/Zpd/FzpdM2V0Semantic.lean`
 - `Research/Zpd/FzpdM2V0Words.lean`
 - `Research/Zpd/FzpdM2WordSpaceBasis.lean`
@@ -1132,6 +1180,9 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/PaperZadModules.lean`
 - `Research/Zpd/R4Iso.lean`
 - `Research/Zpd/R4Structure.lean`
+- `Research/Zpd/Support3NegativeOrbit.lean`
+- `Research/Zpd/Support4Points.lean`
+- `Research/Zpd/Support4V0.lean`
 - `Research/Zpd/TraceZeroChar2Assembly.lean`
 - `Research/Zpd/TraceZeroChar2Certificates.lean`
 - `Research/Zpd/TraceZeroChar2Reduction.lean`
@@ -1140,6 +1191,13 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/TruncatedCycleExact.lean`
 - `Research/Zpd/TruncatedCyclePhi.lean`
 - `Research/Zpd/UniformDeg3Assembly.lean`
+- `Research/Zpd/V0NegBlocks.lean`
+- `Research/Zpd/V0NegCore.lean`
+- `Research/Zpd/V0NegFactor.lean`
+- `Research/Zpd/V0NegFive.lean`
+- `Research/Zpd/V0NegNatCheck.lean`
+- `Research/Zpd/V0NegPositivity.lean`
+- `Research/Zpd/V0NegWitnessCore.lean`
 - `Research/Zpd/ZadBase.lean`
 - `Research/Zpd/ZadCalculus.lean`
 - `Research/Zpd/ZadClosure.lean`
