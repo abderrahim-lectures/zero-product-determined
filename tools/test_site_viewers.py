@@ -83,6 +83,7 @@ class SiteViewersTest(unittest.TestCase):
         self.assertIn("saveDocument()", persistence)
         self.assertIn("indexedDB.open", persistence)
         self.assertIn("zpdFlushAnnotations", persistence)
+        self.assertIn("disablePreferences", persistence)
 
     def test_generator_publishes_every_pdf_version(self):
         stale = REPO / "docs" / "pdf" / "stale-version.pdf"

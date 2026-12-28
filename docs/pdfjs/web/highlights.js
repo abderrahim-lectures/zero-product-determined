@@ -178,6 +178,7 @@
     options.set("iccUrl", at("iccs/"));
     options.set("imageResourcesPath", at("images/"));
     options.set("defaultUrl", "");
+    options.set("disablePreferences", true);
     options.set("enableScripting", false);
     options.set("disableWorkerRendering", true);
     options.set("rendererSrc", "");
