@@ -12,6 +12,6 @@ The viewer, worker, fonts, CMaps, images, ICC profile, WebAssembly decoders and 
 Local changes in this directory:
 
 - `web/highlights.js` adds per-document IndexedDB persistence, same-origin validation and viewer options.
-- `web/viewer.html` loads that module before `viewer.mjs`, limits `connect-src` to the current origin, and carries a modification comment.
+- `web/viewer.html` loads that module before `viewer.mjs`, limits `connect-src` to the current origin, carries a modification comment, and marks the generic viewer `noindex,follow`.
 - `web/locale/locale.json` retains only the English locale.
 - Trailing whitespace was removed from six license/SVG files to keep the repository whitespace check clean.

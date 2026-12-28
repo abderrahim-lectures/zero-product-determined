@@ -22,6 +22,9 @@ fi
 python3 -I tools/make_site.py
 PYTHONDONTWRITEBYTECODE=1 python3 -I -B tools/test_site_viewers.py
 node "$LAYOUT" docs/index.html
+node "$LAYOUT" docs/code/zpd-fzpd-m2/index.html
+node "$LAYOUT" docs/code/source/Foundation.lean.html
+node "$LAYOUT" docs/code/source/FzpdM2ExamplesF3Stack/M11FS6Factor1.lean.html
 
 if [ "${1:-}" = "--push" ]; then
   PLAYWRIGHT_PYTHON="${PLAYWRIGHT_PYTHON:-/home/adrabi/dev/research-ideas/tools/graph-env/.venv/bin/python}"

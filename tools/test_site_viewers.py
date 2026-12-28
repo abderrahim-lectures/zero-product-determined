@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Coverage tests for the site's PDF and ordered-proof viewers."""
+import hashlib
 import importlib.util
 import json
 import re
@@ -27,6 +28,30 @@ class SiteParser(HTMLParser):
             self.links.append(values)
 
 
+class SourceTextParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.lines = []
+        self.ids = []
+        self.current = None
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if "id" in values:
+            self.ids.append(values["id"])
+        if tag == "span" and "line-text" in values.get("class", "").split():
+            self.current = []
+
+    def handle_endtag(self, tag):
+        if tag == "span" and self.current is not None:
+            self.lines.append("".join(self.current))
+            self.current = None
+
+    def handle_data(self, data):
+        if self.current is not None:
+            self.current.append(data)
+
+
 class SiteViewersTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -52,6 +77,21 @@ class SiteViewersTest(unittest.TestCase):
             self.assertTrue(href.startswith("pdf/"), href)
             self.assertTrue((REPO / "docs" / href).is_file(), href)
             self.assertEqual(link.get("data-pdf"), href)
+
+    def test_every_paper_has_a_local_lean_code_page(self):
+        links = [a for a in self.parser.links if "lean-code-link" in a.get("class", "").split()]
+        self.assertEqual(len(links), 20)
+        self.assertEqual(len({a.get("href") for a in links}), 20)
+        for link in links:
+            href = link.get("href", "")
+            self.assertTrue(href.startswith("code/"), href)
+            page = REPO / "docs" / href
+            if page.is_dir():
+                page = page / "index.html"
+            self.assertTrue(page.is_file(), href)
+            text = page.read_text(encoding="utf-8")
+            self.assertIn("Lean code", text)
+            self.assertIn("lean-declaration-link", text)
 
     def test_native_pdf_dialog_and_direct_fallback_exist(self):
         self.assertIn("pdf-dialog", self.parser.ids)
@@ -150,6 +190,148 @@ class SiteViewersTest(unittest.TestCase):
         self.assertEqual(actual_targets, expected_targets)
 
 
+    def test_no_result_has_an_unresolved_proof_data_gap(self):
+        mappings = json.loads((REPO / "tools" / "result-proofs.json").read_text(encoding="utf-8"))
+        for group in ("proved", "refuted", "open"):
+            for entry in mappings[group]:
+                self.assertNotIn("gap", entry, f"{group}/{entry['slug']}")
+        for path in (REPO / "docs" / "proofs").glob("*.html"):
+            self.assertNotIn("Claim not covered by the current proof data.", path.read_text(encoding="utf-8"), path.name)
+
+    def test_lean_declaration_links_and_code_page_seo(self):
+        def schemas(text):
+            result = []
+            for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
+                data = json.loads(block)
+                result.extend(data.get("@graph", [data]))
+            return result
+
+        sitemap = (REPO / "docs" / "sitemap.xml").read_text(encoding="utf-8")
+        sitemap_urls = re.findall(r"<loc>(.*?)</loc>", sitemap)
+        self.assertEqual(len(sitemap_urls), len(set(sitemap_urls)))
+        canonical_urls = []
+        titles, descriptions = [], []
+        for path in (REPO / "docs" / "proofs").glob("*.html"):
+            text = path.read_text(encoding="utf-8")
+            relative = path.relative_to(REPO / "docs").as_posix()
+            canonical = self.site.SITE_URL + relative
+            canonical_urls.append(canonical)
+            self.assertIn(f'<link rel="canonical" href="{canonical}">', text, relative)
+            self.assertIn(canonical, sitemap, relative)
+            self.assertIn('<meta name="robots" content="index,follow">', text)
+            self.assertTrue(any(item.get("@type") == "WebPage" for item in schemas(text)), relative)
+            self.assertIn("BreadcrumbList", text, relative)
+            self.assertIn('aria-label="Breadcrumb"', text, relative)
+            titles.append(re.search(r"<title>(.*?)</title>", text, re.S).group(1))
+            descriptions.append(re.search(r'<meta name="description" content="([^"]+)"', text).group(1))
+            for href in re.findall(r'class="lean-declaration-link" href="([^"]+)"', text):
+                target, anchor = href.split("#", 1)
+                source = (path.parent / target).resolve()
+                self.assertTrue(source.is_file(), href)
+                self.assertIn(f'id="{anchor}"', source.read_text(encoding="utf-8"), href)
+
+        pages = list((REPO / "docs" / "code").glob("**/*.html"))
+        self.assertEqual(len(pages), 1117)
+        for path in pages:
+            text = path.read_text(encoding="utf-8")
+            relative = path.relative_to(REPO / "docs").as_posix()
+            canonical = self.site.SITE_URL + (relative[:-len("index.html")] if path.name == "index.html" else relative)
+            canonical_urls.append(canonical)
+            for pattern in (r"<title>.+?</title>", r'<meta name="description" content="[^"]+">',
+                            r'<link rel="canonical" href="[^"]+">', r'<meta name="robots" content="index,follow">',
+                            r"<h1>.*?</h1>"):
+                self.assertEqual(len(re.findall(pattern, text, re.S)), 1, relative)
+            self.assertIn(f'<link rel="canonical" href="{canonical}">', text, relative)
+            self.assertIn(canonical, sitemap, relative)
+            self.assertIn("BreadcrumbList", text, relative)
+            self.assertIn('aria-label="Breadcrumb"', text, relative)
+            title = re.search(r"<title>(.*?)</title>", text, re.S).group(1)
+            description = re.search(r'<meta name="description" content="([^"]+)"', text).group(1)
+            self.assertIn("Lean", title, relative)
+            self.assertGreaterEqual(len(description), 40, relative)
+            titles.append(title)
+            descriptions.append(description)
+            metadata = schemas(text)
+            for href in re.findall(r'class="lean-declaration-link" href="([^"]+)"', text):
+                target, anchor = href.split("#", 1)
+                source = (path.parent / target).resolve()
+                self.assertTrue(source.is_file(), href)
+                self.assertIn(f'id="{anchor}"', source.read_text(encoding="utf-8"), href)
+            for href in re.findall(r'class="module-link" href="([^"]+)"', text):
+                target = (path.parent / href).resolve()
+                self.assertTrue(target.is_relative_to(REPO / "docs" / "code" / "source"), href)
+                self.assertTrue(target.is_file(), href)
+            if relative.startswith("code/source/"):
+                self.assertIn('id="code"', text, relative)
+                code = [item for item in metadata if item.get("@type") == "SoftwareSourceCode"]
+                self.assertEqual(len(code), 1, relative)
+                self.assertEqual(code[0].get("programmingLanguage"), "Lean 4", relative)
+                self.assertEqual(code[0].get("url"), canonical, relative)
+            else:
+                self.assertIn("../../assets/katex/katex.min.css", text, relative)
+                for href in re.findall(r'href="(\.\./\.\./(?:pdf|proofs)/[^"]+)"', text):
+                    self.assertTrue((path.parent / href).resolve().is_file(), href)
+                page = [item for item in metadata if item.get("@type") == "CollectionPage"]
+                self.assertEqual(len(page), 1, relative)
+                visible_modules = len(re.findall(r'class="module-link"', text))
+                self.assertEqual(page[0]["mainEntity"]["numberOfItems"], visible_modules, relative)
+        self.assertEqual(len(canonical_urls), len(set(canonical_urls)))
+        self.assertEqual(len(titles), len(set(titles)))
+        self.assertEqual(len(descriptions), len(set(descriptions)))
+        self.assertEqual(len(sitemap_urls), 80 + len(pages))
+        viewer = (REPO / "docs" / "pdfjs" / "web" / "viewer.html").read_text(encoding="utf-8")
+        self.assertIn('<meta name="robots" content="noindex,follow" />', viewer)
+        self.assertNotIn("pdfjs/web/viewer.html", sitemap)
+
+
+    def test_source_text_is_complete_and_repaired_targets_are_exact(self):
+        pages = list((REPO / "docs" / "code" / "source").glob("**/*.html"))
+        self.assertEqual(len(pages), 1097)
+        for path in pages:
+            parser = SourceTextParser()
+            text = path.read_text(encoding="utf-8")
+            parser.feed(text)
+            relative = path.relative_to(REPO / "docs" / "code" / "source").as_posix()[:-len(".html")]
+            original = (REPO / "lean" / "Research" / "Zpd" / relative).read_text(encoding="utf-8")
+            self.assertEqual(parser.lines, original.splitlines(), relative)
+            self.assertEqual(len(parser.ids), len(set(parser.ids)), relative)
+            self.assertNotIn("highlight.js", text, relative)
+        targets = [
+            ("PaperChar2.lean", "Zpd.PaperChar2.paper_thm_227", 4226),
+            ("PaperChar2.lean", "Zpd.PaperChar2.paper_prop_unitization", 706),
+            ("LieH2.lean", "Zpd.prop_abelian", 233),
+            ("LieH2.lean", "Zpd.prop_l4_h2", 334),
+            ("LieH2.lean", "Zpd.thm_l4_not_zpd", 501),
+        ]
+        for relative, declaration, line in targets:
+            text = (REPO / "docs" / "code" / "source" / (relative + ".html")).read_text(encoding="utf-8")
+            anchor = hashlib.sha256(declaration.encode("utf-8")).hexdigest()[:20]
+            line_pos = text.index(f'id="L{line}"')
+            anchor_pos = text.index(f'id="decl-{anchor}"')
+            text_pos = text.index('class="line-text"', line_pos)
+            self.assertLess(line_pos, anchor_pos, declaration)
+            self.assertLess(anchor_pos, text_pos, declaration)
+        expected_counts = {
+            "ConnectedSpaceSharp.lean": 21,
+            "Dim7Assembly.lean": 3,
+            "FzpdF4Arithmetic.lean": 132,
+        }
+        for relative, count in expected_counts.items():
+            text = (REPO / "docs" / "code" / "source" / (relative + ".html")).read_text(encoding="utf-8")
+            self.assertIn(f" · {count} declarations</span>", text, relative)
+
+    def test_stale_code_pages_are_removed(self):
+        stale = REPO / "docs" / "code" / "stale" / "index.html"
+        stale.parent.mkdir(parents=True, exist_ok=True)
+        stale.write_text("stale", encoding="utf-8")
+        subprocess.run(
+            [sys.executable, "-I", str(REPO / "tools" / "make_site.py")],
+            cwd=REPO, check=True, capture_output=True, text=True,
+        )
+        self.assertFalse(stale.exists())
+        self.assertFalse(stale.parent.exists())
+
+
     def test_titles_and_accessibility_labels_have_no_raw_latex(self):
         for link in self.parser.links:
             if set(link.get("class", "").split()) & {"pdf-link", "proof-chain-link"}:
@@ -214,6 +396,16 @@ class ProofChainTest(unittest.TestCase):
         self.assertNotIn("*", title)
         self.assertIn("Paper M_2(F) v1", title)
 
+    def test_reviewed_evidence_is_linked(self):
+        nodes = self.site.load_proof_nodes(REPO / "tools" / "proof-data.json")
+        abstract = nodes["res_balanced_tensor_abstract_counterexamples"]
+        self.assertIn("res_reduced_torsion_properties", abstract["depends_on"])
+        self.assertIn("res_reduced_torsion_rp", abstract["depends_on"])
+        self.assertIn("RPD_abstract_tensor_counterexample", abstract["lean"])
+        orbits = nodes["res_fzpd_orbit_counts"]
+        self.assertIn("res_fzpd_orbit_deg3", orbits["depends_on"])
+        self.assertIn("paper_prop_orbit_deg3", orbits["lean"])
+
     def test_dependencies_are_first_and_shared_nodes_appear_once(self):
         nodes = {
             "A": {"id": "A", "kind": "theorem", "depends_on": ["B", "R"]},
@@ -265,13 +457,12 @@ class ProofChainTest(unittest.TestCase):
         self.assertIn("No completed proof chain", page)
         self.assertNotIn('<ol class="proof-steps">', page)
 
-    def test_correction_without_a_node_names_the_data_gap(self):
-        page = self.site.proof_page_html(
-            "refuted", "**A correction.** The printed direction is reversed.",
-            {"slug": "direction-correction", "roots": [], "gap": "No node records this source correction."}, {}, {},
-        )
-        self.assertIn("No node records this source correction", page)
-        self.assertIn("No completed proof chain", page)
+    def test_unresolved_proof_data_gap_is_rejected(self):
+        with self.assertRaises(SystemExit):
+            self.site.proof_page_html(
+                "refuted", "**A correction.** The printed direction is reversed.",
+                {"slug": "direction-correction", "roots": [], "gap": "No node records this source correction."}, {}, {},
+            )
 
 
 if __name__ == "__main__":
