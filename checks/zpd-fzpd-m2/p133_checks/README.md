@@ -38,12 +38,12 @@ The command checks `SHA256SUMS`, then:
   positivity wrapper for that mask is rejected. It is an arithmetic audit
   only, not a claim about the mask's negativity.
 - `p133_audit_check.py` validates `fzpd_m2_axioms.lean` and
-  `fzpd_m2_axioms.out`: 10245 `#print axioms` commands and 10497 output
+  `fzpd_m2_axioms.audit.txt`: 10245 `#print axioms` commands and 10497 output
   lines, 8906 declarations with `[propext, Classical.choice, Quot.sound]`,
   860 with `[propext]`, 70 with `[propext, Classical.choice]`, 170 with
   `[propext, Quot.sound]` and 239 axiom-free, no `sorryAx`; it also checks
   the package arithmetic `120 + 84 + 182` and `9859 + 120 + 84 + 182 = 10245`.
 
 The certificate data are `masks_467.json`, `affine_block_48.json`,
-`fzpd_m2_axioms.lean` and `fzpd_m2_axioms.out`, all listed in `SHA256SUMS`.
+`fzpd_m2_axioms.lean` and `fzpd_m2_axioms.audit.txt`, all listed in `SHA256SUMS`.
 This check is a standalone archive and is not part of the Lean library in `lean/`.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the exact P133 axiom-audit output and the declaration-count arithmetic.
 
-`fzpd_m2_axioms.lean` and `fzpd_m2_axioms.out` are the exact `#print axioms`
+`fzpd_m2_axioms.lean` and `fzpd_m2_axioms.audit.txt` are the exact `#print axioms`
 audit of the canonical `zpd-fzpd-m2` library after P133.  The expected tally is
 10245 commands and 10497 output lines: 8906 with
 `[propext, Classical.choice, Quot.sound]`, 860 with `[propext]`, 70 with
@@ -25,7 +25,7 @@ EXPECTED = {
 
 def main():
     source = (HERE / "fzpd_m2_axioms.lean").read_text()
-    text = (HERE / "fzpd_m2_axioms.out").read_text()
+    text = (HERE / "fzpd_m2_axioms.audit.txt").read_text()
     commands = len(re.findall(r"^#print axioms\s+\S+", source, re.M))
     tally = collections.Counter()
     names = []
