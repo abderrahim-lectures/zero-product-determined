@@ -84,6 +84,8 @@ P129 `chat-31c7a10dce` adds eight canonical modules: `PaperNullstellensatzM2Prop
 
 P131 `chat-1f80e34d09` adds eight canonical modules: `PaperNullstellensatzM2HalfDetected.lean`, `PaperNullstellensatzM2SimultaneousResidual.lean`, `PaperNullstellensatzM2SynchronizedCommonWord.lean`, `PaperNullstellensatzM2DepthThreeLower.lean`, `PaperNullstellensatzM2LongJoin.lean`, `PaperNullstellensatzM2TargetIncidence.lean`, `PaperNullstellensatzM2ScalarCocycle.lean` and `PaperNullstellensatzM2OperatorFactorization.lean`: 140 explicit declarations (131 with axiom set exactly `{propext, Classical.choice, Quot.sound}`, 5 with `{propext, Quot.sound}`, 2 with `{propext}`, 2 axiom-free — `LongJoin.blockMatrix` and `LongJoin.boolJoinMatrix`; no `sorryAx`), token scan clean including `norm_num` and `field_simp`, scoped canonical builds exit 0, and the local axiom audit is byte-identical to OMM `p131_axioms.out`. `HalfDetected` proves `m + m / 2 < 2 * d → PartitionLemma F d m` including the zero-source case and source instances `(8,10)` and `(9,11)`; `SimultaneousResidual` aligns source/residual and source/target signed-cube cancellations at one word; `SynchronizedCommonWord` gives complement-block run-cover structure and the 78-pattern obstruction; `DepthThreeLower` reduces depth-three connectivity to the lower minimal-detected case and proves all zero-, one- and two-cube expansions; `LongJoin` proves arbitrary-type old-prefix/new-suffix joining with support-sensitive transposition bounds; `TargetIncidence` proves target-detection incidence, XOR support sizes at least 48 and the failure of the proposed support induction; `ScalarCocycle` proves common-isolation coefficient minors and a kernel-checked 1024-subset common-cover counterexample; `OperatorFactorization` proves finite-evaluation-relation preservation equivalent to linear factorization and the `x ↦ x²` pointwise-upgrade counterexample. `thm:source` remains statement only (10/11). The P131 pattern census and depth-three nonvacuity certificates are published under `checks/zpd-nullstellensatz-m2/p131_certificates/`.
 
+P134 `chat-0b793361f7` adds fourteen canonical modules: `PaperNullstellensatzM2MiddlePartition.lean`, `PaperNullstellensatzM2SourceIntegration.lean`, `PaperNullstellensatzM2CycleDistance.lean`, `PaperNullstellensatzM2ComplementSync.lean`, `PaperNullstellensatzM2MixedDisconnection.lean`, `PaperNullstellensatzM2CubeTermCoherence.lean`, `PaperNullstellensatzM2CubeTransversalUnique.lean`, `PaperNullstellensatzM2ZeroFourFiveCubeCoherence.lean`, `PaperNullstellensatzM2FourCycleRepair.lean`, `PaperNullstellensatzM2FourCycleRepairGeneral.lean`, `PaperNullstellensatzM2OperatorZeroTotal.lean`, `PaperNullstellensatzM2HigherLongLower.lean`, `PaperNullstellensatzM2DepthThreeCancellation.lean` and `PaperNullstellensatzM2ThreeCubeCombination.lean`: 171 explicit declarations (166 with axiom set exactly `{propext, Classical.choice, Quot.sound}`, 2 with `{propext, Quot.sound}`, 1 with `{propext}`, 2 axiom-free — `JoinDistance.pairTranspositionGraph` and `JoinDistance.pairTranspositionGraph_mono_tail`; no `sorryAx`), token scan clean including `norm_num` and `field_simp`, scoped canonical builds exit 0, and the local axiom audit is byte-identical to OMM `p134_axioms.out`. `MiddlePartition` turns even-boundary middle connectivity into `PartitionProp` and zero-locus proportionality, including two-cube sums and distinct-depth families; `SourceIntegration` propagates `ZeroFourFiveScalarSync` or `DepthFourPartitionProperty F 5` to every matrix dimension for degrees at most ten and gives the unconditional source statement for `m ≤ 9` and for `8 ≤ d`, `m ≤ 10`; `CycleDistance` proves the exact minimal transposition distance `|supp f| - card cycleType` with an attaining factorization and a spanning-forest lower bound; `ComplementSync` splits the complement four/five bridge into a new source-minimal four-set with a different scalar or a synchronized minimal pair; `MixedDisconnection` proves every normalized zero-four/nonzero-five configuration is middle- and short-disconnected and zero-total, and builds a cross-support undetected separator in the uniform-target branch; `CubeTermCoherence` and `CubeTransversalUnique` give one coherent source/target expansion pair and unique cancelling transversals; `ZeroFourFiveCubeCoherence` combines those certificates; `FourCycleRepair` repairs the printed Case 1 four-cycle tuple over every field; `FourCycleRepairGeneral` extends the repair to every `d ≥ 4` with exact lens and cycle ranks; `OperatorZeroTotal` closes the zero-total finite-relation case; `HigherLongLower` and `DepthThreeCancellation` sharpen the depth-three reduction; `ThreeCubeCombination` proves detection union for three depth-three cubes without a common triple cover. `thm:source` remains statement only (10/11). The P134 transposition-distance and row-space checks are published under `checks/zpd-nullstellensatz-m2/p134_checks/`.
+
 P121 `chat-5645832f5b` formalizes the boundary theorem `thm:cs-boundary` in the canonical module `ConnectedSpaceSharp.lean` (namespace `Zpd.ConnectedSpaceSharp`, 21 explicit declarations, imports `Research.Zpd.ConnectedSpace`): 21 declarations audited, every axiom set exactly `{propext, Classical.choice, Quot.sound}`, no `sorryAx`, token scan clean, scoped canonical build exit 0, and the local axiom audit matches the OMM `axioms.out` byte for byte. It defines `NoNonemptyCompactClopen`, proves `R_idempotent_trivial_iff_noCompactClopen`, `A_idempotent_trivial_iff_R_idempotent_trivial`, `A_idempotent_trivial_iff_noCompactClopen` and `sharp_main_theorem`, derives `main_theorem_of_sharp`, and gives the disconnected example `realSumReal_main_theorem` for `ℝ ⊔ ℝ`.
 
 The paper `zpd-connected-space` v2 is fully formalized in `ConnectedSpace.lean` and `ConnectedSpaceSharp.lean` (namespace `Zpd.ConnectedSpace` and `Zpd.ConnectedSpaceSharp`). `ConnectedSpace.lean` (49 explicit declarations) proves the cutoff lemma, the multiplier lemma, the idempotent lemma for `R`, zero product determination of `D` and `A`, the idempotent lemma for `A`, infinite-dimensionality, the main theorem and the generation corollary. `ConnectedSpaceSharp.lean` (21 explicit declarations, P121) imports `Research.Zpd.ConnectedSpace` and formalizes the boundary theorem `thm:cs-boundary` via `NoNonemptyCompactClopen`, `R_idempotent_trivial_iff_noCompactClopen`, `A_idempotent_trivial_iff_R_idempotent_trivial`, `A_idempotent_trivial_iff_noCompactClopen` and `sharp_main_theorem`, derives `main_theorem_of_sharp` (Theorem 4.6 from Theorem 5.1), and gives the disconnected example `realSumReal_main_theorem` for `ℝ ⊔ ℝ`. Both modules build with `lake build Research.Zpd.ConnectedSpace` and `lake build Research.Zpd.ConnectedSpaceSharp` at Lean 4.37.0 and Mathlib v4.37.0 (exit 0); every axiom set lies inside `{propext, Classical.choice, Quot.sound}` and no `sorryAx` occurs. All 10 of 10 paper results have a Lean declaration.
@@ -1101,15 +1103,20 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/PaperNullstellensatzM2CommonPencilObstruction.lean`
 - `Research/Zpd/PaperNullstellensatzM2ComplementBoundary.lean`
 - `Research/Zpd/PaperNullstellensatzM2ComplementScalar.lean`
+- `Research/Zpd/PaperNullstellensatzM2ComplementSync.lean`
 - `Research/Zpd/PaperNullstellensatzM2CubeBlockSign.lean`
 - `Research/Zpd/PaperNullstellensatzM2CubeFiltration.lean`
 - `Research/Zpd/PaperNullstellensatzM2CubeSurvival.lean`
+- `Research/Zpd/PaperNullstellensatzM2CubeTermCoherence.lean`
+- `Research/Zpd/PaperNullstellensatzM2CubeTransversalUnique.lean`
+- `Research/Zpd/PaperNullstellensatzM2CycleDistance.lean`
 - `Research/Zpd/PaperNullstellensatzM2DepthFourAudit.lean`
 - `Research/Zpd/PaperNullstellensatzM2DepthFourLower.lean`
 - `Research/Zpd/PaperNullstellensatzM2DepthFourMixed.lean`
 - `Research/Zpd/PaperNullstellensatzM2DepthFourReduction.lean`
 - `Research/Zpd/PaperNullstellensatzM2DepthFourResidual.lean`
 - `Research/Zpd/PaperNullstellensatzM2DepthFourResidualDescent.lean`
+- `Research/Zpd/PaperNullstellensatzM2DepthThreeCancellation.lean`
 - `Research/Zpd/PaperNullstellensatzM2DepthThreeConnectivity.lean`
 - `Research/Zpd/PaperNullstellensatzM2DepthThreeLower.lean`
 - `Research/Zpd/PaperNullstellensatzM2DetectedUnion.lean`
@@ -1121,12 +1128,15 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/PaperNullstellensatzM2FieldExtension.lean`
 - `Research/Zpd/PaperNullstellensatzM2FixedPointJoin.lean`
 - `Research/Zpd/PaperNullstellensatzM2ForwardResidualInduction.lean`
+- `Research/Zpd/PaperNullstellensatzM2FourCycleRepair.lean`
+- `Research/Zpd/PaperNullstellensatzM2FourCycleRepairGeneral.lean`
 - `Research/Zpd/PaperNullstellensatzM2GapCoverCounterexample.lean`
 - `Research/Zpd/PaperNullstellensatzM2GenericCombination.lean`
 - `Research/Zpd/PaperNullstellensatzM2GlobalCubeSign.lean`
 - `Research/Zpd/PaperNullstellensatzM2GridDeletion.lean`
 - `Research/Zpd/PaperNullstellensatzM2GroupAlgebra.lean`
 - `Research/Zpd/PaperNullstellensatzM2HalfDetected.lean`
+- `Research/Zpd/PaperNullstellensatzM2HigherLongLower.lean`
 - `Research/Zpd/PaperNullstellensatzM2HubIntegration.lean`
 - `Research/Zpd/PaperNullstellensatzM2HubMiddle.lean`
 - `Research/Zpd/PaperNullstellensatzM2IdentityGapCounterexample.lean`
@@ -1142,15 +1152,18 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/PaperNullstellensatzM2MatrixUnitCore.lean`
 - `Research/Zpd/PaperNullstellensatzM2MiddleGraph.lean`
 - `Research/Zpd/PaperNullstellensatzM2MiddleLevel.lean`
+- `Research/Zpd/PaperNullstellensatzM2MiddlePartition.lean`
 - `Research/Zpd/PaperNullstellensatzM2MiddleScalar.lean`
 - `Research/Zpd/PaperNullstellensatzM2MinimalComplement.lean`
 - `Research/Zpd/PaperNullstellensatzM2MixedDepthCubes.lean`
+- `Research/Zpd/PaperNullstellensatzM2MixedDisconnection.lean`
 - `Research/Zpd/PaperNullstellensatzM2MixedRankExact.lean`
 - `Research/Zpd/PaperNullstellensatzM2MixedRankScalar.lean`
 - `Research/Zpd/PaperNullstellensatzM2MultilinearZeroLocus.lean`
 - `Research/Zpd/PaperNullstellensatzM2NearTopOddGap.lean`
 - `Research/Zpd/PaperNullstellensatzM2OddGapGeneral.lean`
 - `Research/Zpd/PaperNullstellensatzM2OperatorFactorization.lean`
+- `Research/Zpd/PaperNullstellensatzM2OperatorZeroTotal.lean`
 - `Research/Zpd/PaperNullstellensatzM2ParityCover.lean`
 - `Research/Zpd/PaperNullstellensatzM2ParityIntegration.lean`
 - `Research/Zpd/PaperNullstellensatzM2PartitionGap.lean`
@@ -1177,6 +1190,7 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/PaperNullstellensatzM2SimultaneousResidual.lean`
 - `Research/Zpd/PaperNullstellensatzM2SingletonCover.lean`
 - `Research/Zpd/PaperNullstellensatzM2SourceGadgetAudit.lean`
+- `Research/Zpd/PaperNullstellensatzM2SourceIntegration.lean`
 - `Research/Zpd/PaperNullstellensatzM2SourcePencil.lean`
 - `Research/Zpd/PaperNullstellensatzM2SourceReduction.lean`
 - `Research/Zpd/PaperNullstellensatzM2SparseSupport.lean`
@@ -1193,6 +1207,7 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/PaperNullstellensatzM2SynchronizedBlocks.lean`
 - `Research/Zpd/PaperNullstellensatzM2SynchronizedCommonWord.lean`
 - `Research/Zpd/PaperNullstellensatzM2TargetIncidence.lean`
+- `Research/Zpd/PaperNullstellensatzM2ThreeCubeCombination.lean`
 - `Research/Zpd/PaperNullstellensatzM2ThreeCubeSign.lean`
 - `Research/Zpd/PaperNullstellensatzM2TopExpansion.lean`
 - `Research/Zpd/PaperNullstellensatzM2TopExpansionBase.lean`
@@ -1205,6 +1220,7 @@ All formalized Lean modules for the programme are mirrored in this folder. Each 
 - `Research/Zpd/PaperNullstellensatzM2TwoCubeConnectivity.lean`
 - `Research/Zpd/PaperNullstellensatzM2TwoCubeSupport.lean`
 - `Research/Zpd/PaperNullstellensatzM2TwoWordMiddle.lean`
+- `Research/Zpd/PaperNullstellensatzM2ZeroFourFiveCubeCoherence.lean`
 - `Research/Zpd/PaperNullstellensatzM2ZeroTotalInterface.lean`
 - `Research/Zpd/PaperNullstellensatzM3Deg4.lean`
 - `Research/Zpd/PaperNullstellensatzM3Deg5.lean`

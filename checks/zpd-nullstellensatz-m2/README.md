@@ -77,3 +77,17 @@ It verifies the 35 one-block and 102 ordered disjoint two-block patterns with
 78 survivors, and the 52-word `F_2` depth-three vector with twelve detected
 triples and one middle component `[42]`. These are limitation and nonvacuity
 certificates, not a proof of `PartitionLemma` or `thm:source`.
+
+## P134 transposition-distance and row-space checks
+
+The subdirectory `p134_checks/` holds the P134 exact finite checks.
+Dependencies: Python 3 standard library only. Run from that directory:
+
+```bash
+bash run_checks.sh
+```
+
+It verifies the transposition-distance formula on all permutations of `S4`,
+`S5` and `S6`, and reruns the exhaustive 16,383-cut `F2` row-space census at
+`m = 6`, `d = 5`, `u = 4` with 0 failures. These are finite evidence only, not
+a proof of `PartitionLemma` or `thm:source`.
