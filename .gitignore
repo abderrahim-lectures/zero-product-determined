@@ -8,3 +8,6 @@ paper/build/
 
 # Lean build artifacts
 .lake/
+
+# Python build artifacts
+__pycache__/

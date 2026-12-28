@@ -150,6 +150,46 @@ class SiteBrowserTest(unittest.TestCase):
                 self.assertEqual(errors, [])
                 context.close()
 
+    def test_every_pdf_has_a_readable_lean_code_link(self):
+        for label, viewport in VIEWPORTS:
+            with self.subTest(viewport=label):
+                context = self.browser.new_context(
+                    viewport=viewport,
+                    is_mobile=label == "phone",
+                    has_touch=label == "phone",
+                    device_scale_factor=1,
+                )
+                page, errors = self.new_page(context)
+                page.goto(self.base + "/index.html")
+                self.assertEqual(page.locator("li:has(a.pdf-link):has(a.lean-code-link)").count(), 20)
+                links = page.locator("a.lean-code-link")
+                self.assertEqual(links.count(), 20)
+                for index in range(links.count()):
+                    link = links.nth(index)
+                    href = link.get_attribute("href")
+                    with page.expect_navigation():
+                        if index == 0:
+                            link.focus()
+                            page.keyboard.press("Enter")
+                        else:
+                            link.click()
+                    self.assertTrue(page.url.endswith(href), page.url)
+                    self.assertIn("Lean code", page.get_by_role("heading", level=1).text_content())
+                    declarations = page.locator("a.lean-declaration-link")
+                    self.assertGreater(declarations.count(), 0)
+                    declaration_href = declarations.first.evaluate("element => element.href")
+                    with page.expect_navigation():
+                        declarations.first.click()
+                    self.assertTrue(page.url.endswith(declaration_href), page.url)
+                    self.assertGreater(page.locator(".code-line").count(), 0)
+                    self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), viewport["width"])
+                    page.go_back()
+                    page.wait_for_load_state("domcontentloaded")
+                    page.go_back()
+                    page.wait_for_load_state("domcontentloaded")
+                self.assertEqual(errors, [])
+                context.close()
+
     def test_every_result_link_opens_its_ordered_proof_page(self):
         for label, viewport in VIEWPORTS:
             with self.subTest(viewport=label):
@@ -441,6 +481,14 @@ class SiteBrowserTest(unittest.TestCase):
             page.locator("a.proof-chain-link").first.click()
         self.assertTrue(page.get_by_role("heading", name="Proofs involved, in order").is_visible())
         self.assertGreater(page.locator("ol.proof-steps > li").count(), 0)
+        page.go_back()
+        page.wait_for_load_state("domcontentloaded")
+        with page.expect_navigation():
+            page.locator("a.lean-code-link").first.click()
+        self.assertIn("Lean code", page.get_by_role("heading", level=1).text_content())
+        with page.expect_navigation():
+            page.locator("a.lean-declaration-link").first.click()
+        self.assertGreater(page.locator(".code-line").count(), 0)
         self.assertEqual(errors, [])
         context.close()
 

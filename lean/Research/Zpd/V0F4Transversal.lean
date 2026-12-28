@@ -30,7 +30,7 @@ theorem v0f4RepCoords_nonzero (z : Fin 8 → GF4c) (hz : z ∈ v0f4RepCoords) :
   have hall : v0f4RepCoords.all (fun z => decide (z ≠ 0)) = true := by
     exact of_decide_eq_true rfl
   have hz' := List.all_eq_true.mp hall z hz
-  exact of_decide_eq_true hz' 
+  exact of_decide_eq_true hz'
 
 /-- The 691 nonzero normalized representatives, with no `Option` decoder. -/
 noncomputable def v0f4Reps : List XV0 :=

@@ -35,5 +35,3 @@ lemma supportSize4_alpha0123 : supportSize4 alpha0123 = 4 := by
 /-- Its coefficient sum is nonzero. -/
 lemma sum4_alpha0123_ne : sum4 alpha0123 ≠ 0 := by
   exact of_decide_eq_true rfl
-
-
