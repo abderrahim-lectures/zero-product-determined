@@ -130,8 +130,7 @@ class LeanCodeSite(LeanSourceIndex):
         items = self.documentation.items_for(relative, full, self.file_papers)
         note = self.documentation.note_for(relative, full, items)
         note_html = f' — <span class="declaration-note">{esc(note)}</span>'
-        if not items:
-            return '<span class="supporting-declaration">supporting declaration</span>' + note_html, False
+        label = '<span class="supporting-declaration">supporting declaration</span>'
         links = []
         for item in items:
             href = self.documentation.pdf_href(relative, item)
@@ -139,7 +138,9 @@ class LeanCodeSite(LeanSourceIndex):
             links.append(f'<a class="paper-item-link" href="{esc(href)}" '
                          f'aria-label="{esc(full)} corresponds to {esc(text)}" '
                          f'title="{esc(item["slug"])} · {esc(item["label"])}">{esc(text)}</a>')
-        return '<span class="paper-item-links">Paper: ' + " · ".join(links) + "</span>" + note_html, True
+        if items:
+            label = '<span class="paper-item-links">Paper: ' + " · ".join(links) + "</span>"
+        return f'<span class="declaration-annotation">{label}{note_html}</span>', bool(items)
 
     def _write_source_page(self, relative, target):
         source = self.sources[relative]
@@ -170,7 +171,8 @@ class LeanCodeSite(LeanSourceIndex):
         for number, line in enumerate(source["lines"], 1):
             marker = "".join(f'<span class="decl-anchor" id="{anchor}"></span>' for anchor in anchors[number])
             reading = reading_for_line(code_lines[number - 1]) if not declaration_docs[number] else ""
-            reading_html = f' — <span class="lean-reading">{esc(reading)}</span>' if reading else ""
+            reading_html = (f'<span class="declaration-annotation"> — '
+                            f'<span class="lean-reading">{esc(reading)}</span></span>') if reading else ""
             lines.append(
                 f'<span class="code-line" id="L{number}">{marker}'
                 f'<a class="line-number" href="#L{number}" aria-label="Line {number}">{number}</a>'
