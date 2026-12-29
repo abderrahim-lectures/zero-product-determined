@@ -123,7 +123,7 @@ Two papers need special handling:
 - `zpd-nullstellensatz-m2` uses the checked family of `PaperNullstellensatzM2*.lean` entry files.
 - `zpd-fzpd-m2` takes entry files from its proof records and the named assembly modules in `lean_metadata.py`.
 
-The generated set currently contains 1,840 source modules. The guard in `EXPECTED_MODULE_COUNT` prevents accidental scope changes.
+The generated set currently contains 2,992 source modules. The guard in `EXPECTED_MODULE_COUNT` prevents accidental scope changes.
 When new canonical modules are added, review the per-paper closure counts before changing this number.
 Exclude superseded table files through the entry-point selection rather than deleting their source history.
 
@@ -207,9 +207,9 @@ The direct PDF link remains available when JavaScript or the dialog API is unava
 `docs/pdfjs/web/paper-links.js` makes the item heading clickable.
 A direct declaration opens at its exact anchor. Navigation prefers the paper entry module and then the exact `paper_<label>` declaration.
 An item without a direct declaration opens its paper code index with an explanatory title.
-Link rectangles refresh after zoom and rotation. Pages rendered before the index arrives are replayed.
-A short click opens the link. Dragging and double-clicking keep their normal text-selection and highlighting behavior.
-The browser suite checks every numbered item in every published PDF, delayed index loading, zoom, and heading highlights.
+Link rectangles refresh after zoom and rotation with the inverse layer transform. A heading must start at the start of its PDF text span, so a body reference does not receive the link.
+Pages rendered before the index arrives are replayed. A short click opens after 500 ms. A second click within 600 ms cancels navigation and preserves selection.
+The browser suite checks every numbered item in every published PDF, delayed index loading, zoom, rotation, body-reference rejection, slow double-clicks and heading highlights.
 
 `docs/pdfjs/web/highlights.js` stores annotated PDF bytes in IndexedDB.
 The database key is the paper URL. Each paper has separate state.

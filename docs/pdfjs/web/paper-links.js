@@ -4,6 +4,15 @@
 
   const linkedLayers = new Set();
   let pendingClick = null;
+  let pendingLink = null;
+  let pendingTime = 0;
+
+  function cancelPendingClick() {
+    if (pendingClick) window.clearTimeout(pendingClick);
+    pendingClick = null;
+    pendingLink = null;
+    pendingTime = 0;
+  }
 
   function escapeRegExp(text) {
     return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -47,33 +56,55 @@
 
   function headingRange(layer, item) {
     const pattern = new RegExp("\\b" + escapeRegExp(item.kind) + "\\s*" +
-      escapeRegExp(item.number) + "(?:\\s*\\((?:[^()]|\\([^()]*\\))*\\))?\\s*\\.");
+      escapeRegExp(item.number) + "(?:\\s*\\((?:[^()]|\\([^()]*\\))*\\))?\\s*\\.", "g");
     const content = textNodes(layer);
-    const match = pattern.exec(content.text);
-    if (!match) return null;
-    const start = match.index;
-    const end = start + match[0].length;
-    let startNode, endNode, startOffset, endOffset;
-    for (const entry of content.nodes) {
-      if (!startNode && start >= entry.start && start < entry.end) {
-        startNode = entry.node;
-        startOffset = start - entry.start;
+    let match;
+    while ((match = pattern.exec(content.text)) !== null) {
+      const start = match.index;
+      const end = start + match[0].length;
+      let startNode, endNode, startOffset, endOffset;
+      for (const entry of content.nodes) {
+        if (!startNode && start >= entry.start && start < entry.end) {
+          startNode = entry.node;
+          startOffset = start - entry.start;
+        }
+        if (end > entry.start && end <= entry.end) {
+          endNode = entry.node;
+          endOffset = end - entry.start;
+          break;
+        }
       }
-      if (end > entry.start && end <= entry.end) {
-        endNode = entry.node;
-        endOffset = end - entry.start;
-        break;
-      }
+      if (!startNode || !endNode) continue;
+      // A heading starts at the start of its PDF text span, after optional whitespace.
+      if (startNode.nodeValue.slice(0, startOffset).trim()) continue;
+      const range = document.createRange();
+      range.setStart(startNode, startOffset);
+      range.setEnd(endNode, endOffset);
+      return range;
     }
-    if (!startNode || !endNode) return null;
-    const range = document.createRange();
-    range.setStart(startNode, startOffset);
-    range.setEnd(endNode, endOffset);
-    return range;
+    return null;
+  }
+
+  function localRect(layer, rect) {
+    const parent = layer.offsetParent || layer;
+    const parentRect = parent.getBoundingClientRect();
+    const style = getComputedStyle(layer);
+    const origin = style.transformOrigin.split(" ").map(value => parseFloat(value) || 0);
+    const originX = parentRect.left + (parent.clientLeft || 0) + layer.offsetLeft + (origin[0] || 0);
+    const originY = parentRect.top + (parent.clientTop || 0) + layer.offsetTop + (origin[1] || 0);
+    const matrix = new DOMMatrix(style.transform === "none" ? "matrix(1, 0, 0, 1, 0, 0)" : style.transform).inverse();
+    const points = [
+      [rect.left, rect.top], [rect.right, rect.top],
+      [rect.left, rect.bottom], [rect.right, rect.bottom],
+    ].map(([x, y]) => matrix.transformPoint(new DOMPoint(x - originX, y - originY)));
+    const xs = points.map(point => point.x);
+    const ys = points.map(point => point.y);
+    const left = Math.min(...xs);
+    const top = Math.min(...ys);
+    return {left, top, width: Math.max(...xs) - left, height: Math.max(...ys) - top};
   }
 
   function updateHeading(layer, heading) {
-    const layerRect = layer.getBoundingClientRect();
     const rects = Array.from(heading.range.getClientRects());
     while (heading.links.length > rects.length) heading.links.pop().remove();
     rects.forEach((rect, index) => {
@@ -82,10 +113,11 @@
         layer.appendChild(heading.links[index]);
       }
       const link = heading.links[index];
-      link.style.left = (rect.left - layerRect.left) + "px";
-      link.style.top = (rect.top - layerRect.top) + "px";
-      link.style.width = Math.max(rect.width, 4) + "px";
-      link.style.height = Math.max(rect.height, 4) + "px";
+      const local = localRect(layer, rect);
+      link.style.left = local.left + "px";
+      link.style.top = local.top + "px";
+      link.style.width = Math.max(local.width, 4) + "px";
+      link.style.height = Math.max(local.height, 4) + "px";
     });
   }
 
@@ -185,27 +217,33 @@
     }
   }
 
-  document.addEventListener("dblclick", function () {
-    if (pendingClick) {
-      window.clearTimeout(pendingClick);
-      pendingClick = null;
-    }
-  });
+  document.addEventListener("dblclick", cancelPendingClick);
 
   document.addEventListener("click", function (event) {
     if (event.target.closest(".paper-pdf-link")) return;
     const layer = event.target.closest(".textLayer");
-    if (!layer || event.button !== 0 || event.detail > 1) return;
+    if (!layer || event.button !== 0) return;
+    if (event.detail > 1) {
+      cancelPendingClick();
+      return;
+    }
     const selection = window.getSelection();
     if (selection && !selection.isCollapsed) return;
     const link = hitLink(layer, event.clientX, event.clientY);
     if (!link) return;
     event.preventDefault();
-    if (pendingClick) window.clearTimeout(pendingClick);
+    const now = Date.now();
+    if (pendingLink === link && now - pendingTime < 600) {
+      cancelPendingClick();
+      return;
+    }
+    cancelPendingClick();
+    pendingLink = link;
+    pendingTime = now;
     pendingClick = window.setTimeout(() => {
-      pendingClick = null;
+      cancelPendingClick();
       link.click();
-    }, 250);
+    }, 500);
   });
 
   document.addEventListener("DOMContentLoaded", function () {

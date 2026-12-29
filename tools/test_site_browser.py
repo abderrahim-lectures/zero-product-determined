@@ -298,6 +298,56 @@ class SiteBrowserTest(unittest.TestCase):
         self.assertEqual(errors, [])
         context.close()
 
+    def test_pdf_item_targets_heading_and_follows_rotation(self):
+        context = self.browser.new_context(viewport={"width": 1280, "height": 900})
+        page, errors = self.new_page(context)
+        page.goto(self.base + "/index.html")
+        viewer = self.open_pdf(page, 8)
+        pdf_page = viewer.locator('.page[data-page-number="11"]')
+        pdf_page.scroll_into_view_if_needed()
+        pdf_page.locator(".endOfContent").wait_for(state="attached", timeout=20000)
+        link = pdf_page.locator('[data-paper-label="cor:examples"]').first
+        link.wait_for(state="attached", timeout=20000)
+        heading = pdf_page.locator(".textLayer span").filter(has_text="Corollary 3.5.").last
+
+        def assert_geometry():
+            actual = link.bounding_box()
+            expected = heading.bounding_box()
+            for key in ("x", "y", "width", "height"):
+                self.assertAlmostEqual(actual[key], expected[key], delta=3.0, msg=key)
+
+        assert_geometry()
+        page.evaluate(
+            "() => { const app = document.getElementById('pdf-frame').contentWindow.PDFViewerApplication; "
+            "app.pdfViewer.pagesRotation = 90; }"
+        )
+        page.wait_for_timeout(500)
+        assert_geometry()
+        self.assertEqual(errors, [])
+        context.close()
+
+    def test_slow_double_click_selects_without_opening_pdf_item(self):
+        context = self.browser.new_context(viewport={"width": 1280, "height": 900})
+        page, errors = self.new_page(context)
+        popups = []
+        page.on("popup", lambda popup: popups.append(popup))
+        page.goto(self.base + "/index.html")
+        viewer = self.open_pdf(page, 0)
+        link = viewer.locator('.page[data-page-number="1"] .paper-pdf-link').first
+        link.wait_for(state="attached", timeout=20000)
+        link.scroll_into_view_if_needed()
+        box = link.bounding_box()
+        page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+        page.mouse.down()
+        page.mouse.up()
+        page.wait_for_timeout(350)
+        page.mouse.down()
+        page.mouse.up()
+        page.wait_for_timeout(600)
+        self.assertEqual(popups, [])
+        self.assertEqual(errors, [])
+        context.close()
+
     def test_pdf_item_heading_remains_highlightable(self):
         context = self.browser.new_context(viewport={"width": 1280, "height": 900})
         page, errors = self.new_page(context)
