@@ -198,3 +198,18 @@ at `(5, 4)` and 10,000 at `(6, 5)` with 0 failures, and the complete
 166-declaration axiom audit (156 standard triple, 1 `[propext, Quot.sound]`,
 9 axiom-free). These are finite evidence only, not a proof of
 `TargetMinimalFourExclusion`, `PartitionLemma` or `thm:source`.
+
+## P145 q=6 pair-union isolation, transported certificates, four-cube residuals and transversal scalar checks
+
+The subdirectory `p145_checks/` holds the P145 exact certificate checks.
+Dependencies: Python 3 standard library and sha256sum. Run from that directory:
+
+```bash
+bash run_checks.sh
+```
+
+It verifies the complete 49-declaration axiom audit (47 with axiom set exactly
+`[propext, Classical.choice, Quot.sound]`, 2 with `[propext, Quot.sound]`, 0
+axiom-free, 0 `sorryAx`, 0 Lean errors) and runs the P145 strict token-scan
+self-test. These are finite evidence only, not a proof of
+`TargetMinimalFourExclusion`, `PartitionLemma` or `thm:source`.
