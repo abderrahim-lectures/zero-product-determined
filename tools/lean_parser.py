@@ -6,7 +6,7 @@ from pathlib import Path
 from lean_html import anchor_for
 from lean_metadata import (DECL_RE, EXPECTED_MODULE_COUNT, EXTERNAL_IMPORTS,
                            IMPORT_RE, LEAN_REF_RE, P136_ENTRY_MODULES, P139_ENTRY_MODULES,
-                           PAPER_ENTRIES)
+                           P141_ENTRY_MODULES, PAPER_ENTRIES)
 from paper_docs import PaperDocumentation
 
 
@@ -177,8 +177,8 @@ class LeanSourceIndex:
         if slug == "zpd-nullstellensatz-m2":
             entries = sorted(path.relative_to(self.source_root).as_posix()
                              for path in self.source_root.glob("PaperNullstellensatzM2*.lean"))
-            if len(entries) != 173:
-                raise SystemExit(f"lean-code: expected 173 Nullstellensatz entry modules, found {len(entries)}")
+            if len(entries) != 184:
+                raise SystemExit(f"lean-code: expected 184 Nullstellensatz entry modules, found {len(entries)}")
             return entries
         if slug == "zpd-fzpd-m2":
             files = {match.group(1) for node in self.nodes.values() if node["id"].startswith("res_fzpd_")
@@ -186,6 +186,7 @@ class LeanSourceIndex:
             files.update(["FzpdM2FinalAssembly.lean", "FzpdM2ExamplesF3Complete.lean", "FzpdM2ExactCountCertificates.lean"])
             files.update(P136_ENTRY_MODULES)
             files.update(P139_ENTRY_MODULES)
+            files.update(P141_ENTRY_MODULES)
             return sorted(files)
         return [name + ".lean" for name in PAPER_ENTRIES[slug]]
 

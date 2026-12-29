@@ -3,7 +3,7 @@ import re
 
 SITE_URL = "https://abderrahim-lectures.github.io/zero-product-determined/"
 REPOSITORY_URL = "https://github.com/abderrahim-lectures/zero-product-determined"
-EXPECTED_MODULE_COUNT = 1840
+EXPECTED_MODULE_COUNT = 2992
 P136_ENTRY_MODULES = [
     "F2BatchAssembly.lean", "F2UniversalCore.lean", "F2V0Neg0C3.lean",
     "F4LiftM6Transport.lean", "Support3CoverageGap.lean", "Support4ExampleOrbit.lean",
@@ -12,6 +12,15 @@ P136_ENTRY_MODULES = [
 P139_ENTRY_MODULES = [
     "F2UniversalCoreMask7.lean", "F2TraceZeroCore81.lean", "F4LiftC3Transport.lean",
     "V0F3Neg068Count.lean", "V0F4Positive0Final.lean",
+]
+P141_ENTRY_MODULES = [
+    "F2TraceZeroInterfaceAudit.lean", "SupportCoverageInterfaceAudit.lean",
+    "V0F4Positive8Transport.lean", "F2CoreOrbitTransport.lean",
+    "F4Lift1ETransport.lean", "WideLowerBound.lean",
+    "V0F3NegativeOrbit.lean", "V0F3Neg000Count.lean", "V0F3Neg023Count3.lean",
+    "V0F3Neg073Count4.lean", "Support4SecondOrbit.lean", "Support2Coverage.lean",
+    "Support2O001Orbit.lean", "V0F3Neg000Audit.lean", "V0F3Neg023Audit.lean",
+    "V0F3Neg073Audit.lean", "V0F3Neg073Count.lean",
 ]
 LEAN_REF_RE = re.compile(r"(?:lean/Research/Zpd/)?([A-Za-z0-9_./-]+\.lean):([\w'.]+)")
 DECL_RE = re.compile(

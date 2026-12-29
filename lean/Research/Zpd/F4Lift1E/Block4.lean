@@ -1,0 +1,14 @@
+import Research.Zpd.F4Lift1EDefs
+
+namespace Zpd.FzpdM2.F4LiftCount
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 1000000
+
+/-- Kernel verification of zero block 4. -/
+lemma oneEZeroBlock4_true : ZeroBlock oneETerms oneEZ 4 = true := by rfl
+
+/-- Kernel verification of triangular block 4. -/
+lemma oneETriBlock4_true : TriBlock oneEZ oneEForms 4 = true := by rfl
+
+end Zpd.FzpdM2.F4LiftCount

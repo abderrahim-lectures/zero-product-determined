@@ -1,0 +1,34 @@
+import Research.Zpd.F2CoreOrbitTransport
+
+#print axioms Zpd.FzpdM2.F2CoreTransport.qcoordLinear
+#print axioms Zpd.FzpdM2.F2CoreTransport.qcoordLinear_one
+#print axioms Zpd.FzpdM2.F2CoreTransport.qcoordQuot
+#print axioms Zpd.FzpdM2.F2CoreTransport.qcoordQuot_qmap
+#print axioms Zpd.FzpdM2.F2CoreTransport.qcoordQuot_qbar
+#print axioms Zpd.FzpdM2.F2CoreTransport.qbar_linearIndependent
+#print axioms Zpd.FzpdM2.F2CoreTransport.qbar_span
+#print axioms Zpd.FzpdM2.F2CoreTransport.qbarBasis
+#print axioms Zpd.FzpdM2.F2CoreTransport.qbarBasis_apply
+#print axioms Zpd.FzpdM2.F2CoreTransport.TensorIdx
+#print axioms Zpd.FzpdM2.F2CoreTransport.TensorCoords
+#print axioms Zpd.FzpdM2.F2CoreTransport.tensorMultilinearBasis
+#print axioms Zpd.FzpdM2.F2CoreTransport.exists_multilinear_eq_on_qbar
+#print axioms Zpd.FzpdM2.F2CoreTransport.codedZeroRows
+#print axioms Zpd.FzpdM2.F2CoreTransport.codedMat_codeOfMat
+#print axioms Zpd.FzpdM2.F2CoreTransport.apply_eq_zero_of_map_eq_bot
+#print axioms Zpd.FzpdM2.F2CoreTransport.linear_apply_eq_sum
+#print axioms Zpd.FzpdM2.F2CoreTransport.prod_qcoord_codedMat
+#print axioms Zpd.FzpdM2.F2CoreTransport.span_codedZeroRows
+#print axioms Zpd.FzpdM2.F2CoreTransport.coordReindex
+#print axioms Zpd.FzpdM2.F2CoreTransport.triTuple_triEquiv_symm
+#print axioms Zpd.FzpdM2.F2CoreTransport.finrank_span_codedZeroRows
+#print axioms Zpd.FzpdM2.F2CoreTransport.nonempty_coreCompletion_of_core
+#print axioms Zpd.FzpdM2.F2CoreTransport.nonempty_coreCompletion_iff_core
+#print axioms Zpd.FzpdM2.F2CoreTransport.oddSumCoreCertificates_iff_core
+#print axioms Zpd.FzpdM2.F2CoreTransport.oddSumCoreCertificates_iff_positive
+#print axioms Zpd.FzpdM2.F2CoreTransport.nonempty_coreCompletion_of_eqvGen
+#print axioms Zpd.FzpdM2.F2CoreTransport.oddSumCoreCertificates_of_orbit_representatives
+#print axioms Zpd.FzpdM2.F2CoreTransport.statement_f2_trace_zero_iff_oddSumCoreCertificates
+#print axioms Zpd.FzpdM2.F2CoreTransport.nonempty_coreCompletion_mask7_eqvGen
+#print axioms Zpd.FzpdM2.F2CoreTransport.nonempty_coreCompletion_certAlpha_eqvGen
+#print axioms Zpd.FzpdM2.F2CoreTransport.nonempty_coreCompletion_mask3595ab

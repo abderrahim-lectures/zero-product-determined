@@ -168,3 +168,14 @@ aligned products, the nine self-dual target-four geometries and 54/54/24
 set-level survivors, and the complete 213-declaration axiom audit. These are
 finite evidence only, not a proof of `TargetMinimalFourExclusion`,
 `PartitionLemma` or `thm:source`.
+
+## P143 q=6 equality, ratio-fiber, two-cycle, cube and four-cube checks
+
+The subdirectory `p143_checks/` holds the P143 exact finite checks.
+Dependencies: Python 3 standard library, g++ (C++17) and sha256sum. Run from that directory:
+
+```bash
+bash run_checks.sh
+```
+
+It verifies the `q = 6` equality arithmetic (495 four-sets, 122,760 pairs, 1,716 non-four complement cases, three-fiber threshold 24), the odd depth-five ratio thresholds (`N = 0..999`, `|F| = 2..16`, first failures 64/48/43), the 761,646 fixed-tail two-cycle source-range cases, 4,576 normalized scalar-switch patterns, 5,544 cube-support rigidity cubes and 4,158 pairs, all 396 run-feasible survivors with none eliminated, the 4,096-set four-cube grid check (972 detected five-pair covers, 32 minimal five-sets, support 32), and the complete 216-declaration axiom audit. These are finite evidence only, not a proof of `TargetMinimalFourExclusion`, `PartitionLemma` or `thm:source`.

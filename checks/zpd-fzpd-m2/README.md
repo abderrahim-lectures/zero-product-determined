@@ -60,3 +60,13 @@ bash run_checks.sh
 ```
 
 It checks `SHA256SUMS`, verifies the mask-`0x7` universal-prefix data (81 zero evaluations, 47 universal rows, 6561 inverse entries), the positive `V0/F4` representative-zero data (252 zeros, 31878 triangular pairings, 1761 dual terms, anti-diagonal 4x4 image matrix), and the five-package 950-declaration axiom audit (739 standard-triple, 31 `[propext]`, 170 `[propext, Classical.choice]`, 1 `[propext, Quot.sound]`, 9 axiom-free; no `sorryAx`). These are finite evidence only: they do not prove the remaining 690 `V0/F4` statuses, the counts 467, 432, 35, 13, 230, 24 and 6, or `thm:f2-trace-zero`.
+
+## P141 wide, rescued-class, V0/F3, second support-four and support-two checks
+
+The subdirectory `p141_checks/` holds the P141 exact finite checks and certificate data. Dependencies: Python 3 standard library and sha256sum. Run from that directory:
+
+```bash
+bash run_checks.sh
+```
+
+It checks `SHA256SUMS`, verifies the support `{0,7,16,23}` certificate (32,856 equations, ranks 242 and 252, 288 common terms and 80 residual terms), and validates the P141 2,497-declaration package audits and the full 14,837-declaration `zpd-fzpd-m2` audit (12,635 standard triple, 1,091 `[propext]`, 632 `[propext, Classical.choice]`, 179 `[propext, Quot.sound]`, 300 axiom-free; no `sorryAx`) with the 1,140 P141 modules. These are finite evidence only: they do not prove the open counts 467, 13, 35, 432, 24 and 6, `OddSumCoreCertificates`, or `thm:f2-trace-zero`.

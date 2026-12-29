@@ -1,0 +1,46 @@
+'Zpd.FzpdM2.F2CoreTransport.qcoordLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.F2CoreTransport.qcoordLinear_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.F2CoreTransport.qcoordQuot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.F2CoreTransport.qcoordQuot_qmap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.F2CoreTransport.qcoordQuot_qbar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.F2CoreTransport.qbar_linearIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.F2CoreTransport.qbar_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.F2CoreTransport.qbarBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.F2CoreTransport.qbarBasis_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.F2CoreTransport.TensorIdx' does not depend on any axioms
+'Zpd.FzpdM2.F2CoreTransport.TensorCoords' does not depend on any axioms
+'Zpd.FzpdM2.F2CoreTransport.tensorMultilinearBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.F2CoreTransport.exists_multilinear_eq_on_qbar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.F2CoreTransport.codedZeroRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.F2CoreTransport.codedMat_codeOfMat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.F2CoreTransport.apply_eq_zero_of_map_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.F2CoreTransport.linear_apply_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.F2CoreTransport.prod_qcoord_codedMat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.F2CoreTransport.span_codedZeroRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.F2CoreTransport.coordReindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.F2CoreTransport.triTuple_triEquiv_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.F2CoreTransport.finrank_span_codedZeroRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.F2CoreTransport.nonempty_coreCompletion_of_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.F2CoreTransport.nonempty_coreCompletion_iff_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.F2CoreTransport.oddSumCoreCertificates_iff_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.F2CoreTransport.oddSumCoreCertificates_iff_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.F2CoreTransport.nonempty_coreCompletion_of_eqvGen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.F2CoreTransport.oddSumCoreCertificates_of_orbit_representatives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.F2CoreTransport.statement_f2_trace_zero_iff_oddSumCoreCertificates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.F2CoreTransport.nonempty_coreCompletion_mask7_eqvGen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.F2CoreTransport.nonempty_coreCompletion_certAlpha_eqvGen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.F2CoreTransport.nonempty_coreCompletion_mask3595ab' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

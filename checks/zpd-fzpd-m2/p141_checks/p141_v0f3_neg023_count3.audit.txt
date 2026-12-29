@@ -1,0 +1,15 @@
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert023.normalized_ne_023_000' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert023.quotient_ne_023_000' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert023.negativeOrbit_ne_023_000' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert023.negativeOrbitsThree_nodup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert023.three_le_v0NegOrbitCountPaper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

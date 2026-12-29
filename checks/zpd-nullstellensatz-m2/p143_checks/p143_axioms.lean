@@ -1,0 +1,672 @@
+import Research.Zpd.PaperNullstellensatzM2MinimalFourEquality
+import Research.Zpd.PaperNullstellensatzM2Q6EqualityGeometry
+import Research.Zpd.PaperNullstellensatzM2Q6RatioFibers
+import Research.Zpd.PaperNullstellensatzM2TwoCycleFixedTail
+import Research.Zpd.PaperNullstellensatzM2TwoCycleFixedTailSource
+import Research.Zpd.PaperNullstellensatzM2GlobalRatioAssembly
+import Research.Zpd.PaperNullstellensatzM2PluckerScalarSwitch
+import Research.Zpd.PaperNullstellensatzM2CubeSupportRigidity
+import Research.Zpd.PaperNullstellensatzM2ResidualRelationCertificate
+import Research.Zpd.PaperNullstellensatzM2GeneratedPrivacySeparators
+import Research.Zpd.PaperNullstellensatzM2LongCubeRecursive
+
+/- Exact audit of every explicit P143 declaration. -/
+
+/- PaperNullstellensatzM2MinimalFourEquality: 5 declarations. -/
+#check Zpd.PaperM2.MinimalFourEquality.detectedUnionConnected_of_six_le_of_minimal_four_intersecting
+#print axioms Zpd.PaperM2.MinimalFourEquality.detectedUnionConnected_of_six_le_of_minimal_four_intersecting
+
+#check Zpd.PaperM2.MinimalFourEquality.exists_smul_of_six_le_of_minimal_four_intersecting
+#print axioms Zpd.PaperM2.MinimalFourEquality.exists_smul_of_six_le_of_minimal_four_intersecting
+
+#check Zpd.PaperM2.MinimalFourEquality.scalar_eq_of_disjoint_minimal_four_of_nonfour
+#print axioms Zpd.PaperM2.MinimalFourEquality.scalar_eq_of_disjoint_minimal_four_of_nonfour
+
+#check Zpd.PaperM2.MinimalFourEquality.DisjointUniformFourDepthFourPartitionProperty
+#print axioms Zpd.PaperM2.MinimalFourEquality.DisjointUniformFourDepthFourPartitionProperty
+
+#check Zpd.PaperM2.MinimalFourEquality.depthFourPartitionProperty_six_iff_higher_and_disjointUniform
+#print axioms Zpd.PaperM2.MinimalFourEquality.depthFourPartitionProperty_six_iff_higher_and_disjointUniform
+
+/- PaperNullstellensatzM2Q6EqualityGeometry: 5 declarations. -/
+#check Zpd.PaperM2.Q6EqualityGeometry.minimalDetected_residual_of_scalar_ne_general
+#print axioms Zpd.PaperM2.Q6EqualityGeometry.minimalDetected_residual_of_scalar_ne_general
+
+#check Zpd.PaperM2.Q6EqualityGeometry.disjoint_of_scalar_ne_four_qSix
+#print axioms Zpd.PaperM2.Q6EqualityGeometry.disjoint_of_scalar_ne_four_qSix
+
+#check Zpd.PaperM2.Q6EqualityGeometry.exists_complement_minimal_four_scalar_ne_left_qSix
+#print axioms Zpd.PaperM2.Q6EqualityGeometry.exists_complement_minimal_four_scalar_ne_left_qSix
+
+#check Zpd.PaperM2.Q6EqualityGeometry.eq_three_minimalDetected_of_two_scalar_four_qSix
+#print axioms Zpd.PaperM2.Q6EqualityGeometry.eq_three_minimalDetected_of_two_scalar_four_qSix
+
+#check Zpd.PaperM2.Q6EqualityGeometry.exists_smul_or_unique_tripartite_qSix
+#print axioms Zpd.PaperM2.Q6EqualityGeometry.exists_smul_or_unique_tripartite_qSix
+
+/- PaperNullstellensatzM2Q6RatioFibers: 3 declarations. -/
+#check Zpd.PaperM2.Q6RatioFibers.filter_div_ratio_eq_sourceRatioFiber
+#print axioms Zpd.PaperM2.Q6RatioFibers.filter_div_ratio_eq_sourceRatioFiber
+
+#check Zpd.PaperM2.Q6RatioFibers.card_ratio_image_le_three_of_uniform_four_qSix_of_not_smul
+#print axioms Zpd.PaperM2.Q6RatioFibers.card_ratio_image_le_three_of_uniform_four_qSix_of_not_smul
+
+#check Zpd.PaperM2.Q6RatioFibers.twentyFour_le_wordSupport_of_uniform_four_qSix_of_not_smul
+#print axioms Zpd.PaperM2.Q6RatioFibers.twentyFour_le_wordSupport_of_uniform_four_qSix_of_not_smul
+
+/- PaperNullstellensatzM2TwoCycleFixedTail: 34 declarations. -/
+#check Zpd.PaperM2.TwoCycleFixedTail.activeTerminal
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.activeTerminal
+
+#check Zpd.PaperM2.TwoCycleFixedTail.activeTerminal_lt_of_tailDim
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.activeTerminal_lt_of_tailDim
+
+#check Zpd.PaperM2.TwoCycleFixedTail.active_sourceRange_of_tailDim
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.active_sourceRange_of_tailDim
+
+#check Zpd.PaperM2.TwoCycleFixedTail.avoid_mu_any
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.avoid_mu_any
+
+#check Zpd.PaperM2.TwoCycleFixedTail.avoid_zero_any
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.avoid_zero_any
+
+#check Zpd.PaperM2.TwoCycleFixedTail.avoid_singleCycle_of_notMem
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.avoid_singleCycle_of_notMem
+
+#check Zpd.PaperM2.TwoCycleFixedTail.avoid_portedSingleCycle_of_notMem
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.avoid_portedSingleCycle_of_notMem
+
+#check Zpd.PaperM2.TwoCycleFixedTail.vertex_ne_tailTgt_of_le
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.vertex_ne_tailTgt_of_le
+
+#check Zpd.PaperM2.TwoCycleFixedTail.tailTgt_notMem_cycleVertices_one
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.tailTgt_notMem_cycleVertices_one
+
+#check Zpd.PaperM2.TwoCycleFixedTail.tailTgt_notMem_cycleVertices_two
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.tailTgt_notMem_cycleVertices_two
+
+#check Zpd.PaperM2.TwoCycleFixedTail.avoid_standardTwoCycleTuple_tailTgt
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.avoid_standardTwoCycleTuple_tailTgt
+
+#check Zpd.PaperM2.TwoCycleFixedTail.twoCycleTailTuple
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.twoCycleTailTuple
+
+#check Zpd.PaperM2.TwoCycleFixedTail.listProd_ofFn_eq_wordEvalPm
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.listProd_ofFn_eq_wordEvalPm
+
+#check Zpd.PaperM2.TwoCycleFixedTail.exists_perm_of_perm_finRange
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.exists_perm_of_perm_finRange
+
+#check Zpd.PaperM2.TwoCycleFixedTail.exists_aligned_cycles_of_twoCycleTail_wordEval_ne_zero
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.exists_aligned_cycles_of_twoCycleTail_wordEval_ne_zero
+
+#check Zpd.PaperM2.TwoCycleFixedTail.liftPerm_disjoint_of_disjoint
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.liftPerm_disjoint_of_disjoint
+
+#check Zpd.PaperM2.TwoCycleFixedTail.alignedPerm_nested_eq_lift_mul
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.alignedPerm_nested_eq_lift_mul
+
+#check Zpd.PaperM2.TwoCycleFixedTail.twoCycleTailFull
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.twoCycleTailFull
+
+#check Zpd.PaperM2.TwoCycleFixedTail.twoCycleTailFull_ne_one
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.twoCycleTailFull_ne_one
+
+#check Zpd.PaperM2.TwoCycleFixedTail.eq_zero_of_minimal_scalar_pair_twoCycleTail_aligned
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.eq_zero_of_minimal_scalar_pair_twoCycleTail_aligned
+
+#check Zpd.PaperM2.TwoCycleFixedTail.eq_zero_of_minimal_scalar_pair_twoCycleTail_word
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.eq_zero_of_minimal_scalar_pair_twoCycleTail_word
+
+#check Zpd.PaperM2.TwoCycleFixedTail.tailStart
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.tailStart
+
+#check Zpd.PaperM2.TwoCycleFixedTail.tailFinish
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.tailFinish
+
+#check Zpd.PaperM2.TwoCycleFixedTail.twoCycleTailUnit
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.twoCycleTailUnit
+
+#check Zpd.PaperM2.TwoCycleFixedTail.vertex_activeTerminal_eq_tailStart
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.vertex_activeTerminal_eq_tailStart
+
+#check Zpd.PaperM2.TwoCycleFixedTail.standard_twoCycle_active_data
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.standard_twoCycle_active_data
+
+#check Zpd.PaperM2.TwoCycleFixedTail.wordEvalPm_standardTwoCycle_identity_tailDim
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.wordEvalPm_standardTwoCycle_identity_tailDim
+
+#check Zpd.PaperM2.TwoCycleFixedTail.wordEvalPm_standardTwoCycle_full_tailDim
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.wordEvalPm_standardTwoCycle_full_tailDim
+
+#check Zpd.PaperM2.TwoCycleFixedTail.wordEvalPm_twoCycleTail_aligned
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.wordEvalPm_twoCycleTail_aligned
+
+#check Zpd.PaperM2.TwoCycleFixedTail.wordEvalPm_twoCycleTail_identity
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.wordEvalPm_twoCycleTail_identity
+
+#check Zpd.PaperM2.TwoCycleFixedTail.wordEvalPm_twoCycleTail_full
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.wordEvalPm_twoCycleTail_full
+
+#check Zpd.PaperM2.TwoCycleFixedTail.evalPm_twoCycleTail_eq_endpoints
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.evalPm_twoCycleTail_eq_endpoints
+
+#check Zpd.PaperM2.TwoCycleFixedTail.lam_eq_of_zeroLocus_twoCycleTail
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.lam_eq_of_zeroLocus_twoCycleTail
+
+#check Zpd.PaperM2.TwoCycleFixedTail.false_of_minimal_scalar_pair_twoCycleTail_exactDistance
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.false_of_minimal_scalar_pair_twoCycleTail_exactDistance
+
+/- PaperNullstellensatzM2TwoCycleFixedTailSource: 2 declarations. -/
+#check Zpd.PaperM2.TwoCycleFixedTail.activeTerminal_add_tail_le_of_sourceRange
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.activeTerminal_add_tail_le_of_sourceRange
+
+#check Zpd.PaperM2.TwoCycleFixedTail.false_of_minimal_scalar_pair_twoCycleTail_exactDistance_of_sourceRange
+#print axioms Zpd.PaperM2.TwoCycleFixedTail.false_of_minimal_scalar_pair_twoCycleTail_exactDistance_of_sourceRange
+
+/- PaperNullstellensatzM2GlobalRatioAssembly: 17 declarations. -/
+#check Zpd.PaperM2.GlobalRatioAssembly.ratioColors
+#print axioms Zpd.PaperM2.GlobalRatioAssembly.ratioColors
+
+#check Zpd.PaperM2.GlobalRatioAssembly.filter_ratio_eq_sourceRatioFiber_general
+#print axioms Zpd.PaperM2.GlobalRatioAssembly.filter_ratio_eq_sourceRatioFiber_general
+
+#check Zpd.PaperM2.GlobalRatioAssembly.card_sourceRatioFiber_le_support_sub_pow
+#print axioms Zpd.PaperM2.GlobalRatioAssembly.card_sourceRatioFiber_le_support_sub_pow
+
+#check Zpd.PaperM2.GlobalRatioAssembly.support_card_le_sub_pow_mul_ratioColors
+#print axioms Zpd.PaperM2.GlobalRatioAssembly.support_card_le_sub_pow_mul_ratioColors
+
+#check Zpd.PaperM2.GlobalRatioAssembly.support_card_le_sub_pow_mul_fintypeCard
+#print axioms Zpd.PaperM2.GlobalRatioAssembly.support_card_le_sub_pow_mul_fintypeCard
+
+#check Zpd.PaperM2.GlobalRatioAssembly.exists_smul_of_sub_pow_mul_ratioColors_lt_support
+#print axioms Zpd.PaperM2.GlobalRatioAssembly.exists_smul_of_sub_pow_mul_ratioColors_lt_support
+
+#check Zpd.PaperM2.GlobalRatioAssembly.exists_smul_of_sub_pow_mul_fintypeCard_lt_support
+#print axioms Zpd.PaperM2.GlobalRatioAssembly.exists_smul_of_sub_pow_mul_fintypeCard_lt_support
+
+#check Zpd.PaperM2.GlobalRatioAssembly.exists_smul_of_evenBoundary_of_ratio_bound
+#print axioms Zpd.PaperM2.GlobalRatioAssembly.exists_smul_of_evenBoundary_of_ratio_bound
+
+#check Zpd.PaperM2.GlobalRatioAssembly.exists_smul_of_oddBoundary_of_ratio_bound
+#print axioms Zpd.PaperM2.GlobalRatioAssembly.exists_smul_of_oddBoundary_of_ratio_bound
+
+#check Zpd.PaperM2.GlobalRatioAssembly.exists_smul_of_evenBoundary_of_ratio_bound_any_source
+#print axioms Zpd.PaperM2.GlobalRatioAssembly.exists_smul_of_evenBoundary_of_ratio_bound_any_source
+
+#check Zpd.PaperM2.GlobalRatioAssembly.exists_smul_of_oddBoundary_of_ratio_bound_any_source
+#print axioms Zpd.PaperM2.GlobalRatioAssembly.exists_smul_of_oddBoundary_of_ratio_bound_any_source
+
+#check Zpd.PaperM2.GlobalRatioAssembly.exists_smul_of_eight_eleven_of_fintypeCard_two_of_support_lt_sixtyFour
+#print axioms Zpd.PaperM2.GlobalRatioAssembly.exists_smul_of_eight_eleven_of_fintypeCard_two_of_support_lt_sixtyFour
+
+#check Zpd.PaperM2.GlobalRatioAssembly.exists_smul_of_eight_eleven_of_fintypeCard_three_of_support_lt_fortyEight
+#print axioms Zpd.PaperM2.GlobalRatioAssembly.exists_smul_of_eight_eleven_of_fintypeCard_three_of_support_lt_fortyEight
+
+#check Zpd.PaperM2.GlobalRatioAssembly.exists_smul_of_eight_eleven_of_fintypeCard_four_of_support_lt_fortyThree
+#print axioms Zpd.PaperM2.GlobalRatioAssembly.exists_smul_of_eight_eleven_of_fintypeCard_four_of_support_lt_fortyThree
+
+#check Zpd.PaperM2.GlobalRatioAssembly.exists_smul_of_zeroLocus_eight_eleven_of_fintypeCard_two_of_support_lt_sixtyFour
+#print axioms Zpd.PaperM2.GlobalRatioAssembly.exists_smul_of_zeroLocus_eight_eleven_of_fintypeCard_two_of_support_lt_sixtyFour
+
+#check Zpd.PaperM2.GlobalRatioAssembly.exists_smul_of_zeroLocus_eight_eleven_of_fintypeCard_three_of_support_lt_fortyEight
+#print axioms Zpd.PaperM2.GlobalRatioAssembly.exists_smul_of_zeroLocus_eight_eleven_of_fintypeCard_three_of_support_lt_fortyEight
+
+#check Zpd.PaperM2.GlobalRatioAssembly.exists_smul_of_zeroLocus_eight_eleven_of_fintypeCard_four_of_support_lt_fortyThree
+#print axioms Zpd.PaperM2.GlobalRatioAssembly.exists_smul_of_zeroLocus_eight_eleven_of_fintypeCard_four_of_support_lt_fortyThree
+
+/- PaperNullstellensatzM2PluckerScalarSwitch: 10 declarations. -/
+#check Zpd.PaperM2.PluckerScalarSwitch.residual_ne_zero_of_coeff_ratio_of_scalar_ne
+#print axioms Zpd.PaperM2.PluckerScalarSwitch.residual_ne_zero_of_coeff_ratio_of_scalar_ne
+
+#check Zpd.PaperM2.PluckerScalarSwitch.residual_runCover_and_oddGap_of_coeff_ratio_of_scalar_ne_card_four
+#print axioms Zpd.PaperM2.PluckerScalarSwitch.residual_runCover_and_oddGap_of_coeff_ratio_of_scalar_ne_card_four
+
+#check Zpd.PaperM2.PluckerScalarSwitch.residual_runCover_and_oddGap_of_coeff_ratio_of_scalar_ne_card_five
+#print axioms Zpd.PaperM2.PluckerScalarSwitch.residual_runCover_and_oddGap_of_coeff_ratio_of_scalar_ne_card_five
+
+#check Zpd.PaperM2.PluckerScalarSwitch.residual_runCover_and_oddGap_of_coeff_ratio_of_scalar_ne
+#print axioms Zpd.PaperM2.PluckerScalarSwitch.residual_runCover_and_oddGap_of_coeff_ratio_of_scalar_ne
+
+#check Zpd.PaperM2.PluckerScalarSwitch.exists_equality_union_of_coeff_ratio_of_scalar_ne
+#print axioms Zpd.PaperM2.PluckerScalarSwitch.exists_equality_union_of_coeff_ratio_of_scalar_ne
+
+#check Zpd.PaperM2.PluckerScalarSwitch.source_and_residual_ne_zero_of_competitor
+#print axioms Zpd.PaperM2.PluckerScalarSwitch.source_and_residual_ne_zero_of_competitor
+
+#check Zpd.PaperM2.PluckerScalarSwitch.exists_fresh_residual_of_sameBlock
+#print axioms Zpd.PaperM2.PluckerScalarSwitch.exists_fresh_residual_of_sameBlock
+
+#check Zpd.PaperM2.PluckerScalarSwitch.exists_targetFour_fresh_high_minor_card_four
+#print axioms Zpd.PaperM2.PluckerScalarSwitch.exists_targetFour_fresh_high_minor_card_four
+
+#check Zpd.PaperM2.PluckerScalarSwitch.exists_targetFour_plucker_support_competitor_card_four
+#print axioms Zpd.PaperM2.PluckerScalarSwitch.exists_targetFour_plucker_support_competitor_card_four
+
+#check Zpd.PaperM2.PluckerScalarSwitch.exists_targetFour_plucker_competitor_scalar_switch
+#print axioms Zpd.PaperM2.PluckerScalarSwitch.exists_targetFour_plucker_competitor_scalar_switch
+
+/- PaperNullstellensatzM2CubeSupportRigidity: 11 declarations. -/
+#check Zpd.PaperM2.CubeSupportRigidity.pairedAt_of_posImage_eq
+#print axioms Zpd.PaperM2.CubeSupportRigidity.pairedAt_of_posImage_eq
+
+#check Zpd.PaperM2.CubeSupportRigidity.exists_edge_eq_of_posImage_eq
+#print axioms Zpd.PaperM2.CubeSupportRigidity.exists_edge_eq_of_posImage_eq
+
+#check Zpd.PaperM2.CubeSupportRigidity.edge_mem_and_pair_eq_of_posImage_eq_support
+#print axioms Zpd.PaperM2.CubeSupportRigidity.edge_mem_and_pair_eq_of_posImage_eq_support
+
+#check Zpd.PaperM2.CubeSupportRigidity.cubePairs_eq_of_wordSupport_eq
+#print axioms Zpd.PaperM2.CubeSupportRigidity.cubePairs_eq_of_wordSupport_eq
+
+#check Zpd.PaperM2.CubeSupportRigidity.exists_smul_cubeVec_of_wordSupport_eq
+#print axioms Zpd.PaperM2.CubeSupportRigidity.exists_smul_cubeVec_of_wordSupport_eq
+
+#check Zpd.PaperM2.CubeSupportRigidity.exists_smul_evalList_of_wordSupport_eq
+#print axioms Zpd.PaperM2.CubeSupportRigidity.exists_smul_evalList_of_wordSupport_eq
+
+#check Zpd.PaperM2.CubeSupportRigidity.evalList_eq_of_perm_support
+#print axioms Zpd.PaperM2.CubeSupportRigidity.evalList_eq_of_perm_support
+
+#check Zpd.PaperM2.CubeSupportRigidity.lowMarginKernel_evalList
+#print axioms Zpd.PaperM2.CubeSupportRigidity.lowMarginKernel_evalList
+
+#check Zpd.PaperM2.CubeSupportRigidity.exists_offSupport_decomposition
+#print axioms Zpd.PaperM2.CubeSupportRigidity.exists_offSupport_decomposition
+
+#check Zpd.PaperM2.CubeSupportRigidity.exists_smul_evalList_of_offSupport_pool
+#print axioms Zpd.PaperM2.CubeSupportRigidity.exists_smul_evalList_of_offSupport_pool
+
+#check Zpd.PaperM2.CubeSupportRigidity.smul_or_exists_mixedTerm_of_offSupport_pool
+#print axioms Zpd.PaperM2.CubeSupportRigidity.smul_or_exists_mixedTerm_of_offSupport_pool
+
+/- PaperNullstellensatzM2ResidualRelationCertificate: 22 declarations. -/
+#check Zpd.PaperM2.ResidualRelationCertificate.blockEvaluation
+#print axioms Zpd.PaperM2.ResidualRelationCertificate.blockEvaluation
+
+#check Zpd.PaperM2.ResidualRelationCertificate.detectedScalar
+#print axioms Zpd.PaperM2.ResidualRelationCertificate.detectedScalar
+
+#check Zpd.PaperM2.ResidualRelationCertificate.localScalarOnTargets
+#print axioms Zpd.PaperM2.ResidualRelationCertificate.localScalarOnTargets
+
+#check Zpd.PaperM2.ResidualRelationCertificate.partSum_eq_localScalarOnTargets
+#print axioms Zpd.PaperM2.ResidualRelationCertificate.partSum_eq_localScalarOnTargets
+
+#check Zpd.PaperM2.ResidualRelationCertificate.localScalarOnTargets_self
+#print axioms Zpd.PaperM2.ResidualRelationCertificate.localScalarOnTargets_self
+
+#check Zpd.PaperM2.ResidualRelationCertificate.residualTarget
+#print axioms Zpd.PaperM2.ResidualRelationCertificate.residualTarget
+
+#check Zpd.PaperM2.ResidualRelationCertificate.localScalarOnTargets_residual
+#print axioms Zpd.PaperM2.ResidualRelationCertificate.localScalarOnTargets_residual
+
+#check Zpd.PaperM2.ResidualRelationCertificate.detected_residualTarget_iff_localScalar_ne_zero
+#print axioms Zpd.PaperM2.ResidualRelationCertificate.detected_residualTarget_iff_localScalar_ne_zero
+
+#check Zpd.PaperM2.ResidualRelationCertificate.localScalarOnTargets_eq_of_subset
+#print axioms Zpd.PaperM2.ResidualRelationCertificate.localScalarOnTargets_eq_of_subset
+
+#check Zpd.PaperM2.ResidualRelationCertificate.blockSymmetrizer_eq_sum_noninv
+#print axioms Zpd.PaperM2.ResidualRelationCertificate.blockSymmetrizer_eq_sum_noninv
+
+#check Zpd.PaperM2.ResidualRelationCertificate.single_mem_mul_blockSymmetrizer
+#print axioms Zpd.PaperM2.ResidualRelationCertificate.single_mem_mul_blockSymmetrizer
+
+#check Zpd.PaperM2.ResidualRelationCertificate.blockSymmetrizer_mul_single_mem
+#print axioms Zpd.PaperM2.ResidualRelationCertificate.blockSymmetrizer_mul_single_mem
+
+#check Zpd.PaperM2.ResidualRelationCertificate.blockSymmetrizer_sq
+#print axioms Zpd.PaperM2.ResidualRelationCertificate.blockSymmetrizer_sq
+
+#check Zpd.PaperM2.ResidualRelationCertificate.blockSubgroup_mono
+#print axioms Zpd.PaperM2.ResidualRelationCertificate.blockSubgroup_mono
+
+#check Zpd.PaperM2.ResidualRelationCertificate.blockSymmetrizer_mul_of_subset
+#print axioms Zpd.PaperM2.ResidualRelationCertificate.blockSymmetrizer_mul_of_subset
+
+#check Zpd.PaperM2.ResidualRelationCertificate.blockSymmetrizer_mul_of_subset_right
+#print axioms Zpd.PaperM2.ResidualRelationCertificate.blockSymmetrizer_mul_of_subset_right
+
+#check Zpd.PaperM2.ResidualRelationCertificate.normalizedBlockSymmetrizer
+#print axioms Zpd.PaperM2.ResidualRelationCertificate.normalizedBlockSymmetrizer
+
+#check Zpd.PaperM2.ResidualRelationCertificate.normalizedBlockSymmetrizer_idempotent
+#print axioms Zpd.PaperM2.ResidualRelationCertificate.normalizedBlockSymmetrizer_idempotent
+
+#check Zpd.PaperM2.ResidualRelationCertificate.blockProjection
+#print axioms Zpd.PaperM2.ResidualRelationCertificate.blockProjection
+
+#check Zpd.PaperM2.ResidualRelationCertificate.blockProjection_idempotent
+#print axioms Zpd.PaperM2.ResidualRelationCertificate.blockProjection_idempotent
+
+#check Zpd.PaperM2.ResidualRelationCertificate.blockProjection_coeff_toPermAlgebra
+#print axioms Zpd.PaperM2.ResidualRelationCertificate.blockProjection_coeff_toPermAlgebra
+
+#check Zpd.PaperM2.ResidualRelationCertificate.residual_blockProjection_coeff_eq_zero
+#print axioms Zpd.PaperM2.ResidualRelationCertificate.residual_blockProjection_coeff_eq_zero
+
+/- PaperNullstellensatzM2GeneratedPrivacySeparators: 3 declarations. -/
+#check Zpd.PaperM2.GeneratedPrivacySeparators.ThreeCubeSupportClasses
+#print axioms Zpd.PaperM2.GeneratedPrivacySeparators.ThreeCubeSupportClasses
+
+#check Zpd.PaperM2.GeneratedPrivacySeparators.exists_scalars_of_threeCubeSupportClasses
+#print axioms Zpd.PaperM2.GeneratedPrivacySeparators.exists_scalars_of_threeCubeSupportClasses
+
+#check Zpd.PaperM2.GeneratedPrivacySeparators.middleConnected_of_higherDetected_of_threeCubeSupportClasses
+#print axioms Zpd.PaperM2.GeneratedPrivacySeparators.middleConnected_of_higherDetected_of_threeCubeSupportClasses
+
+/- PaperNullstellensatzM2LongCubeRecursive: 104 declarations. -/
+#check Zpd.PaperM2.LongCubeRecursive.PositionCompatibleTerms
+#print axioms Zpd.PaperM2.LongCubeRecursive.PositionCompatibleTerms
+
+#check Zpd.PaperM2.LongCubeRecursive.mem_positionCompatibleTerms
+#print axioms Zpd.PaperM2.LongCubeRecursive.mem_positionCompatibleTerms
+
+#check Zpd.PaperM2.LongCubeRecursive.RecursivePositionTerms
+#print axioms Zpd.PaperM2.LongCubeRecursive.RecursivePositionTerms
+
+#check Zpd.PaperM2.LongCubeRecursive.mem_recursivePositionTerms_of_support
+#print axioms Zpd.PaperM2.LongCubeRecursive.mem_recursivePositionTerms_of_support
+
+#check Zpd.PaperM2.LongCubeRecursive.jointPositionPrivate_of_recursivePositionTerms_eq_nil
+#print axioms Zpd.PaperM2.LongCubeRecursive.jointPositionPrivate_of_recursivePositionTerms_eq_nil
+
+#check Zpd.PaperM2.LongCubeRecursive.recursivePositionTerms_eq_nil_of_incompatible
+#print axioms Zpd.PaperM2.LongCubeRecursive.recursivePositionTerms_eq_nil_of_incompatible
+
+#check Zpd.PaperM2.LongCubeRecursive.jointPositionPrivate_of_posImage_incompatible
+#print axioms Zpd.PaperM2.LongCubeRecursive.jointPositionPrivate_of_posImage_incompatible
+
+#check Zpd.PaperM2.LongCubeRecursive.base_mem_posImage
+#print axioms Zpd.PaperM2.LongCubeRecursive.base_mem_posImage
+
+#check Zpd.PaperM2.LongCubeRecursive.middleConnected_eval_add_evalList_of_recursivePositionTerms
+#print axioms Zpd.PaperM2.LongCubeRecursive.middleConnected_eval_add_evalList_of_recursivePositionTerms
+
+#check Zpd.PaperM2.LongCubeRecursive.middleConnected_eval_add_evalList_of_disjoint_posImage_separation
+#print axioms Zpd.PaperM2.LongCubeRecursive.middleConnected_eval_add_evalList_of_disjoint_posImage_separation
+
+#check Zpd.PaperM2.LongCubeRecursive.cubeVec_support_externalEdge
+#print axioms Zpd.PaperM2.LongCubeRecursive.cubeVec_support_externalEdge
+
+#check Zpd.PaperM2.LongCubeRecursive.partSum_cubeVec_base_mul_externalEdge
+#print axioms Zpd.PaperM2.LongCubeRecursive.partSum_cubeVec_base_mul_externalEdge
+
+#check Zpd.PaperM2.LongCubeRecursive.longEdge0
+#print axioms Zpd.PaperM2.LongCubeRecursive.longEdge0
+
+#check Zpd.PaperM2.LongCubeRecursive.longEdge1
+#print axioms Zpd.PaperM2.LongCubeRecursive.longEdge1
+
+#check Zpd.PaperM2.LongCubeRecursive.longEdge2
+#print axioms Zpd.PaperM2.LongCubeRecursive.longEdge2
+
+#check Zpd.PaperM2.LongCubeRecursive.longEdges
+#print axioms Zpd.PaperM2.LongCubeRecursive.longEdges
+
+#check Zpd.PaperM2.LongCubeRecursive.longEdges_disjoint
+#print axioms Zpd.PaperM2.LongCubeRecursive.longEdges_disjoint
+
+#check Zpd.PaperM2.LongCubeRecursive.longBase1
+#print axioms Zpd.PaperM2.LongCubeRecursive.longBase1
+
+#check Zpd.PaperM2.LongCubeRecursive.longBase2
+#print axioms Zpd.PaperM2.LongCubeRecursive.longBase2
+
+#check Zpd.PaperM2.LongCubeRecursive.longBase3
+#print axioms Zpd.PaperM2.LongCubeRecursive.longBase3
+
+#check Zpd.PaperM2.LongCubeRecursive.longCube
+#print axioms Zpd.PaperM2.LongCubeRecursive.longCube
+
+#check Zpd.PaperM2.LongCubeRecursive.longCubes
+#print axioms Zpd.PaperM2.LongCubeRecursive.longCubes
+
+#check Zpd.PaperM2.LongCubeRecursive.cubePairs_longBase1
+#print axioms Zpd.PaperM2.LongCubeRecursive.cubePairs_longBase1
+
+#check Zpd.PaperM2.LongCubeRecursive.cubePairs_longBase2
+#print axioms Zpd.PaperM2.LongCubeRecursive.cubePairs_longBase2
+
+#check Zpd.PaperM2.LongCubeRecursive.cubePairs_longBase3
+#print axioms Zpd.PaperM2.LongCubeRecursive.cubePairs_longBase3
+
+#check Zpd.PaperM2.LongCubeRecursive.longCubes_matching
+#print axioms Zpd.PaperM2.LongCubeRecursive.longCubes_matching
+
+#check Zpd.PaperM2.LongCubeRecursive.longCubes_coeff
+#print axioms Zpd.PaperM2.LongCubeRecursive.longCubes_coeff
+
+#check Zpd.PaperM2.LongCubeRecursive.disjoint_posImage_longBase1
+#print axioms Zpd.PaperM2.LongCubeRecursive.disjoint_posImage_longBase1
+
+#check Zpd.PaperM2.LongCubeRecursive.disjoint_posImage_longBase2
+#print axioms Zpd.PaperM2.LongCubeRecursive.disjoint_posImage_longBase2
+
+#check Zpd.PaperM2.LongCubeRecursive.disjoint_posImage_longBase3
+#print axioms Zpd.PaperM2.LongCubeRecursive.disjoint_posImage_longBase3
+
+#check Zpd.PaperM2.LongCubeRecursive.exists_separator_longBase1
+#print axioms Zpd.PaperM2.LongCubeRecursive.exists_separator_longBase1
+
+#check Zpd.PaperM2.LongCubeRecursive.exists_separator_longBase2
+#print axioms Zpd.PaperM2.LongCubeRecursive.exists_separator_longBase2
+
+#check Zpd.PaperM2.LongCubeRecursive.exists_separator_longBase3
+#print axioms Zpd.PaperM2.LongCubeRecursive.exists_separator_longBase3
+
+#check Zpd.PaperM2.LongCubeRecursive.middleConnected_longFourCubes
+#print axioms Zpd.PaperM2.LongCubeRecursive.middleConnected_longFourCubes
+
+#check Zpd.PaperM2.LongCubeRecursive.no_private_longCubes_at_zero
+#print axioms Zpd.PaperM2.LongCubeRecursive.no_private_longCubes_at_zero
+
+#check Zpd.PaperM2.LongCubeRecursive.gridEdge0
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridEdge0
+
+#check Zpd.PaperM2.LongCubeRecursive.gridEdge1
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridEdge1
+
+#check Zpd.PaperM2.LongCubeRecursive.gridEdge2
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridEdge2
+
+#check Zpd.PaperM2.LongCubeRecursive.gridGapA
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridGapA
+
+#check Zpd.PaperM2.LongCubeRecursive.gridGapB
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridGapB
+
+#check Zpd.PaperM2.LongCubeRecursive.gridEdges
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridEdges
+
+#check Zpd.PaperM2.LongCubeRecursive.gridEdges_disjoint
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridEdges_disjoint
+
+#check Zpd.PaperM2.LongCubeRecursive.gridGapA_external
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridGapA_external
+
+#check Zpd.PaperM2.LongCubeRecursive.gridGapB_external
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridGapB_external
+
+#check Zpd.PaperM2.LongCubeRecursive.gridGapAB_disjoint
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridGapAB_disjoint
+
+#check Zpd.PaperM2.LongCubeRecursive.gridBaseA
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridBaseA
+
+#check Zpd.PaperM2.LongCubeRecursive.gridBaseB
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridBaseB
+
+#check Zpd.PaperM2.LongCubeRecursive.gridBaseAB
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridBaseAB
+
+#check Zpd.PaperM2.LongCubeRecursive.gridCube
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridCube
+
+#check Zpd.PaperM2.LongCubeRecursive.gridCubes
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridCubes
+
+#check Zpd.PaperM2.LongCubeRecursive.eval_gridCube
+#print axioms Zpd.PaperM2.LongCubeRecursive.eval_gridCube
+
+#check Zpd.PaperM2.LongCubeRecursive.gridCubePairs
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridCubePairs
+
+#check Zpd.PaperM2.LongCubeRecursive.gridPairs
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridPairs
+
+#check Zpd.PaperM2.LongCubeRecursive.cubePairs_gridEdges_identity
+#print axioms Zpd.PaperM2.LongCubeRecursive.cubePairs_gridEdges_identity
+
+#check Zpd.PaperM2.LongCubeRecursive.gridPairs_pairMatching
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridPairs_pairMatching
+
+#check Zpd.PaperM2.LongCubeRecursive.cubePairs_gridBaseA
+#print axioms Zpd.PaperM2.LongCubeRecursive.cubePairs_gridBaseA
+
+#check Zpd.PaperM2.LongCubeRecursive.cubePairs_gridBaseB
+#print axioms Zpd.PaperM2.LongCubeRecursive.cubePairs_gridBaseB
+
+#check Zpd.PaperM2.LongCubeRecursive.cubePairs_gridBaseAB
+#print axioms Zpd.PaperM2.LongCubeRecursive.cubePairs_gridBaseAB
+
+#check Zpd.PaperM2.LongCubeRecursive.gridCubes_matching
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridCubes_matching
+
+#check Zpd.PaperM2.LongCubeRecursive.gridCubes_coeff
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridCubes_coeff
+
+#check Zpd.PaperM2.LongCubeRecursive.gridBaseAB_eq_B_mul_A
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridBaseAB_eq_B_mul_A
+
+#check Zpd.PaperM2.LongCubeRecursive.partSum_gridSum_eq_zero_of_missing_A
+#print axioms Zpd.PaperM2.LongCubeRecursive.partSum_gridSum_eq_zero_of_missing_A
+
+#check Zpd.PaperM2.LongCubeRecursive.partSum_gridSum_eq_zero_of_missing_B
+#print axioms Zpd.PaperM2.LongCubeRecursive.partSum_gridSum_eq_zero_of_missing_B
+
+#check Zpd.PaperM2.LongCubeRecursive.one_base_not_mem_posImage_of_unpaired
+#print axioms Zpd.PaperM2.LongCubeRecursive.one_base_not_mem_posImage_of_unpaired
+
+#check Zpd.PaperM2.LongCubeRecursive.gridIdentity_free_A
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridIdentity_free_A
+
+#check Zpd.PaperM2.LongCubeRecursive.gridIdentity_free_B
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridIdentity_free_B
+
+#check Zpd.PaperM2.LongCubeRecursive.incompatible_gridBaseA
+#print axioms Zpd.PaperM2.LongCubeRecursive.incompatible_gridBaseA
+
+#check Zpd.PaperM2.LongCubeRecursive.incompatible_gridBaseB
+#print axioms Zpd.PaperM2.LongCubeRecursive.incompatible_gridBaseB
+
+#check Zpd.PaperM2.LongCubeRecursive.incompatible_gridBaseAB
+#print axioms Zpd.PaperM2.LongCubeRecursive.incompatible_gridBaseAB
+
+#check Zpd.PaperM2.LongCubeRecursive.detected_gridSum_of_pairCover
+#print axioms Zpd.PaperM2.LongCubeRecursive.detected_gridSum_of_pairCover
+
+#check Zpd.PaperM2.LongCubeRecursive.pairCover_gridPairs_of_detected_gridSum
+#print axioms Zpd.PaperM2.LongCubeRecursive.pairCover_gridPairs_of_detected_gridSum
+
+#check Zpd.PaperM2.LongCubeRecursive.detected_gridSum_iff
+#print axioms Zpd.PaperM2.LongCubeRecursive.detected_gridSum_iff
+
+#check Zpd.PaperM2.LongCubeRecursive.grid_matchingFamilyDetected
+#print axioms Zpd.PaperM2.LongCubeRecursive.grid_matchingFamilyDetected
+
+#check Zpd.PaperM2.LongCubeRecursive.middleConnected_gridFourCubes
+#print axioms Zpd.PaperM2.LongCubeRecursive.middleConnected_gridFourCubes
+
+#check Zpd.PaperM2.LongCubeRecursive.five_le_card_of_detected_gridSum
+#print axioms Zpd.PaperM2.LongCubeRecursive.five_le_card_of_detected_gridSum
+
+#check Zpd.PaperM2.LongCubeRecursive.grid_higherDetected
+#print axioms Zpd.PaperM2.LongCubeRecursive.grid_higherDetected
+
+#check Zpd.PaperM2.LongCubeRecursive.grid_lowMarginKernel
+#print axioms Zpd.PaperM2.LongCubeRecursive.grid_lowMarginKernel
+
+#check Zpd.PaperM2.LongCubeRecursive.gridMinimalWitness
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridMinimalWitness
+
+#check Zpd.PaperM2.LongCubeRecursive.gridMinimalWitness_minimalDetected
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridMinimalWitness_minimalDetected
+
+#check Zpd.PaperM2.LongCubeRecursive.grid_hasLowerMinimalDetected
+#print axioms Zpd.PaperM2.LongCubeRecursive.grid_hasLowerMinimalDetected
+
+#check Zpd.PaperM2.LongCubeRecursive.wordSupport_zero
+#print axioms Zpd.PaperM2.LongCubeRecursive.wordSupport_zero
+
+#check Zpd.PaperM2.LongCubeRecursive.wordSupport_add_subset
+#print axioms Zpd.PaperM2.LongCubeRecursive.wordSupport_add_subset
+
+#check Zpd.PaperM2.LongCubeRecursive.wordSupport_add_eq_union_of_disjoint
+#print axioms Zpd.PaperM2.LongCubeRecursive.wordSupport_add_eq_union_of_disjoint
+
+#check Zpd.PaperM2.LongCubeRecursive.wordSupport_smul_subset
+#print axioms Zpd.PaperM2.LongCubeRecursive.wordSupport_smul_subset
+
+#check Zpd.PaperM2.LongCubeRecursive.card_wordSupport_add_le
+#print axioms Zpd.PaperM2.LongCubeRecursive.card_wordSupport_add_le
+
+#check Zpd.PaperM2.LongCubeRecursive.card_wordSupport_eval_le
+#print axioms Zpd.PaperM2.LongCubeRecursive.card_wordSupport_eval_le
+
+#check Zpd.PaperM2.LongCubeRecursive.card_wordSupport_evalList_le_eight_mul_length
+#print axioms Zpd.PaperM2.LongCubeRecursive.card_wordSupport_evalList_le_eight_mul_length
+
+#check Zpd.PaperM2.LongCubeRecursive.disjoint_union_left_of_disjoint
+#print axioms Zpd.PaperM2.LongCubeRecursive.disjoint_union_left_of_disjoint
+
+#check Zpd.PaperM2.LongCubeRecursive.grid_support_positions
+#print axioms Zpd.PaperM2.LongCubeRecursive.grid_support_positions
+
+#check Zpd.PaperM2.LongCubeRecursive.grid_support_disjoint_of_positions_ne
+#print axioms Zpd.PaperM2.LongCubeRecursive.grid_support_disjoint_of_positions_ne
+
+#check Zpd.PaperM2.LongCubeRecursive.gridDisjoint_0_B
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridDisjoint_0_B
+
+#check Zpd.PaperM2.LongCubeRecursive.gridDisjoint_0_A
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridDisjoint_0_A
+
+#check Zpd.PaperM2.LongCubeRecursive.gridDisjoint_0_AB
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridDisjoint_0_AB
+
+#check Zpd.PaperM2.LongCubeRecursive.gridDisjoint_B_A
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridDisjoint_B_A
+
+#check Zpd.PaperM2.LongCubeRecursive.gridDisjoint_B_AB
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridDisjoint_B_AB
+
+#check Zpd.PaperM2.LongCubeRecursive.gridDisjoint_A_AB
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridDisjoint_A_AB
+
+#check Zpd.PaperM2.LongCubeRecursive.gridDisjoint_01_A
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridDisjoint_01_A
+
+#check Zpd.PaperM2.LongCubeRecursive.gridDisjoint_01_AB
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridDisjoint_01_AB
+
+#check Zpd.PaperM2.LongCubeRecursive.gridDisjoint_012_AB
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridDisjoint_012_AB
+
+#check Zpd.PaperM2.LongCubeRecursive.gridSum_eq_leftAssociated
+#print axioms Zpd.PaperM2.LongCubeRecursive.gridSum_eq_leftAssociated
+
+#check Zpd.PaperM2.LongCubeRecursive.wordSupport_gridSum
+#print axioms Zpd.PaperM2.LongCubeRecursive.wordSupport_gridSum
+
+#check Zpd.PaperM2.LongCubeRecursive.card_wordSupport_gridSum
+#print axioms Zpd.PaperM2.LongCubeRecursive.card_wordSupport_gridSum
+
+#check Zpd.PaperM2.LongCubeRecursive.grid_not_shortDepthThreeExpansion
+#print axioms Zpd.PaperM2.LongCubeRecursive.grid_not_shortDepthThreeExpansion
+
+#check Zpd.PaperM2.LongCubeRecursive.grid_higherLongLower_package
+#print axioms Zpd.PaperM2.LongCubeRecursive.grid_higherLongLower_package

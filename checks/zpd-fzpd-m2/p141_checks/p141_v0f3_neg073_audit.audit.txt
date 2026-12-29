@@ -1,0 +1,959 @@
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.ac' depends on axioms: [propext]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.α' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.tensor' depends on axioms: [propext]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.tensor_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.ts' depends on axioms: [propext]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor' depends on axioms: [propext]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.sparseEntries' depends on axioms: [propext]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.sparseEntries_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_0_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_0_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_0_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_0_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_0_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_0_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_0_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_0_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_0_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_0_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_0_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_0_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_0_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_0_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_1_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_1_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_1_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_1_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_1_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_1_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_1_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_1_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_1_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_1_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_1_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_2_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_2_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_2_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_2_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_2_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_2_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_2_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_2_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_2_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_2_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_3_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_3_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_3_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_3_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_3_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_3_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_3_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_3_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_3_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_3_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_3_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_4_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_4_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_4_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_4_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_4_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_4_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_4_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_4_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_4_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_5_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_5_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_5_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_5_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_5_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_5_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_5_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_5_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_5_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_5_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_5_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_5_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_5_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_5_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_6_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_6_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_6_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_6_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_6_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_6_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_6_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_6_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_6_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_6_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_6_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_6_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_6_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_7_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_7_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_7_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_7_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_7_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_7_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_7_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_7_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_7_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_7_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_7_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_7_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_7_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_7_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_8_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_8_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_8_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_8_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_8_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_8_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_8_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_8_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_8_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_8_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_8_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_8_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_8_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_8_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_9_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_9_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_9_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_9_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_9_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_9_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_9_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_9_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_9_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_9_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_9_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_9_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_9_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_9_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_10_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_10_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_10_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_10_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_10_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_10_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_10_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_10_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_10_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_10_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_10_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_10_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_10_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_10_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_11_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_11_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_11_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_11_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_11_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_11_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_11_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_11_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_11_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_11_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_11_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_11_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_11_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_11_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_12_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_12_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_12_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_12_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_12_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_12_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_12_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_12_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_12_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_12_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_12_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_12_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_12_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_12_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_13_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_13_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_13_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_13_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_13_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_13_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_13_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_13_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_13_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_13_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_13_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_13_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_13_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_13_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.ac_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.alpha_memV0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.sepR' depends on axioms: [propext]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.sepQ' depends on axioms: [propext]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.sep_fullCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.sepFiveCode' depends on axioms: [propext]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.sep_five_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.sepOutputCode' depends on axioms: [propext]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.sep_output_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.sepWitnessCode' depends on axioms: [propext]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.sep_witness_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.sepC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.sepZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.sep_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.separator_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.separator_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.factor_check_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.terms_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.rep73_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.v073' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.negativeOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.v073_nonline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.v068_nonline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_00' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_02' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_03' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_04' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_05' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_06' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_07' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_08' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_09' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_39' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_47' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_49' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_51' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_55' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_56' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_57' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_58' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_59' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_62' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_66' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_67' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_68' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_69' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_70' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_71' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_72' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_73' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_74' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_75' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_76' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_77' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_79' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_81' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_82' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_83' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_84' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_85' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_86' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_87' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_90' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_91' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_92' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_93' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_94' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_95' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.quotient_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.negativeOrbit_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.two_le_v0NegOrbitCountPaper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.v000_nonline_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.v023_nonline_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_00' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_01' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_02' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_03' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_04' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_05' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_06' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_07' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_08' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_09' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_17' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_18' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_19' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_20' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_21' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_22' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_23' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_24' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_25' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_26' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_28' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_29' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_30' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_31' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_32' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_33' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_34' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_35' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_36' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_37' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_38' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_39' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_40' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_41' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_42' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_43' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_44' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_45' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_46' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_47' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_48' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_49' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_50' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_51' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_52' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_53' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_54' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_55' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_56' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_57' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_58' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_59' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_60' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_61' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_62' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_63' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_64' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_65' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_66' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_67' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_68' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_69' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_70' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_71' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_72' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_73' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_74' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_75' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_76' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_77' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_78' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_79' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_80' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_81' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_82' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_83' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_84' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_85' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_86' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_87' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_88' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_89' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_90' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_91' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_92' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_93' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_94' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000_95' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_00' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_01' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_02' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_03' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_04' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_05' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_06' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_07' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_08' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_09' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_17' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_18' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_19' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_20' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_21' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_22' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_23' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_24' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_25' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_26' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_28' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_29' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_30' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_31' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_32' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_33' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_34' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_35' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_36' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_37' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_38' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_39' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_40' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_41' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_42' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_43' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_44' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_45' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_46' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_47' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_48' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_49' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_50' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_51' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_52' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_53' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_54' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_55' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_56' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_57' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_58' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_59' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_60' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_61' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_62' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_63' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_64' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_65' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_66' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_67' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_68' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_69' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_70' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_71' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_72' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_73' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_74' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_75' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_76' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_77' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_78' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_79' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_80' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_81' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_82' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_83' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_84' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_85' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_86' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_87' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_88' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_89' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_90' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_91' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_92' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_93' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_94' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023_95' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_000' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.quotient_ne_073_000' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.negativeOrbit_ne_073_000' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.normalized_ne_073_023' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.quotient_ne_073_023' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.negativeOrbit_ne_073_023' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.negativeOrbitsFour_nodup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.Cert073.four_le_v0NegOrbitCountPaper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.OrbitCert.NegativeOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.OrbitCert.mkNegativeOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.OrbitCert.nonline_of_negative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.OrbitCert.nonline_of_norm4_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.OrbitCert.quotient_ne_of_normalized_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Zpd.FzpdM2.ExamplesF3.V0Negative.OrbitCert.mkNegativeOrbit_ne_of_quotient_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
