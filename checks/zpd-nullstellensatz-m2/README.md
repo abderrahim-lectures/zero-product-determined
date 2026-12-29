@@ -303,3 +303,19 @@ split-two five-sets, 0 saturated survivors), and runs the P150 and inherited
 P143–P149 strict token-scan self-tests. These are finite and formal evidence
 only, not a proof of `TargetMinimalFourExclusion`, `PartitionLemma` or
 `thm:source`.
+
+## P151 transported asymmetry, cross-color geometry, paired four-cubes, oriented free moves and unsaturated complements
+
+The subdirectory `p151_checks/` holds the P151 exact certificate checks.
+Dependencies: Python 3 standard library and `sha256sum`. Run from that directory:
+
+```bash
+bash run_checks.sh
+```
+
+It verifies the complete 104-declaration axiom audit (101 with axiom set
+exactly `[propext, Classical.choice, Quot.sound]`, 1 with `[propext]`, 2 with
+`[propext, Quot.sound]`, 0 `sorryAx`, 0 Lean errors), and runs the P151 and
+inherited P143–P150 strict token-scan self-tests. These are finite and formal
+evidence only, not a proof of `TargetMinimalFourExclusion`, `PartitionLemma`
+or `thm:source`.
