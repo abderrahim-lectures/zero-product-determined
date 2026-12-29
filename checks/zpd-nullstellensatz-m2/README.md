@@ -231,3 +231,21 @@ It verifies the complete 99-declaration axiom audit (97 with axiom set exactly
 runs the exact finite nondegenerate shift census and the 20,112-configuration
 two-pair census. These are finite evidence only, not a proof of
 `TargetMinimalFourExclusion`, `PartitionLemma` or `thm:source`.
+
+
+## P147 nondegenerate criteria, q=6 first-moment colors, mixed-block minors, left transport and sharp-residual obstructions
+
+The subdirectory `p147_checks/` holds the P147 exact certificate checks.
+Dependencies: Python 3 standard library and `sha256sum`. Run from that
+directory:
+
+```bash
+bash run_checks.sh
+```
+
+It verifies the complete 185-declaration axiom audit (167 with axiom set
+exactly `[propext, Classical.choice, Quot.sound]`, 6 with `[propext]`, 5 with
+`[propext, Quot.sound]`, 7 axiom-free, 0 `sorryAx`, 0 Lean errors) and runs
+the P147 strict token-scan self-test. These are finite and formal evidence
+only, not a proof of `TargetMinimalFourExclusion`, `PartitionLemma` or
+`thm:source`.
