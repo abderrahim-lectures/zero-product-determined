@@ -32,10 +32,10 @@ The command checks `SHA256SUMS`, then runs:
   Lean errors;
 - `target_four_five_geometry.py`: the finite canonical geometry check (3 third
   profiles, 54 A/C split-two five-sets, 0 saturated survivors), compared with
-  its expected output `target_four_five_geometry.out`;
+  its expected output `target_four_five_geometry.expected.txt`;
 - `p150_tokenscan.py --self-test` and the inherited P143–P149 strict nested-`by`,
   enclosing-indentation, type-ascription and forbidden-token self-tests.
 
 The certificate data are `p150_axioms.lean`, `p150_axioms.audit.txt` and
-`target_four_five_geometry.out`, all listed in `SHA256SUMS`. This check is a
+`target_four_five_geometry.expected.txt`, all listed in `SHA256SUMS`. This check is a
 standalone archive and is not part of the Lean library in `lean/`.

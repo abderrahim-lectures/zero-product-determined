@@ -1,0 +1,2 @@
+canonical geometry: OK
+third profiles: 3; A/C split-two five-sets: 54; saturated survivors: 0

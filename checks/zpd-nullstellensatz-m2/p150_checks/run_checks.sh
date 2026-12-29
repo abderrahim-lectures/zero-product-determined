@@ -11,6 +11,6 @@ python3 p146_tokenscan.py --self-test
 python3 p145_tokenscan.py --self-test
 python3 p144_tokenscan.py --self-test
 python3 p143_tokenscan.py --self-test
-python3 target_four_five_geometry.py | diff -u target_four_five_geometry.out -
+python3 target_four_five_geometry.py | diff -u target_four_five_geometry.expected.txt -
 echo "P150 CHECKS OK"
 rm -rf __pycache__
