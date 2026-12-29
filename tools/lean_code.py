@@ -110,7 +110,14 @@ class LeanCodeSite(LeanSourceIndex):
                 record["slug"] = paper["slug"]
                 record["pdf"] = paper["pdf"]
                 declarations = declarations_by_item.get((paper["slug"], item["label"]), [])
-                declarations.sort(key=lambda entry: (not entry["name"].rsplit(".", 1)[-1].startswith("paper_"), entry["url"]))
+                expected_name = "paper_" + re.sub(r"\W+", "_", item["label"]).strip("_")
+                entries = self.paper_files[paper["slug"]]["entries"]
+                def navigation_rank(entry):
+                    relative = entry["url"].split("code/source/", 1)[1].split(".html#", 1)[0]
+                    name = entry["name"].rsplit(".", 1)[-1]
+                    return (relative not in entries, name != expected_name,
+                            not name.startswith("paper_"), name, entry["url"])
+                declarations.sort(key=navigation_rank)
                 record["declarations"] = declarations
                 record["fallback"] = f"code/{paper['slug']}/"
                 records.append(record)
@@ -177,7 +184,7 @@ class LeanCodeSite(LeanSourceIndex):
 <main class="proof-page"><section><div class="wrap">{breadcrumb_html(crumbs)}
 <span class="eyebrow">Lean 4 source · {len(source['lines'])} lines · {declaration_count} declarations</span>
 <h1><code>{esc(relative)}</code></h1>
-<p class="paper-idea"><strong>The idea.</strong> An algebra is zero product determined when every bilinear functional that vanishes on zero products factors through multiplication. This page shows the Lean definitions and proof steps behind that idea. Each note links to its paper item when the record identifies one.</p>
+<p class="paper-idea"><strong>The idea.</strong> An algebra is zero product determined when every bilinear functional that vanishes on zero products factors through multiplication. This page shows the Lean definitions and proof steps behind that idea. A paper link appears beside each declaration whose paper item is recorded.</p>
 <p><a href="{esc(github)}" target="_blank" rel="noopener">View this file on GitHub</a></p>
 <h2>Papers using this module</h2><ul class="module-list">{papers}</ul>
 <p class="paper-doc-summary">{mapped_count} declarations link to numbered paper items and PDF pages. {declaration_count - mapped_count} supporting declarations have no one-to-one numbered item recorded.</p>

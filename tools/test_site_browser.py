@@ -4,6 +4,7 @@ import functools
 import importlib.util
 import json
 import threading
+import time
 import unittest
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -65,6 +66,12 @@ class SiteBrowserTest(unittest.TestCase):
         )
         return viewer
 
+    def click_pdf_item(self, page, link):
+        link.scroll_into_view_if_needed()
+        box = link.bounding_box()
+        self.assertIsNotNone(box)
+        page.mouse.click(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+
     def wait_for_saved(self, page):
         page.wait_for_function(
             "() => { const state = document.getElementById('pdf-frame').contentWindow.zpdAnnotationState(); "
@@ -93,6 +100,38 @@ class SiteBrowserTest(unittest.TestCase):
         return viewer.locator('.page[data-page-number="1"] svg.highlight').evaluate_all(
             "nodes => nodes.map(node => node.outerHTML.toLowerCase().replace(/path_\\d+/g, 'path'))"
         )
+
+    def saved_pdf_info(self, page):
+        return page.evaluate(
+            "() => new Promise((resolve, reject) => {"
+            " const request = indexedDB.open('zpd-pdf-annotations', 1);"
+            " request.onerror = () => reject(request.error);"
+            " request.onsuccess = () => {"
+            "   const database = request.result;"
+            "   const read = database.transaction('documents', 'readonly').objectStore('documents').getAll();"
+            "   read.onerror = () => reject(read.error);"
+            "   read.onsuccess = () => { database.close(); resolve(read.result.map(value => ({"
+            "     url: value.url, cleared: value.cleared, bytes: value.bytes ? value.bytes.byteLength : 0,"
+            "     highlights: value.bytes ? (new TextDecoder('latin1').decode(value.bytes).match(/\\/Highlight/g) || []).length : 0"
+            "   }))); };"
+            " }; })"
+        )
+
+    def wait_for_restored_highlight(self, page, viewer, errors):
+        try:
+            viewer.locator(".highlightEditor").first.wait_for(timeout=60000)
+        except Exception:
+            state = page.evaluate(
+                "() => { const frame = document.getElementById('pdf-frame'); "
+                "const app = frame.contentWindow.PDFViewerApplication; "
+                "return {annotationState: frame.contentWindow.zpdAnnotationState(), "
+                "status: document.getElementById('pdf-storage-status').textContent, "
+                "storageSize: app.pdfDocument ? app.pdfDocument.annotationStorage.size : null, "
+                "pages: app.pdfDocument ? app.pdfDocument.numPages : null}; }"
+            )
+            print("ANNOTATION RESTORE DIAGNOSTICS", state, "SAVED PDF", self.saved_pdf_info(page),
+                  "BROWSER ERRORS", errors, flush=True)
+            raise
 
     def annotation_keys(self, page):
         return page.evaluate(
@@ -200,7 +239,7 @@ class SiteBrowserTest(unittest.TestCase):
         link = viewer.locator('.page[data-page-number="1"] .paper-pdf-link').first
         link.wait_for(state="attached", timeout=20000)
         with page.expect_popup() as popup_info:
-            link.click()
+            self.click_pdf_item(page, link)
         popup = popup_info.value
         popup.wait_for_load_state("domcontentloaded")
         self.assertTrue(popup.url.endswith("code/source/Foundation.lean.html#decl-0b8165cc1a4ba4a5f54a"), popup.url)
@@ -220,13 +259,91 @@ class SiteBrowserTest(unittest.TestCase):
         link.wait_for(state="attached", timeout=20000)
         self.assertIn("No direct Lean declaration", link.get_attribute("title"))
         with page.expect_popup() as popup_info:
-            link.click()
+            self.click_pdf_item(page, link)
         popup = popup_info.value
         popup.wait_for_load_state("domcontentloaded")
         self.assertTrue(popup.url.endswith(fallback["fallback"]), popup.url)
         popup.close()
         self.assertEqual(errors, [])
         context.close()
+
+    def test_pdf_item_links_follow_zoom_and_survive_delayed_index(self):
+        context = self.browser.new_context(viewport={"width": 1280, "height": 900})
+        page, errors = self.new_page(context)
+        def delayed_index(route):
+            time.sleep(1.0)
+            route.continue_()
+        page.route("**/code/paper-items.json", delayed_index)
+        page.goto(self.base + "/index.html")
+        viewer = self.open_pdf(page, 0)
+        link = viewer.locator('.page[data-page-number="1"] .paper-pdf-link').first
+        link.wait_for(state="attached", timeout=20000)
+        before = link.bounding_box()
+        page.evaluate(
+            "() => { const app = document.getElementById('pdf-frame').contentWindow.PDFViewerApplication; "
+            "app.pdfViewer.currentScale = 1.5; }"
+        )
+        page.wait_for_function(
+            "oldWidth => { const doc = document.getElementById('pdf-frame').contentDocument; "
+            "const link = doc.querySelector('.paper-pdf-link'); "
+            "return link && link.getBoundingClientRect().width > oldWidth * 1.2; }",
+            arg=before["width"], timeout=20000,
+        )
+        with page.expect_popup() as popup_info:
+            self.click_pdf_item(page, link)
+        popup = popup_info.value
+        popup.wait_for_load_state("domcontentloaded")
+        self.assertTrue(popup.url.endswith("code/source/Foundation.lean.html#decl-0b8165cc1a4ba4a5f54a"), popup.url)
+        popup.close()
+        self.assertEqual(errors, [])
+        context.close()
+
+    def test_pdf_item_heading_remains_highlightable(self):
+        context = self.browser.new_context(viewport={"width": 1280, "height": 900})
+        page, errors = self.new_page(context)
+        popups = []
+        page.on("popup", lambda popup: popups.append(popup))
+        page.goto(self.base + "/index.html")
+        viewer = self.open_pdf(page, 0)
+        viewer.locator('.page[data-page-number="1"] .paper-pdf-link').first.wait_for(
+            state="attached", timeout=20000
+        )
+        self.create_highlight(page, viewer, "Definition 1.1")
+        annotations = self.annotation_geometry(page)
+        self.assertTrue(any(value["quadPoints"] for value in annotations), annotations)
+        self.assertEqual(popups, [])
+        self.assertEqual(errors, [])
+        context.close()
+
+    def test_every_numbered_pdf_item_gets_its_recorded_link(self):
+        items = json.loads((REPO / "docs" / "code" / "paper-items.json").read_text(encoding="utf-8"))["items"]
+        spec = importlib.util.spec_from_file_location("site_data", REPO / "tools" / "site_data.py")
+        data = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(data)
+        for pdf_index, paper in enumerate(data.PAPERS):
+            records = [item for item in items if item["pdf"] == paper[2]]
+            with self.subTest(pdf=paper[2], items=len(records)):
+                context = self.browser.new_context(viewport={"width": 1280, "height": 900})
+                page, errors = self.new_page(context)
+                page.goto(self.base + "/index.html")
+                viewer = self.open_pdf(page, pdf_index)
+                pages = {}
+                for item in records:
+                    pages.setdefault(item["page"], []).append(item)
+                for page_number, expected in pages.items():
+                    pdf_page = viewer.locator(f'.page[data-page-number="{page_number}"]')
+                    pdf_page.scroll_into_view_if_needed()
+                    pdf_page.locator(".endOfContent").wait_for(state="attached", timeout=20000)
+                    for item in expected:
+                        link = pdf_page.locator(f'[data-paper-label="{item["label"]}"]').first
+                        link.wait_for(state="attached", timeout=20000)
+                        if item["declarations"]:
+                            self.assertEqual(link.get_attribute("href"), "../../" + item["declarations"][0]["url"])
+                        else:
+                            self.assertEqual(link.get_attribute("href"), "../../" + item["fallback"])
+                            self.assertIn("No direct Lean declaration", link.get_attribute("title"))
+                self.assertEqual(errors, [])
+                context.close()
 
     def test_every_result_link_opens_its_ordered_proof_page(self):
         for label, viewport in VIEWPORTS:
@@ -299,11 +416,11 @@ class SiteBrowserTest(unittest.TestCase):
 
                 page.locator("#pdf-close").click()
                 viewer = self.open_pdf(page, 0)
-                viewer.locator(".highlightEditor").first.wait_for(timeout=60000)
+                self.wait_for_restored_highlight(page, viewer, errors)
                 self.assertEqual(self.highlight_svg(viewer), svg)
                 page.reload()
                 viewer = self.open_pdf(page, 0)
-                viewer.locator(".highlightEditor").first.wait_for(timeout=60000)
+                self.wait_for_restored_highlight(page, viewer, errors)
                 self.assertEqual(self.highlight_svg(viewer), svg)
                 page.locator("#pdf-close").click()
 
@@ -319,7 +436,7 @@ class SiteBrowserTest(unittest.TestCase):
                 page.locator("#pdf-close").click()
 
                 viewer = self.open_pdf(page, 0)
-                viewer.locator(".highlightEditor").first.wait_for(timeout=60000)
+                self.wait_for_restored_highlight(page, viewer, errors)
                 self.assertEqual(self.highlight_svg(viewer), svg)
                 page.locator("#pdf-clear").click()
                 page.locator("#pdf-storage-status").filter(has_text="cleared").wait_for()
@@ -391,7 +508,7 @@ class SiteBrowserTest(unittest.TestCase):
         third, _ = self.new_page(context)
         third.goto(self.base + "/index.html")
         third_viewer = self.open_pdf(third, 0)
-        third_viewer.locator(".highlightEditor").first.wait_for(timeout=60000)
+        self.wait_for_restored_highlight(third, third_viewer, [])
         self.assertEqual(self.highlight_svg(third_viewer), svg)
         context.close()
 

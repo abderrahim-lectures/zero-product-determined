@@ -267,12 +267,12 @@
           "url": "code/source/PaperChar2.lean.html#decl-4feed531ab795c8f7291"
         },
         {
-          "name": "Zpd.PaperChar2.paper_cor_counterexample_reduction_iii",
-          "url": "code/source/PaperChar2.lean.html#decl-bce7a7a004b01a6cab0e"
-        },
-        {
           "name": "Zpd.PaperChar2.paper_cor_counterexample_reduction_ii_strong",
           "url": "code/source/PaperChar2.lean.html#decl-c0679e9d1b5951b1c60c"
+        },
+        {
+          "name": "Zpd.PaperChar2.paper_cor_counterexample_reduction_iii",
+          "url": "code/source/PaperChar2.lean.html#decl-bce7a7a004b01a6cab0e"
         },
         {
           "name": "Zpd.PaperChar2.paper_cor_counterexample_reduction_iv",
@@ -1481,20 +1481,20 @@
       "pdf": "zpd-nullstellensatz-m2-v3.pdf",
       "declarations": [
         {
-          "name": "Zpd.PaperM2.paper_ex_pi2_eval_E11_E12",
-          "url": "code/source/PaperNullstellensatzM2.lean.html#decl-56fc471241e289cd5ecc"
-        },
-        {
-          "name": "Zpd.PaperM2.paper_ex_pi2_eval_E12_E11",
-          "url": "code/source/PaperNullstellensatzM2.lean.html#decl-650ac9beeeb98219bf55"
-        },
-        {
           "name": "Zpd.PaperM2.paper_ex_pi2",
           "url": "code/source/PaperNullstellensatzM2.lean.html#decl-c007bda49f860921875b"
         },
         {
           "name": "Zpd.PaperM2.paper_ex_pi2_coefficients_eq_zero",
           "url": "code/source/PaperNullstellensatzM2.lean.html#decl-e01fa65560c8301a7c2f"
+        },
+        {
+          "name": "Zpd.PaperM2.paper_ex_pi2_eval_E11_E12",
+          "url": "code/source/PaperNullstellensatzM2.lean.html#decl-56fc471241e289cd5ecc"
+        },
+        {
+          "name": "Zpd.PaperM2.paper_ex_pi2_eval_E12_E11",
+          "url": "code/source/PaperNullstellensatzM2.lean.html#decl-650ac9beeeb98219bf55"
         }
       ],
       "fallback": "code/zpd-nullstellensatz-m2/"
@@ -2484,12 +2484,12 @@
       "pdf": "zpd-dim8-nonsplit-v2.pdf",
       "declarations": [
         {
-          "name": "Zpd.PaperDim8.paper_thm_d8_zpd_not_twoSided",
-          "url": "code/source/PaperDim8NonSplit.lean.html#decl-3a42627faca15e0e53ac"
-        },
-        {
           "name": "Zpd.PaperDim8.paper_thm_d8",
           "url": "code/source/PaperDim8NonSplit.lean.html#decl-84fb24bd753090ee2f12"
+        },
+        {
+          "name": "Zpd.PaperDim8.paper_thm_d8_zpd_not_twoSided",
+          "url": "code/source/PaperDim8NonSplit.lean.html#decl-3a42627faca15e0e53ac"
         }
       ],
       "fallback": "code/zpd-dim8-nonsplit/"
@@ -2552,12 +2552,12 @@
       "pdf": "zpd-fzpd-m2-v3.pdf",
       "declarations": [
         {
-          "name": "Zpd.PaperFzpdM2.paper_lem_rank_criterion_dual",
-          "url": "code/source/PaperFzpdM2.lean.html#decl-a14fb558fc7606fb4378"
-        },
-        {
           "name": "Zpd.PaperFzpdM2.paper_lem_rank_criterion",
           "url": "code/source/PaperFzpdM2.lean.html#decl-ff8b1b6fb00ec1910425"
+        },
+        {
+          "name": "Zpd.PaperFzpdM2.paper_lem_rank_criterion_dual",
+          "url": "code/source/PaperFzpdM2.lean.html#decl-a14fb558fc7606fb4378"
         }
       ],
       "fallback": "code/zpd-fzpd-m2/"
@@ -2646,12 +2646,12 @@
       "pdf": "zpd-fzpd-m2-v3.pdf",
       "declarations": [
         {
-          "name": "Zpd.FZPDM2.M7.paper_thm_char2_family",
-          "url": "code/source/FzpdM2SwarmBridge.lean.html#decl-7dfd2bf706e49c1ba801"
-        },
-        {
           "name": "Zpd.PaperFzpdM2.paper_thm_char2_family",
           "url": "code/source/PaperFzpdM2.lean.html#decl-75041e5ca46e517c074a"
+        },
+        {
+          "name": "Zpd.FZPDM2.M7.paper_thm_char2_family",
+          "url": "code/source/FzpdM2SwarmBridge.lean.html#decl-7dfd2bf706e49c1ba801"
         }
       ],
       "fallback": "code/zpd-fzpd-m2/"
@@ -3055,12 +3055,12 @@
       "pdf": "zpd-fzpd-m2-v3.pdf",
       "declarations": [
         {
-          "name": "Zpd.FzpdM2.paper_lem_deg4_rf4",
-          "url": "code/source/FzpdM2Support.lean.html#decl-bb50364bf44e6557e621"
-        },
-        {
           "name": "Zpd.PaperFzpdM2.paper_cor_deg4_rf4",
           "url": "code/source/PaperFzpdM2.lean.html#decl-6c5d919b18ad8fbc7c9a"
+        },
+        {
+          "name": "Zpd.FzpdM2.paper_lem_deg4_rf4",
+          "url": "code/source/FzpdM2Support.lean.html#decl-bb50364bf44e6557e621"
         }
       ],
       "fallback": "code/zpd-fzpd-m2/"
@@ -3519,12 +3519,12 @@
           "url": "code/source/PaperAffineRankA4.lean.html#decl-e1704a83c625493841dd"
         },
         {
-          "name": "ZpdAffineA3.lem_affine_fibre",
-          "url": "code/source/AffineRankA3.lean.html#decl-96a8a30eb6f916c941c2"
-        },
-        {
           "name": "ZpdPaperAudit.Statement_lem_affine_fibre",
           "url": "code/source/AffineRankA4Statements.lean.html#decl-2c0e19ee62142705b5b1"
+        },
+        {
+          "name": "ZpdAffineA3.lem_affine_fibre",
+          "url": "code/source/AffineRankA3.lean.html#decl-96a8a30eb6f916c941c2"
         }
       ],
       "fallback": "code/zpd-affine-rank-a4/"
@@ -3538,12 +3538,12 @@
       "pdf": "zpd-affine-rank-a4-v3.pdf",
       "declarations": [
         {
-          "name": "ZpdPaperAudit.paper_thm_affine_rank_bound",
-          "url": "code/source/AffineRankA4Bound.lean.html#decl-156027189225c63cf6ea"
-        },
-        {
           "name": "Zpd.PaperAffineRankA4.paper_thm_affine_rank_bound_full",
           "url": "code/source/PaperAffineRankA4.lean.html#decl-adf1f2f82431c2295b10"
+        },
+        {
+          "name": "ZpdPaperAudit.paper_thm_affine_rank_bound",
+          "url": "code/source/AffineRankA4Bound.lean.html#decl-156027189225c63cf6ea"
         },
         {
           "name": "ZpdPaperAudit.finrank_direction_le_of_rank_ge_three",
@@ -3561,20 +3561,20 @@
       "pdf": "zpd-affine-rank-a4-v3.pdf",
       "declarations": [
         {
-          "name": "Zpd.PaperAffineRankA4.paper_lem_lower_K4",
-          "url": "code/source/PaperAffineRankA4.lean.html#decl-0c59f6942d3ed89d9fd0"
+          "name": "Zpd.PaperAffineRankA4.paper_lem_lower",
+          "url": "code/source/PaperAffineRankA4.lean.html#decl-756f237d55b6bb87e881"
         },
         {
           "name": "Zpd.PaperAffineRankA4.paper_lem_lower_K3",
           "url": "code/source/PaperAffineRankA4.lean.html#decl-294c02f6dd461ef3b4e7"
         },
         {
-          "name": "Zpd.PaperAffineRankA4.paper_lem_lower",
-          "url": "code/source/PaperAffineRankA4.lean.html#decl-756f237d55b6bb87e881"
+          "name": "Zpd.PaperAffineRankA4.paper_lem_lower_K4",
+          "url": "code/source/PaperAffineRankA4.lean.html#decl-0c59f6942d3ed89d9fd0"
         },
         {
-          "name": "ZpdAffineA3.lem_lower_a3",
-          "url": "code/source/AffineRankA3.lean.html#decl-336e90db07663ba5111c"
+          "name": "ZpdPaperAudit.Statement_lem_lower",
+          "url": "code/source/AffineRankA4Statements.lean.html#decl-b46219628234a9728683"
         },
         {
           "name": "Zpd.A4Lower.lem_lower_K3",
@@ -3585,8 +3585,8 @@
           "url": "code/source/AffineRankA4Lower.lean.html#decl-fa615ef43ed9d355401c"
         },
         {
-          "name": "ZpdPaperAudit.Statement_lem_lower",
-          "url": "code/source/AffineRankA4Statements.lean.html#decl-b46219628234a9728683"
+          "name": "ZpdAffineA3.lem_lower_a3",
+          "url": "code/source/AffineRankA3.lean.html#decl-336e90db07663ba5111c"
         }
       ],
       "fallback": "code/zpd-affine-rank-a4/"
@@ -3600,12 +3600,12 @@
       "pdf": "zpd-affine-rank-a4-v3.pdf",
       "declarations": [
         {
-          "name": "Zpd.PaperAffineRankA4.paper_lem_rank_one_fibre_full",
-          "url": "code/source/PaperAffineRankA4.lean.html#decl-0c8875961306616ae368"
-        },
-        {
           "name": "Zpd.PaperAffineRankA4.paper_lem_rank_one_fibre",
           "url": "code/source/PaperAffineRankA4.lean.html#decl-ac50c7847e8d2e588e97"
+        },
+        {
+          "name": "Zpd.PaperAffineRankA4.paper_lem_rank_one_fibre_full",
+          "url": "code/source/PaperAffineRankA4.lean.html#decl-0c8875961306616ae368"
         }
       ],
       "fallback": "code/zpd-affine-rank-a4/"
@@ -3619,24 +3619,20 @@
       "pdf": "zpd-affine-rank-a4-v3.pdf",
       "declarations": [
         {
-          "name": "ZpdPaperAudit.paper_lem_rank_one_bases",
-          "url": "code/source/AffineRankA4Integrate.lean.html#decl-cf43cbaebd96f9559025"
-        },
-        {
-          "name": "Zpd.PaperAffineRankA4.paper_lem_rank_one_bases_full",
-          "url": "code/source/PaperAffineRankA4.lean.html#decl-3bd2b007e9d322b7ade6"
+          "name": "Zpd.PaperAffineRankA4.paper_lem_rank_one_bases_K3",
+          "url": "code/source/PaperAffineRankA4.lean.html#decl-a69dffb31d7ebb4bdf44"
         },
         {
           "name": "Zpd.PaperAffineRankA4.paper_lem_rank_one_bases_K4",
           "url": "code/source/PaperAffineRankA4.lean.html#decl-7081eab68024dff78a36"
         },
         {
-          "name": "Zpd.PaperAffineRankA4.paper_lem_rank_one_bases_K3",
-          "url": "code/source/PaperAffineRankA4.lean.html#decl-a69dffb31d7ebb4bdf44"
+          "name": "Zpd.PaperAffineRankA4.paper_lem_rank_one_bases_full",
+          "url": "code/source/PaperAffineRankA4.lean.html#decl-3bd2b007e9d322b7ade6"
         },
         {
-          "name": "ZpdAffineRankA4.rank_one_bases_K4",
-          "url": "code/source/AffineRankA4.lean.html#decl-a1b4db4a34e88cb4b50e"
+          "name": "ZpdPaperAudit.paper_lem_rank_one_bases",
+          "url": "code/source/AffineRankA4Integrate.lean.html#decl-cf43cbaebd96f9559025"
         },
         {
           "name": "ZpdPaperAudit.Statement_lem_rank_one_bases",
@@ -3645,6 +3641,10 @@
         {
           "name": "ZpdAffineA3.K3Data.rank_one_bases_K3",
           "url": "code/source/AffineRankK3Data.lean.html#decl-42f892a0df65490eb572"
+        },
+        {
+          "name": "ZpdAffineRankA4.rank_one_bases_K4",
+          "url": "code/source/AffineRankA4.lean.html#decl-a1b4db4a34e88cb4b50e"
         }
       ],
       "fallback": "code/zpd-affine-rank-a4/"
@@ -3658,16 +3658,16 @@
       "pdf": "zpd-affine-rank-a4-v3.pdf",
       "declarations": [
         {
-          "name": "Zpd.PaperAffineRankA4.paper_thm_pair_dichotomy_K4",
-          "url": "code/source/PaperAffineRankA4.lean.html#decl-45f157c86fdeb22e47f1"
-        },
-        {
           "name": "Zpd.PaperAffineRankA4.paper_thm_pair_dichotomy",
           "url": "code/source/PaperAffineRankA4.lean.html#decl-4ab55f0a768536fe4865"
         },
         {
           "name": "Zpd.PaperAffineRankA4.paper_thm_pair_dichotomy_K3",
           "url": "code/source/PaperAffineRankA4.lean.html#decl-d0db922f83889fbc7515"
+        },
+        {
+          "name": "Zpd.PaperAffineRankA4.paper_thm_pair_dichotomy_K4",
+          "url": "code/source/PaperAffineRankA4.lean.html#decl-45f157c86fdeb22e47f1"
         },
         {
           "name": "ZpdPaperAudit.PairDichotomy",
@@ -3689,20 +3689,16 @@
       "pdf": "zpd-affine-rank-a4-v3.pdf",
       "declarations": [
         {
-          "name": "Zpd.PaperAffineRankA4.paper_lem_outside_line_full",
-          "url": "code/source/PaperAffineRankA4.lean.html#decl-a6db7a64e0ef29e7e714"
+          "name": "Zpd.PaperAffineRankA4.paper_lem_outside_line_K3",
+          "url": "code/source/PaperAffineRankA4.lean.html#decl-ff7c8e479fd239d37d81"
         },
         {
           "name": "Zpd.PaperAffineRankA4.paper_lem_outside_line_K4",
           "url": "code/source/PaperAffineRankA4.lean.html#decl-f9209387eea301cf7231"
         },
         {
-          "name": "Zpd.PaperAffineRankA4.paper_lem_outside_line_K3",
-          "url": "code/source/PaperAffineRankA4.lean.html#decl-ff7c8e479fd239d37d81"
-        },
-        {
-          "name": "ZpdAffineRankA4.outside_line_K4",
-          "url": "code/source/AffineRankA4.lean.html#decl-bc5d16d9aebdc40bc2a2"
+          "name": "Zpd.PaperAffineRankA4.paper_lem_outside_line_full",
+          "url": "code/source/PaperAffineRankA4.lean.html#decl-a6db7a64e0ef29e7e714"
         },
         {
           "name": "ZpdPaperAudit.Statement_lem_outside_line",
@@ -3711,6 +3707,10 @@
         {
           "name": "ZpdAffineA3.K3Data.outside_line_K3",
           "url": "code/source/AffineRankK3Data.lean.html#decl-334d0ab672b9d8e46382"
+        },
+        {
+          "name": "ZpdAffineRankA4.outside_line_K4",
+          "url": "code/source/AffineRankA4.lean.html#decl-bc5d16d9aebdc40bc2a2"
         }
       ],
       "fallback": "code/zpd-affine-rank-a4/"
@@ -3724,16 +3724,12 @@
       "pdf": "zpd-affine-rank-a4-v3.pdf",
       "declarations": [
         {
-          "name": "ZpdPaperAudit.paper_lem_slice_reduction",
-          "url": "code/source/AffineRankA4Slice.lean.html#decl-bffd218ad8f4ad336e89"
-        },
-        {
           "name": "Zpd.PaperAffineRankA4.paper_lem_slice_reduction_full",
           "url": "code/source/PaperAffineRankA4.lean.html#decl-50b52c5ffccca2af5370"
         },
         {
-          "name": "ZpdPaperAudit.sliceReduction_borderSpace",
-          "url": "code/source/AffineRankA4Slice.lean.html#decl-a563c77580d5ea7ae2de"
+          "name": "ZpdPaperAudit.paper_lem_slice_reduction",
+          "url": "code/source/AffineRankA4Slice.lean.html#decl-bffd218ad8f4ad336e89"
         },
         {
           "name": "ZpdPaperAudit.SliceReductionStatement",
@@ -3742,6 +3738,10 @@
         {
           "name": "ZpdPaperAudit.Statement_lem_slice_reduction",
           "url": "code/source/AffineRankA4Statements.lean.html#decl-b9a5d80265b2ff982068"
+        },
+        {
+          "name": "ZpdPaperAudit.sliceReduction_borderSpace",
+          "url": "code/source/AffineRankA4Slice.lean.html#decl-a563c77580d5ea7ae2de"
         }
       ],
       "fallback": "code/zpd-affine-rank-a4/"
@@ -3755,12 +3755,12 @@
       "pdf": "zpd-affine-rank-a4-v3.pdf",
       "declarations": [
         {
-          "name": "Zpd.A4Paper.paper_prop_no_s2",
-          "url": "code/source/AffineRankA4NoS2.lean.html#decl-f71308073e6274999173"
-        },
-        {
           "name": "Zpd.PaperAffineRankA4.paper_prop_no_s2",
           "url": "code/source/PaperAffineRankA4.lean.html#decl-127caf064437d44d88f1"
+        },
+        {
+          "name": "Zpd.A4Paper.paper_prop_no_s2",
+          "url": "code/source/AffineRankA4NoS2.lean.html#decl-f71308073e6274999173"
         },
         {
           "name": "ZpdPaperAudit.Statement_prop_no_s2",
@@ -3816,16 +3816,16 @@
       "pdf": "zpd-affine-rank-a4-v3.pdf",
       "declarations": [
         {
-          "name": "ZpdPaperAudit.paper_lem_rank_one_two_space",
-          "url": "code/source/AffineRankA4Integrate.lean.html#decl-00e6a81636eccb639e89"
-        },
-        {
           "name": "Zpd.PaperAffineRankA4.paper_lem_rank_one_two_space",
           "url": "code/source/PaperAffineRankA4.lean.html#decl-7cbf68faaae6669a68aa"
         },
         {
           "name": "Zpd.PaperAffineRankA4.paper_lem_rank_one_two_space_full",
           "url": "code/source/PaperAffineRankA4.lean.html#decl-a79e6bf9720041a53f58"
+        },
+        {
+          "name": "ZpdPaperAudit.paper_lem_rank_one_two_space",
+          "url": "code/source/AffineRankA4Integrate.lean.html#decl-00e6a81636eccb639e89"
         },
         {
           "name": "ZpdPaperAudit.Statement_lem_rank_one_two_space",
@@ -3847,12 +3847,12 @@
       "pdf": "zpd-affine-rank-a4-v3.pdf",
       "declarations": [
         {
-          "name": "ZpdPaperAudit.paper_thm_a4_s0",
-          "url": "code/source/AffineRankA4A4S0.lean.html#decl-0d8f041da9798902f138"
-        },
-        {
           "name": "Zpd.PaperAffineRankA4.paper_thm_a4_s0",
           "url": "code/source/PaperAffineRankA4.lean.html#decl-48410670ffda7f58a2bb"
+        },
+        {
+          "name": "ZpdPaperAudit.paper_thm_a4_s0",
+          "url": "code/source/AffineRankA4A4S0.lean.html#decl-0d8f041da9798902f138"
         },
         {
           "name": "ZpdPaperAudit.Statement_thm_a4_s0",
@@ -4009,12 +4009,12 @@
       "pdf": "zpd-affine-rank-a4-v3.pdf",
       "declarations": [
         {
-          "name": "ZpdPaperAudit.paper_cor_upper_41_of_lem_upper_41",
-          "url": "code/source/AffineRankA4Reductions.lean.html#decl-b48132533fab59e4deec"
-        },
-        {
           "name": "Zpd.PaperAffineRankA4.paper_cor_upper_41",
           "url": "code/source/PaperAffineRankA4.lean.html#decl-3ef5ba5a3843c149fb6d"
+        },
+        {
+          "name": "ZpdPaperAudit.paper_cor_upper_41_of_lem_upper_41",
+          "url": "code/source/AffineRankA4Reductions.lean.html#decl-b48132533fab59e4deec"
         },
         {
           "name": "ZpdPaperAudit.Statement_cor_upper_41",
@@ -4343,12 +4343,12 @@
       "pdf": "zpd-affine-rank-n11-v2.pdf",
       "declarations": [
         {
-          "name": "Zpd.PaperAffineRankN11.paper_thm_n11_main_of_cover_and_s2",
-          "url": "code/source/PaperAffineRankN11.lean.html#decl-523020415a7ed3adfc59"
-        },
-        {
           "name": "Zpd.PaperAffineRankN11.paper_thm_n11_main",
           "url": "code/source/PaperAffineRankN11.lean.html#decl-9dde25a9f238fb6e89e2"
+        },
+        {
+          "name": "Zpd.PaperAffineRankN11.paper_thm_n11_main_of_cover_and_s2",
+          "url": "code/source/PaperAffineRankN11.lean.html#decl-523020415a7ed3adfc59"
         },
         {
           "name": "Zpd.PaperAffineRankN11.paper_thm_n11_main_of_upper",
@@ -4590,24 +4590,24 @@
       "pdf": "zpd-balanced-tensor-ring-v3.pdf",
       "declarations": [
         {
-          "name": "Zpd.BalancedTensorRing.BalancedDiagonal.finitelyGenerated_balanced_commutative",
-          "url": "code/source/BalancedTensorRing.lean.html#decl-088667c0c5792490d1ca"
-        },
-        {
-          "name": "Zpd.BalancedTensorRing.BalancedDiagonal.finite_balanced_commutative",
-          "url": "code/source/BalancedTensorRing.lean.html#decl-45958b265a5b124d59d5"
-        },
-        {
-          "name": "Zpd.BalancedTensorRing.cor_finite_finite",
-          "url": "code/source/BalancedTensorRing.lean.html#decl-7c6fc04ed62ac852f8c2"
+          "name": "Zpd.BalancedTensorRing.cor_finite_bounded",
+          "url": "code/source/BalancedTensorRing.lean.html#decl-c61e9e5adb12ab352303"
         },
         {
           "name": "Zpd.BalancedTensorRing.cor_finite_fg",
           "url": "code/source/BalancedTensorRing.lean.html#decl-a6fd955916f205ef42d6"
         },
         {
-          "name": "Zpd.BalancedTensorRing.cor_finite_bounded",
-          "url": "code/source/BalancedTensorRing.lean.html#decl-c61e9e5adb12ab352303"
+          "name": "Zpd.BalancedTensorRing.cor_finite_finite",
+          "url": "code/source/BalancedTensorRing.lean.html#decl-7c6fc04ed62ac852f8c2"
+        },
+        {
+          "name": "Zpd.BalancedTensorRing.BalancedDiagonal.finite_balanced_commutative",
+          "url": "code/source/BalancedTensorRing.lean.html#decl-45958b265a5b124d59d5"
+        },
+        {
+          "name": "Zpd.BalancedTensorRing.BalancedDiagonal.finitelyGenerated_balanced_commutative",
+          "url": "code/source/BalancedTensorRing.lean.html#decl-088667c0c5792490d1ca"
         }
       ],
       "fallback": "code/zpd-balanced-tensor-ring/"
@@ -4894,10 +4894,6 @@
       "pdf": "zpd-balanced-tensor-ring-v3.pdf",
       "declarations": [
         {
-          "name": "Zpd.PaperBalancedTensorRing.paper_ex_matrix_fail_prod",
-          "url": "code/source/PaperBalancedTensorRing.lean.html#decl-025b27d18b940f00b1d6"
-        },
-        {
           "name": "Zpd.PaperBalancedTensorRing.paper_ex_matrix_fail",
           "url": "code/source/PaperBalancedTensorRing.lean.html#decl-1cd9d7861d05e1cee31e"
         },
@@ -4906,16 +4902,20 @@
           "url": "code/source/PaperBalancedTensorRing.lean.html#decl-7f9067b7b970cbba33f3"
         },
         {
+          "name": "Zpd.PaperBalancedTensorRing.paper_ex_matrix_fail_prod",
+          "url": "code/source/PaperBalancedTensorRing.lean.html#decl-025b27d18b940f00b1d6"
+        },
+        {
           "name": "Zpd.PaperBalancedTensorRing.paper_ex_matrix_fail_t3",
           "url": "code/source/PaperBalancedTensorRing.lean.html#decl-dea06433e37875be7476"
         },
         {
-          "name": "Zpd.PaperBalancedTensorRing.matrix_fail_M2",
-          "url": "code/source/PaperBalancedTensorRing.lean.html#decl-33479e54d0b4c642febf"
-        },
-        {
           "name": "Zpd.PaperBalancedTensorRing.matrix_fail_F2xF2",
           "url": "code/source/PaperBalancedTensorRing.lean.html#decl-56c4c6e0b6e070b4baa6"
+        },
+        {
+          "name": "Zpd.PaperBalancedTensorRing.matrix_fail_M2",
+          "url": "code/source/PaperBalancedTensorRing.lean.html#decl-33479e54d0b4c642febf"
         },
         {
           "name": "Zpd.PaperBalancedTensorRing.matrix_fail_T3",
@@ -5807,12 +5807,12 @@
       "pdf": "zpd-zad-modules-v1.pdf",
       "declarations": [
         {
-          "name": "Zpd.PaperZadModules.paper_cor_all_cyclic_direction",
-          "url": "code/source/PaperZadModules.lean.html#decl-38efb6c345d7a8e405b6"
-        },
-        {
           "name": "Zpd.PaperZadModules.paper_cor_all_cyclic",
           "url": "code/source/PaperZadModules.lean.html#decl-dab15e697c9230173da7"
+        },
+        {
+          "name": "Zpd.PaperZadModules.paper_cor_all_cyclic_direction",
+          "url": "code/source/PaperZadModules.lean.html#decl-38efb6c345d7a8e405b6"
         },
         {
           "name": "Zpd.Zad.forall_isZADModule_iff_cyclic_quotients",
@@ -5830,20 +5830,20 @@
       "pdf": "zpd-zad-modules-v1.pdf",
       "declarations": [
         {
-          "name": "Zpd.PaperZadModules.paper_thm_local_modules_part_iii",
-          "url": "code/source/PaperZadModules.lean.html#decl-70a7a456335c02f6448c"
+          "name": "Zpd.PaperZadModules.paper_thm_local_modules_part_i",
+          "url": "code/source/PaperZadModules.lean.html#decl-d54d247271b007c77c48"
         },
         {
           "name": "Zpd.PaperZadModules.paper_thm_local_modules_part_ii",
           "url": "code/source/PaperZadModules.lean.html#decl-7f37eebb726c0de5b4d5"
         },
         {
-          "name": "Zpd.PaperZadModules.paper_thm_local_modules_part_iv",
-          "url": "code/source/PaperZadModules.lean.html#decl-bcf7dc4d79d59c558df9"
+          "name": "Zpd.PaperZadModules.paper_thm_local_modules_part_iii",
+          "url": "code/source/PaperZadModules.lean.html#decl-70a7a456335c02f6448c"
         },
         {
-          "name": "Zpd.PaperZadModules.paper_thm_local_modules_part_i",
-          "url": "code/source/PaperZadModules.lean.html#decl-d54d247271b007c77c48"
+          "name": "Zpd.PaperZadModules.paper_thm_local_modules_part_iv",
+          "url": "code/source/PaperZadModules.lean.html#decl-bcf7dc4d79d59c558df9"
         }
       ],
       "fallback": "code/zpd-zad-modules/"
@@ -5887,16 +5887,16 @@
       "pdf": "zpd-zad-modules-v1.pdf",
       "declarations": [
         {
-          "name": "Zpd.PaperZadModules.paper_thm_truncated_modules_finrank_Z",
-          "url": "code/source/PaperZadModules.lean.html#decl-6a1540b1df6afd51cd41"
-        },
-        {
           "name": "Zpd.PaperZadModules.paper_thm_truncated_modules_defect",
           "url": "code/source/PaperZadModules.lean.html#decl-919699508364f1d0a2ee"
         },
         {
           "name": "Zpd.PaperZadModules.paper_thm_truncated_modules_finrank_K",
           "url": "code/source/PaperZadModules.lean.html#decl-c8d4e52b9a9d300b85cd"
+        },
+        {
+          "name": "Zpd.PaperZadModules.paper_thm_truncated_modules_finrank_Z",
+          "url": "code/source/PaperZadModules.lean.html#decl-6a1540b1df6afd51cd41"
         },
         {
           "name": "Zpd.PaperZadModules.paper_thm_truncated_modules_span",
@@ -5945,12 +5945,12 @@
           "url": "code/source/ZadSemisimple.lean.html#decl-22440fb78a8000be3e28"
         },
         {
-          "name": "Zpd.PaperZadModules.paper_thm_semisimple_modules_part_iii",
-          "url": "code/source/ZadSemisimple.lean.html#decl-28bb427ac9c96d775134"
-        },
-        {
           "name": "Zpd.PaperZadModules.paper_thm_semisimple_modules_part_ii",
           "url": "code/source/ZadSemisimple.lean.html#decl-8cb6c775c677e3eb5b7f"
+        },
+        {
+          "name": "Zpd.PaperZadModules.paper_thm_semisimple_modules_part_iii",
+          "url": "code/source/ZadSemisimple.lean.html#decl-28bb427ac9c96d775134"
         }
       ],
       "fallback": "code/zpd-zad-modules/"
@@ -5999,12 +5999,16 @@
           "url": "code/source/ZadPathLoop.lean.html#decl-44100836e6543935dd9b"
         },
         {
+          "name": "Zpd.Zad.path_all_modules_zad_of_loop_free",
+          "url": "code/source/ZadPath.lean.html#decl-9c708ced698abd4eaffb"
+        },
+        {
           "name": "Zpd.Zad.path_isZPDAlgebra_of_loop_free",
           "url": "code/source/ZadPath.lean.html#decl-5ba43550ffedaea7e794"
         },
         {
-          "name": "Zpd.Zad.path_all_modules_zad_of_loop_free",
-          "url": "code/source/ZadPath.lean.html#decl-9c708ced698abd4eaffb"
+          "name": "Zpd.PathLoop.path_loop_failing_two_dim",
+          "url": "code/source/ZadPathLoop.lean.html#decl-efee8d5fa5ea67ca1576"
         },
         {
           "name": "Zpd.PathLoop.path_modules_of_has_loop",
@@ -6013,10 +6017,6 @@
         {
           "name": "Zpd.PathLoop.path_one_dim_isZADModule",
           "url": "code/source/ZadPathLoop.lean.html#decl-4723bb06dce5d96ba063"
-        },
-        {
-          "name": "Zpd.PathLoop.path_loop_failing_two_dim",
-          "url": "code/source/ZadPathLoop.lean.html#decl-efee8d5fa5ea67ca1576"
         }
       ],
       "fallback": "code/zpd-zad-modules/"
@@ -6034,12 +6034,12 @@
           "url": "code/source/PaperZadModules.lean.html#decl-fcd8fd068c71a6e388fd"
         },
         {
-          "name": "Zpd.Zad.incidence_isZPDAlgebra",
-          "url": "code/source/ZadPath.lean.html#decl-b62b32b650c0f2863026"
-        },
-        {
           "name": "Zpd.Zad.incidence_all_modules_zad",
           "url": "code/source/ZadPath.lean.html#decl-e22c300d52ebfea4c649"
+        },
+        {
+          "name": "Zpd.Zad.incidence_isZPDAlgebra",
+          "url": "code/source/ZadPath.lean.html#decl-b62b32b650c0f2863026"
         }
       ],
       "fallback": "code/zpd-zad-modules/"
@@ -6073,16 +6073,16 @@
           "url": "code/source/ZadT2Classification.lean.html#decl-e3c993e35f4c59126e5b"
         },
         {
+          "name": "Zpd.Zad.bq_all_modules_zad",
+          "url": "code/source/ZadPath.lean.html#decl-e8637744a9984e91efc5"
+        },
+        {
           "name": "Zpd.Zad.bq_isZPDAlgebra",
           "url": "code/source/ZadPath.lean.html#decl-556247058be5c82558a8"
         },
         {
           "name": "Zpd.Zad.matrix_all_modules_zad",
           "url": "code/source/ZadPath.lean.html#decl-d90605e772c428b793ad"
-        },
-        {
-          "name": "Zpd.Zad.bq_all_modules_zad",
-          "url": "code/source/ZadPath.lean.html#decl-e8637744a9984e91efc5"
         }
       ],
       "fallback": "code/zpd-zad-modules/"
@@ -6111,12 +6111,12 @@
       "pdf": "zpd-zad-modules-v1.pdf",
       "declarations": [
         {
-          "name": "Zpd.PaperZadModules.paper_thm_nonunital_decomposition_defect",
-          "url": "code/source/PaperZadModules.lean.html#decl-b49be8028b87ea30d779"
-        },
-        {
           "name": "Zpd.PaperZadModules.paper_thm_nonunital_decomposition",
           "url": "code/source/PaperZadModules.lean.html#decl-bd443a132afa2d37c74e"
+        },
+        {
+          "name": "Zpd.PaperZadModules.paper_thm_nonunital_decomposition_defect",
+          "url": "code/source/PaperZadModules.lean.html#decl-b49be8028b87ea30d779"
         },
         {
           "name": "Zpd.DecompAction.nonunital_decomposition",
@@ -6157,12 +6157,12 @@
       "pdf": "zpd-zad-modules-v1.pdf",
       "declarations": [
         {
-          "name": "Zpd.PaperZadModules.paper_prop_n2_le_three",
-          "url": "code/source/PaperZadModules.lean.html#decl-c429111dcc817e21ffaf"
-        },
-        {
           "name": "Zpd.PaperZadModules.paper_prop_n2_first_failure_explicit",
           "url": "code/source/PaperZadModules.lean.html#decl-f95d7399d4c9a020e979"
+        },
+        {
+          "name": "Zpd.PaperZadModules.paper_prop_n2_le_three",
+          "url": "code/source/PaperZadModules.lean.html#decl-c429111dcc817e21ffaf"
         },
         {
           "name": "Zpd.Zad.N2.isZAD_of_finrank_le_three",
@@ -6199,16 +6199,16 @@
       "pdf": "zpd-zad-modules-v1.pdf",
       "declarations": [
         {
+          "name": "Zpd.PaperZadModules.paper_cor_test_algebra_part_i",
+          "url": "code/source/ZadTestAlgebra.lean.html#decl-a158f563be883f2c5f1a"
+        },
+        {
           "name": "Zpd.PaperZadModules.paper_cor_test_algebra_part_ii",
           "url": "code/source/ZadTestAlgebra.lean.html#decl-5797cf1c02fa27a55e13"
         },
         {
           "name": "Zpd.PaperZadModules.paper_cor_test_algebra_part_iii",
           "url": "code/source/ZadTestAlgebra.lean.html#decl-625e3a1a44db9a08d089"
-        },
-        {
-          "name": "Zpd.PaperZadModules.paper_cor_test_algebra_part_i",
-          "url": "code/source/ZadTestAlgebra.lean.html#decl-a158f563be883f2c5f1a"
         },
         {
           "name": "Zpd.PaperZadModules.paper_cor_test_algebra_part_iv",
@@ -6351,16 +6351,16 @@
       "pdf": "zpd-munn-algebras-v1.pdf",
       "declarations": [
         {
-          "name": "Zpd.PaperMunnAlgebras.paper_ex_recall_gt_nonunital_zpb",
-          "url": "code/source/PaperMunnAlgebras.lean.html#decl-244e835681241c317fa8"
-        },
-        {
           "name": "Zpd.PaperMunnAlgebras.paper_ex_recall_gt_nonunital",
           "url": "code/source/PaperMunnAlgebras.lean.html#decl-5da515ba939eef868a73"
         },
         {
           "name": "Zpd.PaperMunnAlgebras.paper_ex_recall_gt_nonunital_not_zpd",
           "url": "code/source/PaperMunnAlgebras.lean.html#decl-b437a38f0a1f9f95c937"
+        },
+        {
+          "name": "Zpd.PaperMunnAlgebras.paper_ex_recall_gt_nonunital_zpb",
+          "url": "code/source/PaperMunnAlgebras.lean.html#decl-244e835681241c317fa8"
         }
       ],
       "fallback": "code/zpd-munn-algebras/"
@@ -6384,12 +6384,12 @@
       "pdf": "zpd-munn-algebras-v1.pdf",
       "declarations": [
         {
-          "name": "Zpd.MunnPaperM.paper_thm_reduction",
-          "url": "code/source/MunnSemisimple.lean.html#decl-1563f9713af61f17cdc9"
-        },
-        {
           "name": "Zpd.PaperMunnAlgebras.paper_thm_reduction",
           "url": "code/source/PaperMunnAlgebras.lean.html#decl-9c2c8cc8134d6875da8d"
+        },
+        {
+          "name": "Zpd.MunnPaperM.paper_thm_reduction",
+          "url": "code/source/MunnSemisimple.lean.html#decl-1563f9713af61f17cdc9"
         },
         {
           "name": "Zpd.Munn.thm_reduction",
@@ -6407,12 +6407,12 @@
       "pdf": "zpd-munn-algebras-v1.pdf",
       "declarations": [
         {
-          "name": "Zpd.MunnPaperM.paper_thm_zpb_reduction",
-          "url": "code/source/MunnSemisimple.lean.html#decl-f2c813658619836d2464"
-        },
-        {
           "name": "Zpd.PaperMunnAlgebras.paper_thm_zpb_reduction",
           "url": "code/source/PaperMunnAlgebras.lean.html#decl-a5b5411ad0201d6f2a14"
+        },
+        {
+          "name": "Zpd.MunnPaperM.paper_thm_zpb_reduction",
+          "url": "code/source/MunnSemisimple.lean.html#decl-f2c813658619836d2464"
         },
         {
           "name": "Zpd.Munn.thm_zpb_reduction",
@@ -6430,12 +6430,12 @@
       "pdf": "zpd-munn-algebras-v1.pdf",
       "declarations": [
         {
-          "name": "Zpd.MunnPaperM.paper_thm_kernel_formulas",
-          "url": "code/source/MunnSemisimple.lean.html#decl-304849536c7c84082c7c"
-        },
-        {
           "name": "Zpd.PaperMunnAlgebras.paper_thm_kernel_formulas",
           "url": "code/source/PaperMunnAlgebras.lean.html#decl-165d0623a1455bf2eb1c"
+        },
+        {
+          "name": "Zpd.MunnPaperM.paper_thm_kernel_formulas",
+          "url": "code/source/MunnSemisimple.lean.html#decl-304849536c7c84082c7c"
         },
         {
           "name": "Zpd.Munn.thm_kernel_formulas",
@@ -6453,16 +6453,16 @@
       "pdf": "zpd-munn-algebras-v1.pdf",
       "declarations": [
         {
-          "name": "Zpd.MunnPaperM.paper_cor_zpd_iff_defect_zero",
-          "url": "code/source/MunnSemisimple.lean.html#decl-960ba44d3d7e4f1befa5"
+          "name": "Zpd.PaperMunnAlgebras.paper_thm_defect_formulas",
+          "url": "code/source/PaperMunnAlgebras.lean.html#decl-c5f8de433142c7db8e21"
         },
         {
           "name": "Zpd.MunnPaperM.paper_thm_defect_formulas",
           "url": "code/source/MunnSemisimple.lean.html#decl-e38bb3bc9b761ab9c3bd"
         },
         {
-          "name": "Zpd.PaperMunnAlgebras.paper_thm_defect_formulas",
-          "url": "code/source/PaperMunnAlgebras.lean.html#decl-c5f8de433142c7db8e21"
+          "name": "Zpd.MunnPaperM.paper_cor_zpd_iff_defect_zero",
+          "url": "code/source/MunnSemisimple.lean.html#decl-960ba44d3d7e4f1befa5"
         },
         {
           "name": "Zpd.Munn.thm_defect_formulas",
@@ -6480,12 +6480,12 @@
       "pdf": "zpd-munn-algebras-v1.pdf",
       "declarations": [
         {
-          "name": "Zpd.MunnPaperM.paper_lem_witness_lifting",
-          "url": "code/source/MunnSemisimple.lean.html#decl-e42ebd4bfb0e4957634a"
-        },
-        {
           "name": "Zpd.PaperMunnAlgebras.paper_lem_witness_lifting",
           "url": "code/source/PaperMunnAlgebras.lean.html#decl-6790f32109aa595e3c29"
+        },
+        {
+          "name": "Zpd.MunnPaperM.paper_lem_witness_lifting",
+          "url": "code/source/MunnSemisimple.lean.html#decl-e42ebd4bfb0e4957634a"
         },
         {
           "name": "Zpd.Munn.lem_witness_lifting",
@@ -6633,10 +6633,6 @@
       "pdf": "zpd-munn-algebras-v1.pdf",
       "declarations": [
         {
-          "name": "Zpd.MunnPaper.paper_lem_rank_one_block",
-          "url": "code/source/MunnSemisimple.lean.html#decl-a384130cf3ef454f53f1"
-        },
-        {
           "name": "Zpd.PaperMunnAlgebras.paper_lem_rank_one_block",
           "url": "code/source/PaperMunnAlgebras.lean.html#decl-267eac6a6f5212c44dea"
         },
@@ -6647,6 +6643,10 @@
         {
           "name": "Zpd.PaperMunnAlgebras.paper_lem_rank_one_block_of_rankOne",
           "url": "code/source/PaperMunnAlgebras.lean.html#decl-e0ca39b4b2dd241cb383"
+        },
+        {
+          "name": "Zpd.MunnPaper.paper_lem_rank_one_block",
+          "url": "code/source/MunnSemisimple.lean.html#decl-a384130cf3ef454f53f1"
         }
       ],
       "fallback": "code/zpd-munn-algebras/"
@@ -6679,20 +6679,12 @@
       "pdf": "zpd-munn-algebras-v1.pdf",
       "declarations": [
         {
-          "name": "Zpd.MunnPaperM.paper_thm_semisimple_zpb",
-          "url": "code/source/MunnSemisimpleZpb.lean.html#decl-4f1bca86086c8e927f2f"
-        },
-        {
-          "name": "Zpd.MunnPaperM.paper_thm_semisimple_zpb_Munn",
-          "url": "code/source/MunnSemisimpleZpb.lean.html#decl-583a8e429731aee54d56"
+          "name": "Zpd.PaperMunnAlgebras.paper_thm_semisimple",
+          "url": "code/source/PaperMunnAlgebras.lean.html#decl-6bb3787f6f11ded94cec"
         },
         {
           "name": "Zpd.PaperMunnAlgebras.paper_thm_semisimple_exists",
           "url": "code/source/PaperMunnAlgebras.lean.html#decl-62ba479cde95c4db6e3d"
-        },
-        {
-          "name": "Zpd.PaperMunnAlgebras.paper_thm_semisimple",
-          "url": "code/source/PaperMunnAlgebras.lean.html#decl-6bb3787f6f11ded94cec"
         },
         {
           "name": "Zpd.PaperMunnAlgebras.paper_thm_semisimple_full",
@@ -6701,6 +6693,14 @@
         {
           "name": "Zpd.PaperMunnAlgebras.paper_thm_semisimple_zpb_munn",
           "url": "code/source/PaperMunnAlgebras.lean.html#decl-e27c242d322bb08d7aaa"
+        },
+        {
+          "name": "Zpd.MunnPaperM.paper_thm_semisimple_zpb",
+          "url": "code/source/MunnSemisimpleZpb.lean.html#decl-4f1bca86086c8e927f2f"
+        },
+        {
+          "name": "Zpd.MunnPaperM.paper_thm_semisimple_zpb_Munn",
+          "url": "code/source/MunnSemisimpleZpb.lean.html#decl-583a8e429731aee54d56"
         }
       ],
       "fallback": "code/zpd-munn-algebras/"
@@ -6714,16 +6714,16 @@
       "pdf": "zpd-munn-algebras-v1.pdf",
       "declarations": [
         {
+          "name": "Zpd.PaperMunnAlgebras.paper_cor_minimal_counterexample",
+          "url": "code/source/PaperMunnAlgebras.lean.html#decl-7e5b2bd875e0f40fd681"
+        },
+        {
           "name": "Zpd.MunnPaper.paper_cor_minimal_counterexample",
           "url": "code/source/MunnCounterexample.lean.html#decl-09574848bf5b27171474"
         },
         {
           "name": "Zpd.MunnPaper.paper_cor_minimal_counterexample_core",
           "url": "code/source/MunnCounterexample.lean.html#decl-0d3a547320e1cab26535"
-        },
-        {
-          "name": "Zpd.PaperMunnAlgebras.paper_cor_minimal_counterexample",
-          "url": "code/source/PaperMunnAlgebras.lean.html#decl-7e5b2bd875e0f40fd681"
         }
       ],
       "fallback": "code/zpd-munn-algebras/"
@@ -6747,12 +6747,12 @@
       "pdf": "zpd-munn-algebras-v1.pdf",
       "declarations": [
         {
-          "name": "Zpd.MunnSmith.paper_prop_smith",
-          "url": "code/source/MunnSmith.lean.html#decl-baf8a9122e94d865b6ad"
-        },
-        {
           "name": "Zpd.PaperMunnAlgebras.paper_prop_smith",
           "url": "code/source/PaperMunnAlgebras.lean.html#decl-abc431e9c0101d2cfbfb"
+        },
+        {
+          "name": "Zpd.MunnSmith.paper_prop_smith",
+          "url": "code/source/MunnSmith.lean.html#decl-baf8a9122e94d865b6ad"
         }
       ],
       "fallback": "code/zpd-munn-algebras/"
@@ -6766,12 +6766,12 @@
       "pdf": "zpd-munn-algebras-v1.pdf",
       "declarations": [
         {
-          "name": "Zpd.MunnTruncatedPaper.paper_thm_admissible_forms",
-          "url": "code/source/MunnTruncatedPaper.lean.html#decl-a15712de65135cffe11c"
-        },
-        {
           "name": "Zpd.PaperMunnAlgebras.paper_thm_admissible_forms",
           "url": "code/source/PaperMunnAlgebras.lean.html#decl-f22d75de4490e40c6eba"
+        },
+        {
+          "name": "Zpd.MunnTruncatedPaper.paper_thm_admissible_forms",
+          "url": "code/source/MunnTruncatedPaper.lean.html#decl-a15712de65135cffe11c"
         },
         {
           "name": "Zpd.MunnTruncated.admissible_forms_eq_span",
@@ -6789,32 +6789,32 @@
       "pdf": "zpd-munn-algebras-v1.pdf",
       "declarations": [
         {
-          "name": "Zpd.MunnTruncatedPaper.paper_thm_truncated_criterion",
-          "url": "code/source/MunnTruncatedPaper.lean.html#decl-8ede0119fcc2fad3ae4d"
-        },
-        {
           "name": "Zpd.PaperMunnAlgebras.paper_thm_truncated_criterion",
           "url": "code/source/PaperMunnAlgebras.lean.html#decl-d33df62f6555e80b7e36"
         },
         {
-          "name": "Zpd.MunnTruncated.finrank_Z2Form_diagForm_eq_ker_sub",
-          "url": "code/source/MunnTruncated.lean.html#decl-19f9104d73dfeddbbc06"
+          "name": "Zpd.MunnTruncatedPaper.paper_thm_truncated_criterion",
+          "url": "code/source/MunnTruncatedPaper.lean.html#decl-8ede0119fcc2fad3ae4d"
+        },
+        {
+          "name": "Zpd.MunnTruncated.defectDiag_eq",
+          "url": "code/source/MunnTruncated.lean.html#decl-f9a67da519290efbea96"
         },
         {
           "name": "Zpd.MunnTruncated.finrank_Z2Form_diagForm",
           "url": "code/source/MunnTruncated.lean.html#decl-98753f16a4e018070e08"
         },
         {
-          "name": "Zpd.MunnTruncated.ker_tensorLift_diagForm_eq_Z2_iff",
-          "url": "code/source/MunnTruncated.lean.html#decl-a4c6c220793d945df8aa"
+          "name": "Zpd.MunnTruncated.finrank_Z2Form_diagForm_eq_ker_sub",
+          "url": "code/source/MunnTruncated.lean.html#decl-19f9104d73dfeddbbc06"
         },
         {
           "name": "Zpd.MunnTruncated.finrank_ker_tensorLift_diagForm",
           "url": "code/source/MunnTruncated.lean.html#decl-c13f81745983443fe595"
         },
         {
-          "name": "Zpd.MunnTruncated.defectDiag_eq",
-          "url": "code/source/MunnTruncated.lean.html#decl-f9a67da519290efbea96"
+          "name": "Zpd.MunnTruncated.ker_tensorLift_diagForm_eq_Z2_iff",
+          "url": "code/source/MunnTruncated.lean.html#decl-a4c6c220793d945df8aa"
         }
       ],
       "fallback": "code/zpd-munn-algebras/"
@@ -6828,24 +6828,24 @@
       "pdf": "zpd-munn-algebras-v1.pdf",
       "declarations": [
         {
-          "name": "Zpd.MunnTruncatedPaper.paper_thm_truncated_zpb",
-          "url": "code/source/MunnTruncatedPaper.lean.html#decl-702b25fa763fe4df1be3"
-        },
-        {
           "name": "Zpd.PaperMunnAlgebras.paper_thm_truncated_zpb",
           "url": "code/source/PaperMunnAlgebras.lean.html#decl-d40cdf956d76aa92b01c"
         },
         {
-          "name": "Zpd.MunnTruncated.truncated_zpb_of_le_one",
-          "url": "code/source/MunnTruncated.lean.html#decl-18b00bf6e2f889d713ca"
+          "name": "Zpd.MunnTruncatedPaper.paper_thm_truncated_zpb",
+          "url": "code/source/MunnTruncatedPaper.lean.html#decl-702b25fa763fe4df1be3"
+        },
+        {
+          "name": "Zpd.MunnTruncated.truncated_zpb",
+          "url": "code/source/MunnTruncated.lean.html#decl-9fbc9fad28c4dfdfe8fd"
         },
         {
           "name": "Zpd.MunnTruncated.truncated_zpb_iff",
           "url": "code/source/MunnTruncated.lean.html#decl-3dd88fb470e2e4ba3507"
         },
         {
-          "name": "Zpd.MunnTruncated.truncated_zpb",
-          "url": "code/source/MunnTruncated.lean.html#decl-9fbc9fad28c4dfdfe8fd"
+          "name": "Zpd.MunnTruncated.truncated_zpb_of_le_one",
+          "url": "code/source/MunnTruncated.lean.html#decl-18b00bf6e2f889d713ca"
         }
       ],
       "fallback": "code/zpd-munn-algebras/"
@@ -6904,12 +6904,12 @@
       "pdf": "zpd-munn-algebras-v1.pdf",
       "declarations": [
         {
-          "name": "Zpd.AIIPaper.AII.paper_thm_aii_failure",
-          "url": "code/source/MunnAII.lean.html#decl-47bf9905bb5f95e0c839"
-        },
-        {
           "name": "Zpd.PaperMunnAlgebras.paper_thm_aii_failure",
           "url": "code/source/PaperMunnAlgebras.lean.html#decl-e73c1be46339ccfe9da0"
+        },
+        {
+          "name": "Zpd.AIIPaper.AII.paper_thm_aii_failure",
+          "url": "code/source/MunnAII.lean.html#decl-47bf9905bb5f95e0c839"
         }
       ],
       "fallback": "code/zpd-munn-algebras/"
@@ -6933,12 +6933,12 @@
       "pdf": "zpd-munn-algebras-v1.pdf",
       "declarations": [
         {
-          "name": "Zpd.MunnAmp.paper_thm_amplification",
-          "url": "code/source/MunnAmplification.lean.html#decl-6798622720c694aba20d"
-        },
-        {
           "name": "Zpd.PaperMunnAlgebras.paper_thm_amplification",
           "url": "code/source/PaperMunnAlgebras.lean.html#decl-96a8809faa371f78552c"
+        },
+        {
+          "name": "Zpd.MunnAmp.paper_thm_amplification",
+          "url": "code/source/MunnAmplification.lean.html#decl-6798622720c694aba20d"
         }
       ],
       "fallback": "code/zpd-munn-algebras/"
@@ -6952,12 +6952,12 @@
       "pdf": "zpd-munn-algebras-v1.pdf",
       "declarations": [
         {
-          "name": "Zpd.MunnAmp.paper_thm_non_zpd_counterexample",
-          "url": "code/source/MunnAmplification.lean.html#decl-debf5f6f31d3a9460ec6"
-        },
-        {
           "name": "Zpd.PaperMunnAlgebras.paper_thm_non_zpd_counterexample",
           "url": "code/source/PaperMunnAlgebras.lean.html#decl-0407d2d0b7ed7b861053"
+        },
+        {
+          "name": "Zpd.MunnAmp.paper_thm_non_zpd_counterexample",
+          "url": "code/source/MunnAmplification.lean.html#decl-debf5f6f31d3a9460ec6"
         }
       ],
       "fallback": "code/zpd-munn-algebras/"
@@ -6971,12 +6971,12 @@
       "pdf": "zpd-munn-algebras-v1.pdf",
       "declarations": [
         {
-          "name": "Zpd.MunnAmp.paper_cor_dual_counterexample",
-          "url": "code/source/MunnAmplification.lean.html#decl-fc0435615dade4cd4263"
-        },
-        {
           "name": "Zpd.PaperMunnAlgebras.paper_cor_dual_counterexample",
           "url": "code/source/PaperMunnAlgebras.lean.html#decl-78f82029f73c19dc1576"
+        },
+        {
+          "name": "Zpd.MunnAmp.paper_cor_dual_counterexample",
+          "url": "code/source/MunnAmplification.lean.html#decl-fc0435615dade4cd4263"
         }
       ],
       "fallback": "code/zpd-munn-algebras/"
@@ -6990,12 +6990,12 @@
       "pdf": "zpd-munn-algebras-v1.pdf",
       "declarations": [
         {
-          "name": "Zpd.MunnDual.paper_cor_amplified_dual_criterion",
-          "url": "code/source/MunnDualCriterion.lean.html#decl-e19bd0b21d3ccb4440f3"
-        },
-        {
           "name": "Zpd.PaperMunnAlgebras.paper_cor_amplified_dual_criterion",
           "url": "code/source/PaperMunnAlgebras.lean.html#decl-fd6e0a91613171eeaf77"
+        },
+        {
+          "name": "Zpd.MunnDual.paper_cor_amplified_dual_criterion",
+          "url": "code/source/MunnDualCriterion.lean.html#decl-e19bd0b21d3ccb4440f3"
         }
       ],
       "fallback": "code/zpd-munn-algebras/"
@@ -7253,12 +7253,12 @@
       "pdf": "zpd-connected-space-v2.pdf",
       "declarations": [
         {
-          "name": "Zpd.ConnectedSpace.main_theorem",
-          "url": "code/source/ConnectedSpace.lean.html#decl-5608760892f89d7b0b31"
-        },
-        {
           "name": "Zpd.ConnectedSpaceSharp.main_theorem_of_sharp",
           "url": "code/source/ConnectedSpaceSharp.lean.html#decl-bd73428823ef9bb73527"
+        },
+        {
+          "name": "Zpd.ConnectedSpace.main_theorem",
+          "url": "code/source/ConnectedSpace.lean.html#decl-5608760892f89d7b0b31"
         }
       ],
       "fallback": "code/zpd-connected-space/"
@@ -7287,12 +7287,12 @@
       "pdf": "zpd-connected-space-v2.pdf",
       "declarations": [
         {
-          "name": "Zpd.ConnectedSpaceSharp.R_idempotent_trivial_iff_noCompactClopen",
-          "url": "code/source/ConnectedSpaceSharp.lean.html#decl-27b957b76f4c3cf1973d"
-        },
-        {
           "name": "Zpd.ConnectedSpaceSharp.A_idempotent_trivial_iff_R_idempotent_trivial",
           "url": "code/source/ConnectedSpaceSharp.lean.html#decl-7003f544f3b7fa477301"
+        },
+        {
+          "name": "Zpd.ConnectedSpaceSharp.R_idempotent_trivial_iff_noCompactClopen",
+          "url": "code/source/ConnectedSpaceSharp.lean.html#decl-27b957b76f4c3cf1973d"
         },
         {
           "name": "Zpd.ConnectedSpaceSharp.sharp_main_theorem",

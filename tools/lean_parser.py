@@ -5,7 +5,8 @@ from pathlib import Path
 
 from lean_html import anchor_for
 from lean_metadata import (DECL_RE, EXPECTED_MODULE_COUNT, EXTERNAL_IMPORTS,
-                           IMPORT_RE, LEAN_REF_RE, P136_ENTRY_MODULES, PAPER_ENTRIES)
+                           IMPORT_RE, LEAN_REF_RE, P136_ENTRY_MODULES, P139_ENTRY_MODULES,
+                           PAPER_ENTRIES)
 from paper_docs import PaperDocumentation
 
 
@@ -37,6 +38,8 @@ class LeanSourceIndex:
                 "lines": text.splitlines(),
                 "imports": [],
                 "declarations": {},
+                "declaration_kinds": {},
+                "anonymous_declarations": set(),
                 "anchors": {},
                 "by_basename": defaultdict(list),
             }
@@ -109,7 +112,14 @@ class LeanSourceIndex:
             match = DECL_RE.match(line)
             if not match:
                 continue
-            name = match.group(1).rstrip(".")
+            kind = match.group("kind")
+            name = match.group("name")
+            anonymous = name is None
+            if anonymous:
+                if kind not in {"instance", "example"}:
+                    continue
+                name = f"anonymous_{kind}_{number}"
+            name = name.rstrip(".")
             full = ".".join(namespace + [name]) if namespace else name
             if full in source["declarations"]:
                 raise SystemExit(f"lean-code: duplicate declaration {relative}:{full}")
@@ -118,6 +128,9 @@ class LeanSourceIndex:
                 raise SystemExit(f"lean-code: anchor collision {relative}:{full}")
             source["anchors"][anchor] = full
             source["declarations"][full] = (number, anchor)
+            source["declaration_kinds"][full] = kind
+            if anonymous:
+                source["anonymous_declarations"].add(full)
             source["by_basename"][name].append(full)
         for line in code_lines:
             match = IMPORT_RE.match(line)
@@ -164,14 +177,15 @@ class LeanSourceIndex:
         if slug == "zpd-nullstellensatz-m2":
             entries = sorted(path.relative_to(self.source_root).as_posix()
                              for path in self.source_root.glob("PaperNullstellensatzM2*.lean"))
-            if len(entries) != 158:
-                raise SystemExit(f"lean-code: expected 158 Nullstellensatz entry modules, found {len(entries)}")
+            if len(entries) != 165:
+                raise SystemExit(f"lean-code: expected 165 Nullstellensatz entry modules, found {len(entries)}")
             return entries
         if slug == "zpd-fzpd-m2":
             files = {match.group(1) for node in self.nodes.values() if node["id"].startswith("res_fzpd_")
                      for match in LEAN_REF_RE.finditer(node.get("lean", ""))}
             files.update(["FzpdM2FinalAssembly.lean", "FzpdM2ExamplesF3Complete.lean", "FzpdM2ExactCountCertificates.lean"])
             files.update(P136_ENTRY_MODULES)
+            files.update(P139_ENTRY_MODULES)
             return sorted(files)
         return [name + ".lean" for name in PAPER_ENTRIES[slug]]
 

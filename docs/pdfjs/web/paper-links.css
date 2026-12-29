@@ -1,9 +1,11 @@
-.paper-pdf-link {
+.textLayer > .paper-pdf-link {
+  position: absolute;
   display: inline-block;
   z-index: 2;
+  pointer-events: none;
+  transform: none;
   background: rgba(7, 89, 133, 0);
   border-bottom: 1px solid rgba(7, 89, 133, 0.45);
-  cursor: pointer;
 }
 
 .paper-pdf-link:hover,

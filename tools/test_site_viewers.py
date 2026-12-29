@@ -231,7 +231,7 @@ class SiteViewersTest(unittest.TestCase):
                 self.assertIn(f'id="{anchor}"', source.read_text(encoding="utf-8"), href)
 
         pages = list((REPO / "docs" / "code").glob("**/*.html"))
-        self.assertEqual(len(pages), 1537)
+        self.assertEqual(len(pages), 1852)
         for path in pages:
             text = path.read_text(encoding="utf-8")
             relative = path.relative_to(REPO / "docs").as_posix()
@@ -286,7 +286,7 @@ class SiteViewersTest(unittest.TestCase):
 
     def test_source_text_is_complete_and_repaired_targets_are_exact(self):
         pages = list((REPO / "docs" / "code" / "source").glob("**/*.html"))
-        self.assertEqual(len(pages), 1517)
+        self.assertEqual(len(pages), 1832)
         for path in pages:
             parser = SourceTextParser()
             text = path.read_text(encoding="utf-8")
@@ -314,7 +314,7 @@ class SiteViewersTest(unittest.TestCase):
         expected_counts = {
             "ConnectedSpaceSharp.lean": 21,
             "Dim7Assembly.lean": 3,
-            "FzpdF4Arithmetic.lean": 132,
+            "FzpdF4Arithmetic.lean": 139,
         }
         for relative, count in expected_counts.items():
             text = (REPO / "docs" / "code" / "source" / (relative + ".html")).read_text(encoding="utf-8")
@@ -322,7 +322,7 @@ class SiteViewersTest(unittest.TestCase):
 
     def test_every_declaration_has_verified_paper_documentation_or_support_label(self):
         coverage = json.loads((REPO / "docs" / "code" / "coverage.json").read_text(encoding="utf-8"))
-        self.assertEqual(coverage, {"declarations": 31657, "paper_items": 500, "supporting": 31157})
+        self.assertEqual(coverage, {"declarations": 33027, "paper_items": 500, "supporting": 32527})
         totals = {"declarations": 0, "paper_items": 0, "supporting": 0}
         note_count = 0
         for path in (REPO / "docs" / "code" / "source").glob("**/*.html"):
@@ -358,6 +358,25 @@ class SiteViewersTest(unittest.TestCase):
         self.assertEqual(module.reading_for_line("  intro x"), "Introduce hypotheses into the proof context.")
         self.assertEqual(module.reading_for_line("  rw [foo]"), "Rewrite with the named lemmas.")
         self.assertEqual(module.reading_for_line("  · exact h"), "Work on the next subgoal. Finish the current goal with this term.")
+        tactic_readings = {
+            "rintro t ⟨x, y, rfl⟩": "Introduce hypotheses and destructure their data.",
+            "rwa [foo]": "Rewrite with the named lemmas, then close with an assumption.",
+            "fin_cases x": "Split into the finite cases of this value.",
+            "classical": "Allow classical reasoning in this proof.",
+            "subst x": "Substitute an equality and remove the variable.",
+            "haveI h := inferInstance": "Add an intermediate fact to the typeclass context.",
+            "all_goals exact h": "Apply the following tactic to every remaining goal.",
+            "case left => exact h": "Select a named case.",
+            "push_cast": "Push coercions through the expression.",
+            "ring_nf": "Normalize expressions by ring arithmetic.",
+            "gcongr": "Reduce the goal by congruence and monotonicity.",
+            "with_unfolding_all exact h": "Run the following tactic with definitions unfolded.",
+            "linear_combination h0 + h1": "Finish an equality by the displayed linear combination of hypotheses.",
+            "conv_lhs => rw [foo]": "Focus a conversion on the left-hand side.",
+            "split_ifs <;> rfl": "Split on the conditions in if expressions.",
+        }
+        for source, reading in tactic_readings.items():
+            self.assertEqual(module.reading_for_line("  " + source), reading, source)
         index = json.loads((REPO / "docs" / "code" / "paper-items.json").read_text(encoding="utf-8"))["items"]
         self.assertEqual(len(index), 504)
         zpd = next(item for item in index if item["slug"] == "zpd-char2-nonunital" and item["label"] == "def:zpd")
@@ -367,6 +386,32 @@ class SiteViewersTest(unittest.TestCase):
         viewer = (REPO / "docs" / "pdfjs" / "web" / "viewer.html").read_text(encoding="utf-8")
         self.assertIn('src="paper-links.js"', viewer)
         self.assertIn('href="paper-links.css"', viewer)
+
+    def test_local_and_anonymous_declarations_have_anchors_and_notes(self):
+        balanced = (REPO / "docs" / "code" / "source" / "BalancedTensorRing.lean.html").read_text(encoding="utf-8")
+        line = re.search(r'<span class="code-line" id="L347">(.*?)(?=<span class="code-line" id="L348">)', balanced, re.S).group(1)
+        self.assertIn('class="decl-anchor"', line)
+        self.assertIn('class="declaration-note"', line)
+        self.assertIn("with multiplication", line)
+        dim8 = (REPO / "docs" / "code" / "source" / "Dim8BlockInvariants.lean.html").read_text(encoding="utf-8")
+        line = re.search(r'<span class="code-line" id="L273">(.*?)(?=<span class="code-line" id="L274">)', dim8, re.S).group(1)
+        self.assertIn('class="decl-anchor"', line)
+        self.assertIn("Typeclass instance a4RightSMul", line)
+
+    def test_pdf_items_prefer_the_paper_entry_and_exact_result_declaration(self):
+        index = json.loads((REPO / "docs" / "code" / "paper-items.json").read_text(encoding="utf-8"))["items"]
+        expected = {
+            ("zpd-char2-nonunital", "cor:counterexample-reduction"):
+                ("Zpd.PaperChar2.paper_cor_counterexample_reduction_i", "code/source/PaperChar2.lean.html#"),
+            ("zpd-nullstellensatz-m2", "ex:pi2"):
+                ("Zpd.PaperM2.paper_ex_pi2", "code/source/PaperNullstellensatzM2.lean.html#"),
+            ("zpd-affine-rank-a4", "thm:affine-rank-bound"):
+                ("Zpd.PaperAffineRankA4.paper_thm_affine_rank_bound_full", "code/source/PaperAffineRankA4.lean.html#"),
+        }
+        for (slug, label), (name, url) in expected.items():
+            item = next(item for item in index if item["slug"] == slug and item["label"] == label)
+            self.assertEqual(item["declarations"][0]["name"], name)
+            self.assertTrue(item["declarations"][0]["url"].startswith(url), item["declarations"][0])
 
     def test_section_comments_cannot_attach_an_earlier_result(self):
         text = (REPO / "docs" / "code" / "source" / "PaperChar2.lean.html").read_text(encoding="utf-8")

@@ -20,7 +20,8 @@ def sha256(path):
 
 def heading_pattern(item):
     return re.compile(r"^\s*" + re.escape(item["kind"]) + r"\s+"
-                      + re.escape(item["number"]) + r"(?:\s+\([^\n]*\))?\.", re.M)
+                      + re.escape(item["number"])
+                      + r"(?:\s+\((?:[^()\n]|\([^()\n]*\))*\))?\.", re.M)
 
 
 class PaperDocumentation:
@@ -155,10 +156,14 @@ class PaperDocumentation:
         line, _anchor = self._sources[relative]["declarations"][full]
         raw = self._sources[relative]["lines"][line - 1]
         match = re.search(r"\b(theorem|lemma|def|abbrev|instance|example|structure|inductive|class|opaque|axiom|constant)\b", raw)
-        kind = match.group(1) if match else "declaration"
+        kind = self._sources[relative]["declaration_kinds"].get(full, match.group(1) if match else "declaration")
         name = full.rsplit(".", 1)[-1]
+        if full in self._sources[relative]["anonymous_declarations"]:
+            if kind == "instance":
+                return f"Typeclass instance at line {line}. It supplies the displayed construction to Lean's typeclass system."
+            return f"Example at line {line}. It checks the displayed statement in the proof library."
         if kind in {"theorem", "lemma"}:
-            return f"Proof step {name}. Its exact statement and proof are shown in the source lines below."
+            return f"{kind.capitalize()} {name}. The displayed Lean declaration gives its exact statement and proof."
         if kind in {"def", "abbrev"}:
             return f"Definition {name}. It introduces a notion used by the formal proof library."
         if kind == "instance":
