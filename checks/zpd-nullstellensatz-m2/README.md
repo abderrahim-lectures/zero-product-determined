@@ -284,3 +284,22 @@ exactly `[propext, Classical.choice, Quot.sound]`, 12 with `[propext]`, 1 with
 the P149 and inherited P143–P147 strict token-scan self-tests. These are finite
 and formal evidence only, not a proof of `TargetMinimalFourExclusion`,
 `PartitionLemma` or `thm:source`.
+
+## P150 root-free color subsums, transported involutions, target-four label geometry, residual descent and terminal-free grids
+
+The subdirectory `p150_checks/` holds the P150 exact certificate checks.
+Dependencies: Python 3 standard library and `sha256sum`. Run from that directory:
+
+```bash
+bash run_checks.sh
+```
+
+It verifies the complete 176-declaration axiom audit (145 with axiom set
+exactly `[propext, Classical.choice, Quot.sound]`, 11 with
+`[propext, Quot.sound]`, 6 with `[propext, Classical.choice]`, 2 with
+`[propext]`, 4 with `[Quot.sound]`, 8 axiom-free, 0 `sorryAx`, 0 Lean errors),
+runs the canonical finite target-four geometry check (3 third profiles, 54 A/C
+split-two five-sets, 0 saturated survivors), and runs the P150 and inherited
+P143–P149 strict token-scan self-tests. These are finite and formal evidence
+only, not a proof of `TargetMinimalFourExclusion`, `PartitionLemma` or
+`thm:source`.

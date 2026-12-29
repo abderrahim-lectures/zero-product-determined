@@ -1,0 +1,546 @@
+import Research.Zpd.PaperNullstellensatzM2PairedNearHalfGap
+import Research.Zpd.PaperNullstellensatzM2TargetFourThirdGeometry
+import Research.Zpd.PaperNullstellensatzM2TargetFourFiveScalar
+import Research.Zpd.PaperNullstellensatzM2BalancedZeroTotalDescent
+import Research.Zpd.PaperNullstellensatzM2CommonCoverSecondTargetFour
+import Research.Zpd.PaperNullstellensatzM2Q6RootFreeColorSubsums
+import Research.Zpd.PaperNullstellensatzM2Q6TransportedInvolution
+import Research.Zpd.PaperNullstellensatzM2TerminalFreeResidual
+
+/- Exact audit of every explicit P150 declaration. -/
+
+/- PaperNullstellensatzM2PairedNearHalfGap: 4 declarations. -/
+#check Zpd.PaperM2.PairedNearHalfGap.exists_residualMinimal_sourceMinimal_scalarGap
+#print axioms Zpd.PaperM2.PairedNearHalfGap.exists_residualMinimal_sourceMinimal_scalarGap
+
+#check Zpd.PaperM2.PairedNearHalfGap.exists_lower_nearHalf_scalarGap
+#print axioms Zpd.PaperM2.PairedNearHalfGap.exists_lower_nearHalf_scalarGap
+
+#check Zpd.PaperM2.PairedNearHalfGap.exists_topBand_scalarGap_of_minimalDetected_four
+#print axioms Zpd.PaperM2.PairedNearHalfGap.exists_topBand_scalarGap_of_minimalDetected_four
+
+#check Zpd.PaperM2.PairedNearHalfGap.exists_lower_nearHalf_scalarGap_of_not_exists_smul
+#print axioms Zpd.PaperM2.PairedNearHalfGap.exists_lower_nearHalf_scalarGap_of_not_exists_smul
+
+/- PaperNullstellensatzM2TargetFourThirdGeometry: 13 declarations. -/
+#check Zpd.PaperM2.TargetFourThirdGeometry.privateLeft
+#print axioms Zpd.PaperM2.TargetFourThirdGeometry.privateLeft
+
+#check Zpd.PaperM2.TargetFourThirdGeometry.privateRight
+#print axioms Zpd.PaperM2.TargetFourThirdGeometry.privateRight
+
+#check Zpd.PaperM2.TargetFourThirdGeometry.outerRegion
+#print axioms Zpd.PaperM2.TargetFourThirdGeometry.outerRegion
+
+#check Zpd.PaperM2.TargetFourThirdGeometry.ThirdClassProfile
+#print axioms Zpd.PaperM2.TargetFourThirdGeometry.ThirdClassProfile
+
+#check Zpd.PaperM2.TargetFourThirdGeometry.thirdClassCandidateImage
+#print axioms Zpd.PaperM2.TargetFourThirdGeometry.thirdClassCandidateImage
+
+#check Zpd.PaperM2.TargetFourThirdGeometry.card_outerRegion
+#print axioms Zpd.PaperM2.TargetFourThirdGeometry.card_outerRegion
+
+#check Zpd.PaperM2.TargetFourThirdGeometry.exists_outer_erase_of_thirdClassProfile
+#print axioms Zpd.PaperM2.TargetFourThirdGeometry.exists_outer_erase_of_thirdClassProfile
+
+#check Zpd.PaperM2.TargetFourThirdGeometry.mem_thirdClassCandidateImage_of_profile
+#print axioms Zpd.PaperM2.TargetFourThirdGeometry.mem_thirdClassCandidateImage_of_profile
+
+#check Zpd.PaperM2.TargetFourThirdGeometry.card_le_three_of_thirdClassProfile
+#print axioms Zpd.PaperM2.TargetFourThirdGeometry.card_le_three_of_thirdClassProfile
+
+#check Zpd.PaperM2.TargetFourThirdGeometry.thirdScalarFourSets
+#print axioms Zpd.PaperM2.TargetFourThirdGeometry.thirdScalarFourSets
+
+#check Zpd.PaperM2.TargetFourThirdGeometry.thirdClassProfile_of_mem_thirdScalarFourSets
+#print axioms Zpd.PaperM2.TargetFourThirdGeometry.thirdClassProfile_of_mem_thirdScalarFourSets
+
+#check Zpd.PaperM2.TargetFourThirdGeometry.card_thirdScalarFourSets_le_three_of_selfDual
+#print axioms Zpd.PaperM2.TargetFourThirdGeometry.card_thirdScalarFourSets_le_three_of_selfDual
+
+#check Zpd.PaperM2.TargetFourThirdGeometry.exists_thirdScalar_card_bound_of_target_minimalDetected_four
+#print axioms Zpd.PaperM2.TargetFourThirdGeometry.exists_thirdScalar_card_bound_of_target_minimalDetected_four
+
+/- PaperNullstellensatzM2TargetFourFiveScalar: 12 declarations. -/
+#check Zpd.PaperM2.TargetFourFiveScalar.TargetFourGeometry
+#print axioms Zpd.PaperM2.TargetFourFiveScalar.TargetFourGeometry
+
+#check Zpd.PaperM2.TargetFourFiveScalar.ThirdProfile
+#print axioms Zpd.PaperM2.TargetFourFiveScalar.ThirdProfile
+
+#check Zpd.PaperM2.TargetFourFiveScalar.decidableTargetFourGeometry
+#print axioms Zpd.PaperM2.TargetFourFiveScalar.decidableTargetFourGeometry
+
+#check Zpd.PaperM2.TargetFourFiveScalar.decidableThirdProfile
+#print axioms Zpd.PaperM2.TargetFourFiveScalar.decidableThirdProfile
+
+#check Zpd.PaperM2.TargetFourFiveScalar.thirdProfile_private_data
+#print axioms Zpd.PaperM2.TargetFourFiveScalar.thirdProfile_private_data
+
+#check Zpd.PaperM2.TargetFourFiveScalar.thirdProfile_normal_form
+#print axioms Zpd.PaperM2.TargetFourFiveScalar.thirdProfile_normal_form
+
+#check Zpd.PaperM2.TargetFourFiveScalar.indicator_sum_eq_two_of_three_distinct_two_subsets
+#print axioms Zpd.PaperM2.TargetFourFiveScalar.indicator_sum_eq_two_of_three_distinct_two_subsets
+
+#check Zpd.PaperM2.TargetFourFiveScalar.thirdProfile_three_indicator_sum
+#print axioms Zpd.PaperM2.TargetFourFiveScalar.thirdProfile_three_indicator_sum
+
+#check Zpd.PaperM2.TargetFourFiveScalar.card_inter_sum_of_three_thirdProfiles
+#print axioms Zpd.PaperM2.TargetFourFiveScalar.card_inter_sum_of_three_thirdProfiles
+
+#check Zpd.PaperM2.TargetFourFiveScalar.not_fifthProfile_of_three_thirdProfiles
+#print axioms Zpd.PaperM2.TargetFourFiveScalar.not_fifthProfile_of_three_thirdProfiles
+
+#check Zpd.PaperM2.TargetFourFiveScalar.canonical_saturated_third_geometry
+#print axioms Zpd.PaperM2.TargetFourFiveScalar.canonical_saturated_third_geometry
+
+#check Zpd.PaperM2.TargetFourFiveScalar.exists_three_scalar_bound_on_minimal_five
+#print axioms Zpd.PaperM2.TargetFourFiveScalar.exists_three_scalar_bound_on_minimal_five
+
+/- PaperNullstellensatzM2BalancedZeroTotalDescent: 4 declarations. -/
+#check Zpd.PaperM2.BalancedZeroTotalDescent.exists_isolates_residual_eq_zero_of_minimalDetected_balanced
+#print axioms Zpd.PaperM2.BalancedZeroTotalDescent.exists_isolates_residual_eq_zero_of_minimalDetected_balanced
+
+#check Zpd.PaperM2.BalancedZeroTotalDescent.wordSupport_residual_ssubset_of_minimalDetected_balanced
+#print axioms Zpd.PaperM2.BalancedZeroTotalDescent.wordSupport_residual_ssubset_of_minimalDetected_balanced
+
+#check Zpd.PaperM2.BalancedZeroTotalDescent.exists_zeroTotal_residual_descent_of_minimalDetected_balanced
+#print axioms Zpd.PaperM2.BalancedZeroTotalDescent.exists_zeroTotal_residual_descent_of_minimalDetected_balanced
+
+#check Zpd.PaperM2.BalancedZeroTotalDescent.exists_zeroTotal_residual_descent_of_nondegenerate_balanced
+#print axioms Zpd.PaperM2.BalancedZeroTotalDescent.exists_zeroTotal_residual_descent_of_nondegenerate_balanced
+
+/- PaperNullstellensatzM2CommonCoverSecondTargetFour: 4 declarations. -/
+#check Zpd.PaperM2.CommonCoverSecondTargetFour.not_detected_of_partSum_eq_zero
+#print axioms Zpd.PaperM2.CommonCoverSecondTargetFour.not_detected_of_partSum_eq_zero
+
+#check Zpd.PaperM2.CommonCoverSecondTargetFour.partSum_evalList_eq_zero_of_commonMatchingClass_of_not_pairCover
+#print axioms Zpd.PaperM2.CommonCoverSecondTargetFour.partSum_evalList_eq_zero_of_commonMatchingClass_of_not_pairCover
+
+#check Zpd.PaperM2.CommonCoverSecondTargetFour.not_detected_evalList_of_commonMatchingClass_of_not_pairCover
+#print axioms Zpd.PaperM2.CommonCoverSecondTargetFour.not_detected_evalList_of_commonMatchingClass_of_not_pairCover
+
+#check Zpd.PaperM2.CommonCoverSecondTargetFour.exists_second_targetMinimal_four_of_twoMatchingClasses
+#print axioms Zpd.PaperM2.CommonCoverSecondTargetFour.exists_second_targetMinimal_four_of_twoMatchingClasses
+
+/- PaperNullstellensatzM2Q6RootFreeColorSubsums: 11 declarations. -/
+#check Zpd.PaperM2.Q6RootFreeColorSubsums.blockColorSubsum
+#print axioms Zpd.PaperM2.Q6RootFreeColorSubsums.blockColorSubsum
+
+#check Zpd.PaperM2.Q6RootFreeColorSubsums.partSum_eq_two_blockColorSubsums_of_rootFree
+#print axioms Zpd.PaperM2.Q6RootFreeColorSubsums.partSum_eq_two_blockColorSubsums_of_rootFree
+
+#check Zpd.PaperM2.Q6RootFreeColorSubsums.partSum_residual_eq_two_blockColorSubsums_of_rootFree
+#print axioms Zpd.PaperM2.Q6RootFreeColorSubsums.partSum_residual_eq_two_blockColorSubsums_of_rootFree
+
+#check Zpd.PaperM2.Q6RootFreeColorSubsums.blockColorSubsums_ne_zero_of_rootFree
+#print axioms Zpd.PaperM2.Q6RootFreeColorSubsums.blockColorSubsums_ne_zero_of_rootFree
+
+#check Zpd.PaperM2.Q6RootFreeColorSubsums.runCoverBound_eq_seven_of_standard_indices
+#print axioms Zpd.PaperM2.Q6RootFreeColorSubsums.runCoverBound_eq_seven_of_standard_indices
+
+#check Zpd.PaperM2.Q6RootFreeColorSubsums.eq_one_of_mem_blockSubgroup_of_isolates
+#print axioms Zpd.PaperM2.Q6RootFreeColorSubsums.eq_one_of_mem_blockSubgroup_of_isolates
+
+#check Zpd.PaperM2.Q6RootFreeColorSubsums.transportedColorSubsum_eq_of_isolates
+#print axioms Zpd.PaperM2.Q6RootFreeColorSubsums.transportedColorSubsum_eq_of_isolates
+
+#check Zpd.PaperM2.Q6RootFreeColorSubsums.transportedColorSubsums_of_otherColorVList
+#print axioms Zpd.PaperM2.Q6RootFreeColorSubsums.transportedColorSubsums_of_otherColorVList
+
+#check Zpd.PaperM2.Q6RootFreeColorSubsums.transportedColorSubsums_of_otherColorRList
+#print axioms Zpd.PaperM2.Q6RootFreeColorSubsums.transportedColorSubsums_of_otherColorRList
+
+#check Zpd.PaperM2.Q6RootFreeColorSubsums.blockColorSubsums_ne_zero_of_rootFree_block_qSix
+#print axioms Zpd.PaperM2.Q6RootFreeColorSubsums.blockColorSubsums_ne_zero_of_rootFree_block_qSix
+
+#check Zpd.PaperM2.Q6RootFreeColorSubsums.exists_paired_oneColor_doubleCosets_of_rootFree_block_qSix
+#print axioms Zpd.PaperM2.Q6RootFreeColorSubsums.exists_paired_oneColor_doubleCosets_of_rootFree_block_qSix
+
+/- PaperNullstellensatzM2Q6TransportedInvolution: 51 declarations. -/
+#check Zpd.PaperM2.Q6TransportedInvolution.patternAt
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.patternAt
+
+#check Zpd.PaperM2.Q6TransportedInvolution.rootPositions
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.rootPositions
+
+#check Zpd.PaperM2.Q6TransportedInvolution.firstMate
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.firstMate
+
+#check Zpd.PaperM2.Q6TransportedInvolution.secondMate
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.secondMate
+
+#check Zpd.PaperM2.Q6TransportedInvolution.thirdMate
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.thirdMate
+
+#check Zpd.PaperM2.Q6TransportedInvolution.fourthMate
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.fourthMate
+
+#check Zpd.PaperM2.Q6TransportedInvolution.otherColorPositionInvolution
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.otherColorPositionInvolution
+
+#check Zpd.PaperM2.Q6TransportedInvolution.otherColorPositionInvolution_spec
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.otherColorPositionInvolution_spec
+
+#check Zpd.PaperM2.Q6TransportedInvolution.otherColorPositionInvolution_sameBlock
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.otherColorPositionInvolution_sameBlock
+
+#check Zpd.PaperM2.Q6TransportedInvolution.patternAt_eq_of_ofFn_eq
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.patternAt_eq_of_ofFn_eq
+
+#check Zpd.PaperM2.Q6TransportedInvolution.rootImage_eq_rootPositions
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.rootImage_eq_rootPositions
+
+#check Zpd.PaperM2.Q6TransportedInvolution.sameBlock_otherColorPositionInvolution
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.sameBlock_otherColorPositionInvolution
+
+#check Zpd.PaperM2.Q6TransportedInvolution.color_otherColorPositionInvolution
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.color_otherColorPositionInvolution
+
+#check Zpd.PaperM2.Q6TransportedInvolution.otherColorPositionInvolution_involutive
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.otherColorPositionInvolution_involutive
+
+#check Zpd.PaperM2.Q6TransportedInvolution.transportedBlockInvolution
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.transportedBlockInvolution
+
+#check Zpd.PaperM2.Q6TransportedInvolution.color_transportedBlockInvolution
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.color_transportedBlockInvolution
+
+#check Zpd.PaperM2.Q6TransportedInvolution.transportedBlockInvolution_involutive
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.transportedBlockInvolution_involutive
+
+#check Zpd.PaperM2.Q6TransportedInvolution.sameBlock_transportedBlockInvolution
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.sameBlock_transportedBlockInvolution
+
+#check Zpd.PaperM2.Q6TransportedInvolution.colorWord_transportedBlockInvolution
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.colorWord_transportedBlockInvolution
+
+#check Zpd.PaperM2.Q6TransportedInvolution.not_evenColorGapsList_rootGapNormalList
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.not_evenColorGapsList_rootGapNormalList
+
+#check Zpd.PaperM2.Q6TransportedInvolution.otherColorRList_map_swapVR_of_otherColorVList
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.otherColorRList_map_swapVR_of_otherColorVList
+
+#check Zpd.PaperM2.Q6TransportedInvolution.ratioR_of_otherColorRList_qSix
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.ratioR_of_otherColorRList_qSix
+
+#check Zpd.PaperM2.Q6TransportedInvolution.ratioV_of_otherColorVList_qSix
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.ratioV_of_otherColorVList_qSix
+
+#check Zpd.PaperM2.Q6TransportedInvolution.otherColorRList_transportedBlockInvolution
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.otherColorRList_transportedBlockInvolution
+
+#check Zpd.PaperM2.Q6TransportedInvolution.otherColorVList_transportedBlockInvolution
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.otherColorVList_transportedBlockInvolution
+
+#check Zpd.PaperM2.Q6TransportedInvolution.sum_block_eq_sum_transportedBlockInvolution
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.sum_block_eq_sum_transportedBlockInvolution
+
+#check Zpd.PaperM2.Q6TransportedInvolution.ratioTerm
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.ratioTerm
+
+#check Zpd.PaperM2.Q6TransportedInvolution.blockRatioSum
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.blockRatioSum
+
+#check Zpd.PaperM2.Q6TransportedInvolution.coeff_eq_two_ratioTerms_of_rootFree
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.coeff_eq_two_ratioTerms_of_rootFree
+
+#check Zpd.PaperM2.Q6TransportedInvolution.partSum_eq_two_blockRatioSums_of_rootFree
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.partSum_eq_two_blockRatioSums_of_rootFree
+
+#check Zpd.PaperM2.Q6TransportedInvolution.blockRatioSum_eq_of_transportedInvolution
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.blockRatioSum_eq_of_transportedInvolution
+
+#check Zpd.PaperM2.Q6TransportedInvolution.scalar_sum_eq_two_root_of_symm_transportedInvolution_qSix
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.scalar_sum_eq_two_root_of_symm_transportedInvolution_qSix
+
+#check Zpd.PaperM2.Q6TransportedInvolution.partSum_eq_pair_of_support
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.partSum_eq_pair_of_support
+
+#check Zpd.PaperM2.Q6TransportedInvolution.obstructionT
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.obstructionT
+
+#check Zpd.PaperM2.Q6TransportedInvolution.obstructionV
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.obstructionV
+
+#check Zpd.PaperM2.Q6TransportedInvolution.obstructionPattern
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.obstructionPattern
+
+#check Zpd.PaperM2.Q6TransportedInvolution.obstructionXi
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.obstructionXi
+
+#check Zpd.PaperM2.Q6TransportedInvolution.obstructionPattern_mem
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.obstructionPattern_mem
+
+#check Zpd.PaperM2.Q6TransportedInvolution.obstruction_sameBlock
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.obstruction_sameBlock
+
+#check Zpd.PaperM2.Q6TransportedInvolution.obstructionXi_ne_one
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.obstructionXi_ne_one
+
+#check Zpd.PaperM2.Q6TransportedInvolution.obstruction_colorWord_one
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.obstruction_colorWord_one
+
+#check Zpd.PaperM2.Q6TransportedInvolution.obstruction_colorWord_xi
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.obstruction_colorWord_xi
+
+#check Zpd.PaperM2.Q6TransportedInvolution.obstructionAlpha
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.obstructionAlpha
+
+#check Zpd.PaperM2.Q6TransportedInvolution.obstructionBeta
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.obstructionBeta
+
+#check Zpd.PaperM2.Q6TransportedInvolution.obstructionAlpha_support
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.obstructionAlpha_support
+
+#check Zpd.PaperM2.Q6TransportedInvolution.obstructionBeta_support
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.obstructionBeta_support
+
+#check Zpd.PaperM2.Q6TransportedInvolution.partSum_obstructionAlpha
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.partSum_obstructionAlpha
+
+#check Zpd.PaperM2.Q6TransportedInvolution.partSum_obstructionBeta
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.partSum_obstructionBeta
+
+#check Zpd.PaperM2.Q6TransportedInvolution.residual_obstruction_one
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.residual_obstruction_one
+
+#check Zpd.PaperM2.Q6TransportedInvolution.residual_obstruction_xi
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.residual_obstruction_xi
+
+#check Zpd.PaperM2.Q6TransportedInvolution.twoWord_qSix_cancellation_obstruction
+#print axioms Zpd.PaperM2.Q6TransportedInvolution.twoWord_qSix_cancellation_obstruction
+
+/- PaperNullstellensatzM2TerminalFreeResidual: 77 declarations. -/
+#check Zpd.PaperM2.TerminalFreeResidual.TerminalFreeEdges
+#print axioms Zpd.PaperM2.TerminalFreeResidual.TerminalFreeEdges
+
+#check Zpd.PaperM2.TerminalFreeResidual.OrientedPairedBase
+#print axioms Zpd.PaperM2.TerminalFreeResidual.OrientedPairedBase
+
+#check Zpd.PaperM2.TerminalFreeResidual.orientedPairedBase_symm
+#print axioms Zpd.PaperM2.TerminalFreeResidual.orientedPairedBase_symm
+
+#check Zpd.PaperM2.TerminalFreeResidual.orientedPairedBase_trans
+#print axioms Zpd.PaperM2.TerminalFreeResidual.orientedPairedBase_trans
+
+#check Zpd.PaperM2.TerminalFreeResidual.cubePairs_eq_of_orientedPairedBase
+#print axioms Zpd.PaperM2.TerminalFreeResidual.cubePairs_eq_of_orientedPairedBase
+
+#check Zpd.PaperM2.TerminalFreeResidual.PairedOnly
+#print axioms Zpd.PaperM2.TerminalFreeResidual.PairedOnly
+
+#check Zpd.PaperM2.TerminalFreeResidual.cubeVec_apply_flipWord
+#print axioms Zpd.PaperM2.TerminalFreeResidual.cubeVec_apply_flipWord
+
+#check Zpd.PaperM2.TerminalFreeResidual.exists_support_transport_of_orientedPairedBase
+#print axioms Zpd.PaperM2.TerminalFreeResidual.exists_support_transport_of_orientedPairedBase
+
+#check Zpd.PaperM2.TerminalFreeResidual.pairedAt_of_support
+#print axioms Zpd.PaperM2.TerminalFreeResidual.pairedAt_of_support
+
+#check Zpd.PaperM2.TerminalFreeResidual.pairedAt_of_endpoint_eq
+#print axioms Zpd.PaperM2.TerminalFreeResidual.pairedAt_of_endpoint_eq
+
+#check Zpd.PaperM2.TerminalFreeResidual.symm_eq_of_pairedAt_of_endpoint_eq
+#print axioms Zpd.PaperM2.TerminalFreeResidual.symm_eq_of_pairedAt_of_endpoint_eq
+
+#check Zpd.PaperM2.TerminalFreeResidual.symm_outside_of_not_pairedAt
+#print axioms Zpd.PaperM2.TerminalFreeResidual.symm_outside_of_not_pairedAt
+
+#check Zpd.PaperM2.TerminalFreeResidual.paired_lt_free_of_support
+#print axioms Zpd.PaperM2.TerminalFreeResidual.paired_lt_free_of_support
+
+#check Zpd.PaperM2.TerminalFreeResidual.pairedAt_iff_of_oriented_base
+#print axioms Zpd.PaperM2.TerminalFreeResidual.pairedAt_iff_of_oriented_base
+
+#check Zpd.PaperM2.TerminalFreeResidual.sameBlock_of_support_transport_of_terminalFreeEdges
+#print axioms Zpd.PaperM2.TerminalFreeResidual.sameBlock_of_support_transport_of_terminalFreeEdges
+
+#check Zpd.PaperM2.TerminalFreeResidual.edgeCover_of_oriented_base
+#print axioms Zpd.PaperM2.TerminalFreeResidual.edgeCover_of_oriented_base
+
+#check Zpd.PaperM2.TerminalFreeResidual.partSum_eq_of_ne_zero_of_orientedPairedBase_of_terminalFreeEdges
+#print axioms Zpd.PaperM2.TerminalFreeResidual.partSum_eq_of_ne_zero_of_orientedPairedBase_of_terminalFreeEdges
+
+#check Zpd.PaperM2.TerminalFreeResidual.partSum_eq_of_orientedPairedBase_of_terminalFreeEdges
+#print axioms Zpd.PaperM2.TerminalFreeResidual.partSum_eq_of_orientedPairedBase_of_terminalFreeEdges
+
+#check Zpd.PaperM2.TerminalFreeResidual.TerminalFreeFourGeometry
+#print axioms Zpd.PaperM2.TerminalFreeResidual.TerminalFreeFourGeometry
+
+#check Zpd.PaperM2.TerminalFreeResidual.partSum_fourCube_eq_coefficientSum_mul_of_terminalFreeGeometry
+#print axioms Zpd.PaperM2.TerminalFreeResidual.partSum_fourCube_eq_coefficientSum_mul_of_terminalFreeGeometry
+
+#check Zpd.PaperM2.TerminalFreeResidual.partSum_fourCube_eq_zero_of_pairedOnly_of_coefficientSum_eq_zero
+#print axioms Zpd.PaperM2.TerminalFreeResidual.partSum_fourCube_eq_zero_of_pairedOnly_of_coefficientSum_eq_zero
+
+#check Zpd.PaperM2.TerminalFreeResidual.exists_free_of_detected_fourCube_of_terminalFreeGeometry
+#print axioms Zpd.PaperM2.TerminalFreeResidual.exists_free_of_detected_fourCube_of_terminalFreeGeometry
+
+#check Zpd.PaperM2.TerminalFreeResidual.exists_pairedOnly_cover_three
+#print axioms Zpd.PaperM2.TerminalFreeResidual.exists_pairedOnly_cover_three
+
+#check Zpd.PaperM2.TerminalFreeResidual.coefficientSum_eq_zero_iff_not_detected_pairedOnly
+#print axioms Zpd.PaperM2.TerminalFreeResidual.coefficientSum_eq_zero_iff_not_detected_pairedOnly
+
+#check Zpd.PaperM2.TerminalFreeResidual.coefficientSum_eq_zero_of_higherDetected_of_terminalFreeGeometry
+#print axioms Zpd.PaperM2.TerminalFreeResidual.coefficientSum_eq_zero_of_higherDetected_of_terminalFreeGeometry
+
+#check Zpd.PaperM2.TerminalFreeResidual.pairedOnly_of_minimum_cover
+#print axioms Zpd.PaperM2.TerminalFreeResidual.pairedOnly_of_minimum_cover
+
+#check Zpd.PaperM2.TerminalFreeResidual.higherDetected_of_coefficientSum_eq_zero_of_terminalFreeGeometry
+#print axioms Zpd.PaperM2.TerminalFreeResidual.higherDetected_of_coefficientSum_eq_zero_of_terminalFreeGeometry
+
+#check Zpd.PaperM2.TerminalFreeResidual.higherDetected_iff_coefficientSum_eq_zero_of_terminalFreeGeometry
+#print axioms Zpd.PaperM2.TerminalFreeResidual.higherDetected_iff_coefficientSum_eq_zero_of_terminalFreeGeometry
+
+#check Zpd.PaperM2.TerminalFreeResidual.posImage_eq_of_paired_of_orientedPairedBase
+#print axioms Zpd.PaperM2.TerminalFreeResidual.posImage_eq_of_paired_of_orientedPairedBase
+
+#check Zpd.PaperM2.TerminalFreeResidual.retainedImageDiscrepancy_iff_free_base_move_of_orientedPairedBase
+#print axioms Zpd.PaperM2.TerminalFreeResidual.retainedImageDiscrepancy_iff_free_base_move_of_orientedPairedBase
+
+#check Zpd.PaperM2.TerminalFreeResidual.FourCubeFreePivot
+#print axioms Zpd.PaperM2.TerminalFreeResidual.FourCubeFreePivot
+
+#check Zpd.PaperM2.TerminalFreeResidual.detected_fourCube_of_freePivot_of_terminalFreeGeometry
+#print axioms Zpd.PaperM2.TerminalFreeResidual.detected_fourCube_of_freePivot_of_terminalFreeGeometry
+
+#check Zpd.PaperM2.TerminalFreeResidual.pairCover_of_detected_fourCube_of_terminalFreeGeometry
+#print axioms Zpd.PaperM2.TerminalFreeResidual.pairCover_of_detected_fourCube_of_terminalFreeGeometry
+
+#check Zpd.PaperM2.TerminalFreeResidual.middleConnected_fourCube_of_coverDependentFreePivot
+#print axioms Zpd.PaperM2.TerminalFreeResidual.middleConnected_fourCube_of_coverDependentFreePivot
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveEdge0
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveEdge0
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveEdge1
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveEdge1
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveEdge2
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveEdge2
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveEdges
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveEdges
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveEdges_disjoint
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveEdges_disjoint
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveBase0
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveBase0
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveBase1
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveBase1
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveBase2
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveBase2
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveBase3
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveBase3
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveCube
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveCube
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveC0
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveC0
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveC1
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveC1
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveC2
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveC2
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveC3
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveC3
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFivePairs
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFivePairs
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFive_six_le_of_outside
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFive_six_le_of_outside
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveEdges_terminalFree
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveEdges_terminalFree
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveGeometry
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveGeometry
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveCoefficientSum
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveCoefficientSum
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveHigherDetected
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveHigherDetected
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveBase0_free_seven
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveBase0_free_seven
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveBase1_free_seven
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveBase1_free_seven
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveBase2_free_seven
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveBase2_free_seven
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveBase3_free_seven
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveBase3_free_seven
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveBase0_free_eight
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveBase0_free_eight
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveBase1_free_eight
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveBase1_free_eight
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFive_posImage_C0_seven
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFive_posImage_C0_seven
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFive_posImage_C1_seven
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFive_posImage_C1_seven
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFive_posImage_C2_seven
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFive_posImage_C2_seven
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFive_posImage_C3_seven
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFive_posImage_C3_seven
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFive_posImage_C0_eight
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFive_posImage_C0_eight
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFive_posImage_C1_eight
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFive_posImage_C1_eight
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFive_pairwiseDistinctPosImage
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFive_pairwiseDistinctPosImage
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveCommonMatching
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveCommonMatching
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveSharpResidual
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveSharpResidual
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFive_freePivot_C2
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFive_freePivot_C2
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveDetectedSet
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveDetectedSet
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveDetectedSet_card
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveDetectedSet_card
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveDetectedSet_pairCover
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveDetectedSet_pairCover
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveGeometry_C2
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveGeometry_C2
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveDetected
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveDetected
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFiveMiddleConnected
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFiveMiddleConnected
+
+#check Zpd.PaperM2.TerminalFreeResidual.qFive_verified_sharpResidual_package
+#print axioms Zpd.PaperM2.TerminalFreeResidual.qFive_verified_sharpResidual_package

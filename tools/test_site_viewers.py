@@ -231,7 +231,7 @@ class SiteViewersTest(unittest.TestCase):
                 self.assertIn(f'id="{anchor}"', source.read_text(encoding="utf-8"), href)
 
         pages = list((REPO / "docs" / "code").glob("**/*.html"))
-        self.assertEqual(len(pages), 3069)
+        self.assertEqual(len(pages), 3077)
         for path in pages:
             text = path.read_text(encoding="utf-8")
             relative = path.relative_to(REPO / "docs").as_posix()
@@ -286,7 +286,7 @@ class SiteViewersTest(unittest.TestCase):
 
     def test_source_text_is_complete_and_repaired_targets_are_exact(self):
         pages = list((REPO / "docs" / "code" / "source").glob("**/*.html"))
-        self.assertEqual(len(pages), 3049)
+        self.assertEqual(len(pages), 3057)
         for path in pages:
             parser = SourceTextParser()
             text = path.read_text(encoding="utf-8")
@@ -322,7 +322,7 @@ class SiteViewersTest(unittest.TestCase):
 
     def test_every_declaration_has_verified_paper_documentation_or_support_label(self):
         coverage = json.loads((REPO / "docs" / "code" / "coverage.json").read_text(encoding="utf-8"))
-        self.assertEqual(coverage, {"declarations": 36848, "paper_items": 500, "supporting": 36348})
+        self.assertEqual(coverage, {"declarations": 37024, "paper_items": 500, "supporting": 36524})
         totals = {"declarations": 0, "paper_items": 0, "supporting": 0}
         note_count = 0
         for path in (REPO / "docs" / "code" / "source").glob("**/*.html"):
