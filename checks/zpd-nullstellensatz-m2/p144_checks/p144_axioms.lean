@@ -1,0 +1,526 @@
+import Research.Zpd.PaperNullstellensatzM2Q6ResidualDetection
+import Research.Zpd.PaperNullstellensatzM2DoubleCosetCertificate
+import Research.Zpd.PaperNullstellensatzM2ThreeCycleJoin
+import Research.Zpd.PaperNullstellensatzM2Q6TwoWayNormalization
+import Research.Zpd.PaperNullstellensatzM2GenericNondegenerate
+import Research.Zpd.PaperNullstellensatzM2ThreeCubeHigher
+import Research.Zpd.PaperNullstellensatzM2FourCubeTemplateCheck
+import Research.Zpd.PaperNullstellensatzM2FourCubeTemplateBound
+import Research.Zpd.PaperNullstellensatzM2FourCubeEndpointTemplates
+import Research.Zpd.PaperNullstellensatzM2FourCubeCoverCounting
+import Research.Zpd.PaperNullstellensatzM2FourCubePairMatchingTransport
+import Research.Zpd.PaperNullstellensatzM2FourCubeGeometry
+import Research.Zpd.PaperNullstellensatzM2MinimumTransversal
+
+/- Exact audit of every explicit P144 declaration. -/
+
+/- PaperNullstellensatzM2Q6ResidualDetection: 3 declarations. -/
+#check Zpd.PaperM2.Q6ResidualDetection.minimalDetected_residual_of_tripartite_qSix
+#print axioms Zpd.PaperM2.Q6ResidualDetection.minimalDetected_residual_of_tripartite_qSix
+
+#check Zpd.PaperM2.Q6ResidualDetection.detected_residual_iff_of_tripartite_qSix
+#print axioms Zpd.PaperM2.Q6ResidualDetection.detected_residual_iff_of_tripartite_qSix
+
+#check Zpd.PaperM2.Q6ResidualDetection.exists_smul_or_tripartite_residualDetection_qSix
+#print axioms Zpd.PaperM2.Q6ResidualDetection.exists_smul_or_tripartite_residualDetection_qSix
+
+/- PaperNullstellensatzM2DoubleCosetCertificate: 11 declarations. -/
+#check Zpd.PaperM2.DoubleCosetCertificate.blockWords_eq_of_sameBlock
+#print axioms Zpd.PaperM2.DoubleCosetCertificate.blockWords_eq_of_sameBlock
+
+#check Zpd.PaperM2.DoubleCosetCertificate.blockSubgroup_eq_of_sameBlock
+#print axioms Zpd.PaperM2.DoubleCosetCertificate.blockSubgroup_eq_of_sameBlock
+
+#check Zpd.PaperM2.DoubleCosetCertificate.blockSymmetrizer_eq_of_sameBlock
+#print axioms Zpd.PaperM2.DoubleCosetCertificate.blockSymmetrizer_eq_of_sameBlock
+
+#check Zpd.PaperM2.DoubleCosetCertificate.coeff_mul_blockSymmetrizer_at_element
+#print axioms Zpd.PaperM2.DoubleCosetCertificate.coeff_mul_blockSymmetrizer_at_element
+
+#check Zpd.PaperM2.DoubleCosetCertificate.coeff_mul_blockSymmetrizer_at
+#print axioms Zpd.PaperM2.DoubleCosetCertificate.coeff_mul_blockSymmetrizer_at
+
+#check Zpd.PaperM2.DoubleCosetCertificate.coeff_mul_blockSymmetrizer_at_of_sameBlock
+#print axioms Zpd.PaperM2.DoubleCosetCertificate.coeff_mul_blockSymmetrizer_at_of_sameBlock
+
+#check Zpd.PaperM2.DoubleCosetCertificate.coeff_mul_blockSymmetrizer_mul_blockSymmetrizer_at
+#print axioms Zpd.PaperM2.DoubleCosetCertificate.coeff_mul_blockSymmetrizer_mul_blockSymmetrizer_at
+
+#check Zpd.PaperM2.DoubleCosetCertificate.coeff_blockSymmetrizer_mul_blockSymmetrizer
+#print axioms Zpd.PaperM2.DoubleCosetCertificate.coeff_blockSymmetrizer_mul_blockSymmetrizer
+
+#check Zpd.PaperM2.DoubleCosetCertificate.card_representationFiber_pos_iff_mem_doubleCoset
+#print axioms Zpd.PaperM2.DoubleCosetCertificate.card_representationFiber_pos_iff_mem_doubleCoset
+
+#check Zpd.PaperM2.DoubleCosetCertificate.coeff_residual_mul_blockSymmetrizer_mul_blockSymmetrizer_at
+#print axioms Zpd.PaperM2.DoubleCosetCertificate.coeff_residual_mul_blockSymmetrizer_mul_blockSymmetrizer_at
+
+#check Zpd.PaperM2.DoubleCosetCertificate.exists_smul_doubleCoset_coeff_of_partitionProp_of_termCertificate
+#print axioms Zpd.PaperM2.DoubleCosetCertificate.exists_smul_doubleCoset_coeff_of_partitionProp_of_termCertificate
+
+/- PaperNullstellensatzM2ThreeCycleJoin: 33 declarations. -/
+#check Zpd.PaperM2.ThreeCycleJoin.threeCycleTerminal
+#print axioms Zpd.PaperM2.ThreeCycleJoin.threeCycleTerminal
+
+#check Zpd.PaperM2.ThreeCycleJoin.threeCycleTerminal_lt_of_sourceRange
+#print axioms Zpd.PaperM2.ThreeCycleJoin.threeCycleTerminal_lt_of_sourceRange
+
+#check Zpd.PaperM2.ThreeCycleJoin.twoCycle_sourceRange_of_threeCycle
+#print axioms Zpd.PaperM2.ThreeCycleJoin.twoCycle_sourceRange_of_threeCycle
+
+#check Zpd.PaperM2.ThreeCycleJoin.thirdVertex
+#print axioms Zpd.PaperM2.ThreeCycleJoin.thirdVertex
+
+#check Zpd.PaperM2.ThreeCycleJoin.thirdEntry
+#print axioms Zpd.PaperM2.ThreeCycleJoin.thirdEntry
+
+#check Zpd.PaperM2.ThreeCycleJoin.threeCycleTuple
+#print axioms Zpd.PaperM2.ThreeCycleJoin.threeCycleTuple
+
+#check Zpd.PaperM2.ThreeCycleJoin.standardThreeCycleTuple
+#print axioms Zpd.PaperM2.ThreeCycleJoin.standardThreeCycleTuple
+
+#check Zpd.PaperM2.ThreeCycleJoin.vertex_ne_thirdVertex_of_le
+#print axioms Zpd.PaperM2.ThreeCycleJoin.vertex_ne_thirdVertex_of_le
+
+#check Zpd.PaperM2.ThreeCycleJoin.disjoint_cycleVertices_one_three
+#print axioms Zpd.PaperM2.ThreeCycleJoin.disjoint_cycleVertices_one_three
+
+#check Zpd.PaperM2.ThreeCycleJoin.disjoint_cycleVertices_two_three
+#print axioms Zpd.PaperM2.ThreeCycleJoin.disjoint_cycleVertices_two_three
+
+#check Zpd.PaperM2.ThreeCycleJoin.thirdEntry_notMem_cycleVertices
+#print axioms Zpd.PaperM2.ThreeCycleJoin.thirdEntry_notMem_cycleVertices
+
+#check Zpd.PaperM2.ThreeCycleJoin.rowsWithin_mono
+#print axioms Zpd.PaperM2.ThreeCycleJoin.rowsWithin_mono
+
+#check Zpd.PaperM2.ThreeCycleJoin.portedSingleCycle_rowsWithin_union
+#print axioms Zpd.PaperM2.ThreeCycleJoin.portedSingleCycle_rowsWithin_union
+
+#check Zpd.PaperM2.ThreeCycleJoin.standardTwoCycle_rowsWithin_union
+#print axioms Zpd.PaperM2.ThreeCycleJoin.standardTwoCycle_rowsWithin_union
+
+#check Zpd.PaperM2.ThreeCycleJoin.disjoint_old_union_three
+#print axioms Zpd.PaperM2.ThreeCycleJoin.disjoint_old_union_three
+
+#check Zpd.PaperM2.ThreeCycleJoin.thirdPort_mul_standardTwoCycle_eq_zero
+#print axioms Zpd.PaperM2.ThreeCycleJoin.thirdPort_mul_standardTwoCycle_eq_zero
+
+#check Zpd.PaperM2.ThreeCycleJoin.exists_smul_singleCycle_localProduct
+#print axioms Zpd.PaperM2.ThreeCycleJoin.exists_smul_singleCycle_localProduct
+
+#check Zpd.PaperM2.ThreeCycleJoin.exists_smul_left_mu_ported_localProduct
+#print axioms Zpd.PaperM2.ThreeCycleJoin.exists_smul_left_mu_ported_localProduct
+
+#check Zpd.PaperM2.ThreeCycleJoin.exists_smul_twoCycle_localProduct
+#print axioms Zpd.PaperM2.ThreeCycleJoin.exists_smul_twoCycle_localProduct
+
+#check Zpd.PaperM2.ThreeCycleJoin.exists_aligned_cycles_of_standardThreeCycle_wordEval_ne_zero
+#print axioms Zpd.PaperM2.ThreeCycleJoin.exists_aligned_cycles_of_standardThreeCycle_wordEval_ne_zero
+
+#check Zpd.PaperM2.ThreeCycleJoin.threeCycleFull
+#print axioms Zpd.PaperM2.ThreeCycleJoin.threeCycleFull
+
+#check Zpd.PaperM2.ThreeCycleJoin.threeCycleFull_ne_one
+#print axioms Zpd.PaperM2.ThreeCycleJoin.threeCycleFull_ne_one
+
+#check Zpd.PaperM2.ThreeCycleJoin.eq_zero_of_minimal_scalar_pair_threeCycle_aligned
+#print axioms Zpd.PaperM2.ThreeCycleJoin.eq_zero_of_minimal_scalar_pair_threeCycle_aligned
+
+#check Zpd.PaperM2.ThreeCycleJoin.eq_zero_of_minimal_scalar_pair_standardThreeCycle_word
+#print axioms Zpd.PaperM2.ThreeCycleJoin.eq_zero_of_minimal_scalar_pair_standardThreeCycle_word
+
+#check Zpd.PaperM2.ThreeCycleJoin.wordEvalPm_threeCycle_aligned_identity
+#print axioms Zpd.PaperM2.ThreeCycleJoin.wordEvalPm_threeCycle_aligned_identity
+
+#check Zpd.PaperM2.ThreeCycleJoin.wordEvalPm_threeCycle_aligned_full
+#print axioms Zpd.PaperM2.ThreeCycleJoin.wordEvalPm_threeCycle_aligned_full
+
+#check Zpd.PaperM2.ThreeCycleJoin.evalPm_threeCycle_eq_endpoints
+#print axioms Zpd.PaperM2.ThreeCycleJoin.evalPm_threeCycle_eq_endpoints
+
+#check Zpd.PaperM2.ThreeCycleJoin.lam_eq_of_zeroLocus_threeCycle
+#print axioms Zpd.PaperM2.ThreeCycleJoin.lam_eq_of_zeroLocus_threeCycle
+
+#check Zpd.PaperM2.ThreeCycleJoin.false_of_minimal_scalar_pair_standardThreeCycle_exactDistance
+#print axioms Zpd.PaperM2.ThreeCycleJoin.false_of_minimal_scalar_pair_standardThreeCycle_exactDistance
+
+#check Zpd.PaperM2.ThreeCycleJoin.false_of_minimal_scalar_pair_standardThreeCycle_of_sourceRange
+#print axioms Zpd.PaperM2.ThreeCycleJoin.false_of_minimal_scalar_pair_standardThreeCycle_of_sourceRange
+
+#check Zpd.PaperM2.ThreeCycleJoin.four_four_four_vertex_obstruction
+#print axioms Zpd.PaperM2.ThreeCycleJoin.four_four_four_vertex_obstruction
+
+#check Zpd.PaperM2.ThreeCycleJoin.threeCycleTerminal_lt_of_sourceRange_of_odd
+#print axioms Zpd.PaperM2.ThreeCycleJoin.threeCycleTerminal_lt_of_sourceRange_of_odd
+
+#check Zpd.PaperM2.ThreeCycleJoin.false_of_minimal_scalar_pair_standardThreeCycle_of_sourceRange_of_odd
+#print axioms Zpd.PaperM2.ThreeCycleJoin.false_of_minimal_scalar_pair_standardThreeCycle_of_sourceRange_of_odd
+
+/- PaperNullstellensatzM2Q6TwoWayNormalization: 14 declarations. -/
+#check Zpd.PaperM2.Q6GenericNormalization.blockRatioScalars
+#print axioms Zpd.PaperM2.Q6GenericNormalization.blockRatioScalars
+
+#check Zpd.PaperM2.Q6GenericNormalization.partSum_add_smul_ne_zero_of_notMem_blockRatioScalars
+#print axioms Zpd.PaperM2.Q6GenericNormalization.partSum_add_smul_ne_zero_of_notMem_blockRatioScalars
+
+#check Zpd.PaperM2.Q6GenericNormalization.apply_add_smul_ne_zero_of_notMem_blockRatioScalars
+#print axioms Zpd.PaperM2.Q6GenericNormalization.apply_add_smul_ne_zero_of_notMem_blockRatioScalars
+
+#check Zpd.PaperM2.Q6GenericNormalization.partitionProp_add_smul_right
+#print axioms Zpd.PaperM2.Q6GenericNormalization.partitionProp_add_smul_right
+
+#check Zpd.PaperM2.Q6GenericNormalization.detected_add_smul_iff_of_notMem_blockRatioScalars
+#print axioms Zpd.PaperM2.Q6GenericNormalization.detected_add_smul_iff_of_notMem_blockRatioScalars
+
+#check Zpd.PaperM2.Q6GenericNormalization.partitionProp_reverse_of_notMem_blockRatioScalars
+#print axioms Zpd.PaperM2.Q6GenericNormalization.partitionProp_reverse_of_notMem_blockRatioScalars
+
+#check Zpd.PaperM2.Q6GenericNormalization.wordSupport_add_smul_eq_of_notMem_blockRatioScalars
+#print axioms Zpd.PaperM2.Q6GenericNormalization.wordSupport_add_smul_eq_of_notMem_blockRatioScalars
+
+#check Zpd.PaperM2.Q6GenericNormalization.not_exists_smul_add_smul_right
+#print axioms Zpd.PaperM2.Q6GenericNormalization.not_exists_smul_add_smul_right
+
+#check Zpd.PaperM2.Q6GenericNormalization.exists_twoWay_normalization
+#print axioms Zpd.PaperM2.Q6GenericNormalization.exists_twoWay_normalization
+
+#check Zpd.PaperM2.Q6GenericNormalization.exists_twoWay_uniform_four_qSix
+#print axioms Zpd.PaperM2.Q6GenericNormalization.exists_twoWay_uniform_four_qSix
+
+#check Zpd.PaperM2.Q6GenericNormalization.TwoWayDisjointUniformFourDepthFourPartitionProperty
+#print axioms Zpd.PaperM2.Q6GenericNormalization.TwoWayDisjointUniformFourDepthFourPartitionProperty
+
+#check Zpd.PaperM2.Q6GenericNormalization.disjointUniformFour_of_twoWay_qSix
+#print axioms Zpd.PaperM2.Q6GenericNormalization.disjointUniformFour_of_twoWay_qSix
+
+#check Zpd.PaperM2.Q6GenericNormalization.depthFourPartitionProperty_six_iff_higher_and_twoWay
+#print axioms Zpd.PaperM2.Q6GenericNormalization.depthFourPartitionProperty_six_iff_higher_and_twoWay
+
+#check Zpd.PaperM2.Q6GenericNormalization.depthFourPartitionProperty_six_of_infiniteFields
+#print axioms Zpd.PaperM2.Q6GenericNormalization.depthFourPartitionProperty_six_of_infiniteFields
+
+/- PaperNullstellensatzM2GenericNondegenerate: 22 declarations. -/
+#check Zpd.PaperM2.GenericNondegenerate.NondegeneratePartitionPair
+#print axioms Zpd.PaperM2.GenericNondegenerate.NondegeneratePartitionPair
+
+#check Zpd.PaperM2.GenericNondegenerate.detected_iff_of_nondegeneratePartitionPair
+#print axioms Zpd.PaperM2.GenericNondegenerate.detected_iff_of_nondegeneratePartitionPair
+
+#check Zpd.PaperM2.GenericNondegenerate.nondegeneratePartitionPair_symm
+#print axioms Zpd.PaperM2.GenericNondegenerate.nondegeneratePartitionPair_symm
+
+#check Zpd.PaperM2.GenericNondegenerate.minimalDetected_iff_of_nondegeneratePartitionPair
+#print axioms Zpd.PaperM2.GenericNondegenerate.minimalDetected_iff_of_nondegeneratePartitionPair
+
+#check Zpd.PaperM2.GenericNondegenerate.minimalDetected_iff_of_nondegeneratePartitionPair_source
+#print axioms Zpd.PaperM2.GenericNondegenerate.minimalDetected_iff_of_nondegeneratePartitionPair_source
+
+#check Zpd.PaperM2.GenericNondegenerate.lowMarginKernel_iff_of_nondegeneratePartitionPair
+#print axioms Zpd.PaperM2.GenericNondegenerate.lowMarginKernel_iff_of_nondegeneratePartitionPair
+
+#check Zpd.PaperM2.GenericNondegenerate.apply_ne_zero_iff_of_nondegeneratePartitionPair_source
+#print axioms Zpd.PaperM2.GenericNondegenerate.apply_ne_zero_iff_of_nondegeneratePartitionPair_source
+
+#check Zpd.PaperM2.GenericNondegenerate.wordSupport_eq_of_nondegeneratePartitionPair_source
+#print axioms Zpd.PaperM2.GenericNondegenerate.wordSupport_eq_of_nondegeneratePartitionPair_source
+
+#check Zpd.PaperM2.GenericNondegenerate.zero_notMem_ratioColors_of_nondegeneratePartitionPair_source
+#print axioms Zpd.PaperM2.GenericNondegenerate.zero_notMem_ratioColors_of_nondegeneratePartitionPair_source
+
+#check Zpd.PaperM2.GenericNondegenerate.nondegeneratePartitionPair_add_smul_of_notMem
+#print axioms Zpd.PaperM2.GenericNondegenerate.nondegeneratePartitionPair_add_smul_of_notMem
+
+#check Zpd.PaperM2.GenericNondegenerate.exists_nondegeneratePartitionPair_add_smul
+#print axioms Zpd.PaperM2.GenericNondegenerate.exists_nondegeneratePartitionPair_add_smul
+
+#check Zpd.PaperM2.GenericNondegenerate.eq_smul_of_add_smul_eq_smul
+#print axioms Zpd.PaperM2.GenericNondegenerate.eq_smul_of_add_smul_eq_smul
+
+#check Zpd.PaperM2.GenericNondegenerate.NondegeneratePartitionLemma
+#print axioms Zpd.PaperM2.GenericNondegenerate.NondegeneratePartitionLemma
+
+#check Zpd.PaperM2.GenericNondegenerate.partitionLemma_of_nondegenerate
+#print axioms Zpd.PaperM2.GenericNondegenerate.partitionLemma_of_nondegenerate
+
+#check Zpd.PaperM2.GenericNondegenerate.partitionLemma_of_nondegenerate_infiniteFields
+#print axioms Zpd.PaperM2.GenericNondegenerate.partitionLemma_of_nondegenerate_infiniteFields
+
+#check Zpd.PaperM2.GenericNondegenerate.NondegenerateZeroTotalPartitionProperty
+#print axioms Zpd.PaperM2.GenericNondegenerate.NondegenerateZeroTotalPartitionProperty
+
+#check Zpd.PaperM2.GenericNondegenerate.sum_add_smul_eq_zero
+#print axioms Zpd.PaperM2.GenericNondegenerate.sum_add_smul_eq_zero
+
+#check Zpd.PaperM2.GenericNondegenerate.zeroTotalSourceProperty_of_nondegenerate
+#print axioms Zpd.PaperM2.GenericNondegenerate.zeroTotalSourceProperty_of_nondegenerate
+
+#check Zpd.PaperM2.GenericNondegenerate.paper_thm_source_of_nondegenerateZeroTotal
+#print axioms Zpd.PaperM2.GenericNondegenerate.paper_thm_source_of_nondegenerateZeroTotal
+
+#check Zpd.PaperM2.GenericNondegenerate.exists_smul_of_zeroTotal_of_nondegenerate_infiniteFields
+#print axioms Zpd.PaperM2.GenericNondegenerate.exists_smul_of_zeroTotal_of_nondegenerate_infiniteFields
+
+#check Zpd.PaperM2.GenericNondegenerate.zeroTotalSourceProperty_of_nondegenerate_infiniteFields
+#print axioms Zpd.PaperM2.GenericNondegenerate.zeroTotalSourceProperty_of_nondegenerate_infiniteFields
+
+#check Zpd.PaperM2.GenericNondegenerate.paper_thm_source_of_nondegenerateZeroTotal_infiniteFields
+#print axioms Zpd.PaperM2.GenericNondegenerate.paper_thm_source_of_nondegenerateZeroTotal_infiniteFields
+
+/- PaperNullstellensatzM2ThreeCubeHigher: 6 declarations. -/
+#check Zpd.PaperM2.ThreeCubeHigher.middleConnected_eval_general
+#print axioms Zpd.PaperM2.ThreeCubeHigher.middleConnected_eval_general
+
+#check Zpd.PaperM2.ThreeCubeHigher.middleConnected_eval_pair_general
+#print axioms Zpd.PaperM2.ThreeCubeHigher.middleConnected_eval_pair_general
+
+#check Zpd.PaperM2.ThreeCubeHigher.middleConnected_threeCube_of_higherDetected_general
+#print axioms Zpd.PaperM2.ThreeCubeHigher.middleConnected_threeCube_of_higherDetected_general
+
+#check Zpd.PaperM2.ThreeCubeHigher.middleConnected_evalList_triple_of_higherDetected_general
+#print axioms Zpd.PaperM2.ThreeCubeHigher.middleConnected_evalList_triple_of_higherDetected_general
+
+#check Zpd.PaperM2.ThreeCubeHigher.middleConnected_of_higherDetected_of_threeCubeSupportClasses_general
+#print axioms Zpd.PaperM2.ThreeCubeHigher.middleConnected_of_higherDetected_of_threeCubeSupportClasses_general
+
+#check Zpd.PaperM2.ThreeCubeHigher.exists_smul_of_partitionProp_of_threeCubeSupportClasses_general
+#print axioms Zpd.PaperM2.ThreeCubeHigher.exists_smul_of_partitionProp_of_threeCubeSupportClasses_general
+
+/- PaperNullstellensatzM2FourCubeTemplateCheck: 8 declarations. -/
+#check Zpd.PaperM2.FourCubeGeometry.TemplateCode
+#print axioms Zpd.PaperM2.FourCubeGeometry.TemplateCode
+
+#check Zpd.PaperM2.FourCubeGeometry.codeSelected
+#print axioms Zpd.PaperM2.FourCubeGeometry.codeSelected
+
+#check Zpd.PaperM2.FourCubeGeometry.pairSelected
+#print axioms Zpd.PaperM2.FourCubeGeometry.pairSelected
+
+#check Zpd.PaperM2.FourCubeGeometry.coverSix
+#print axioms Zpd.PaperM2.FourCubeGeometry.coverSix
+
+#check Zpd.PaperM2.FourCubeGeometry.coverCardSix
+#print axioms Zpd.PaperM2.FourCubeGeometry.coverCardSix
+
+#check Zpd.PaperM2.FourCubeGeometry.codeFresh
+#print axioms Zpd.PaperM2.FourCubeGeometry.codeFresh
+
+#check Zpd.PaperM2.FourCubeGeometry.validCodes
+#print axioms Zpd.PaperM2.FourCubeGeometry.validCodes
+
+#check Zpd.PaperM2.FourCubeGeometry.coverCardSix_cases_all
+#print axioms Zpd.PaperM2.FourCubeGeometry.coverCardSix_cases_all
+
+/- PaperNullstellensatzM2FourCubeTemplateBound: 4 declarations. -/
+#check Zpd.PaperM2.FourCubeGeometry.codeFresh_of_append
+#print axioms Zpd.PaperM2.FourCubeGeometry.codeFresh_of_append
+
+#check Zpd.PaperM2.FourCubeGeometry.validCodes_of_append
+#print axioms Zpd.PaperM2.FourCubeGeometry.validCodes_of_append
+
+#check Zpd.PaperM2.FourCubeGeometry.coverCardSix_cases
+#print axioms Zpd.PaperM2.FourCubeGeometry.coverCardSix_cases
+
+#check Zpd.PaperM2.FourCubeGeometry.coverCardSix_le_four
+#print axioms Zpd.PaperM2.FourCubeGeometry.coverCardSix_le_four
+
+/- PaperNullstellensatzM2FourCubeEndpointTemplates: 14 declarations. -/
+#check Zpd.PaperM2.FourCubeGeometry.EndpointPairs
+#print axioms Zpd.PaperM2.FourCubeGeometry.EndpointPairs
+
+#check Zpd.PaperM2.FourCubeGeometry.choiceSet
+#print axioms Zpd.PaperM2.FourCubeGeometry.choiceSet
+
+#check Zpd.PaperM2.FourCubeGeometry.ExplicitCover
+#print axioms Zpd.PaperM2.FourCubeGeometry.ExplicitCover
+
+#check Zpd.PaperM2.FourCubeGeometry.explicitCoverCard
+#print axioms Zpd.PaperM2.FourCubeGeometry.explicitCoverCard
+
+#check Zpd.PaperM2.FourCubeGeometry.endpointCode
+#print axioms Zpd.PaperM2.FourCubeGeometry.endpointCode
+
+#check Zpd.PaperM2.FourCubeGeometry.EndpointsInjective
+#print axioms Zpd.PaperM2.FourCubeGeometry.EndpointsInjective
+
+#check Zpd.PaperM2.FourCubeGeometry.endpointCode_eq_some_iff
+#print axioms Zpd.PaperM2.FourCubeGeometry.endpointCode_eq_some_iff
+
+#check Zpd.PaperM2.FourCubeGeometry.mem_choiceSet_iff
+#print axioms Zpd.PaperM2.FourCubeGeometry.mem_choiceSet_iff
+
+#check Zpd.PaperM2.FourCubeGeometry.codeSelected_endpointCode
+#print axioms Zpd.PaperM2.FourCubeGeometry.codeSelected_endpointCode
+
+#check Zpd.PaperM2.FourCubeGeometry.coverSix_endpointCodes
+#print axioms Zpd.PaperM2.FourCubeGeometry.coverSix_endpointCodes
+
+#check Zpd.PaperM2.FourCubeGeometry.explicitCoverCard_eq_coverCardSix
+#print axioms Zpd.PaperM2.FourCubeGeometry.explicitCoverCard_eq_coverCardSix
+
+#check Zpd.PaperM2.FourCubeGeometry.validCodes_iff_nodup
+#print axioms Zpd.PaperM2.FourCubeGeometry.validCodes_iff_nodup
+
+#check Zpd.PaperM2.FourCubeGeometry.validCodes_endpointCodes
+#print axioms Zpd.PaperM2.FourCubeGeometry.validCodes_endpointCodes
+
+#check Zpd.PaperM2.FourCubeGeometry.explicitCoverCard_le_four
+#print axioms Zpd.PaperM2.FourCubeGeometry.explicitCoverCard_le_four
+
+/- PaperNullstellensatzM2FourCubeCoverCounting: 4 declarations. -/
+#check Zpd.PaperM2.FourCubeGeometry.coverMultiplicity
+#print axioms Zpd.PaperM2.FourCubeGeometry.coverMultiplicity
+
+#check Zpd.PaperM2.FourCubeGeometry.sum_coverMultiplicity
+#print axioms Zpd.PaperM2.FourCubeGeometry.sum_coverMultiplicity
+
+#check Zpd.PaperM2.FourCubeGeometry.exists_coverMultiplicity_lt_two
+#print axioms Zpd.PaperM2.FourCubeGeometry.exists_coverMultiplicity_lt_two
+
+#check Zpd.PaperM2.FourCubeGeometry.not_explicitCover_pair_of_multiplicity_lt_two
+#print axioms Zpd.PaperM2.FourCubeGeometry.not_explicitCover_pair_of_multiplicity_lt_two
+
+/- PaperNullstellensatzM2FourCubePairMatchingTransport: 21 declarations. -/
+#check Zpd.PaperM2.FourCubeGeometry.threePairs
+#print axioms Zpd.PaperM2.FourCubeGeometry.threePairs
+
+#check Zpd.PaperM2.FourCubeGeometry.threePairs_mem
+#print axioms Zpd.PaperM2.FourCubeGeometry.threePairs_mem
+
+#check Zpd.PaperM2.FourCubeGeometry.threePairs_injective
+#print axioms Zpd.PaperM2.FourCubeGeometry.threePairs_injective
+
+#check Zpd.PaperM2.FourCubeGeometry.threePairs_surjective
+#print axioms Zpd.PaperM2.FourCubeGeometry.threePairs_surjective
+
+#check Zpd.PaperM2.FourCubeGeometry.cardTwoLeft
+#print axioms Zpd.PaperM2.FourCubeGeometry.cardTwoLeft
+
+#check Zpd.PaperM2.FourCubeGeometry.cardTwoRight
+#print axioms Zpd.PaperM2.FourCubeGeometry.cardTwoRight
+
+#check Zpd.PaperM2.FourCubeGeometry.cardTwo_ne
+#print axioms Zpd.PaperM2.FourCubeGeometry.cardTwo_ne
+
+#check Zpd.PaperM2.FourCubeGeometry.cardTwo_pair
+#print axioms Zpd.PaperM2.FourCubeGeometry.cardTwo_pair
+
+#check Zpd.PaperM2.FourCubeGeometry.matchingEndpoints
+#print axioms Zpd.PaperM2.FourCubeGeometry.matchingEndpoints
+
+#check Zpd.PaperM2.FourCubeGeometry.matchingEndpoints_ne
+#print axioms Zpd.PaperM2.FourCubeGeometry.matchingEndpoints_ne
+
+#check Zpd.PaperM2.FourCubeGeometry.threePairs_eq_matchingEndpoints
+#print axioms Zpd.PaperM2.FourCubeGeometry.threePairs_eq_matchingEndpoints
+
+#check Zpd.PaperM2.FourCubeGeometry.matchingEndpoints_mem
+#print axioms Zpd.PaperM2.FourCubeGeometry.matchingEndpoints_mem
+
+#check Zpd.PaperM2.FourCubeGeometry.endpointsInjective_matchingEndpoints
+#print axioms Zpd.PaperM2.FourCubeGeometry.endpointsInjective_matchingEndpoints
+
+#check Zpd.PaperM2.FourCubeGeometry.choiceSet_eq_image
+#print axioms Zpd.PaperM2.FourCubeGeometry.choiceSet_eq_image
+
+#check Zpd.PaperM2.FourCubeGeometry.choiceSet_card
+#print axioms Zpd.PaperM2.FourCubeGeometry.choiceSet_card
+
+#check Zpd.PaperM2.FourCubeGeometry.pairCover_choiceSet_self
+#print axioms Zpd.PaperM2.FourCubeGeometry.pairCover_choiceSet_self
+
+#check Zpd.PaperM2.FourCubeGeometry.pairCover_choiceSet_iff_explicit
+#print axioms Zpd.PaperM2.FourCubeGeometry.pairCover_choiceSet_iff_explicit
+
+#check Zpd.PaperM2.FourCubeGeometry.exists_choiceSet_eq_of_min_cover
+#print axioms Zpd.PaperM2.FourCubeGeometry.exists_choiceSet_eq_of_min_cover
+
+#check Zpd.PaperM2.FourCubeGeometry.exists_uncovered_choiceSet_of_ne
+#print axioms Zpd.PaperM2.FourCubeGeometry.exists_uncovered_choiceSet_of_ne
+
+#check Zpd.PaperM2.FourCubeGeometry.matchingMultiplicity
+#print axioms Zpd.PaperM2.FourCubeGeometry.matchingMultiplicity
+
+#check Zpd.PaperM2.FourCubeGeometry.exists_minTransversal_multiplicity_lt_two
+#print axioms Zpd.PaperM2.FourCubeGeometry.exists_minTransversal_multiplicity_lt_two
+
+/- PaperNullstellensatzM2FourCubeGeometry: 9 declarations. -/
+#check Zpd.PaperM2.FourCubeGeometry.card_cubePairs_three
+#print axioms Zpd.PaperM2.FourCubeGeometry.card_cubePairs_three
+
+#check Zpd.PaperM2.FourCubeGeometry.detected_eval_of_pairCover
+#print axioms Zpd.PaperM2.FourCubeGeometry.detected_eval_of_pairCover
+
+#check Zpd.PaperM2.FourCubeGeometry.not_detected_eval_of_not_pairCover
+#print axioms Zpd.PaperM2.FourCubeGeometry.not_detected_eval_of_not_pairCover
+
+#check Zpd.PaperM2.FourCubeGeometry.not_detected_add_pair
+#print axioms Zpd.PaperM2.FourCubeGeometry.not_detected_add_pair
+
+#check Zpd.PaperM2.FourCubeGeometry.not_detected_add_triple
+#print axioms Zpd.PaperM2.FourCubeGeometry.not_detected_add_triple
+
+#check Zpd.PaperM2.FourCubeGeometry.false_of_higherDetected_fourCube_of_first_cubePairs_ne
+#print axioms Zpd.PaperM2.FourCubeGeometry.false_of_higherDetected_fourCube_of_first_cubePairs_ne
+
+#check Zpd.PaperM2.FourCubeGeometry.cubePairs_eq_of_higherDetected_fourCube_of_pair_eq_of_ne
+#print axioms Zpd.PaperM2.FourCubeGeometry.cubePairs_eq_of_higherDetected_fourCube_of_pair_eq_of_ne
+
+#check Zpd.PaperM2.FourCubeGeometry.cubePairs_common_or_remaining_eq_of_higherDetected_fourCube
+#print axioms Zpd.PaperM2.FourCubeGeometry.cubePairs_common_or_remaining_eq_of_higherDetected_fourCube
+
+#check Zpd.PaperM2.FourCubeGeometry.cubePairs_common_or_twoPairs_of_higherDetected_fourCube
+#print axioms Zpd.PaperM2.FourCubeGeometry.cubePairs_common_or_twoPairs_of_higherDetected_fourCube
+
+/- PaperNullstellensatzM2MinimumTransversal: 17 declarations. -/
+#check Zpd.PaperM2.MinimumTransversal.symm_mul_edgePerm_swap_apply
+#print axioms Zpd.PaperM2.MinimumTransversal.symm_mul_edgePerm_swap_apply
+
+#check Zpd.PaperM2.MinimumTransversal.before_map_swap_mul_edgePerm
+#print axioms Zpd.PaperM2.MinimumTransversal.before_map_swap_mul_edgePerm
+
+#check Zpd.PaperM2.MinimumTransversal.sameBlock_map_swap_mul_edgePerm
+#print axioms Zpd.PaperM2.MinimumTransversal.sameBlock_map_swap_mul_edgePerm
+
+#check Zpd.PaperM2.MinimumTransversal.map_swap_map_swap
+#print axioms Zpd.PaperM2.MinimumTransversal.map_swap_map_swap
+
+#check Zpd.PaperM2.MinimumTransversal.map_swap_eq_insert_erase
+#print axioms Zpd.PaperM2.MinimumTransversal.map_swap_eq_insert_erase
+
+#check Zpd.PaperM2.MinimumTransversal.edge_eq_of_cubeVec_ne_zero_of_pair
+#print axioms Zpd.PaperM2.MinimumTransversal.edge_eq_of_cubeVec_ne_zero_of_pair
+
+#check Zpd.PaperM2.MinimumTransversal.exists_edge_pair_of_evalList_apply_ne_zero
+#print axioms Zpd.PaperM2.MinimumTransversal.exists_edge_pair_of_evalList_apply_ne_zero
+
+#check Zpd.PaperM2.MinimumTransversal.eval_mul_edgePerm_eq_neg_of_common_matching
+#print axioms Zpd.PaperM2.MinimumTransversal.eval_mul_edgePerm_eq_neg_of_common_matching
+
+#check Zpd.PaperM2.MinimumTransversal.evalList_mul_edgePerm_eq_neg_of_common_matching
+#print axioms Zpd.PaperM2.MinimumTransversal.evalList_mul_edgePerm_eq_neg_of_common_matching
+
+#check Zpd.PaperM2.MinimumTransversal.map_swap_map_same
+#print axioms Zpd.PaperM2.MinimumTransversal.map_swap_map_same
+
+#check Zpd.PaperM2.MinimumTransversal.pair_at_edge_of_sameBlock_of_evalList_ne_zero
+#print axioms Zpd.PaperM2.MinimumTransversal.pair_at_edge_of_sameBlock_of_evalList_ne_zero
+
+#check Zpd.PaperM2.MinimumTransversal.partSum_evalList_map_swap_mul_edgePerm
+#print axioms Zpd.PaperM2.MinimumTransversal.partSum_evalList_map_swap_mul_edgePerm
+
+#check Zpd.PaperM2.MinimumTransversal.detected_map_swap_of_common_matching
+#print axioms Zpd.PaperM2.MinimumTransversal.detected_map_swap_of_common_matching
+
+#check Zpd.PaperM2.MinimumTransversal.detected_map_swap_iff_of_common_matching
+#print axioms Zpd.PaperM2.MinimumTransversal.detected_map_swap_iff_of_common_matching
+
+#check Zpd.PaperM2.MinimumTransversal.exists_mate_exchange_of_minimalCover
+#print axioms Zpd.PaperM2.MinimumTransversal.exists_mate_exchange_of_minimalCover
+
+#check Zpd.PaperM2.MinimumTransversal.detected_evalList_iff_of_common_matching_of_minimalCover
+#print axioms Zpd.PaperM2.MinimumTransversal.detected_evalList_iff_of_common_matching_of_minimalCover
+
+#check Zpd.PaperM2.MinimumTransversal.detected_evalList_of_detected_of_common_matching_of_minimalCover
+#print axioms Zpd.PaperM2.MinimumTransversal.detected_evalList_of_detected_of_common_matching_of_minimalCover

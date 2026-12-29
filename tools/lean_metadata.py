@@ -3,7 +3,7 @@ import re
 
 SITE_URL = "https://abderrahim-lectures.github.io/zero-product-determined/"
 REPOSITORY_URL = "https://github.com/abderrahim-lectures/zero-product-determined"
-EXPECTED_MODULE_COUNT = 2992
+EXPECTED_MODULE_COUNT = 3005
 P136_ENTRY_MODULES = [
     "F2BatchAssembly.lean", "F2UniversalCore.lean", "F2V0Neg0C3.lean",
     "F4LiftM6Transport.lean", "Support3CoverageGap.lean", "Support4ExampleOrbit.lean",

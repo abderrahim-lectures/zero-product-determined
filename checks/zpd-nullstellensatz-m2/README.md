@@ -179,3 +179,22 @@ bash run_checks.sh
 ```
 
 It verifies the `q = 6` equality arithmetic (495 four-sets, 122,760 pairs, 1,716 non-four complement cases, three-fiber threshold 24), the odd depth-five ratio thresholds (`N = 0..999`, `|F| = 2..16`, first failures 64/48/43), the 761,646 fixed-tail two-cycle source-range cases, 4,576 normalized scalar-switch patterns, 5,544 cube-support rigidity cubes and 4,158 pairs, all 396 run-feasible survivors with none eliminated, the 4,096-set four-cube grid check (972 detected five-pair covers, 32 minimal five-sets, support 32), and the complete 216-declaration axiom audit. These are finite evidence only, not a proof of `TargetMinimalFourExclusion`, `PartitionLemma` or `thm:source`.
+
+## P144 residual detection, double cosets, three cycles, normalization, cubes and transversals checks
+
+The subdirectory `p144_checks/` holds the P144 exact finite checks.
+Dependencies: Python 3 standard library, g++ (C++17) and sha256sum. Run from that directory:
+
+```bash
+bash run_checks.sh
+```
+
+It verifies the three-cycle strong-budget cases (149,083) and three-odd cases
+(19,965) with 1,327 literal-range non-odd obstructions, the 13,327-template
+six-code census with histogram `{0: 5023, 1: 4992, 2: 2688, 4: 576, 8: 48}`, all
+420 matchings and 12,259,940 triples at `(4, 3)` with 0 disconnected
+certainly-detected graphs and 252,420 pair-private failures, samples of 20,000
+at `(5, 4)` and 10,000 at `(6, 5)` with 0 failures, and the complete
+166-declaration axiom audit (156 standard triple, 1 `[propext, Quot.sound]`,
+9 axiom-free). These are finite evidence only, not a proof of
+`TargetMinimalFourExclusion`, `PartitionLemma` or `thm:source`.
