@@ -213,3 +213,21 @@ It verifies the complete 49-declaration axiom audit (47 with axiom set exactly
 axiom-free, 0 `sorryAx`, 0 Lean errors) and runs the P145 strict token-scan
 self-test. These are finite evidence only, not a proof of
 `TargetMinimalFourExclusion`, `PartitionLemma` or `thm:source`.
+
+
+## P146 q=6 quadratic colors, finite nondegenerate shifts, erased-block relations and sharp four-cube checks
+
+The subdirectory `p146_checks/` holds the P146 exact certificate checks.
+Dependencies: Python 3 standard library and `sha256sum`. Run from that
+directory:
+
+```bash
+bash run_checks.sh
+```
+
+It verifies the complete 99-declaration axiom audit (97 with axiom set exactly
+`[propext, Classical.choice, Quot.sound]`, 2 with `[propext]`, 0 axiom-free,
+0 `sorryAx`, 0 Lean errors), runs the P146 strict token-scan self-test, and
+runs the exact finite nondegenerate shift census and the 20,112-configuration
+two-pair census. These are finite evidence only, not a proof of
+`TargetMinimalFourExclusion`, `PartitionLemma` or `thm:source`.
