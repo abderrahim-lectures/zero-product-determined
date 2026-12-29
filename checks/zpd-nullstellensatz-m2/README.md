@@ -268,3 +268,19 @@ graphs (10,626 of 10,626 connected), and verifies the explicit q=5
 non-two-external-flip configuration `(0,1,2,5)`. These are finite and formal
 evidence only, not a proof of `TargetMinimalFourExclusion`, `PartitionLemma`
 or `thm:source`.
+
+## P149 other-color block geometry, transported color subsums, two-matching grids and third-scalar uniqueness
+
+The subdirectory `p149_checks/` holds the P149 exact certificate checks.
+Dependencies: Python 3 standard library and `sha256sum`. Run from that directory:
+
+```bash
+bash run_checks.sh
+```
+
+It verifies the complete 196-declaration axiom audit (174 with axiom set
+exactly `[propext, Classical.choice, Quot.sound]`, 12 with `[propext]`, 1 with
+`[propext, Quot.sound]`, 9 axiom-free, 0 `sorryAx`, 0 Lean errors) and runs
+the P149 and inherited P143–P147 strict token-scan self-tests. These are finite
+and formal evidence only, not a proof of `TargetMinimalFourExclusion`,
+`PartitionLemma` or `thm:source`.
