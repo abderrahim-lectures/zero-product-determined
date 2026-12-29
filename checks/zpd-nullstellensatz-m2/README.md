@@ -150,3 +150,21 @@ bash run_checks.sh
 ```
 
 It verifies the nonconstant auxiliary mixed-sum `F2` certificate, the five-cube staircase relation-space computation (support 32, 15066 relation rows of rank 31, restricted target nullity one), the complete 185-declaration axiom audit, the exhaustive low-run separator search over 15 matchings and 9,072,000 eligible matching-word pairs, and the same-target-set complement obstruction. These are finite evidence only, not a proof of `TargetMinimalFourExclusion`, `PartitionLemma` or `thm:source`.
+
+
+## P142 minimal-union, finite-field support, Plücker, fixed-tail, three-cube, two-cycle and target-four strata checks
+
+The subdirectory `p142_checks/` holds the P142 exact finite checks.
+Dependencies: Python 3 standard library and sha256sum. Run from that directory:
+
+```bash
+bash run_checks.sh
+```
+
+It verifies the finite-field support thresholds (`N=0..64`, `q=2..16`), the
+two-fixed-label gadget over `F2` and `F3`, 1001 domino triples and all 295240
+cube triples at `q=4`, the joined two-cycle 720-word evaluation with nine
+aligned products, the nine self-dual target-four geometries and 54/54/24
+set-level survivors, and the complete 213-declaration axiom audit. These are
+finite evidence only, not a proof of `TargetMinimalFourExclusion`,
+`PartitionLemma` or `thm:source`.

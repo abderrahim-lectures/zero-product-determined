@@ -123,7 +123,7 @@ Two papers need special handling:
 - `zpd-nullstellensatz-m2` uses the checked family of `PaperNullstellensatzM2*.lean` entry files.
 - `zpd-fzpd-m2` takes entry files from its proof records and the named assembly modules in `lean_metadata.py`.
 
-The generated set currently contains 1,832 source modules. The guard in `EXPECTED_MODULE_COUNT` prevents accidental scope changes.
+The generated set currently contains 1,840 source modules. The guard in `EXPECTED_MODULE_COUNT` prevents accidental scope changes.
 When new canonical modules are added, review the per-paper closure counts before changing this number.
 Exclude superseded table files through the entry-point selection rather than deleting their source history.
 

@@ -1,0 +1,657 @@
+import Research.Zpd.PaperNullstellensatzM2MinimalUnionClosure
+import Research.Zpd.PaperNullstellensatzM2FiniteFieldSupport
+import Research.Zpd.PaperNullstellensatzM2PluckerCompetitor
+import Research.Zpd.PaperNullstellensatzM2FixedTailIntegration
+import Research.Zpd.PaperNullstellensatzM2ThreeCubePrivate
+import Research.Zpd.PaperNullstellensatzM2TwoCycleScalarIntegration
+import Research.Zpd.PaperNullstellensatzM2FixedTailJoin
+import Research.Zpd.PaperNullstellensatzM2TargetFourStratum
+
+/- Exact audit of every explicit P142 declaration. -/
+
+/- PaperNullstellensatzM2MinimalUnionClosure: 13 declarations. -/
+#check Zpd.PaperM2.MinimalUnionClosure.detectedUnionConnected_of_minimalDetected_union
+#print axioms Zpd.PaperM2.MinimalUnionClosure.detectedUnionConnected_of_minimalDetected_union
+
+#check Zpd.PaperM2.MinimalUnionClosure.exists_smul_of_partitionProp_of_minimalDetected_union
+#print axioms Zpd.PaperM2.MinimalUnionClosure.exists_smul_of_partitionProp_of_minimalDetected_union
+
+#check Zpd.PaperM2.MinimalUnionClosure.detectedUnionConnected_of_minimalDetected_two_mul_card_lt
+#print axioms Zpd.PaperM2.MinimalUnionClosure.detectedUnionConnected_of_minimalDetected_two_mul_card_lt
+
+#check Zpd.PaperM2.MinimalUnionClosure.exists_smul_of_partitionProp_of_minimalDetected_two_mul_card_lt
+#print axioms Zpd.PaperM2.MinimalUnionClosure.exists_smul_of_partitionProp_of_minimalDetected_two_mul_card_lt
+
+#check Zpd.PaperM2.MinimalUnionClosure.exists_smul_of_zeroLocus_of_minimalDetected_two_mul_card_lt
+#print axioms Zpd.PaperM2.MinimalUnionClosure.exists_smul_of_zeroLocus_of_minimalDetected_two_mul_card_lt
+
+#check Zpd.PaperM2.MinimalUnionClosure.exists_smul_of_evenBoundary_of_minimalDetected_two_mul_card_lt
+#print axioms Zpd.PaperM2.MinimalUnionClosure.exists_smul_of_evenBoundary_of_minimalDetected_two_mul_card_lt
+
+#check Zpd.PaperM2.MinimalUnionClosure.exists_smul_of_evenBoundary_of_all_minimalDetected_card_four
+#print axioms Zpd.PaperM2.MinimalUnionClosure.exists_smul_of_evenBoundary_of_all_minimalDetected_card_four
+
+#check Zpd.PaperM2.MinimalUnionClosure.UniformFourDepthFourPartitionProperty
+#print axioms Zpd.PaperM2.MinimalUnionClosure.UniformFourDepthFourPartitionProperty
+
+#check Zpd.PaperM2.MinimalUnionClosure.uniformFourDepthFourPartitionProperty_of_seven_le
+#print axioms Zpd.PaperM2.MinimalUnionClosure.uniformFourDepthFourPartitionProperty_of_seven_le
+
+#check Zpd.PaperM2.MinimalUnionClosure.four_le_card_of_lowMarginKernel_four
+#print axioms Zpd.PaperM2.MinimalUnionClosure.four_le_card_of_lowMarginKernel_four
+
+#check Zpd.PaperM2.MinimalUnionClosure.five_le_card_of_lowMarginKernel_four_of_ne_four
+#print axioms Zpd.PaperM2.MinimalUnionClosure.five_le_card_of_lowMarginKernel_four_of_ne_four
+
+#check Zpd.PaperM2.MinimalUnionClosure.HigherMinimalDepthFourPartitionProperty
+#print axioms Zpd.PaperM2.MinimalUnionClosure.HigherMinimalDepthFourPartitionProperty
+
+#check Zpd.PaperM2.MinimalUnionClosure.depthFourPartitionProperty_iff_higherMinimal_of_seven_le
+#print axioms Zpd.PaperM2.MinimalUnionClosure.depthFourPartitionProperty_iff_higherMinimal_of_seven_le
+
+/- PaperNullstellensatzM2FiniteFieldSupport: 14 declarations. -/
+#check Zpd.PaperM2.FiniteFieldSupport.filter_ratio_eq_sourceRatioFiber
+#print axioms Zpd.PaperM2.FiniteFieldSupport.filter_ratio_eq_sourceRatioFiber
+
+#check Zpd.PaperM2.FiniteFieldSupport.card_sourceRatioFiber_le_support_sub_sixteen
+#print axioms Zpd.PaperM2.FiniteFieldSupport.card_sourceRatioFiber_le_support_sub_sixteen
+
+#check Zpd.PaperM2.FiniteFieldSupport.support_card_le_sub_sixteen_mul_fintype_card
+#print axioms Zpd.PaperM2.FiniteFieldSupport.support_card_le_sub_sixteen_mul_fintype_card
+
+#check Zpd.PaperM2.FiniteFieldSupport.exists_smul_of_sub_sixteen_mul_fintype_card_lt_support
+#print axioms Zpd.PaperM2.FiniteFieldSupport.exists_smul_of_sub_sixteen_mul_fintype_card_lt_support
+
+#check Zpd.PaperM2.FiniteFieldSupport.nine_le_fintype_card_of_support_card_eq_eighteen
+#print axioms Zpd.PaperM2.FiniteFieldSupport.nine_le_fintype_card_of_support_card_eq_eighteen
+
+#check Zpd.PaperM2.FiniteFieldSupport.exists_smul_of_support_card_eq_eighteen_of_fintype_card_le_eight
+#print axioms Zpd.PaperM2.FiniteFieldSupport.exists_smul_of_support_card_eq_eighteen_of_fintype_card_le_eight
+
+#check Zpd.PaperM2.FiniteFieldSupport.exists_smul_of_fintype_card_two_of_support_lt_thirtyTwo
+#print axioms Zpd.PaperM2.FiniteFieldSupport.exists_smul_of_fintype_card_two_of_support_lt_thirtyTwo
+
+#check Zpd.PaperM2.FiniteFieldSupport.exists_smul_of_fintype_card_three_of_support_lt_twentyFour
+#print axioms Zpd.PaperM2.FiniteFieldSupport.exists_smul_of_fintype_card_three_of_support_lt_twentyFour
+
+#check Zpd.PaperM2.FiniteFieldSupport.exists_smul_of_fintype_card_four_of_support_lt_twentyTwo
+#print axioms Zpd.PaperM2.FiniteFieldSupport.exists_smul_of_fintype_card_four_of_support_lt_twentyTwo
+
+#check Zpd.PaperM2.FiniteFieldSupport.false_of_zeroFourFiveConfigurationAt_of_exists_smul
+#print axioms Zpd.PaperM2.FiniteFieldSupport.false_of_zeroFourFiveConfigurationAt_of_exists_smul
+
+#check Zpd.PaperM2.FiniteFieldSupport.false_of_zeroFourFiveConfigurationAt_of_sub_sixteen_mul_fintype_card_lt_support
+#print axioms Zpd.PaperM2.FiniteFieldSupport.false_of_zeroFourFiveConfigurationAt_of_sub_sixteen_mul_fintype_card_lt_support
+
+#check Zpd.PaperM2.FiniteFieldSupport.false_of_zeroFourFiveConfigurationAt_of_fintype_card_two_of_support_lt_thirtyTwo
+#print axioms Zpd.PaperM2.FiniteFieldSupport.false_of_zeroFourFiveConfigurationAt_of_fintype_card_two_of_support_lt_thirtyTwo
+
+#check Zpd.PaperM2.FiniteFieldSupport.targetMinimalFourExclusion_iff_zeroFourFiveScalarSync
+#print axioms Zpd.PaperM2.FiniteFieldSupport.targetMinimalFourExclusion_iff_zeroFourFiveScalarSync
+
+#check Zpd.PaperM2.FiniteFieldSupport.targetMinimalFourExclusion_iff_partitionLemma_seven_ten
+#print axioms Zpd.PaperM2.FiniteFieldSupport.targetMinimalFourExclusion_iff_partitionLemma_seven_ten
+
+/- PaperNullstellensatzM2PluckerCompetitor: 17 declarations. -/
+#check Zpd.PaperM2.PluckerCompetitor.coeffMinor
+#print axioms Zpd.PaperM2.PluckerCompetitor.coeffMinor
+
+#check Zpd.PaperM2.PluckerCompetitor.coeffMinor_self
+#print axioms Zpd.PaperM2.PluckerCompetitor.coeffMinor_self
+
+#check Zpd.PaperM2.PluckerCompetitor.coeffMinor_swap
+#print axioms Zpd.PaperM2.PluckerCompetitor.coeffMinor_swap
+
+#check Zpd.PaperM2.PluckerCompetitor.coeffMinor_plucker
+#print axioms Zpd.PaperM2.PluckerCompetitor.coeffMinor_plucker
+
+#check Zpd.PaperM2.PluckerCompetitor.coeffMinor_eq_residual
+#print axioms Zpd.PaperM2.PluckerCompetitor.coeffMinor_eq_residual
+
+#check Zpd.PaperM2.PluckerCompetitor.coeffMinor_eq_mul_residual_of_residual_left
+#print axioms Zpd.PaperM2.PluckerCompetitor.coeffMinor_eq_mul_residual_of_residual_left
+
+#check Zpd.PaperM2.PluckerCompetitor.sum_coeffMinor_blocks
+#print axioms Zpd.PaperM2.PluckerCompetitor.sum_coeffMinor_blocks
+
+#check Zpd.PaperM2.PluckerCompetitor.sum_coeffMinor_blocks_eq_zero
+#print axioms Zpd.PaperM2.PluckerCompetitor.sum_coeffMinor_blocks_eq_zero
+
+#check Zpd.PaperM2.PluckerCompetitor.exists_competitor_minor_of_not_sameBlock
+#print axioms Zpd.PaperM2.PluckerCompetitor.exists_competitor_minor_of_not_sameBlock
+
+#check Zpd.PaperM2.PluckerCompetitor.exists_cross_minor_of_plucker
+#print axioms Zpd.PaperM2.PluckerCompetitor.exists_cross_minor_of_plucker
+
+#check Zpd.PaperM2.PluckerCompetitor.exists_competitor_and_cross_minor_of_not_sameBlock
+#print axioms Zpd.PaperM2.PluckerCompetitor.exists_competitor_and_cross_minor_of_not_sameBlock
+
+#check Zpd.PaperM2.PluckerCompetitor.coeffMinor_ne_zero_of_residual_left
+#print axioms Zpd.PaperM2.PluckerCompetitor.coeffMinor_ne_zero_of_residual_left
+
+#check Zpd.PaperM2.PluckerCompetitor.exists_targetFour_plucker_competitor
+#print axioms Zpd.PaperM2.PluckerCompetitor.exists_targetFour_plucker_competitor
+
+#check Zpd.PaperM2.PluckerCompetitor.exists_targetFour_plucker_competitor_card_four
+#print axioms Zpd.PaperM2.PluckerCompetitor.exists_targetFour_plucker_competitor_card_four
+
+#check Zpd.PaperM2.PluckerCompetitor.exists_smul_of_coeffMinor_eq_zero
+#print axioms Zpd.PaperM2.PluckerCompetitor.exists_smul_of_coeffMinor_eq_zero
+
+#check Zpd.PaperM2.PluckerCompetitor.coeffMinor_eq_zero_of_exists_smul
+#print axioms Zpd.PaperM2.PluckerCompetitor.coeffMinor_eq_zero_of_exists_smul
+
+#check Zpd.PaperM2.PluckerCompetitor.competitor_runCover_eq
+#print axioms Zpd.PaperM2.PluckerCompetitor.competitor_runCover_eq
+
+/- PaperNullstellensatzM2FixedTailIntegration: 38 declarations. -/
+#check Zpd.PaperM2.FixedTailIntegration.exists_prefix_suffix_of_blockProd_ne_zero_of_cross
+#print axioms Zpd.PaperM2.FixedTailIntegration.exists_prefix_suffix_of_blockProd_ne_zero_of_cross
+
+#check Zpd.PaperM2.FixedTailIntegration.fixedPrefixFirst
+#print axioms Zpd.PaperM2.FixedTailIntegration.fixedPrefixFirst
+
+#check Zpd.PaperM2.FixedTailIntegration.fixedPrefixSecond
+#print axioms Zpd.PaperM2.FixedTailIntegration.fixedPrefixSecond
+
+#check Zpd.PaperM2.FixedTailIntegration.fixedPrefixPair
+#print axioms Zpd.PaperM2.FixedTailIntegration.fixedPrefixPair
+
+#check Zpd.PaperM2.FixedTailIntegration.activeMatrix
+#print axioms Zpd.PaperM2.FixedTailIntegration.activeMatrix
+
+#check Zpd.PaperM2.FixedTailIntegration.splitFixed
+#print axioms Zpd.PaperM2.FixedTailIntegration.splitFixed
+
+#check Zpd.PaperM2.FixedTailIntegration.unsplitFixed
+#print axioms Zpd.PaperM2.FixedTailIntegration.unsplitFixed
+
+#check Zpd.PaperM2.FixedTailIntegration.fixedPrefix
+#print axioms Zpd.PaperM2.FixedTailIntegration.fixedPrefix
+
+#check Zpd.PaperM2.FixedTailIntegration.fixedTailMatrix
+#print axioms Zpd.PaperM2.FixedTailIntegration.fixedTailMatrix
+
+#check Zpd.PaperM2.FixedTailIntegration.fixedTailEval
+#print axioms Zpd.PaperM2.FixedTailIntegration.fixedTailEval
+
+#check Zpd.PaperM2.FixedTailIntegration.unsplit_splitFixed_of_lt
+#print axioms Zpd.PaperM2.FixedTailIntegration.unsplit_splitFixed_of_lt
+
+#check Zpd.PaperM2.FixedTailIntegration.mem_inr_splitFixed
+#print axioms Zpd.PaperM2.FixedTailIntegration.mem_inr_splitFixed
+
+#check Zpd.PaperM2.FixedTailIntegration.blockProd_splitFixed
+#print axioms Zpd.PaperM2.FixedTailIntegration.blockProd_splitFixed
+
+#check Zpd.PaperM2.FixedTailIntegration.activeMatrix_mul_fixedPrefixPair
+#print axioms Zpd.PaperM2.FixedTailIntegration.activeMatrix_mul_fixedPrefixPair
+
+#check Zpd.PaperM2.FixedTailIntegration.fixedPrefixPair_forward
+#print axioms Zpd.PaperM2.FixedTailIntegration.fixedPrefixPair_forward
+
+#check Zpd.PaperM2.FixedTailIntegration.fixedPrefixPair_reverse
+#print axioms Zpd.PaperM2.FixedTailIntegration.fixedPrefixPair_reverse
+
+#check Zpd.PaperM2.FixedTailIntegration.listProd_activeMatrix_eq_evalWord
+#print axioms Zpd.PaperM2.FixedTailIntegration.listProd_activeMatrix_eq_evalWord
+
+#check Zpd.PaperM2.FixedTailIntegration.complete_fixedPrefix
+#print axioms Zpd.PaperM2.FixedTailIntegration.complete_fixedPrefix
+
+#check Zpd.PaperM2.FixedTailIntegration.exists_allowed_of_fixedTailEval_ne_zero
+#print axioms Zpd.PaperM2.FixedTailIntegration.exists_allowed_of_fixedTailEval_ne_zero
+
+#check Zpd.PaperM2.FixedTailIntegration.fixedTailEval_ofFn
+#print axioms Zpd.PaperM2.FixedTailIntegration.fixedTailEval_ofFn
+
+#check Zpd.PaperM2.FixedTailIntegration.wordEval_fixedTail_wordPerm
+#print axioms Zpd.PaperM2.FixedTailIntegration.wordEval_fixedTail_wordPerm
+
+#check Zpd.PaperM2.FixedTailIntegration.fixedTailEval_fixedPrefix
+#print axioms Zpd.PaperM2.FixedTailIntegration.fixedTailEval_fixedPrefix
+
+#check Zpd.PaperM2.FixedTailIntegration.fixedTailId
+#print axioms Zpd.PaperM2.FixedTailIntegration.fixedTailId
+
+#check Zpd.PaperM2.FixedTailIntegration.fixedTailFull
+#print axioms Zpd.PaperM2.FixedTailIntegration.fixedTailFull
+
+#check Zpd.PaperM2.FixedTailIntegration.wordEval_fixedTail_id
+#print axioms Zpd.PaperM2.FixedTailIntegration.wordEval_fixedTail_id
+
+#check Zpd.PaperM2.FixedTailIntegration.wordEval_fixedTail_full
+#print axioms Zpd.PaperM2.FixedTailIntegration.wordEval_fixedTail_full
+
+#check Zpd.PaperM2.FixedTailIntegration.swapWords_prepend_fresh
+#print axioms Zpd.PaperM2.FixedTailIntegration.swapWords_prepend_fresh
+
+#check Zpd.PaperM2.FixedTailIntegration.swapWords_fixedPrefix
+#print axioms Zpd.PaperM2.FixedTailIntegration.swapWords_fixedPrefix
+
+#check Zpd.PaperM2.FixedTailIntegration.fixedTail_pos
+#print axioms Zpd.PaperM2.FixedTailIntegration.fixedTail_pos
+
+#check Zpd.PaperM2.FixedTailIntegration.transpositionDistance_fixedPrefix_le
+#print axioms Zpd.PaperM2.FixedTailIntegration.transpositionDistance_fixedPrefix_le
+
+#check Zpd.PaperM2.FixedTailIntegration.transpositionDistance_fixedTail_le
+#print axioms Zpd.PaperM2.FixedTailIntegration.transpositionDistance_fixedTail_le
+
+#check Zpd.PaperM2.FixedTailIntegration.swapProgram_apply_of_fresh
+#print axioms Zpd.PaperM2.FixedTailIntegration.swapProgram_apply_of_fresh
+
+#check Zpd.PaperM2.FixedTailIntegration.fixedTailFull_mul_fixedTailId_inv
+#print axioms Zpd.PaperM2.FixedTailIntegration.fixedTailFull_mul_fixedTailId_inv
+
+#check Zpd.PaperM2.FixedTailIntegration.fixedTailRelative_apply_of_fresh
+#print axioms Zpd.PaperM2.FixedTailIntegration.fixedTailRelative_apply_of_fresh
+
+#check Zpd.PaperM2.FixedTailIntegration.strict_lens_of_fixedTail_wordEval_ne_zero
+#print axioms Zpd.PaperM2.FixedTailIntegration.strict_lens_of_fixedTail_wordEval_ne_zero
+
+#check Zpd.PaperM2.FixedTailIntegration.evalPm_fixedTail_eq_endpoint_of_extra
+#print axioms Zpd.PaperM2.FixedTailIntegration.evalPm_fixedTail_eq_endpoint_of_extra
+
+#check Zpd.PaperM2.FixedTailIntegration.false_of_minimal_scalar_pair_allTranspositions_twoFixedPoints
+#print axioms Zpd.PaperM2.FixedTailIntegration.false_of_minimal_scalar_pair_allTranspositions_twoFixedPoints
+
+#check Zpd.PaperM2.FixedTailIntegration.false_of_minimal_scalar_pair_allTranspositions_twoFixedPoints_of_sourceRange
+#print axioms Zpd.PaperM2.FixedTailIntegration.false_of_minimal_scalar_pair_allTranspositions_twoFixedPoints_of_sourceRange
+
+/- PaperNullstellensatzM2ThreeCubePrivate: 17 declarations. -/
+#check Zpd.PaperM2.ThreeCubePrivate.card_edgeValPair
+#print axioms Zpd.PaperM2.ThreeCubePrivate.card_edgeValPair
+
+#check Zpd.PaperM2.ThreeCubePrivate.disjoint_edgeValPair_of_edgeDisjoint
+#print axioms Zpd.PaperM2.ThreeCubePrivate.disjoint_edgeValPair_of_edgeDisjoint
+
+#check Zpd.PaperM2.ThreeCubePrivate.edge_eq_of_valPair_subset
+#print axioms Zpd.PaperM2.ThreeCubePrivate.edge_eq_of_valPair_subset
+
+#check Zpd.PaperM2.ThreeCubePrivate.not_edgeDisjoint_of_mutual_cover
+#print axioms Zpd.PaperM2.ThreeCubePrivate.not_edgeDisjoint_of_mutual_cover
+
+#check Zpd.PaperM2.ThreeCubePrivate.pos_succ_of_not_edgeDisjoint_of_le_of_ne
+#print axioms Zpd.PaperM2.ThreeCubePrivate.pos_succ_of_not_edgeDisjoint_of_le_of_ne
+
+#check Zpd.PaperM2.ThreeCubePrivate.false_of_minimal_of_pairwise_ne
+#print axioms Zpd.PaperM2.ThreeCubePrivate.false_of_minimal_of_pairwise_ne
+
+#check Zpd.PaperM2.ThreeCubePrivate.edge_eq_of_three_cover
+#print axioms Zpd.PaperM2.ThreeCubePrivate.edge_eq_of_three_cover
+
+#check Zpd.PaperM2.ThreeCubePrivate.paired_right_of_cubePairs_eq
+#print axioms Zpd.PaperM2.ThreeCubePrivate.paired_right_of_cubePairs_eq
+
+#check Zpd.PaperM2.ThreeCubePrivate.edge_mem_and_pair_eq_of_posImage_eq
+#print axioms Zpd.PaperM2.ThreeCubePrivate.edge_mem_and_pair_eq_of_posImage_eq
+
+#check Zpd.PaperM2.ThreeCubePrivate.base_eq_outside_of_posImage_eq
+#print axioms Zpd.PaperM2.ThreeCubePrivate.base_eq_outside_of_posImage_eq
+
+#check Zpd.PaperM2.ThreeCubePrivate.cubeVec_eq_smul_of_posImage_eq
+#print axioms Zpd.PaperM2.ThreeCubePrivate.cubeVec_eq_smul_of_posImage_eq
+
+#check Zpd.PaperM2.ThreeCubePrivate.posImage_eq_and_eq_of_three_cover
+#print axioms Zpd.PaperM2.ThreeCubePrivate.posImage_eq_and_eq_of_three_cover
+
+#check Zpd.PaperM2.ThreeCubePrivate.threeCube_eq_smul_of_no_private
+#print axioms Zpd.PaperM2.ThreeCubePrivate.threeCube_eq_smul_of_no_private
+
+#check Zpd.PaperM2.ThreeCubePrivate.middleConnected_threeCube_of_private_first
+#print axioms Zpd.PaperM2.ThreeCubePrivate.middleConnected_threeCube_of_private_first
+
+#check Zpd.PaperM2.ThreeCubePrivate.middleConnected_threeCube_of_commonMatching
+#print axioms Zpd.PaperM2.ThreeCubePrivate.middleConnected_threeCube_of_commonMatching
+
+#check Zpd.PaperM2.ThreeCubePrivate.middleConnected_threeCube_of_higherDetected
+#print axioms Zpd.PaperM2.ThreeCubePrivate.middleConnected_threeCube_of_higherDetected
+
+#check Zpd.PaperM2.ThreeCubePrivate.middleConnected_evalList_of_length_eq_three_of_higherDetected
+#print axioms Zpd.PaperM2.ThreeCubePrivate.middleConnected_evalList_of_length_eq_three_of_higherDetected
+
+/- PaperNullstellensatzM2TwoCycleScalarIntegration: 42 declarations. -/
+#check Zpd.PaperM2.TwoCycleJoin.two_le_of_three_le
+#print axioms Zpd.PaperM2.TwoCycleJoin.two_le_of_three_le
+
+#check Zpd.PaperM2.TwoCycleJoin.zero_ne_div_two_of_three_le
+#print axioms Zpd.PaperM2.TwoCycleJoin.zero_ne_div_two_of_three_le
+
+#check Zpd.PaperM2.TwoCycleJoin.liftPerm
+#print axioms Zpd.PaperM2.TwoCycleJoin.liftPerm
+
+#check Zpd.PaperM2.TwoCycleJoin.liftPerm_apply_image
+#print axioms Zpd.PaperM2.TwoCycleJoin.liftPerm_apply_image
+
+#check Zpd.PaperM2.TwoCycleJoin.liftPerm_apply_notMem
+#print axioms Zpd.PaperM2.TwoCycleJoin.liftPerm_apply_notMem
+
+#check Zpd.PaperM2.TwoCycleJoin.liftPerm_one
+#print axioms Zpd.PaperM2.TwoCycleJoin.liftPerm_one
+
+#check Zpd.PaperM2.TwoCycleJoin.liftPerm_mul
+#print axioms Zpd.PaperM2.TwoCycleJoin.liftPerm_mul
+
+#check Zpd.PaperM2.TwoCycleJoin.liftPerm_injective
+#print axioms Zpd.PaperM2.TwoCycleJoin.liftPerm_injective
+
+#check Zpd.PaperM2.TwoCycleJoin.liftPerm_isCycle
+#print axioms Zpd.PaperM2.TwoCycleJoin.liftPerm_isCycle
+
+#check Zpd.PaperM2.TwoCycleJoin.liftPerm_swap
+#print axioms Zpd.PaperM2.TwoCycleJoin.liftPerm_swap
+
+#check Zpd.PaperM2.TwoCycleJoin.liftPerm_cycleLensChoice
+#print axioms Zpd.PaperM2.TwoCycleJoin.liftPerm_cycleLensChoice
+
+#check Zpd.PaperM2.TwoCycleJoin.liftPerm_disjoint_of_forall_notMem
+#print axioms Zpd.PaperM2.TwoCycleJoin.liftPerm_disjoint_of_forall_notMem
+
+#check Zpd.PaperM2.TwoCycleJoin.leftLabelEmb
+#print axioms Zpd.PaperM2.TwoCycleJoin.leftLabelEmb
+
+#check Zpd.PaperM2.TwoCycleJoin.rightLabelEmb
+#print axioms Zpd.PaperM2.TwoCycleJoin.rightLabelEmb
+
+#check Zpd.PaperM2.TwoCycleJoin.notMem_rightRange_of_leftRange
+#print axioms Zpd.PaperM2.TwoCycleJoin.notMem_rightRange_of_leftRange
+
+#check Zpd.PaperM2.TwoCycleJoin.notMem_leftRange_of_rightRange
+#print axioms Zpd.PaperM2.TwoCycleJoin.notMem_leftRange_of_rightRange
+
+#check Zpd.PaperM2.TwoCycleJoin.alignedPerm
+#print axioms Zpd.PaperM2.TwoCycleJoin.alignedPerm
+
+#check Zpd.PaperM2.TwoCycleJoin.alignedPerm_apply_left
+#print axioms Zpd.PaperM2.TwoCycleJoin.alignedPerm_apply_left
+
+#check Zpd.PaperM2.TwoCycleJoin.alignedPerm_apply_right
+#print axioms Zpd.PaperM2.TwoCycleJoin.alignedPerm_apply_right
+
+#check Zpd.PaperM2.TwoCycleJoin.alignedPerm_injective
+#print axioms Zpd.PaperM2.TwoCycleJoin.alignedPerm_injective
+
+#check Zpd.PaperM2.TwoCycleJoin.alignedPerm_one_one
+#print axioms Zpd.PaperM2.TwoCycleJoin.alignedPerm_one_one
+
+#check Zpd.PaperM2.TwoCycleJoin.alignedPerm_eq_lift_mul
+#print axioms Zpd.PaperM2.TwoCycleJoin.alignedPerm_eq_lift_mul
+
+#check Zpd.PaperM2.TwoCycleJoin.alignedPerm_word
+#print axioms Zpd.PaperM2.TwoCycleJoin.alignedPerm_word
+
+#check Zpd.PaperM2.TwoCycleJoin.eq_alignedPerm_of_ordered_split
+#print axioms Zpd.PaperM2.TwoCycleJoin.eq_alignedPerm_of_ordered_split
+
+#check Zpd.PaperM2.TwoCycleJoin.left_mu_mul_tail_eq_mul_zero
+#print axioms Zpd.PaperM2.TwoCycleJoin.left_mu_mul_tail_eq_mul_zero
+
+#check Zpd.PaperM2.TwoCycleJoin.disjoint_singleton_cycleVertices
+#print axioms Zpd.PaperM2.TwoCycleJoin.disjoint_singleton_cycleVertices
+
+#check Zpd.PaperM2.TwoCycleJoin.left_mu_ported_zero
+#print axioms Zpd.PaperM2.TwoCycleJoin.left_mu_ported_zero
+
+#check Zpd.PaperM2.TwoCycleJoin.left_mu_ported_terminal
+#print axioms Zpd.PaperM2.TwoCycleJoin.left_mu_ported_terminal
+
+#check Zpd.PaperM2.TwoCycleJoin.left_mu_identityLabels_ported
+#print axioms Zpd.PaperM2.TwoCycleJoin.left_mu_identityLabels_ported
+
+#check Zpd.PaperM2.TwoCycleJoin.left_mu_fullLabels_ported
+#print axioms Zpd.PaperM2.TwoCycleJoin.left_mu_fullLabels_ported
+
+#check Zpd.PaperM2.TwoCycleJoin.left_mu_lensLabels_ported
+#print axioms Zpd.PaperM2.TwoCycleJoin.left_mu_lensLabels_ported
+
+#check Zpd.PaperM2.TwoCycleJoin.wordEvalPm_alignedPerm
+#print axioms Zpd.PaperM2.TwoCycleJoin.wordEvalPm_alignedPerm
+
+#check Zpd.PaperM2.TwoCycleJoin.twoCycleFull
+#print axioms Zpd.PaperM2.TwoCycleJoin.twoCycleFull
+
+#check Zpd.PaperM2.TwoCycleJoin.twoCycleFull_ne_one
+#print axioms Zpd.PaperM2.TwoCycleJoin.twoCycleFull_ne_one
+
+#check Zpd.PaperM2.TwoCycleJoin.exists_perm_cycleLensChoice_of_local_word
+#print axioms Zpd.PaperM2.TwoCycleJoin.exists_perm_cycleLensChoice_of_local_word
+
+#check Zpd.PaperM2.TwoCycleJoin.eq_zero_of_minimal_scalar_pair_twoCycle_aligned
+#print axioms Zpd.PaperM2.TwoCycleJoin.eq_zero_of_minimal_scalar_pair_twoCycle_aligned
+
+#check Zpd.PaperM2.TwoCycleJoin.eq_zero_of_minimal_scalar_pair_standardTwoCycle_word
+#print axioms Zpd.PaperM2.TwoCycleJoin.eq_zero_of_minimal_scalar_pair_standardTwoCycle_word
+
+#check Zpd.PaperM2.TwoCycleJoin.wordEvalPm_twoCycle_aligned_identity
+#print axioms Zpd.PaperM2.TwoCycleJoin.wordEvalPm_twoCycle_aligned_identity
+
+#check Zpd.PaperM2.TwoCycleJoin.wordEvalPm_twoCycle_aligned_full
+#print axioms Zpd.PaperM2.TwoCycleJoin.wordEvalPm_twoCycle_aligned_full
+
+#check Zpd.PaperM2.TwoCycleJoin.evalPm_twoCycle_eq_endpoints
+#print axioms Zpd.PaperM2.TwoCycleJoin.evalPm_twoCycle_eq_endpoints
+
+#check Zpd.PaperM2.TwoCycleJoin.lam_eq_of_zeroLocus_twoCycle
+#print axioms Zpd.PaperM2.TwoCycleJoin.lam_eq_of_zeroLocus_twoCycle
+
+#check Zpd.PaperM2.TwoCycleJoin.false_of_minimal_scalar_pair_standardTwoCycle_exactDistance
+#print axioms Zpd.PaperM2.TwoCycleJoin.false_of_minimal_scalar_pair_standardTwoCycle_exactDistance
+
+/- PaperNullstellensatzM2FixedTailJoin: 56 declarations. -/
+#check Zpd.PaperM2.SourceTranspositionJoin.exists_old_prefix_new_suffix_of_columnSupport_family
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.exists_old_prefix_new_suffix_of_columnSupport_family
+
+#check Zpd.PaperM2.SourceTranspositionJoin.splitTail
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.splitTail
+
+#check Zpd.PaperM2.SourceTranspositionJoin.unsplitTail
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.unsplitTail
+
+#check Zpd.PaperM2.SourceTranspositionJoin.unsplit_splitTail
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.unsplit_splitTail
+
+#check Zpd.PaperM2.SourceTranspositionJoin.tailWord
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.tailWord
+
+#check Zpd.PaperM2.SourceTranspositionJoin.mem_tailWord
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.mem_tailWord
+
+#check Zpd.PaperM2.SourceTranspositionJoin.tailWord_nodup
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.tailWord_nodup
+
+#check Zpd.PaperM2.SourceTranspositionJoin.mem_inl_splitTail
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.mem_inl_splitTail
+
+#check Zpd.PaperM2.SourceTranspositionJoin.mem_inr_splitTail
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.mem_inr_splitTail
+
+#check Zpd.PaperM2.SourceTranspositionJoin.complete_splitTail
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.complete_splitTail
+
+#check Zpd.PaperM2.SourceTranspositionJoin.tailU
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.tailU
+
+#check Zpd.PaperM2.SourceTranspositionJoin.card_tailU
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.card_tailU
+
+#check Zpd.PaperM2.SourceTranspositionJoin.tailSrc
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.tailSrc
+
+#check Zpd.PaperM2.SourceTranspositionJoin.tailTgt
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.tailTgt
+
+#check Zpd.PaperM2.SourceTranspositionJoin.tailMatrix
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.tailMatrix
+
+#check Zpd.PaperM2.SourceTranspositionJoin.tailNatMatrix
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.tailNatMatrix
+
+#check Zpd.PaperM2.SourceTranspositionJoin.tailEval
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.tailEval
+
+#check Zpd.PaperM2.SourceTranspositionJoin.tailEval_ofFn
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.tailEval_ofFn
+
+#check Zpd.PaperM2.SourceTranspositionJoin.wordEvalPm_tailMatrix_of_sameBlock
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.wordEvalPm_tailMatrix_of_sameBlock
+
+#check Zpd.PaperM2.SourceTranspositionJoin.wordEvalPm_tailMatrix_of_not_sameBlock
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.wordEvalPm_tailMatrix_of_not_sameBlock
+
+#check Zpd.PaperM2.SourceTranspositionJoin.wordEvalPm_tailMatrix
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.wordEvalPm_tailMatrix
+
+#check Zpd.PaperM2.SourceTranspositionJoin.zero_mem_tailU
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.zero_mem_tailU
+
+#check Zpd.PaperM2.SourceTranspositionJoin.one_le_after_tailU
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.one_le_after_tailU
+
+#check Zpd.PaperM2.SourceTranspositionJoin.joinTailMatrix
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.joinTailMatrix
+
+#check Zpd.PaperM2.SourceTranspositionJoin.joinTailEval
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.joinTailEval
+
+#check Zpd.PaperM2.SourceTranspositionJoin.blockMatrix_splitTail_joinTail
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.blockMatrix_splitTail_joinTail
+
+#check Zpd.PaperM2.SourceTranspositionJoin.blockProd_splitTail_joinTail
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.blockProd_splitTail_joinTail
+
+#check Zpd.PaperM2.SourceTranspositionJoin.exists_allowed_tail_of_joinTailEval_ne_zero
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.exists_allowed_tail_of_joinTailEval_ne_zero
+
+#check Zpd.PaperM2.SourceTranspositionJoin.idTail
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.idTail
+
+#check Zpd.PaperM2.SourceTranspositionJoin.fullTail
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.fullTail
+
+#check Zpd.PaperM2.SourceTranspositionJoin.idTail_eq_range
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.idTail_eq_range
+
+#check Zpd.PaperM2.SourceTranspositionJoin.complete_idTail
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.complete_idTail
+
+#check Zpd.PaperM2.SourceTranspositionJoin.wordPerm_idTail
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.wordPerm_idTail
+
+#check Zpd.PaperM2.SourceTranspositionJoin.tailWord_fresh
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.tailWord_fresh
+
+#check Zpd.PaperM2.SourceTranspositionJoin.goodSwaps_pairProgram_tail
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.goodSwaps_pairProgram_tail
+
+#check Zpd.PaperM2.SourceTranspositionJoin.swapWords_pairProgram_idTail
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.swapWords_pairProgram_idTail
+
+#check Zpd.PaperM2.SourceTranspositionJoin.complete_fullTail
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.complete_fullTail
+
+#check Zpd.PaperM2.SourceTranspositionJoin.wordPerm_fullTail
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.wordPerm_fullTail
+
+#check Zpd.PaperM2.SourceTranspositionJoin.pairwise_pairProgram_tail
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.pairwise_pairProgram_tail
+
+#check Zpd.PaperM2.SourceTranspositionJoin.transpositionRank_pairProgram_tail
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.transpositionRank_pairProgram_tail
+
+#check Zpd.PaperM2.SourceTranspositionJoin.transpositionDistance_one_fullTail
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.transpositionDistance_one_fullTail
+
+#check Zpd.PaperM2.SourceTranspositionJoin.strict_lens_of_allowed_tail
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.strict_lens_of_allowed_tail
+
+#check Zpd.PaperM2.SourceTranspositionJoin.joinTailEval_ofFn
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.joinTailEval_ofFn
+
+#check Zpd.PaperM2.SourceTranspositionJoin.strict_lens_of_joinTailEval_ne_zero
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.strict_lens_of_joinTailEval_ne_zero
+
+#check Zpd.PaperM2.SourceTranspositionJoin.tailEval_range
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.tailEval_range
+
+#check Zpd.PaperM2.SourceTranspositionJoin.joinTailEval_append
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.joinTailEval_append
+
+#check Zpd.PaperM2.SourceTranspositionJoin.joinTailEval_idTail
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.joinTailEval_idTail
+
+#check Zpd.PaperM2.SourceTranspositionJoin.joinTailEval_fullTail
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.joinTailEval_fullTail
+
+#check Zpd.PaperM2.SourceTranspositionJoin.wordEval_joinTail_wordPerm
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.wordEval_joinTail_wordPerm
+
+#check Zpd.PaperM2.SourceTranspositionJoin.wordEval_idTail
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.wordEval_idTail
+
+#check Zpd.PaperM2.SourceTranspositionJoin.wordEval_fullTail
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.wordEval_fullTail
+
+#check Zpd.PaperM2.SourceTranspositionJoin.one_ne_fullTail
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.one_ne_fullTail
+
+#check Zpd.PaperM2.SourceTranspositionJoin.evalPm_eq_endpoint_of_extra_tail
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.evalPm_eq_endpoint_of_extra_tail
+
+#check Zpd.PaperM2.SourceTranspositionJoin.false_of_minimal_scalar_pair_allTranspositions_fixedTail
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.false_of_minimal_scalar_pair_allTranspositions_fixedTail
+
+#check Zpd.PaperM2.SourceTranspositionJoin.tail_dimension_of_source_range
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.tail_dimension_of_source_range
+
+#check Zpd.PaperM2.SourceTranspositionJoin.false_of_minimal_scalar_pair_allTranspositions_fixedTail_sourceRange
+#print axioms Zpd.PaperM2.SourceTranspositionJoin.false_of_minimal_scalar_pair_allTranspositions_fixedTail_sourceRange
+
+/- PaperNullstellensatzM2TargetFourStratum: 16 declarations. -/
+#check Zpd.PaperM2.TargetFourStratum.not_detected_card_four_subset_compl_of_two_scalar_four
+#print axioms Zpd.PaperM2.TargetFourStratum.not_detected_card_four_subset_compl_of_two_scalar_four
+
+#check Zpd.PaperM2.TargetFourStratum.exists_minimalDetected_card_five_subset_compl_of_two_scalar_four
+#print axioms Zpd.PaperM2.TargetFourStratum.exists_minimalDetected_card_five_subset_compl_of_two_scalar_four
+
+#check Zpd.PaperM2.TargetFourStratum.not_disjoint_of_two_scalar_four
+#print axioms Zpd.PaperM2.TargetFourStratum.not_disjoint_of_two_scalar_four
+
+#check Zpd.PaperM2.TargetFourStratum.card_inter_pos_of_two_scalar_four
+#print axioms Zpd.PaperM2.TargetFourStratum.card_inter_pos_of_two_scalar_four
+
+#check Zpd.PaperM2.TargetFourStratum.exists_minimalDetected_card_five_subset_compl_of_target_minimalDetected_four
+#print axioms Zpd.PaperM2.TargetFourStratum.exists_minimalDetected_card_five_subset_compl_of_target_minimalDetected_four
+
+#check Zpd.PaperM2.TargetFourStratum.not_disjoint_of_target_minimalDetected_four
+#print axioms Zpd.PaperM2.TargetFourStratum.not_disjoint_of_target_minimalDetected_four
+
+#check Zpd.PaperM2.TargetFourStratum.canonicalA
+#print axioms Zpd.PaperM2.TargetFourStratum.canonicalA
+
+#check Zpd.PaperM2.TargetFourStratum.canonicalC
+#print axioms Zpd.PaperM2.TargetFourStratum.canonicalC
+
+#check Zpd.PaperM2.TargetFourStratum.canonicalB
+#print axioms Zpd.PaperM2.TargetFourStratum.canonicalB
+
+#check Zpd.PaperM2.TargetFourStratum.canonicalD
+#print axioms Zpd.PaperM2.TargetFourStratum.canonicalD
+
+#check Zpd.PaperM2.TargetFourStratum.ThirdClassCandidate
+#print axioms Zpd.PaperM2.TargetFourStratum.ThirdClassCandidate
+
+#check Zpd.PaperM2.TargetFourStratum.decidableThirdClassCandidate
+#print axioms Zpd.PaperM2.TargetFourStratum.decidableThirdClassCandidate
+
+#check Zpd.PaperM2.TargetFourStratum.thirdClassCandidates
+#print axioms Zpd.PaperM2.TargetFourStratum.thirdClassCandidates
+
+#check Zpd.PaperM2.TargetFourStratum.thirdClassCandidates_eq
+#print axioms Zpd.PaperM2.TargetFourStratum.thirdClassCandidates_eq
+
+#check Zpd.PaperM2.TargetFourStratum.card_inter_eq_three_of_thirdClassCandidate
+#print axioms Zpd.PaperM2.TargetFourStratum.card_inter_eq_three_of_thirdClassCandidate
+
+#check Zpd.PaperM2.TargetFourStratum.scalar_eq_of_canonical_thirdClass
+#print axioms Zpd.PaperM2.TargetFourStratum.scalar_eq_of_canonical_thirdClass
