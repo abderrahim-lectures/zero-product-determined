@@ -177,8 +177,8 @@ class LeanSourceIndex:
         if slug == "zpd-nullstellensatz-m2":
             entries = sorted(path.relative_to(self.source_root).as_posix()
                              for path in self.source_root.glob("PaperNullstellensatzM2*.lean"))
-            if len(entries) != 225:
-                raise SystemExit(f"lean-code: expected 225 Nullstellensatz entry modules, found {len(entries)}")
+            if len(entries) != 233:
+                raise SystemExit(f"lean-code: expected 233 Nullstellensatz entry modules, found {len(entries)}")
             return entries
         if slug == "zpd-fzpd-m2":
             files = {match.group(1) for node in self.nodes.values() if node["id"].startswith("res_fzpd_")

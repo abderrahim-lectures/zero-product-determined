@@ -249,3 +249,22 @@ exactly `[propext, Classical.choice, Quot.sound]`, 6 with `[propext]`, 5 with
 the P147 strict token-scan self-test. These are finite and formal evidence
 only, not a proof of `TargetMinimalFourExclusion`, `PartitionLemma` or
 `thm:source`.
+
+## P148 root-color geometry, cross-matching residual defect, competitor cycle and minimal scalars
+
+The subdirectory `p148_checks/` holds the P148 exact certificate checks.
+Dependencies: Python 3 standard library and `sha256sum`. Run from that directory:
+
+```bash
+bash run_checks.sh
+```
+
+It verifies the complete 160-declaration axiom audit (120 with axiom set
+exactly `[propext, Classical.choice, Quot.sound]`, 30 with `[propext]`, 2 with
+`[propext, Quot.sound]`, 8 axiom-free, 0 `sorryAx`, 0 Lean errors), runs the
+P147 strict token-scan self-test, censuses all 34,650 balanced color words
+(16 survivors), the q=4 external-flip pairs (30 of 30) and the q=5 middle
+graphs (10,626 of 10,626 connected), and verifies the explicit q=5
+non-two-external-flip configuration `(0,1,2,5)`. These are finite and formal
+evidence only, not a proof of `TargetMinimalFourExclusion`, `PartitionLemma`
+or `thm:source`.
