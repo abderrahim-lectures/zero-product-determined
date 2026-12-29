@@ -38,6 +38,8 @@ class LeanSourceIndex:
                 "lines": text.splitlines(),
                 "imports": [],
                 "declarations": {},
+                "declaration_kinds": {},
+                "anonymous_declarations": set(),
                 "anchors": {},
                 "by_basename": defaultdict(list),
             }
@@ -110,7 +112,14 @@ class LeanSourceIndex:
             match = DECL_RE.match(line)
             if not match:
                 continue
-            name = match.group(1).rstrip(".")
+            kind = match.group("kind")
+            name = match.group("name")
+            anonymous = name is None
+            if anonymous:
+                if kind not in {"instance", "example"}:
+                    continue
+                name = f"anonymous_{kind}_{number}"
+            name = name.rstrip(".")
             full = ".".join(namespace + [name]) if namespace else name
             if full in source["declarations"]:
                 raise SystemExit(f"lean-code: duplicate declaration {relative}:{full}")
@@ -119,6 +128,9 @@ class LeanSourceIndex:
                 raise SystemExit(f"lean-code: anchor collision {relative}:{full}")
             source["anchors"][anchor] = full
             source["declarations"][full] = (number, anchor)
+            source["declaration_kinds"][full] = kind
+            if anonymous:
+                source["anonymous_declarations"].add(full)
             source["by_basename"][name].append(full)
         for line in code_lines:
             match = IMPORT_RE.match(line)

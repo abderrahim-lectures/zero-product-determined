@@ -314,7 +314,7 @@ class SiteViewersTest(unittest.TestCase):
         expected_counts = {
             "ConnectedSpaceSharp.lean": 21,
             "Dim7Assembly.lean": 3,
-            "FzpdF4Arithmetic.lean": 132,
+            "FzpdF4Arithmetic.lean": 139,
         }
         for relative, count in expected_counts.items():
             text = (REPO / "docs" / "code" / "source" / (relative + ".html")).read_text(encoding="utf-8")
@@ -322,11 +322,13 @@ class SiteViewersTest(unittest.TestCase):
 
     def test_every_declaration_has_verified_paper_documentation_or_support_label(self):
         coverage = json.loads((REPO / "docs" / "code" / "coverage.json").read_text(encoding="utf-8"))
-        self.assertEqual(coverage, {"declarations": 33114, "paper_items": 499, "supporting": 32615})
+        self.assertEqual(coverage, {"declarations": 33240, "paper_items": 500, "supporting": 32740})
         totals = {"declarations": 0, "paper_items": 0, "supporting": 0}
+        note_count = 0
         for path in (REPO / "docs" / "code" / "source").glob("**/*.html"):
             text = path.read_text(encoding="utf-8")
             totals["declarations"] += text.count('class="decl-anchor"')
+            note_count += text.count('class="declaration-note"')
             totals["paper_items"] += text.count('class="paper-item-links"')
             totals["supporting"] += text.count('class="supporting-declaration"')
             for href in re.findall(r'class="paper-item-link" href="([^"]+)"', text):
@@ -334,12 +336,82 @@ class SiteViewersTest(unittest.TestCase):
                 self.assertTrue((path.parent / target).resolve().is_file(), href)
                 self.assertRegex(fragment, r"^page=[1-9][0-9]*$", href)
         self.assertEqual(totals, coverage)
+        self.assertEqual(note_count, coverage["declarations"])
         infinite = (REPO / "docs" / "code" / "source" / "PaperInfiniteUnital.lean.html").read_text(encoding="utf-8")
         self.assertIn('aria-label="Zpd.PaperInfiniteUnital.paper_thm_a01_main corresponds to Theorem 4.2, p. 4"', infinite)
         self.assertIn('href="../../pdf/zpd-infinite-unital-v1.pdf#page=4"', infinite)
         sharp = (REPO / "docs" / "code" / "source" / "ConnectedSpaceSharp.lean.html").read_text(encoding="utf-8")
         self.assertIn("4 declarations link to numbered paper items and PDF pages. 17 supporting declarations", sharp)
         self.assertIn("Zpd.ConnectedSpaceSharp.sharp_main_theorem corresponds to Theorem 5.1, p. 5", sharp)
+
+    def test_human_notes_and_pdf_item_navigation_cover_every_declaration(self):
+        foundation = (REPO / "docs" / "code" / "source" / "Foundation.lean.html").read_text(encoding="utf-8")
+        match = re.search(r'<span class="code-line" id="L73">(.*?)(?=<span class="code-line" id="L74">)', foundation, re.S)
+        self.assertTrue(match)
+        line = match.group(1)
+        self.assertIn("Zpd.IsZPDAlgebra corresponds to Definition 1.1, p. 1", line)
+        self.assertIn("every bilinear functional that vanishes on zero products factors through multiplication", line)
+        self.assertIn("An algebra is zero product determined", foundation)
+        spec = importlib.util.spec_from_file_location("lean_notes", REPO / "tools" / "lean_notes.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        self.assertEqual(module.reading_for_line("  intro x"), "Introduce hypotheses into the proof context.")
+        self.assertEqual(module.reading_for_line("  rw [foo]"), "Rewrite with the named lemmas.")
+        self.assertEqual(module.reading_for_line("  · exact h"), "Work on the next subgoal. Finish the current goal with this term.")
+        tactic_readings = {
+            "rintro t ⟨x, y, rfl⟩": "Introduce hypotheses and destructure their data.",
+            "rwa [foo]": "Rewrite with the named lemmas, then close with an assumption.",
+            "fin_cases x": "Split into the finite cases of this value.",
+            "classical": "Allow classical reasoning in this proof.",
+            "subst x": "Substitute an equality and remove the variable.",
+            "haveI h := inferInstance": "Add an intermediate fact to the typeclass context.",
+            "all_goals exact h": "Apply the following tactic to every remaining goal.",
+            "case left => exact h": "Select a named case.",
+            "push_cast": "Push coercions through the expression.",
+            "ring_nf": "Normalize expressions by ring arithmetic.",
+            "gcongr": "Reduce the goal by congruence and monotonicity.",
+            "with_unfolding_all exact h": "Run the following tactic with definitions unfolded.",
+            "linear_combination h0 + h1": "Finish an equality by the displayed linear combination of hypotheses.",
+            "conv_lhs => rw [foo]": "Focus a conversion on the left-hand side.",
+            "split_ifs <;> rfl": "Split on the conditions in if expressions.",
+        }
+        for source, reading in tactic_readings.items():
+            self.assertEqual(module.reading_for_line("  " + source), reading, source)
+        index = json.loads((REPO / "docs" / "code" / "paper-items.json").read_text(encoding="utf-8"))["items"]
+        self.assertEqual(len(index), 504)
+        zpd = next(item for item in index if item["slug"] == "zpd-char2-nonunital" and item["label"] == "def:zpd")
+        self.assertEqual(zpd["declarations"][0]["url"], "code/source/Foundation.lean.html#decl-0b8165cc1a4ba4a5f54a")
+        for item in index:
+            self.assertTrue(item["declarations"] or item["fallback"].startswith("code/"), item["label"])
+        viewer = (REPO / "docs" / "pdfjs" / "web" / "viewer.html").read_text(encoding="utf-8")
+        self.assertIn('src="paper-links.js"', viewer)
+        self.assertIn('href="paper-links.css"', viewer)
+
+    def test_local_and_anonymous_declarations_have_anchors_and_notes(self):
+        balanced = (REPO / "docs" / "code" / "source" / "BalancedTensorRing.lean.html").read_text(encoding="utf-8")
+        line = re.search(r'<span class="code-line" id="L347">(.*?)(?=<span class="code-line" id="L348">)', balanced, re.S).group(1)
+        self.assertIn('class="decl-anchor"', line)
+        self.assertIn('class="declaration-note"', line)
+        self.assertIn("with multiplication", line)
+        dim8 = (REPO / "docs" / "code" / "source" / "Dim8BlockInvariants.lean.html").read_text(encoding="utf-8")
+        line = re.search(r'<span class="code-line" id="L273">(.*?)(?=<span class="code-line" id="L274">)', dim8, re.S).group(1)
+        self.assertIn('class="decl-anchor"', line)
+        self.assertIn("Typeclass instance a4RightSMul", line)
+
+    def test_pdf_items_prefer_the_paper_entry_and_exact_result_declaration(self):
+        index = json.loads((REPO / "docs" / "code" / "paper-items.json").read_text(encoding="utf-8"))["items"]
+        expected = {
+            ("zpd-char2-nonunital", "cor:counterexample-reduction"):
+                ("Zpd.PaperChar2.paper_cor_counterexample_reduction_i", "code/source/PaperChar2.lean.html#"),
+            ("zpd-nullstellensatz-m2", "ex:pi2"):
+                ("Zpd.PaperM2.paper_ex_pi2", "code/source/PaperNullstellensatzM2.lean.html#"),
+            ("zpd-affine-rank-a4", "thm:affine-rank-bound"):
+                ("Zpd.PaperAffineRankA4.paper_thm_affine_rank_bound_full", "code/source/PaperAffineRankA4.lean.html#"),
+        }
+        for (slug, label), (name, url) in expected.items():
+            item = next(item for item in index if item["slug"] == slug and item["label"] == label)
+            self.assertEqual(item["declarations"][0]["name"], name)
+            self.assertTrue(item["declarations"][0]["url"].startswith(url), item["declarations"][0])
 
     def test_section_comments_cannot_attach_an_earlier_result(self):
         text = (REPO / "docs" / "code" / "source" / "PaperChar2.lean.html").read_text(encoding="utf-8")

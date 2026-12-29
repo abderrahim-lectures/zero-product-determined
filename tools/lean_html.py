@@ -53,4 +53,7 @@ pre.source-code code{{white-space:pre;overflow-wrap:normal;background:none;paddi
 .paper-item-link{{color:var(--accent-2)}}
 .supporting-declaration{{color:var(--faint)}}
 .paper-doc-summary{{color:var(--muted);font-size:12px;max-width:850px}}
+.declaration-note,.lean-reading{{color:var(--muted);font-size:11px}}
+.lean-reading{{color:var(--faint)}}
+.paper-idea{{color:var(--body);max-width:900px}}
 </style></head>"""

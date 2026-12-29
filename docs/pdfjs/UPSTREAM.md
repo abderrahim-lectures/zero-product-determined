@@ -12,6 +12,7 @@ The viewer, worker, fonts, CMaps, images, ICC profile, WebAssembly decoders and 
 Local changes in this directory:
 
 - `web/highlights.js` adds per-document IndexedDB persistence, same-origin validation and viewer options.
+- `web/paper-links.js` and `web/paper-links.css` link numbered paper items to checked Lean declaration anchors, with a labeled paper-code fallback when no direct declaration is recorded. The links refresh after zoom and rotation, handle late index loading, and leave text selection and highlighting on the PDF text nodes.
 - `web/viewer.html` loads that module before `viewer.mjs`, limits `connect-src` to the current origin, carries a modification comment, and marks the generic viewer `noindex,follow`.
 - `web/locale/locale.json` retains only the English locale.
 - Trailing whitespace was removed from six license/SVG files to keep the repository whitespace check clean.

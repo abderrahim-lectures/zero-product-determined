@@ -15,9 +15,9 @@ P139_ENTRY_MODULES = [
 ]
 LEAN_REF_RE = re.compile(r"(?:lean/Research/Zpd/)?([A-Za-z0-9_./-]+\.lean):([\w'.]+)")
 DECL_RE = re.compile(
-    r"^\s*(?:@\[.*\]\s+)?(?:(?:private|protected|noncomputable|unsafe|partial)\s+)*"
-    r"(?:theorem|lemma|def|abbrev|instance|example|structure|inductive|class|opaque|axiom|constant)\s+"
-    r"([\w'.]+)"
+    r"^\s*(?:@\[.*\]\s+)?(?:(?:private|protected|noncomputable|unsafe|partial|local|scoped)\s+)*"
+    r"(?P<kind>theorem|lemma|def|abbrev|instance|example|structure|inductive|class|opaque|axiom|constant)\b"
+    r"(?:\s+\([^)]*\))?\s*(?P<name>[\w'.]+)?"
 )
 IMPORT_RE = re.compile(r"^\s*import\s+([A-Za-z0-9_.]+)\s*(?:--.*)?$")
 EXTERNAL_IMPORTS = ("Mathlib", "TauCeti", "Init", "Lean")
