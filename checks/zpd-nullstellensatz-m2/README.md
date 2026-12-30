@@ -352,3 +352,21 @@ exactly `[propext, Classical.choice, Quot.sound]`, 9 with
 and runs the P153 and inherited P143–P152 strict token-scan self-tests. These
 are finite and formal evidence only, not a proof of `TargetMinimalFourExclusion`,
 `PartitionLemma` or `thm:source`.
+
+## P154 zero-total residuals, fiber-stationary support, q=6 block cancellation and four-cube cross-couple obstruction
+
+The subdirectory `p154_checks/` holds the P154 exact certificate checks.
+Dependencies: Python 3 standard library and `sha256sum`. Run from that directory:
+
+```bash
+bash run_checks.sh
+```
+
+It verifies the complete 121-declaration axiom audit (120 with axiom set
+exactly `[propext, Classical.choice, Quot.sound]`, 1 with `[Quot.sound]`,
+0 `sorryAx`, 0 Lean errors), runs the P154 and inherited P143–P153 strict
+token-scan self-tests, and runs the independent exact census of all `10!`
+permutation words (44,928 third-package survivors, 0 full ten-condition
+survivors, 2,368 one-sided survivors of each kind). These are finite and
+formal evidence only, not a proof of `TargetMinimalFourExclusion`,
+`PartitionLemma`, the corrected source theorem or `thm:source`.
