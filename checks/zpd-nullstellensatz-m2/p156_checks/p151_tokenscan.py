@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""P151 strict forbidden-token and nested/inline `by` closing-tactic audit.
+
+The tested P150 engine computes each proof block's end from its enclosing
+command indentation, checks the last nonblank/non-comment line, and includes
+`norm_num` and `field_simp`.  P151 adds its own inline-ascription regression.
+"""
+import importlib.util
+import pathlib
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+SPEC = importlib.util.spec_from_file_location(
+    "p150_tokenscan", HERE / "p150_tokenscan.py")
+BASE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(BASE)
+REQUIRED = ("simp", "aesop", "omega", "decide", "tauto", "field_simp", "norm_num")
+
+
+def scan_text(raw: str, name: str = "<memory>") -> list[str]:
+    """Return every forbidden-token and strict closing-tactic violation."""
+    return BASE.scan_text(raw, name)
+
+
+def self_test() -> None:
+    """Exercise inherited checks and P151's explicit inline-ascription case."""
+    BASE.self_test()
+    for closer in REQUIRED:
+        inline = f"""theorem bad (n : ℕ) : True := by
+  have h : 3 ≤ n := (by {closer} : 3 ≤ n)
+  trivial
+"""
+        assert scan_text(inline), f"P151 missed inline ascription {closer}"
+        nested = f"""theorem bad : True := by
+  refine (show True from ?_)
+  have h : 2 ≤ 3 := by
+    {closer}
+  trivial
+"""
+        assert scan_text(nested), f"P151 missed nested closer {closer}"
+    good = """theorem ok (n : ℕ) (h : 3 ≤ n) : 3 ≤ n := by
+  have h_two : 2 ≤ 3 := by omega; done
+  exact h
+"""
+    assert not scan_text(good), scan_text(good)
+    print("P151 nested-by, enclosing-command, inline-ascription, field_simp/norm_num self-tests passed")
+
+
+def main() -> None:
+    args = sys.argv[1:]
+    if args == ["--self-test"]:
+        self_test()
+        return
+    if not args:
+        print("usage: p151_tokenscan.py FILE... | --self-test", file=sys.stderr)
+        sys.exit(2)
+    bad = []
+    for filename in args:
+        bad.extend(scan_text(pathlib.Path(filename).read_text(), filename))
+    if bad:
+        print("P151 STRICT TOKEN SCAN FAILED")
+        print("\n".join(bad[:100]))
+        sys.exit(1)
+    print(f"P151 strict token scan clean on {len(args)} modules")
+
+
+if __name__ == "__main__":
+    main()

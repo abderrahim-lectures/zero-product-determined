@@ -39,8 +39,8 @@ def page_head(title, description, canonical, schemas, css):
 <link rel="canonical" href="{esc(canonical)}"><meta name="robots" content="index,follow">
 <script type="application/ld+json">{payload}</script>
 <style>{css}
-.breadcrumbs{{font-size:12px;margin:18px 0;color:var(--muted)}}
-.breadcrumbs a{{color:var(--accent)}}
+.breadcrumbs{{font-size:12px;margin:18px 0;color:var(--muted);overflow-wrap:anywhere}}
+.breadcrumbs a{{color:var(--accent);overflow-wrap:anywhere}}
 .module-list{{list-style:disc;padding-left:22px}}
 .module-list li{{margin:5px 0;overflow-wrap:anywhere}}
 pre.source-code{{max-width:100%;overflow-x:auto;white-space:pre;tab-size:4;padding:12px 0;background:var(--code-bg);border:1px solid var(--line)}}

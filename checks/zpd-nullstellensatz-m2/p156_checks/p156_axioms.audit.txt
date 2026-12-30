@@ -1,0 +1,897 @@
+Zpd.PaperM2.Q6ThreeBlockGeometry.colorSums_ne_zero_of_scalarDefect_of_rootFree_qSix.{u} {F : Type u} [Field F]
+  {α β : Equiv.Perm (Fin 12) → F} (hP : Zpd.PaperM2.PartitionKernel.PartitionProp α β 8) {T V : Finset (Fin 12)}
+  {lamT lamV lamR : F} (hTmin : Zpd.PaperM2.PartitionKernel.MinimalDetected α T)
+  (hVmin : Zpd.PaperM2.PartitionKernel.MinimalDetected α V)
+  (hRmin : Zpd.PaperM2.PartitionKernel.MinimalDetected α (T ∪ V)ᶜ) (hTcard : T.card = 4) (hVcard : V.card = 4)
+  (hRcard : (T ∪ V)ᶜ.card = 4) (hdisj : Disjoint T V) (hTR : Disjoint T (T ∪ V)ᶜ) (hVR : Disjoint V (T ∪ V)ᶜ)
+  (hT :
+    ∀ (σ : Equiv.Perm (Fin 12)),
+      Zpd.PaperM2.PartitionKernel.partSum β T σ = lamT * Zpd.PaperM2.PartitionKernel.partSum α T σ)
+  (hV :
+    ∀ (σ : Equiv.Perm (Fin 12)),
+      Zpd.PaperM2.PartitionKernel.partSum β V σ = lamV * Zpd.PaperM2.PartitionKernel.partSum α V σ)
+  (hR :
+    ∀ (σ : Equiv.Perm (Fin 12)),
+      Zpd.PaperM2.PartitionKernel.partSum β (T ∪ V)ᶜ σ = lamR * Zpd.PaperM2.PartitionKernel.partSum α (T ∪ V)ᶜ σ)
+  (hne : lamT ≠ lamV) (hRneT : lamR ≠ lamT) (hRneV : lamR ≠ lamV)
+  (hunique : ∀ (E : Finset (Fin 12)), Zpd.PaperM2.PartitionKernel.MinimalDetected α E → E = T ∨ E = V ∨ E = (T ∪ V)ᶜ)
+  {σ : Equiv.Perm (Fin 12)} (hpart : Zpd.PaperM2.PartitionKernel.partSum α T σ ≠ 0)
+  (hfree : ∀ (τ : Equiv.Perm (Fin 12)), Zpd.PaperM2.PartitionKernel.SameBlock T σ τ → α τ ≠ 0 → β τ ≠ lamT * α τ)
+  (hdefect : lamV + lamR - 2 * lamT ≠ 0) :
+  Zpd.PaperM2.Q6TransportedInvolution.blockRatioSum α β lamV T σ ≠ 0 ∧
+    Zpd.PaperM2.Q6TransportedInvolution.blockRatioSum α β lamR T σ ≠ 0
+'Zpd.PaperM2.Q6ThreeBlockGeometry.colorSums_ne_zero_of_scalarDefect_of_rootFree_qSix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.Q6ThreeBlockGeometry.three_detected_rootFree_blocks_or_opposite_pair_of_zeroGlobal_qSix.{u} {F : Type u}
+  [Field F] {α β : Equiv.Perm (Fin 12) → F} (hP : Zpd.PaperM2.PartitionKernel.PartitionProp α β 8)
+  {T V : Finset (Fin 12)} {lamT lamV lamR : F} (hTmin : Zpd.PaperM2.PartitionKernel.MinimalDetected α T)
+  (hVmin : Zpd.PaperM2.PartitionKernel.MinimalDetected α V)
+  (hRmin : Zpd.PaperM2.PartitionKernel.MinimalDetected α (T ∪ V)ᶜ) (hTcard : T.card = 4) (hVcard : V.card = 4)
+  (hRcard : (T ∪ V)ᶜ.card = 4) (hdisj : Disjoint T V) (hTR : Disjoint T (T ∪ V)ᶜ) (hVR : Disjoint V (T ∪ V)ᶜ)
+  (hT :
+    ∀ (σ : Equiv.Perm (Fin 12)),
+      Zpd.PaperM2.PartitionKernel.partSum β T σ = lamT * Zpd.PaperM2.PartitionKernel.partSum α T σ)
+  (hV :
+    ∀ (σ : Equiv.Perm (Fin 12)),
+      Zpd.PaperM2.PartitionKernel.partSum β V σ = lamV * Zpd.PaperM2.PartitionKernel.partSum α V σ)
+  (hR :
+    ∀ (σ : Equiv.Perm (Fin 12)),
+      Zpd.PaperM2.PartitionKernel.partSum β (T ∪ V)ᶜ σ = lamR * Zpd.PaperM2.PartitionKernel.partSum α (T ∪ V)ᶜ σ)
+  (hne : lamT ≠ lamV) (hRneT : lamR ≠ lamT) (hRneV : lamR ≠ lamV)
+  (hunique : ∀ (E : Finset (Fin 12)), Zpd.PaperM2.PartitionKernel.MinimalDetected α E → E = T ∨ E = V ∨ E = (T ∪ V)ᶜ)
+  {σ : Equiv.Perm (Fin 12)} (hσ : σ ∈ Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalVWords T V)
+  (hpart : Zpd.PaperM2.PartitionKernel.partSum α T σ ≠ 0)
+  (hfree : ∀ (τ : Equiv.Perm (Fin 12)), Zpd.PaperM2.PartitionKernel.SameBlock T σ τ → α τ ≠ 0 → β τ ≠ lamT * α τ)
+  (hdefect : lamV + lamR - 2 * lamT ≠ 0)
+  (hglobal : Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalTransportedAsymmetry α β lamV lamR T V = 0)
+  (hVglobal : Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalVRatioSum α β lamV T V = 0)
+  (hRglobal : Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalRRatioSum α β lamR T V = 0) :
+  (Zpd.PaperM2.Q6TransportedInvolution.blockRatioSum α β lamV T σ ≠ 0 ∧
+      Zpd.PaperM2.Q6TransportedInvolution.blockRatioSum α β lamR T σ ≠ 0) ∧
+    ((∃ τ₁ τ₂,
+        Zpd.PaperM2.Q6GlobalCrossBlock.staircaseBlock T τ₁ ≠ Zpd.PaperM2.Q6GlobalCrossBlock.staircaseBlock T σ ∧
+          Zpd.PaperM2.Q6GlobalCrossBlock.staircaseBlock T τ₂ ≠ Zpd.PaperM2.Q6GlobalCrossBlock.staircaseBlock T σ ∧
+            Zpd.PaperM2.Q6GlobalCrossBlock.staircaseBlock T τ₂ ≠ Zpd.PaperM2.Q6GlobalCrossBlock.staircaseBlock T τ₁ ∧
+              Zpd.PaperM2.PartitionKernel.partSum α T τ₁ ≠ 0 ∧
+                (∀ (ρ : Equiv.Perm (Fin 12)),
+                    Zpd.PaperM2.PartitionKernel.SameBlock T τ₁ ρ → α ρ ≠ 0 → β ρ ≠ lamT * α ρ) ∧
+                  Zpd.PaperM2.Q6TransportedInvolution.blockRatioSum α β lamV T τ₁ ≠ 0 ∧
+                    Zpd.PaperM2.Q6TransportedInvolution.blockRatioSum α β lamR T τ₁ ≠ 0 ∧
+                      Zpd.PaperM2.PartitionKernel.partSum α T τ₂ ≠ 0 ∧
+                        (∀ (ρ : Equiv.Perm (Fin 12)),
+                            Zpd.PaperM2.PartitionKernel.SameBlock T τ₂ ρ → α ρ ≠ 0 → β ρ ≠ lamT * α ρ) ∧
+                          Zpd.PaperM2.Q6TransportedInvolution.blockRatioSum α β lamV T τ₂ ≠ 0 ∧
+                            Zpd.PaperM2.Q6TransportedInvolution.blockRatioSum α β lamR T τ₂ ≠ 0) ∨
+      ∃ τ,
+        Zpd.PaperM2.Q6GlobalCrossBlock.staircaseBlock T τ ≠ Zpd.PaperM2.Q6GlobalCrossBlock.staircaseBlock T σ ∧
+          Zpd.PaperM2.PartitionKernel.partSum α T τ ≠ 0 ∧
+            (∀ (ρ : Equiv.Perm (Fin 12)), Zpd.PaperM2.PartitionKernel.SameBlock T τ ρ → α ρ ≠ 0 → β ρ ≠ lamT * α ρ) ∧
+              Zpd.PaperM2.Q6TransportedInvolution.blockRatioSum α β lamV T τ ≠ 0 ∧
+                Zpd.PaperM2.Q6TransportedInvolution.blockRatioSum α β lamR T τ ≠ 0 ∧
+                  Zpd.PaperM2.PartitionKernel.partSum α T τ = -Zpd.PaperM2.PartitionKernel.partSum α T σ)
+'Zpd.PaperM2.Q6ThreeBlockGeometry.three_detected_rootFree_blocks_or_opposite_pair_of_zeroGlobal_qSix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.Q6SourceZeroEvaluationTransport.SourceZeroAwayAlternative.{u} {F : Type u} [Field F] {m : ℕ}
+  (α β : Equiv.Perm (Fin m) → F) (W : Finset (Fin m)) (w : Equiv.Perm (Fin m)) (lamSelf lamA lamB : F) : Prop
+'Zpd.PaperM2.Q6SourceZeroEvaluationTransport.SourceZeroAwayAlternative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.Q6SourceZeroEvaluationTransport.vBlock_exists_away_from_sourceZero_qSix.{u} {F : Type u} [Field F]
+  {α β : Equiv.Perm (Fin 12) → F} (hP : Zpd.PaperM2.PartitionKernel.PartitionProp α β 8) {T V : Finset (Fin 12)}
+  {lamT lamV lamR : F} (hTmin : Zpd.PaperM2.PartitionKernel.MinimalDetected α T)
+  (hVmin : Zpd.PaperM2.PartitionKernel.MinimalDetected α V)
+  (hRmin : Zpd.PaperM2.PartitionKernel.MinimalDetected α (T ∪ V)ᶜ) (hTcard : T.card = 4) (hVcard : V.card = 4)
+  (hRcard : (T ∪ V)ᶜ.card = 4) (hdisj : Disjoint T V) (hTR : Disjoint T (T ∪ V)ᶜ) (hVR : Disjoint V (T ∪ V)ᶜ)
+  (hT :
+    ∀ (σ : Equiv.Perm (Fin 12)),
+      Zpd.PaperM2.PartitionKernel.partSum β T σ = lamT * Zpd.PaperM2.PartitionKernel.partSum α T σ)
+  (hV :
+    ∀ (σ : Equiv.Perm (Fin 12)),
+      Zpd.PaperM2.PartitionKernel.partSum β V σ = lamV * Zpd.PaperM2.PartitionKernel.partSum α V σ)
+  (hR :
+    ∀ (σ : Equiv.Perm (Fin 12)),
+      Zpd.PaperM2.PartitionKernel.partSum β (T ∪ V)ᶜ σ = lamR * Zpd.PaperM2.PartitionKernel.partSum α (T ∪ V)ᶜ σ)
+  (hne : lamT ≠ lamV) (hRneT : lamR ≠ lamT) (hRneV : lamR ≠ lamV)
+  (hunique : ∀ (E : Finset (Fin 12)), Zpd.PaperM2.PartitionKernel.MinimalDetected α E → E = T ∨ E = V ∨ E = (T ∪ V)ᶜ)
+  {W : Finset (Fin 12)} (hWcard : W.card < 8) (hVW : V ⊆ W) {w : Equiv.Perm (Fin 12)}
+  (hpart : Zpd.PaperM2.PartitionKernel.partSum α W w ≠ 0) (hwzero : α w = 0) :
+  Zpd.PaperM2.Q6SourceZeroEvaluationTransport.SourceZeroAwayAlternative α β W w lamV lamT lamR
+'Zpd.PaperM2.Q6SourceZeroEvaluationTransport.vBlock_exists_away_from_sourceZero_qSix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.Q6SourceZeroEvaluationTransport.transported_vGeometry_exists_away_from_sourceZero_qSix.{u} {F : Type u}
+  [Field F] {α β : Equiv.Perm (Fin 12) → F} (hP : Zpd.PaperM2.PartitionKernel.PartitionProp α β 8)
+  {T V : Finset (Fin 12)} {lamT lamV lamR : F} (hTmin : Zpd.PaperM2.PartitionKernel.MinimalDetected α T)
+  (hVmin : Zpd.PaperM2.PartitionKernel.MinimalDetected α V)
+  (hRmin : Zpd.PaperM2.PartitionKernel.MinimalDetected α (T ∪ V)ᶜ) (hTcard : T.card = 4) (hVcard : V.card = 4)
+  (hRcard : (T ∪ V)ᶜ.card = 4) (hdisj : Disjoint T V) (hTR : Disjoint T (T ∪ V)ᶜ) (hVR : Disjoint V (T ∪ V)ᶜ)
+  (hT :
+    ∀ (σ : Equiv.Perm (Fin 12)),
+      Zpd.PaperM2.PartitionKernel.partSum β T σ = lamT * Zpd.PaperM2.PartitionKernel.partSum α T σ)
+  (hV :
+    ∀ (σ : Equiv.Perm (Fin 12)),
+      Zpd.PaperM2.PartitionKernel.partSum β V σ = lamV * Zpd.PaperM2.PartitionKernel.partSum α V σ)
+  (hR :
+    ∀ (σ : Equiv.Perm (Fin 12)),
+      Zpd.PaperM2.PartitionKernel.partSum β (T ∪ V)ᶜ σ = lamR * Zpd.PaperM2.PartitionKernel.partSum α (T ∪ V)ᶜ σ)
+  (hne : lamT ≠ lamV) (hRneT : lamR ≠ lamT) (hRneV : lamR ≠ lamV)
+  (hunique : ∀ (E : Finset (Fin 12)), Zpd.PaperM2.PartitionKernel.MinimalDetected α E → E = T ∨ E = V ∨ E = (T ∪ V)ᶜ)
+  {U : Finset (Fin 12)} (hU : U.card < 8) (B : Finset (Fin 12)) (σ τ ρ : Equiv.Perm (Fin 12))
+  (κ : ↥(Zpd.PaperM2.GroupAlgebra.blockSubgroup B τ)) (hVsub : V ⊆ Finset.image (⇑(ρ * (↑κ)⁻¹ * σ⁻¹)) U)
+  (hsource :
+    (Zpd.PaperM2.GroupAlgebra.toPermAlgebra α * Zpd.PaperM2.GroupAlgebra.blockSymmetrizer F U σ).coeff (ρ * (↑κ)⁻¹) ≠ 0)
+  (hwzero : α (ρ * (↑κ)⁻¹) = 0) :
+  Zpd.PaperM2.Q6SourceZeroEvaluationTransport.SourceZeroAwayAlternative α β (Finset.image (⇑(ρ * (↑κ)⁻¹ * σ⁻¹)) U)
+    (ρ * (↑κ)⁻¹) lamV lamT lamR
+'Zpd.PaperM2.Q6SourceZeroEvaluationTransport.transported_vGeometry_exists_away_from_sourceZero_qSix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.Q6SourceZeroEvaluationTransport.exists_distinct_v_and_r_sourceZero_transport_qSix.{u} {F : Type u} [Field F]
+  {α β : Equiv.Perm (Fin 12) → F} (hP : Zpd.PaperM2.PartitionKernel.PartitionProp α β 8) {T V : Finset (Fin 12)}
+  {lamT lamV lamR : F} (hTmin : Zpd.PaperM2.PartitionKernel.MinimalDetected α T)
+  (hVmin : Zpd.PaperM2.PartitionKernel.MinimalDetected α V)
+  (hRmin : Zpd.PaperM2.PartitionKernel.MinimalDetected α (T ∪ V)ᶜ) (hTcard : T.card = 4) (hVcard : V.card = 4)
+  (hRcard : (T ∪ V)ᶜ.card = 4) (hdisj : Disjoint T V) (hTR : Disjoint T (T ∪ V)ᶜ) (hVR : Disjoint V (T ∪ V)ᶜ)
+  (hT :
+    ∀ (σ : Equiv.Perm (Fin 12)),
+      Zpd.PaperM2.PartitionKernel.partSum β T σ = lamT * Zpd.PaperM2.PartitionKernel.partSum α T σ)
+  (hV :
+    ∀ (σ : Equiv.Perm (Fin 12)),
+      Zpd.PaperM2.PartitionKernel.partSum β V σ = lamV * Zpd.PaperM2.PartitionKernel.partSum α V σ)
+  (hR :
+    ∀ (σ : Equiv.Perm (Fin 12)),
+      Zpd.PaperM2.PartitionKernel.partSum β (T ∪ V)ᶜ σ = lamR * Zpd.PaperM2.PartitionKernel.partSum α (T ∪ V)ᶜ σ)
+  (hne : lamT ≠ lamV) (hRneT : lamR ≠ lamT) (hRneV : lamR ≠ lamV)
+  (hunique : ∀ (E : Finset (Fin 12)), Zpd.PaperM2.PartitionKernel.MinimalDetected α E → E = T ∨ E = V ∨ E = (T ∪ V)ᶜ)
+  {U : Finset (Fin 12)} (hU : U.card < 8) (B : Finset (Fin 12)) (σ τ ρ : Equiv.Perm (Fin 12))
+  (hTzero : Zpd.PaperM2.Q6TransportedColorCancellation.transportedColorSubsum α T U B σ τ ρ = 0)
+  (hsource :
+    (Zpd.PaperM2.GroupAlgebra.toPermAlgebra α * Zpd.PaperM2.GroupAlgebra.blockSymmetrizer F U σ *
+            Zpd.PaperM2.GroupAlgebra.blockSymmetrizer F B τ).coeff
+        ρ ≠
+      0)
+  (hzero :
+    (Zpd.PaperM2.GroupAlgebra.toPermAlgebra (Zpd.PaperM2.PartitionKernel.residual α β lamT) *
+              Zpd.PaperM2.GroupAlgebra.blockSymmetrizer F U σ *
+            Zpd.PaperM2.GroupAlgebra.blockSymmetrizer F B τ).coeff
+        ρ =
+      0) :
+  ∃ ηV ηR,
+    ηV ≠ ηR ∧
+      V ⊆ Finset.image (⇑(ρ * (↑ηV)⁻¹ * σ⁻¹)) U ∧
+        (Zpd.PaperM2.GroupAlgebra.toPermAlgebra α * Zpd.PaperM2.GroupAlgebra.blockSymmetrizer F U σ).coeff
+              (ρ * (↑ηV)⁻¹) ≠
+            0 ∧
+          (T ∪ V)ᶜ ⊆ Finset.image (⇑(ρ * (↑ηR)⁻¹ * σ⁻¹)) U ∧
+            (Zpd.PaperM2.GroupAlgebra.toPermAlgebra α * Zpd.PaperM2.GroupAlgebra.blockSymmetrizer F U σ).coeff
+                  (ρ * (↑ηR)⁻¹) ≠
+                0 ∧
+              (α (ρ * (↑ηV)⁻¹) = 0 →
+                  Zpd.PaperM2.Q6SourceZeroEvaluationTransport.SourceZeroAwayAlternative α β
+                    (Finset.image (⇑(ρ * (↑ηV)⁻¹ * σ⁻¹)) U) (ρ * (↑ηV)⁻¹) lamV lamT lamR) ∧
+                (α (ρ * (↑ηR)⁻¹) = 0 →
+                  Zpd.PaperM2.Q6SourceZeroEvaluationTransport.SourceZeroAwayAlternative α β
+                    (Finset.image (⇑(ρ * (↑ηR)⁻¹ * σ⁻¹)) U) (ρ * (↑ηR)⁻¹) lamR lamT lamV)
+'Zpd.PaperM2.Q6SourceZeroEvaluationTransport.exists_distinct_v_and_r_sourceZero_transport_qSix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCycleMixedParity.fourCycleTerminal_lt_of_sourceRange_add_of_parityBudget {n₁ n₂ n₃ n₄ d c : ℕ}
+  (hbudget : 3 ≤ n₁ % 2 + n₂ % 2 + n₃ % 2 + n₄ % 2 + c) (hm : n₁ + n₂ + n₃ + n₄ + c < 2 * d - 3) :
+  Zpd.PaperM2.FourCycleJoin.fourCycleTerminal n₁ n₂ n₃ n₄ < d
+'Zpd.PaperM2.FourCycleMixedParity.fourCycleTerminal_lt_of_sourceRange_add_of_parityBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCycleMixedParity.sourceRange_add_at_terminal_iff_parityBudget_lt_three {n₁ n₂ n₃ n₄ c : ℕ} :
+  n₁ + n₂ + n₃ + n₄ + c < 2 * Zpd.PaperM2.FourCycleJoin.fourCycleTerminal n₁ n₂ n₃ n₄ - 3 ↔
+    n₁ % 2 + n₂ % 2 + n₃ % 2 + n₄ % 2 + c < 3
+'Zpd.PaperM2.FourCycleMixedParity.sourceRange_add_at_terminal_iff_parityBudget_lt_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCycleMixedParity.fourCycleTerminal_lt_of_sourceRange_of_three_odd {n₁ n₂ n₃ n₄ d : ℕ}
+  (hbudget : 3 ≤ n₁ % 2 + n₂ % 2 + n₃ % 2 + n₄ % 2) (hm : n₁ + n₂ + n₃ + n₄ < 2 * d - 3) :
+  Zpd.PaperM2.FourCycleJoin.fourCycleTerminal n₁ n₂ n₃ n₄ < d
+'Zpd.PaperM2.FourCycleMixedParity.fourCycleTerminal_lt_of_sourceRange_of_three_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCycleMixedParity.false_of_minimal_scalar_pair_leftFourCycle_of_sourceRange_add_of_parityBudget.{u}
+  {F : Type u} [Field F] {n₁ n₂ n₃ n₄ d c : ℕ} (ψ : Equiv.Perm (Fin (n₁ + n₂ + n₃ + n₄))) (hn₁ : 3 ≤ n₁) (hn₂ : 3 ≤ n₂)
+  (hn₃ : 3 ≤ n₃) (hn₄ : 3 ≤ n₄) (hbudget : 3 ≤ n₁ % 2 + n₂ % 2 + n₃ % 2 + n₄ % 2 + c)
+  (hm : n₁ + n₂ + n₃ + n₄ + c < 2 * d - 3) (α β lam : Equiv.Perm (Fin (n₁ + n₂ + n₃ + n₄)) → F) (hασ : α ψ ≠ 0)
+  (hατ : α (ψ * Zpd.PaperM2.FourCycleJoin.fourCycleFull) ≠ 0)
+  (hst : lam ψ ≠ lam (ψ * Zpd.PaperM2.FourCycleJoin.fourCycleFull))
+  (hmin :
+    ∀ (π₁ π₂ : Equiv.Perm (Fin (n₁ + n₂ + n₃ + n₄))),
+      α π₁ ≠ 0 →
+        α π₂ ≠ 0 →
+          lam π₁ ≠ lam π₂ →
+            Zpd.PaperM2.JoinDistance.transpositionDistance ψ (ψ * Zpd.PaperM2.FourCycleJoin.fourCycleFull) ≤
+              Zpd.PaperM2.JoinDistance.transpositionDistance π₁ π₂)
+  (hβ : ∀ (σ : Equiv.Perm (Fin (n₁ + n₂ + n₃ + n₄))), β σ = lam σ * α σ)
+  (hZ : Zpd.PaperM2.ZPm F (n₁ + n₂ + n₃ + n₄) d α ⊆ Zpd.PaperM2.ZPm F (n₁ + n₂ + n₃ + n₄) d β) : False
+'Zpd.PaperM2.FourCycleMixedParity.false_of_minimal_scalar_pair_leftFourCycle_of_sourceRange_add_of_parityBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCycleMixedParity.false_of_minimal_scalar_pair_leftFourCycle_of_sourceRange_of_three_odd.{u} {F : Type u}
+  [Field F] {n₁ n₂ n₃ n₄ d : ℕ} (ψ : Equiv.Perm (Fin (n₁ + n₂ + n₃ + n₄))) (hn₁ : 3 ≤ n₁) (hn₂ : 3 ≤ n₂) (hn₃ : 3 ≤ n₃)
+  (hn₄ : 3 ≤ n₄) (hbudget : 3 ≤ n₁ % 2 + n₂ % 2 + n₃ % 2 + n₄ % 2) (hm : n₁ + n₂ + n₃ + n₄ < 2 * d - 3)
+  (α β lam : Equiv.Perm (Fin (n₁ + n₂ + n₃ + n₄)) → F) (hασ : α ψ ≠ 0)
+  (hατ : α (ψ * Zpd.PaperM2.FourCycleJoin.fourCycleFull) ≠ 0)
+  (hst : lam ψ ≠ lam (ψ * Zpd.PaperM2.FourCycleJoin.fourCycleFull))
+  (hmin :
+    ∀ (π₁ π₂ : Equiv.Perm (Fin (n₁ + n₂ + n₃ + n₄))),
+      α π₁ ≠ 0 →
+        α π₂ ≠ 0 →
+          lam π₁ ≠ lam π₂ →
+            Zpd.PaperM2.JoinDistance.transpositionDistance ψ (ψ * Zpd.PaperM2.FourCycleJoin.fourCycleFull) ≤
+              Zpd.PaperM2.JoinDistance.transpositionDistance π₁ π₂)
+  (hβ : ∀ (σ : Equiv.Perm (Fin (n₁ + n₂ + n₃ + n₄))), β σ = lam σ * α σ)
+  (hZ : Zpd.PaperM2.ZPm F (n₁ + n₂ + n₃ + n₄) d α ⊆ Zpd.PaperM2.ZPm F (n₁ + n₂ + n₃ + n₄) d β) : False
+'Zpd.PaperM2.FourCycleMixedParity.false_of_minimal_scalar_pair_leftFourCycle_of_sourceRange_of_three_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FiberStationaryResidualRecursion.card_ratioColors_eq_support_of_fiberStationary_of_deficiency_eq_one.{u}
+  {F : Type u} [Field F] {m : ℕ} (α δ : Equiv.Perm (Fin m) → F)
+  (hstat : Zpd.PaperM2.FiberStationaryProperSupport.FiberStationary α δ)
+  (hdef : (Zpd.PaperM2.PartitionKernel.wordSupport α \ Zpd.PaperM2.PartitionKernel.wordSupport δ).card = 1) :
+  (Zpd.PaperM2.GlobalRatioAssembly.ratioColors α δ).card = (Zpd.PaperM2.PartitionKernel.wordSupport α).card
+'Zpd.PaperM2.FiberStationaryResidualRecursion.card_ratioColors_eq_support_of_fiberStationary_of_deficiency_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FiberStationaryResidualRecursion.card_sourceRatioFiber_eq_one_of_mem_ratioColors_of_deficiency_eq_one.{u}
+  {F : Type u} [Field F] {m : ℕ} {α δ : Equiv.Perm (Fin m) → F}
+  (hstat : Zpd.PaperM2.FiberStationaryProperSupport.FiberStationary α δ)
+  (hdef : (Zpd.PaperM2.PartitionKernel.wordSupport α \ Zpd.PaperM2.PartitionKernel.wordSupport δ).card = 1) {lam : F}
+  (hlam : lam ∈ Zpd.PaperM2.GlobalRatioAssembly.ratioColors α δ) :
+  (Zpd.PaperM2.SupportFiberAudit.sourceRatioFiber α δ lam).card = 1
+'Zpd.PaperM2.FiberStationaryResidualRecursion.card_sourceRatioFiber_eq_one_of_mem_ratioColors_of_deficiency_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FiberStationaryResidualRecursion.seventeen_ratioColors_and_singleton_fibers_of_seventeen_sixteen.{u}
+  {F : Type u} [Field F] {q : ℕ} (hq : 2 ≤ q) {α δ : Equiv.Perm (Fin (2 * q)) → F}
+  (hP : Zpd.PaperM2.PartitionKernel.PartitionProp α δ (q + 2))
+  (hK : Zpd.PaperM2.CubeFiltrationKernel.LowMarginKernel α 4)
+  (hproper : Zpd.PaperM2.PartitionKernel.wordSupport δ ⊂ Zpd.PaperM2.PartitionKernel.wordSupport α)
+  (htarget : (Zpd.PaperM2.PartitionKernel.wordSupport δ).card = 16)
+  (hsource : (Zpd.PaperM2.PartitionKernel.wordSupport α).card = 17) (hnot : ¬∃ c, δ = c • α) :
+  (Zpd.PaperM2.GlobalRatioAssembly.ratioColors α δ).card = 17 ∧
+    ∀ lam ∈ Zpd.PaperM2.GlobalRatioAssembly.ratioColors α δ,
+      (Zpd.PaperM2.SupportFiberAudit.sourceRatioFiber α δ lam).card = 1
+'Zpd.PaperM2.FiberStationaryResidualRecursion.seventeen_ratioColors_and_singleton_fibers_of_seventeen_sixteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FiberStationaryResidualRecursion.card_ratioColors_residual_eq_seventeen_of_seventeen_sixteen.{u}
+  {F : Type u} [Field F] {q : ℕ} (hq : 2 ≤ q) {α δ : Equiv.Perm (Fin (2 * q)) → F}
+  (hP : Zpd.PaperM2.PartitionKernel.PartitionProp α δ (q + 2))
+  (hK : Zpd.PaperM2.CubeFiltrationKernel.LowMarginKernel α 4)
+  (hproper : Zpd.PaperM2.PartitionKernel.wordSupport δ ⊂ Zpd.PaperM2.PartitionKernel.wordSupport α)
+  (htarget : (Zpd.PaperM2.PartitionKernel.wordSupport δ).card = 16)
+  (hsource : (Zpd.PaperM2.PartitionKernel.wordSupport α).card = 17) (hnot : ¬∃ c, δ = c • α) (lam : F) :
+  (Zpd.PaperM2.GlobalRatioAssembly.ratioColors α (Zpd.PaperM2.PartitionKernel.residual α δ lam)).card = 17
+'Zpd.PaperM2.FiberStationaryResidualRecursion.card_ratioColors_residual_eq_seventeen_of_seventeen_sixteen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.Q6ExactPairResidual.partSum_residual_eq_two_blockRatioSums_of_rootFree.{u} {F : Type u} [Field F] {m : ℕ}
+  {α β : Equiv.Perm (Fin m) → F} {T : Finset (Fin m)} {lamT lamV lamR : F} (lam : F) (σ : Equiv.Perm (Fin m))
+  (hcolors : ∀ (τ : Equiv.Perm (Fin m)), β τ = lamT * α τ ∨ β τ = lamV * α τ ∨ β τ = lamR * α τ)
+  (hfree : ∀ (τ : Equiv.Perm (Fin m)), Zpd.PaperM2.PartitionKernel.SameBlock T σ τ → α τ ≠ 0 → β τ ≠ lamT * α τ)
+  (hRneV : lamR ≠ lamV) :
+  Zpd.PaperM2.PartitionKernel.partSum (Zpd.PaperM2.PartitionKernel.residual α β lam) T σ =
+    (lamV - lam) * Zpd.PaperM2.Q6TransportedInvolution.blockRatioSum α β lamV T σ +
+      (lamR - lam) * Zpd.PaperM2.Q6TransportedInvolution.blockRatioSum α β lamR T σ
+'Zpd.PaperM2.Q6ExactPairResidual.partSum_residual_eq_two_blockRatioSums_of_rootFree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.Q6ExactPairResidual.forall_residual_pairSum_eq_zero_iff_colorPairs_eq_zero_of_rootFree.{u} {F : Type u}
+  [Field F] {m : ℕ} {α β : Equiv.Perm (Fin m) → F} {T : Finset (Fin m)} {lamT lamV lamR : F} (σ τ : Equiv.Perm (Fin m))
+  (hcolors : ∀ (ξ : Equiv.Perm (Fin m)), β ξ = lamT * α ξ ∨ β ξ = lamV * α ξ ∨ β ξ = lamR * α ξ)
+  (hfreeσ : ∀ (ξ : Equiv.Perm (Fin m)), Zpd.PaperM2.PartitionKernel.SameBlock T σ ξ → α ξ ≠ 0 → β ξ ≠ lamT * α ξ)
+  (hfreeτ : ∀ (ξ : Equiv.Perm (Fin m)), Zpd.PaperM2.PartitionKernel.SameBlock T τ ξ → α ξ ≠ 0 → β ξ ≠ lamT * α ξ)
+  (hRneV : lamR ≠ lamV) :
+  (∀ (lam : F),
+      Zpd.PaperM2.PartitionKernel.partSum (Zpd.PaperM2.PartitionKernel.residual α β lam) T σ +
+          Zpd.PaperM2.PartitionKernel.partSum (Zpd.PaperM2.PartitionKernel.residual α β lam) T τ =
+        0) ↔
+    Zpd.PaperM2.Q6TransportedInvolution.blockRatioSum α β lamV T σ +
+          Zpd.PaperM2.Q6TransportedInvolution.blockRatioSum α β lamV T τ =
+        0 ∧
+      Zpd.PaperM2.Q6TransportedInvolution.blockRatioSum α β lamR T σ +
+          Zpd.PaperM2.Q6TransportedInvolution.blockRatioSum α β lamR T τ =
+        0
+'Zpd.PaperM2.Q6ExactPairResidual.forall_residual_pairSum_eq_zero_iff_colorPairs_eq_zero_of_rootFree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.Q6ExactPairResidual.exists_exact_residual_pair_of_exactTwoBlock_qSix.{u} {F : Type u} [Field F]
+  {α β : Equiv.Perm (Fin 12) → F} (hP : Zpd.PaperM2.PartitionKernel.PartitionProp α β 8) {T V : Finset (Fin 12)}
+  {lamT lamV lamR : F} (hTmin : Zpd.PaperM2.PartitionKernel.MinimalDetected α T)
+  (hVmin : Zpd.PaperM2.PartitionKernel.MinimalDetected α V)
+  (hRmin : Zpd.PaperM2.PartitionKernel.MinimalDetected α (T ∪ V)ᶜ) (hTcard : T.card = 4) (hVcard : V.card = 4)
+  (hRcard : (T ∪ V)ᶜ.card = 4) (hdisj : Disjoint T V) (hTR : Disjoint T (T ∪ V)ᶜ) (hVR : Disjoint V (T ∪ V)ᶜ)
+  (hT :
+    ∀ (σ : Equiv.Perm (Fin 12)),
+      Zpd.PaperM2.PartitionKernel.partSum β T σ = lamT * Zpd.PaperM2.PartitionKernel.partSum α T σ)
+  (hV :
+    ∀ (σ : Equiv.Perm (Fin 12)),
+      Zpd.PaperM2.PartitionKernel.partSum β V σ = lamV * Zpd.PaperM2.PartitionKernel.partSum α V σ)
+  (hR :
+    ∀ (σ : Equiv.Perm (Fin 12)),
+      Zpd.PaperM2.PartitionKernel.partSum β (T ∪ V)ᶜ σ = lamR * Zpd.PaperM2.PartitionKernel.partSum α (T ∪ V)ᶜ σ)
+  (hne : lamT ≠ lamV) (hRneT : lamR ≠ lamT) (hRneV : lamR ≠ lamV)
+  (hunique : ∀ (E : Finset (Fin 12)), Zpd.PaperM2.PartitionKernel.MinimalDetected α E → E = T ∨ E = V ∨ E = (T ∪ V)ᶜ)
+  (hdefect : lamV + lamR - 2 * lamT ≠ 0) {σ : Equiv.Perm (Fin 12)}
+  (hpart : Zpd.PaperM2.PartitionKernel.partSum α T σ ≠ 0)
+  (hfree : ∀ (τ : Equiv.Perm (Fin 12)), Zpd.PaperM2.PartitionKernel.SameBlock T σ τ → α τ ≠ 0 → β τ ≠ lamT * α τ)
+  {B₁ : Finset (Equiv.Perm (Fin 12))}
+  (hB₁ :
+    B₁ ∈
+      Finset.image (Zpd.PaperM2.Q6GlobalCrossBlock.staircaseBlock T)
+        (Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalVWords T V))
+  (hDpair :
+    ∑ τ ∈ Zpd.PaperM2.Q6GlobalCrossBlock.staircaseBlock T σ, Zpd.PaperM2.Q6TransportedInvolution.ratioTerm α β lamR τ -
+          ∑ τ ∈ Zpd.PaperM2.Q6GlobalCrossBlock.staircaseBlock T σ,
+            Zpd.PaperM2.Q6TransportedInvolution.ratioTerm α β lamV τ +
+        (∑ τ ∈ B₁, Zpd.PaperM2.Q6TransportedInvolution.ratioTerm α β lamR τ -
+          ∑ τ ∈ B₁, Zpd.PaperM2.Q6TransportedInvolution.ratioTerm α β lamV τ) =
+      0)
+  (hVpair :
+    ∑ τ ∈ Zpd.PaperM2.Q6GlobalCrossBlock.staircaseBlock T σ, Zpd.PaperM2.Q6TransportedInvolution.ratioTerm α β lamV τ +
+        ∑ τ ∈ B₁, Zpd.PaperM2.Q6TransportedInvolution.ratioTerm α β lamV τ =
+      0)
+  (hRpair :
+    ∑ τ ∈ Zpd.PaperM2.Q6GlobalCrossBlock.staircaseBlock T σ, Zpd.PaperM2.Q6TransportedInvolution.ratioTerm α β lamR τ +
+        ∑ τ ∈ B₁, Zpd.PaperM2.Q6TransportedInvolution.ratioTerm α β lamR τ =
+      0) :
+  ∃ τ,
+    Zpd.PaperM2.Q6GlobalCrossBlock.staircaseBlock T τ = B₁ ∧
+      (∀ (lam : F),
+          Zpd.PaperM2.PartitionKernel.partSum (Zpd.PaperM2.PartitionKernel.residual α β lam) T σ +
+              Zpd.PaperM2.PartitionKernel.partSum (Zpd.PaperM2.PartitionKernel.residual α β lam) T τ =
+            0) ∧
+        Zpd.PaperM2.PartitionKernel.partSum (Zpd.PaperM2.PartitionKernel.residual α β lamT) T σ = 0 ∧
+          Zpd.PaperM2.PartitionKernel.partSum (Zpd.PaperM2.PartitionKernel.residual α β lamT) T τ = 0 ∧
+            Zpd.PaperM2.PartitionKernel.partSum (Zpd.PaperM2.PartitionKernel.residual α β lamV) T σ ≠ 0 ∧
+              Zpd.PaperM2.PartitionKernel.partSum (Zpd.PaperM2.PartitionKernel.residual α β lamV) T τ ≠ 0 ∧
+                Zpd.PaperM2.PartitionKernel.partSum (Zpd.PaperM2.PartitionKernel.residual α β lamR) T σ ≠ 0 ∧
+                  Zpd.PaperM2.PartitionKernel.partSum (Zpd.PaperM2.PartitionKernel.residual α β lamR) T τ ≠ 0
+'Zpd.PaperM2.Q6ExactPairResidual.exists_exact_residual_pair_of_exactTwoBlock_qSix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.DeficiencyTwoThirdRefinement.exists_third_large_residual_witness_of_second_critical_pair.{u} {F : Type u}
+  [Field F] {q : ℕ} {α β : Equiv.Perm (Fin (2 * q)) → F} (hP : Zpd.PaperM2.PartitionKernel.PartitionProp α β (q + 2))
+  {A E G : Finset (Fin (2 * q))} {lamA lamE lamG : F} (hq : 6 ≤ q)
+  (hAmin : Zpd.PaperM2.PartitionKernel.MinimalDetected α A) (hAcard : A.card = 4)
+  (hEmin : Zpd.PaperM2.PartitionKernel.MinimalDetected α E) (hGmin : Zpd.PaperM2.PartitionKernel.MinimalDetected α G)
+  (hEG : Disjoint E G) (hEdef : E.card + 2 = q) (hGdef : G.card + 2 = q) (hAeq : A = (E ∪ G)ᶜ)
+  (hA :
+    ∀ (σ : Equiv.Perm (Fin (2 * q))),
+      Zpd.PaperM2.PartitionKernel.partSum β A σ = lamA * Zpd.PaperM2.PartitionKernel.partSum α A σ)
+  (hE :
+    ∀ (σ : Equiv.Perm (Fin (2 * q))),
+      Zpd.PaperM2.PartitionKernel.partSum β E σ = lamE * Zpd.PaperM2.PartitionKernel.partSum α E σ)
+  (hG :
+    ∀ (σ : Equiv.Perm (Fin (2 * q))),
+      Zpd.PaperM2.PartitionKernel.partSum β G σ = lamG * Zpd.PaperM2.PartitionKernel.partSum α G σ)
+  (hEne : lamE ≠ lamA) (heq : lamE = lamG) :
+  8 ≤ q ∧
+    ∃ H lamH,
+      H ⊆ E ∪ G ∧
+        Zpd.PaperM2.PartitionKernel.MinimalDetected (Zpd.PaperM2.PartitionKernel.residual α β lamE) H ∧
+          Zpd.PaperM2.PartitionKernel.MinimalDetected α H ∧
+            (∀ (σ : Equiv.Perm (Fin (2 * q))),
+                Zpd.PaperM2.PartitionKernel.partSum β H σ = lamH * Zpd.PaperM2.PartitionKernel.partSum α H σ) ∧
+              lamH ≠ lamE ∧
+                H ≠ A ∧
+                  H ≠ E ∧
+                    H ≠ G ∧
+                      8 ≤ H.card ∧
+                        H.card ≤ q ∧
+                          4 + (H ∩ E).card ≤ H.card ∧
+                            4 + (H ∩ G).card ≤ H.card ∧
+                              Disjoint A H ∧
+                                (lamH = lamA ∨
+                                  Zpd.PaperM2.PartitionKernel.MinimalDetected
+                                      (Zpd.PaperM2.PartitionKernel.residual α β lamA) H ∧
+                                    q ≤ H.card + 2)
+'Zpd.PaperM2.DeficiencyTwoThirdRefinement.exists_third_large_residual_witness_of_second_critical_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.DeficiencyTwoThirdRefinement.third_critical_complement_partner_eq_first {q : ℕ}
+  {A E G H : Finset (Fin (2 * q))} (hAeq : A = (E ∪ G)ᶜ) (hEcard : E.card + 2 = q) (hHcard : H.card + 2 = q)
+  (hGH : Disjoint G H) (hAH : Disjoint A H) : H = E
+'Zpd.PaperM2.DeficiencyTwoThirdRefinement.third_critical_complement_partner_eq_first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.ResidualNearHalfPurification.compl_card_ge_and_card_add_two_le_q_of_disjoint_lam_ne.{u} {F : Type u}
+  [Field F] {q : ℕ} {α β : Equiv.Perm (Fin (2 * q)) → F} (hP : Zpd.PaperM2.PartitionKernel.PartitionProp α β (q + 2))
+  {C D : Finset (Fin (2 * q))} {lamC lamD : F} (hCcard : C.card ≤ q) (hDcard : D.card ≤ q)
+  (hCmin : Zpd.PaperM2.PartitionKernel.MinimalDetected α C) (hDdet : Zpd.PaperM2.PartitionKernel.Detected α D)
+  (hCD : Disjoint C D)
+  (hC :
+    ∀ (σ : Equiv.Perm (Fin (2 * q))),
+      Zpd.PaperM2.PartitionKernel.partSum β C σ = lamC * Zpd.PaperM2.PartitionKernel.partSum α C σ)
+  (hD :
+    ∀ (σ : Equiv.Perm (Fin (2 * q))),
+      Zpd.PaperM2.PartitionKernel.partSum β D σ = lamD * Zpd.PaperM2.PartitionKernel.partSum α D σ)
+  (hne : lamC ≠ lamD) : q + 2 ≤ Cᶜ.card ∧ C.card + 2 ≤ q
+'Zpd.PaperM2.ResidualNearHalfPurification.compl_card_ge_and_card_add_two_le_q_of_disjoint_lam_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.ResidualNearHalfPurification.lam_eq_or_deficiencyTwo_le_of_disjoint_nearHalf.{u} {F : Type u} [Field F]
+  {q : ℕ} {α β : Equiv.Perm (Fin (2 * q)) → F} (hP : Zpd.PaperM2.PartitionKernel.PartitionProp α β (q + 2))
+  {A C D : Finset (Fin (2 * q))} {lamC lamD : F} (hCmin : Zpd.PaperM2.PartitionKernel.MinimalDetected α C)
+  (hDmin : Zpd.PaperM2.PartitionKernel.MinimalDetected α D) (hCD : Disjoint C D) (hCcard : C.card ≤ q)
+  (hDcard : D.card ≤ q) (hACcard : A.card ≤ C.card) (hCnear : q + 2 ≤ 2 * C.card) (hDnear : q + 2 ≤ 2 * D.card)
+  (hC :
+    ∀ (σ : Equiv.Perm (Fin (2 * q))),
+      Zpd.PaperM2.PartitionKernel.partSum β C σ = lamC * Zpd.PaperM2.PartitionKernel.partSum α C σ)
+  (hD :
+    ∀ (σ : Equiv.Perm (Fin (2 * q))),
+      Zpd.PaperM2.PartitionKernel.partSum β D σ = lamD * Zpd.PaperM2.PartitionKernel.partSum α D σ) :
+  (lamC = lamD ∧
+      (∀ (σ : Equiv.Perm (Fin (2 * q))),
+          Zpd.PaperM2.PartitionKernel.partSum (Zpd.PaperM2.PartitionKernel.residual α β lamC) C σ = 0) ∧
+        ∀ (σ : Equiv.Perm (Fin (2 * q))),
+          Zpd.PaperM2.PartitionKernel.partSum (Zpd.PaperM2.PartitionKernel.residual α β lamC) D σ = 0) ∨
+    lamC ≠ lamD ∧
+      6 ≤ q ∧
+        A.card + 2 ≤ q ∧
+          C.card + 2 ≤ q ∧ D.card + 2 ≤ q ∧ q + 2 ≤ 2 * C.card ∧ q + 2 ≤ 2 * D.card ∧ q + 2 ≤ Cᶜ.card ∧ q + 2 ≤ Dᶜ.card
+'Zpd.PaperM2.ResidualNearHalfPurification.lam_eq_or_deficiencyTwo_le_of_disjoint_nearHalf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.ResidualNearHalfPurification.exists_disjoint_nearHalf_residual_zeroTotal_scalarDichotomy_of_not_exists_smul.{u}
+  {F : Type u} [Field F] {q : ℕ} (hq : 1 ≤ q) {α β : Equiv.Perm (Fin (2 * q)) → F}
+  (hP : Zpd.PaperM2.PartitionKernel.PartitionProp α β (q + 2)) (hsumα : ∑ σ, α σ = 0) (hsumβ : ∑ σ, β σ = 0)
+  (hnot : ¬∃ lam, β = lam • α) :
+  ∃ A C D lamA lamC lamD,
+    Zpd.PaperM2.PartitionKernel.MinimalDetected α A ∧
+      A.card < q ∧
+        (∀ (T : Finset (Fin (2 * q))), Zpd.PaperM2.PartitionKernel.MinimalDetected α T → T.card < q → A.card ≤ T.card) ∧
+          Zpd.PaperM2.PartitionKernel.MinimalDetected (Zpd.PaperM2.PartitionKernel.residual α β lamA) C ∧
+            Zpd.PaperM2.PartitionKernel.MinimalDetected (Zpd.PaperM2.PartitionKernel.residual α β lamA) D ∧
+              Zpd.PaperM2.PartitionKernel.MinimalDetected α C ∧
+                Zpd.PaperM2.PartitionKernel.MinimalDetected α D ∧
+                  Disjoint C D ∧
+                    A.card ≤ C.card ∧
+                      A.card ≤ D.card ∧
+                        C.card ≤ q ∧
+                          D.card ≤ q ∧
+                            q + 2 ≤ 2 * C.card ∧
+                              q + 2 ≤ 2 * D.card ∧
+                                (∀ (σ : Equiv.Perm (Fin (2 * q))),
+                                    Zpd.PaperM2.PartitionKernel.partSum β A σ =
+                                      lamA * Zpd.PaperM2.PartitionKernel.partSum α A σ) ∧
+                                  (∀ (σ : Equiv.Perm (Fin (2 * q))),
+                                      Zpd.PaperM2.PartitionKernel.partSum β C σ =
+                                        lamC * Zpd.PaperM2.PartitionKernel.partSum α C σ) ∧
+                                    (∀ (σ : Equiv.Perm (Fin (2 * q))),
+                                        Zpd.PaperM2.PartitionKernel.partSum β D σ =
+                                          lamD * Zpd.PaperM2.PartitionKernel.partSum α D σ) ∧
+                                      lamC ≠ lamA ∧
+                                        lamD ≠ lamA ∧
+                                          lamC - lamA ≠ 0 ∧
+                                            lamD - lamA ≠ 0 ∧
+                                              (∀ (σ : Equiv.Perm (Fin (2 * q))),
+                                                  Zpd.PaperM2.PartitionKernel.partSum
+                                                      (Zpd.PaperM2.PartitionKernel.residual α β lamA) C σ =
+                                                    (lamC - lamA) * Zpd.PaperM2.PartitionKernel.partSum α C σ) ∧
+                                                (∀ (σ : Equiv.Perm (Fin (2 * q))),
+                                                    Zpd.PaperM2.PartitionKernel.partSum
+                                                        (Zpd.PaperM2.PartitionKernel.residual α β lamA) D σ =
+                                                      (lamD - lamA) * Zpd.PaperM2.PartitionKernel.partSum α D σ) ∧
+                                                  q + 2 ≤ (A ∪ C).card ∧
+                                                    q + 2 ≤ (A ∪ D).card ∧
+                                                      q + 2 + (A ∩ C).card ≤ A.card + C.card ∧
+                                                        q + 2 + (A ∩ D).card ≤ A.card + D.card ∧
+                                                          (C ∪ D).card = C.card + D.card ∧
+                                                            q + 2 ≤ (C ∪ D).card ∧
+                                                              ∑ σ, Zpd.PaperM2.PartitionKernel.residual α β lamA σ = 0 ∧
+                                                                ((lamC = lamD ∧
+                                                                    (∀ (σ : Equiv.Perm (Fin (2 * q))),
+                                                                        Zpd.PaperM2.PartitionKernel.partSum
+                                                                            (Zpd.PaperM2.PartitionKernel.residual α β
+                                                                              lamC)
+                                                                            C σ =
+                                                                          0) ∧
+                                                                      ∀ (σ : Equiv.Perm (Fin (2 * q))),
+                                                                        Zpd.PaperM2.PartitionKernel.partSum
+                                                                            (Zpd.PaperM2.PartitionKernel.residual α β
+                                                                              lamC)
+                                                                            D σ =
+                                                                          0) ∨
+                                                                  lamC ≠ lamD ∧
+                                                                    6 ≤ q ∧
+                                                                      A.card + 2 ≤ q ∧
+                                                                        C.card + 2 ≤ q ∧
+                                                                          D.card + 2 ≤ q ∧
+                                                                            q + 2 ≤ 2 * C.card ∧
+                                                                              q + 2 ≤ 2 * D.card ∧
+                                                                                q + 2 ≤ Cᶜ.card ∧ q + 2 ≤ Dᶜ.card)
+'Zpd.PaperM2.ResidualNearHalfPurification.exists_disjoint_nearHalf_residual_zeroTotal_scalarDichotomy_of_not_exists_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapEdges : List (Zpd.PaperM2.CubeFiltration.Edge 10)
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapEdges' depends on axioms: [propext]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapEdges_disjoint :
+  Zpd.PaperM2.CubeFiltration.DisjointEdges Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapEdges
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapEdges_disjoint' depends on axioms: [propext]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapBase0 : Equiv.Perm (Fin 10)
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapBase0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapBase1 : Equiv.Perm (Fin 10)
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapBase1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapBase1_eq_mul :
+  Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapBase1 =
+    Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapBase0 * Zpd.PaperM2.TerminalMovedPivot.terminalPivotBase1
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapBase1_eq_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapCube.{u} (F : Type u) [Field F] (coeff : F)
+  (base : Equiv.Perm (Fin 10)) : Zpd.PaperM2.GlobalCubeSign.CubeTerm F 10 3
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapCube' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE.{u} (F : Type u) [Field F] :
+  Zpd.PaperM2.GlobalCubeSign.CubeTerm F 10 3
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG.{u} (F : Type u) [Field F] :
+  Zpd.PaperM2.GlobalCubeSign.CubeTerm F 10 3
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_endpoint_lt_eight (e : Zpd.PaperM2.CubeFiltration.Edge 10) :
+  e ∈ Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapEdges → ↑e.pos < 8 ∧ ↑e.succ < 8
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_endpoint_lt_eight' depends on axioms: [propext]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_orientedEG.{u} (F : Type u) [Field F] :
+  Zpd.PaperM2.TerminalFreeResidual.OrientedPairedBase (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F)
+    (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F)
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_orientedEG' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_terminalMoved.{u} (F : Type u) [Field F] :
+  Zpd.PaperM2.TerminalMovedPivot.TerminalMovedSupport (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F).base
+    (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F).base
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_terminalMoved' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_commonMatching.{u} (F : Type u) [Field F] :
+  Zpd.PaperM2.PartitionKernel.cubePairs (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F).edges
+        (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F).base =
+      Zpd.PaperM2.PartitionKernel.cubePairs (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionD F).edges
+        (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionD F).base ∧
+    Zpd.PaperM2.PartitionKernel.cubePairs (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F).edges
+          (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F).base =
+        Zpd.PaperM2.PartitionKernel.cubePairs (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F).edges
+          (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F).base ∧
+      Zpd.PaperM2.PartitionKernel.cubePairs (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F).edges
+          (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F).base =
+        Zpd.PaperM2.PartitionKernel.cubePairs (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F).edges
+          (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F).base
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_commonMatching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_posImage_zeroOne_D.{u} (F : Type u) [Field F] {r : Fin 10}
+  (hr : r = 0 ∨ r = 1) :
+  Zpd.PaperM2.TwoCubeConnectivity.posImage (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionD F).edges
+      (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionD F).base r =
+    {0, 1}
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_posImage_zeroOne_D' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_posImage_zeroOne_E.{u} (F : Type u) [Field F] {r : Fin 10}
+  (hr : r = 0 ∨ r = 1) :
+  Zpd.PaperM2.TwoCubeConnectivity.posImage (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F).edges
+      (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F).base r =
+    {1, 2}
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_posImage_zeroOne_E' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_posImage_zeroOne_G.{u} (F : Type u) [Field F] {r : Fin 10}
+  (hr : r = 0 ∨ r = 1) :
+  Zpd.PaperM2.TwoCubeConnectivity.posImage (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F).edges
+      (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F).base r =
+    {1, 2}
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_posImage_zeroOne_G' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_cross_image_intersection.{u} (F : Type u) [Field F] :
+  Zpd.PaperM2.TwoCubeConnectivity.posImage (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F).edges
+        (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F).base 0 ∩
+      Zpd.PaperM2.TwoCubeConnectivity.posImage (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F).edges
+        (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F).base 0 =
+    {1}
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_cross_image_intersection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_cross_images_not_disjoint.{u} (F : Type u) [Field F] :
+  ¬Disjoint
+      (Zpd.PaperM2.TwoCubeConnectivity.posImage (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F).edges
+        (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F).base 0)
+      (Zpd.PaperM2.TwoCubeConnectivity.posImage (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F).edges
+        (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F).base 0)
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_cross_images_not_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_not_samePairedPosImage_cross.{u} (F : Type u) [Field F] :
+  ¬Zpd.PaperM2.FourCubePairedGeometryAlternative.SamePairedPosImage
+        (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F)
+        (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F) ∧
+    ¬Zpd.PaperM2.FourCubePairedGeometryAlternative.SamePairedPosImage
+          (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F)
+          (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F) ∧
+      ¬Zpd.PaperM2.FourCubePairedGeometryAlternative.SamePairedPosImage
+            (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionD F)
+            (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F) ∧
+        ¬Zpd.PaperM2.FourCubePairedGeometryAlternative.SamePairedPosImage
+            (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionD F)
+            (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F)
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_not_samePairedPosImage_cross' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_pairwiseDistinctPosImage.{u} (F : Type u) [Field F] :
+  Zpd.PaperM2.FourCubePairImageResidual.PairwiseDistinctPosImage
+    (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F)
+    (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionD F)
+    (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F)
+    (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F)
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_pairwiseDistinctPosImage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_sharpResidual.{u} (F : Type u) [Field F] :
+  Zpd.PaperM2.FourCubeSharpResidual.FourCubeSharpResidual (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F)
+    (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionD F)
+    (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F)
+    (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F)
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_sharpResidual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_higherDetected.{u} (F : Type u) [Field F]
+  (T : Finset (Fin 10)) :
+  Zpd.PaperM2.PartitionKernel.Detected
+      (Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F) +
+            Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionD F) +
+          Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F) +
+        Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F))
+      T →
+    3 < T.card
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_higherDetected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_base0_free_terminal.{u} (F : Type u) [Field F] {r : Fin 10}
+  (hr : r = 8 ∨ r = 9) (e : Zpd.PaperM2.CubeFiltration.Edge 10) :
+  e ∈ (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F).edges →
+    r ≠ (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F).base e.pos ∧
+      r ≠ (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F).base e.succ
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_base0_free_terminal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_base1_free_terminal.{u} (F : Type u) [Field F] {r : Fin 10}
+  (hr : r = 8 ∨ r = 9) (e : Zpd.PaperM2.CubeFiltration.Edge 10) :
+  e ∈ (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F).edges →
+    r ≠ (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F).base e.pos ∧
+      r ≠ (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F).base e.succ
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_base1_free_terminal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_posImage_eight_E.{u} (F : Type u) [Field F] :
+  Zpd.PaperM2.TwoCubeConnectivity.posImage (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F).edges
+      (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F).base 8 =
+    {8}
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_posImage_eight_E' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_posImage_eight_G.{u} (F : Type u) [Field F] :
+  Zpd.PaperM2.TwoCubeConnectivity.posImage (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F).edges
+      (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F).base 8 =
+    {9}
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_posImage_eight_G' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_posImage_nine_E.{u} (F : Type u) [Field F] :
+  Zpd.PaperM2.TwoCubeConnectivity.posImage (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F).edges
+      (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F).base 9 =
+    {9}
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_posImage_nine_E' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_posImage_nine_G.{u} (F : Type u) [Field F] :
+  Zpd.PaperM2.TwoCubeConnectivity.posImage (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F).edges
+      (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F).base 9 =
+    {8}
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_posImage_nine_G' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_private_CD_of_terminal.{u} (F : Type u) [Field F]
+  {U : Finset (Fin 10)} (hterm : 8 ∈ U ∨ 9 ∈ U) :
+  Zpd.PaperM2.FourCubeRetainedImageSeparator.BasePositionPrivate
+    (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F)
+    (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionD F) U
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_private_CD_of_terminal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_private_CE_of_zero.{u} (F : Type u) [Field F]
+  {U : Finset (Fin 10)} (h0 : 0 ∈ U) :
+  Zpd.PaperM2.FourCubeRetainedImageSeparator.BasePositionPrivate
+    (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F)
+    (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F) U
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_private_CE_of_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_private_CG_of_zero.{u} (F : Type u) [Field F]
+  {U : Finset (Fin 10)} (h0 : 0 ∈ U) :
+  Zpd.PaperM2.FourCubeRetainedImageSeparator.BasePositionPrivate
+    (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F)
+    (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F) U
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_private_CG_of_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_private_EC_of_one.{u} (F : Type u) [Field F]
+  {U : Finset (Fin 10)} (h1 : 1 ∈ U) :
+  Zpd.PaperM2.FourCubeRetainedImageSeparator.BasePositionPrivate
+    (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F)
+    (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F) U
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_private_EC_of_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_private_ED_of_one.{u} (F : Type u) [Field F]
+  {U : Finset (Fin 10)} (h1 : 1 ∈ U) :
+  Zpd.PaperM2.FourCubeRetainedImageSeparator.BasePositionPrivate
+    (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F)
+    (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionD F) U
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_private_ED_of_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_private_EG_of_terminal.{u} (F : Type u) [Field F]
+  {U : Finset (Fin 10)} (hterm : 8 ∈ U ∨ 9 ∈ U) :
+  Zpd.PaperM2.FourCubeRetainedImageSeparator.BasePositionPrivate
+    (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F)
+    (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F) U
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_private_EG_of_terminal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.fixedLabels_base_mul_terminalPivotBase1_of_not_mem
+  (w : Equiv.Perm (Fin 10)) (hw8 : w 8 = 8) (hw9 : w 9 = 9) {U : Finset (Fin 10)} (h8 : 8 ∉ U) (h9 : 9 ∉ U) :
+  Zpd.PaperM2.TerminalMovedPivot.FixedLabels w (w * Zpd.PaperM2.TerminalMovedPivot.terminalPivotBase1) U
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.fixedLabels_base_mul_terminalPivotBase1_of_not_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_fixedLabels_EG_of_not_mem.{u} (F : Type u) [Field F]
+  {U : Finset (Fin 10)} (h8 : 8 ∉ U) (h9 : 9 ∉ U) :
+  Zpd.PaperM2.TerminalMovedPivot.FixedLabels (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F).base
+    (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F).base U
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_fixedLabels_EG_of_not_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_partSum_eq_zero_of_not_mem_eight_of_not_mem_nine.{u}
+  (F : Type u) [Field F] {U : Finset (Fin 10)} (h8 : 8 ∉ U) (h9 : 9 ∉ U) (σ : Equiv.Perm (Fin 10)) :
+  Zpd.PaperM2.PartitionKernel.partSum
+      (Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F) +
+            Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionD F) +
+          Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F) +
+        Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F))
+      U σ =
+    0
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_partSum_eq_zero_of_not_mem_eight_of_not_mem_nine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_pairCover_of_detected.{u} (F : Type u) [Field F]
+  {U : Finset (Fin 10)}
+  (hdet :
+    Zpd.PaperM2.PartitionKernel.Detected
+      (Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F) +
+            Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionD F) +
+          Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F) +
+        Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F))
+      U) :
+  Zpd.PaperM2.PartitionKernel.PairCover
+    (Zpd.PaperM2.PartitionKernel.cubePairs (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F).edges
+      (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F).base)
+    U
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_pairCover_of_detected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_terminalPair_nonempty_of_detected.{u} (F : Type u) [Field F]
+  {U : Finset (Fin 10)}
+  (hdet :
+    Zpd.PaperM2.PartitionKernel.Detected
+      (Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F) +
+            Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionD F) +
+          Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F) +
+        Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F))
+      U) :
+  ({8, 9} ∩ U).Nonempty
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_terminalPair_nonempty_of_detected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.jointPositionPrivate_base_of_basePositionPrivate.{u} {F : Type u}
+  [Field F] {m t : ℕ} (C : Zpd.PaperM2.GlobalCubeSign.CubeTerm F m t)
+  (Cs : List (Zpd.PaperM2.GlobalCubeSign.CubeTerm F m t)) {U : Finset (Fin m)}
+  (hprivate : ∀ D ∈ Cs, Zpd.PaperM2.FourCubeRetainedImageSeparator.BasePositionPrivate C D U) :
+  Zpd.PaperM2.RecursiveJointPrivacy.JointPositionPrivate Cs U C.base
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.jointPositionPrivate_base_of_basePositionPrivate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_detected_of_pairCover_of_terminal.{u} (F : Type u) [Field F]
+  {U : Finset (Fin 10)}
+  (hU :
+    Zpd.PaperM2.PartitionKernel.PairCover
+      (Zpd.PaperM2.PartitionKernel.cubePairs (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F).edges
+        (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F).base)
+      U)
+  (hterm : 8 ∈ U ∨ 9 ∈ U) :
+  Zpd.PaperM2.PartitionKernel.Detected
+    (Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F) +
+          Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionD F) +
+        Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F) +
+      Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F))
+    U
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_detected_of_pairCover_of_terminal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_detected_iff.{u} (F : Type u) [Field F] (U : Finset (Fin 10)) :
+  Zpd.PaperM2.PartitionKernel.Detected
+      (Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F) +
+            Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionD F) +
+          Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F) +
+        Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F))
+      U ↔
+    Zpd.PaperM2.PartitionKernel.PairCover Zpd.PaperM2.FourCubeDisjointImageConnectivity.obstructionDetectingPairs U
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_detected_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_matchingDetected.{u} (F : Type u) [Field F] :
+  Zpd.PaperM2.PartitionKernel.MatchingDetected
+    (Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F) +
+          Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionD F) +
+        Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F) +
+      Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F))
+    Zpd.PaperM2.FourCubeDisjointImageConnectivity.obstructionDetectingPairs
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_matchingDetected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_middleConnected.{u} (F : Type u) [Field F] :
+  Zpd.PaperM2.PartitionKernel.MiddleConnected
+    (Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F) +
+          Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionD F) +
+        Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F) +
+      Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F))
+    5 (5 + 1)
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_middleConnected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_sharpResidual_detection_package.{u} (F : Type u) [Field F] :
+  Zpd.PaperM2.FourCubeSharpResidual.FourCubeSharpResidual (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F)
+      (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionD F)
+      (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F)
+      (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F) ∧
+    (∀ (T : Finset (Fin 10)),
+        Zpd.PaperM2.PartitionKernel.Detected
+            (Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F) +
+                  Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionD F) +
+                Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F) +
+              Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F))
+            T →
+          3 < T.card) ∧
+      ¬Disjoint
+            (Zpd.PaperM2.TwoCubeConnectivity.posImage (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F).edges
+              (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F).base 0)
+            (Zpd.PaperM2.TwoCubeConnectivity.posImage
+              (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F).edges
+              (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F).base 0) ∧
+        Zpd.PaperM2.PartitionKernel.MatchingDetected
+            (Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F) +
+                  Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionD F) +
+                Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F) +
+              Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F))
+            Zpd.PaperM2.FourCubeDisjointImageConnectivity.obstructionDetectingPairs ∧
+          Zpd.PaperM2.PartitionKernel.MiddleConnected
+            (Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionC F) +
+                  Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeCrossCoupleObstruction.obstructionD F) +
+                Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapE F) +
+              Zpd.PaperM2.GlobalCubeSign.eval (Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlapG F))
+            5 (5 + 1)
+'Zpd.PaperM2.FourCubeOverlappingImageConnectivity.overlap_sharpResidual_detection_package' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

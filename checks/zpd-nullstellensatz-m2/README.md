@@ -370,3 +370,23 @@ permutation words (44,928 third-package survivors, 0 full ten-condition
 survivors, 2,368 one-sided survivors of each kind). These are finite and
 formal evidence only, not a proof of `TargetMinimalFourExclusion`,
 `PartitionLemma`, the corrected source theorem or `thm:source`.
+
+## P155 recovery and P156 q=6 block geometry, mixed-parity four-cycles, 17/16 color stagnation and overlapping four-cube connectivity
+
+The subdirectory `p156_checks/` holds the P155 recovery and P156 exact certificate checks.
+Dependencies: Python 3 standard library and `sha256sum`. Run from that directory:
+
+```bash
+bash run_checks.sh
+```
+
+It verifies the complete P155 axiom audit (98 declarations: 95 with axiom
+set exactly `[propext, Classical.choice, Quot.sound]`, 3 axiom-free, 0
+`sorryAx`, 0 Lean errors), the complete P156 axiom audit (67 declarations:
+64 with axiom set exactly `[propext, Classical.choice, Quot.sound]`, 3 with
+`[propext]`, 0 `sorryAx`, 0 Lean errors), runs the P155, P156 and inherited
+P143-P154 strict token-scan self-tests, and runs the independent exact check
+of the mixed-parity four-cycle budget over 656,100 natural-number instances.
+These are finite and formal evidence only, not a proof of
+`TargetMinimalFourExclusion`, `ZeroFourFiveScalarSync`, `DepthFourPartitionProperty`,
+`PartitionLemma`, the corrected source theorem or `thm:source`.
