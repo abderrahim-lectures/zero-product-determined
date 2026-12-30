@@ -1,0 +1,674 @@
+import Research.Zpd.PaperNullstellensatzM2Q6GlobalTripartiteAsymmetry
+import Research.Zpd.PaperNullstellensatzM2Q6SourceZeroCrossColor
+import Research.Zpd.PaperNullstellensatzM2FourCubeFlipClassification
+import Research.Zpd.PaperNullstellensatzM2TerminalMovedPivot
+import Research.Zpd.PaperNullstellensatzM2TwoProfileFiveScalar
+import Research.Zpd.PaperNullstellensatzM2TargetFourUnsaturatedCoefficientBase
+import Research.Zpd.PaperNullstellensatzM2TargetFourUnsaturatedCoefficient
+import Research.Zpd.PaperNullstellensatzM2BalancedProperSupport
+import Research.Zpd.PaperNullstellensatzM2PairedResidualScalarDichotomy
+
+/- Exact audit of every explicit P152 declaration. -/
+
+/- PaperNullstellensatzM2Q6GlobalTripartiteAsymmetry: 25 declarations. -/
+#check Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.tripartiteWord
+#print axioms Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.tripartiteWord
+
+#check Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalOtherColorMate
+#print axioms Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalOtherColorMate
+
+#check Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalVWords
+#print axioms Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalVWords
+
+#check Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalRWords
+#print axioms Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalRWords
+
+#check Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.totalRatioSum
+#print axioms Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.totalRatioSum
+
+#check Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalVRatioSum
+#print axioms Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalVRatioSum
+
+#check Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalRRatioSum
+#print axioms Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalRRatioSum
+
+#check Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalTransportedAsymmetry
+#print axioms Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalTransportedAsymmetry
+
+#check Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.otherColorPositionInvolution_r_spec
+#print axioms Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.otherColorPositionInvolution_r_spec
+
+#check Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.otherColorPositionInvolution_map_swapVR_of_mem_v
+#print axioms Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.otherColorPositionInvolution_map_swapVR_of_mem_v
+
+#check Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.color_otherColorPositionInvolution_of_r
+#print axioms Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.color_otherColorPositionInvolution_of_r
+
+#check Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.tripartiteWord_globalOtherColorMate_of_v
+#print axioms Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.tripartiteWord_globalOtherColorMate_of_v
+
+#check Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.tripartiteWord_globalOtherColorMate_of_r
+#print axioms Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.tripartiteWord_globalOtherColorMate_of_r
+
+#check Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalOtherColorMate_mem_r_of_v
+#print axioms Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalOtherColorMate_mem_r_of_v
+
+#check Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalOtherColorMate_mem_v_of_r
+#print axioms Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalOtherColorMate_mem_v_of_r
+
+#check Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalOtherColorMate_involutive_of_v
+#print axioms Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalOtherColorMate_involutive_of_v
+
+#check Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalOtherColorMate_involutive_of_r
+#print axioms Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalOtherColorMate_involutive_of_r
+
+#check Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalTransportedAsymmetry_eq_sum_transportedAsymmetry
+#print axioms Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalTransportedAsymmetry_eq_sum_transportedAsymmetry
+
+#check Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.sum_globalOtherColorMate_ratioTerm
+#print axioms Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.sum_globalOtherColorMate_ratioTerm
+
+#check Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalTransportedAsymmetry_eq_globalRRatioSum_sub_globalVRatioSum
+#print axioms Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalTransportedAsymmetry_eq_globalRRatioSum_sub_globalVRatioSum
+
+#check Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.coeff_eq_three_ratioTerms
+#print axioms Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.coeff_eq_three_ratioTerms
+
+#check Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.totalSum_eq_three_totalRatioSums
+#print axioms Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.totalSum_eq_three_totalRatioSums
+
+#check Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalVRatioSum_eq_totalRatioSum_and_globalRRatioSum_eq
+#print axioms Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalVRatioSum_eq_totalRatioSum_and_globalRRatioSum_eq
+
+#check Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalAsymmetry_eq_zero_iff_colorSums_eq_zero_of_zeroTotal
+#print axioms Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.globalAsymmetry_eq_zero_iff_colorSums_eq_zero_of_zeroTotal
+
+#check Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.scalarIdentity_or_globalAsymmetry_ne_zero_or_colorSums_eq_zero
+#print axioms Zpd.PaperM2.Q6GlobalTripartiteAsymmetry.scalarIdentity_or_globalAsymmetry_ne_zero_or_colorSums_eq_zero
+
+/- PaperNullstellensatzM2Q6SourceZeroCrossColor: 8 declarations. -/
+#check Zpd.PaperM2.Q6SourceZeroCrossColor.blockColorSubsum_eq_zero_of_no_support
+#print axioms Zpd.PaperM2.Q6SourceZeroCrossColor.blockColorSubsum_eq_zero_of_no_support
+
+#check Zpd.PaperM2.Q6SourceZeroCrossColor.partSum_eq_blockColorSubsum_of_ratio
+#print axioms Zpd.PaperM2.Q6SourceZeroCrossColor.partSum_eq_blockColorSubsum_of_ratio
+
+#check Zpd.PaperM2.Q6SourceZeroCrossColor.false_of_sameBlock_of_ratioR_of_ratioV_of_mem_qSix
+#print axioms Zpd.PaperM2.Q6SourceZeroCrossColor.false_of_sameBlock_of_ratioR_of_ratioV_of_mem_qSix
+
+#check Zpd.PaperM2.Q6SourceZeroCrossColor.supported_eq_ratioV_of_vBlock_qSix
+#print axioms Zpd.PaperM2.Q6SourceZeroCrossColor.supported_eq_ratioV_of_vBlock_qSix
+
+#check Zpd.PaperM2.Q6SourceZeroCrossColor.vBlock_colorDichotomy_qSix
+#print axioms Zpd.PaperM2.Q6SourceZeroCrossColor.vBlock_colorDichotomy_qSix
+
+#check Zpd.PaperM2.Q6SourceZeroCrossColor.vBlock_mixed_of_otherEvaluation_qSix
+#print axioms Zpd.PaperM2.Q6SourceZeroCrossColor.vBlock_mixed_of_otherEvaluation_qSix
+
+#check Zpd.PaperM2.Q6SourceZeroCrossColor.exists_different_residual_term_of_doubleCoset_eq_zero
+#print axioms Zpd.PaperM2.Q6SourceZeroCrossColor.exists_different_residual_term_of_doubleCoset_eq_zero
+
+#check Zpd.PaperM2.Q6SourceZeroCrossColor.exists_different_source_term_of_residual_doubleCoset_eq_zero_of_vGeometry_qSix
+#print axioms Zpd.PaperM2.Q6SourceZeroCrossColor.exists_different_source_term_of_residual_doubleCoset_eq_zero_of_vGeometry_qSix
+
+/- PaperNullstellensatzM2FourCubeFlipClassification: 37 declarations. -/
+#check Zpd.PaperM2.FourCubeFlipClassification.edge_mem_and_pair_eq_of_commonMatching_of_samePairedPosImage
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.edge_mem_and_pair_eq_of_commonMatching_of_samePairedPosImage
+
+#check Zpd.PaperM2.FourCubeFlipClassification.edges_perm_of_commonMatching_of_samePairedPosImage
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.edges_perm_of_commonMatching_of_samePairedPosImage
+
+#check Zpd.PaperM2.FourCubeFlipClassification.PairedBaseUpToFlips
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.PairedBaseUpToFlips
+
+#check Zpd.PaperM2.FourCubeFlipClassification.cubePairs_eq_of_pairedBaseUpToFlips
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.cubePairs_eq_of_pairedBaseUpToFlips
+
+#check Zpd.PaperM2.FourCubeFlipClassification.samePairedPosImage_of_pairedBaseUpToFlips
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.samePairedPosImage_of_pairedBaseUpToFlips
+
+#check Zpd.PaperM2.FourCubeFlipClassification.pairedBaseUpToFlips_iff_commonMatching_and_samePairedPosImage
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.pairedBaseUpToFlips_iff_commonMatching_and_samePairedPosImage
+
+#check Zpd.PaperM2.FourCubeFlipClassification.pairedBaseUpToFlips_symm
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.pairedBaseUpToFlips_symm
+
+#check Zpd.PaperM2.FourCubeFlipClassification.pairedBaseUpToFlips_trans
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.pairedBaseUpToFlips_trans
+
+#check Zpd.PaperM2.FourCubeFlipClassification.pairedBaseUpToFlips_of_orientedPairedBase
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.pairedBaseUpToFlips_of_orientedPairedBase
+
+#check Zpd.PaperM2.FourCubeFlipClassification.permuteEdges
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.permuteEdges
+
+#check Zpd.PaperM2.FourCubeFlipClassification.cubeVec_permuteEdges
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.cubeVec_permuteEdges
+
+#check Zpd.PaperM2.FourCubeFlipClassification.eval_permuteEdges
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.eval_permuteEdges
+
+#check Zpd.PaperM2.FourCubeFlipClassification.posImage_permuteEdges
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.posImage_permuteEdges
+
+#check Zpd.PaperM2.FourCubeFlipClassification.cubePairs_permuteEdges
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.cubePairs_permuteEdges
+
+#check Zpd.PaperM2.FourCubeFlipClassification.pairedBaseUpToFlips_permuteEdges
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.pairedBaseUpToFlips_permuteEdges
+
+#check Zpd.PaperM2.FourCubeFlipClassification.edges_ne_or_exists_reversed_edge_of_not_orientedPairedBase
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.edges_ne_or_exists_reversed_edge_of_not_orientedPairedBase
+
+#check Zpd.PaperM2.FourCubeFlipClassification.ClassifiedPairedFreeMate
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.ClassifiedPairedFreeMate
+
+#check Zpd.PaperM2.FourCubeFlipClassification.classifiedPairedFreeMate_of_commonMatching
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.classifiedPairedFreeMate_of_commonMatching
+
+#check Zpd.PaperM2.FourCubeFlipClassification.oriented_or_edges_ne_or_exists_reversed_edge_of_classifiedPairedFreeMate
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.oriented_or_edges_ne_or_exists_reversed_edge_of_classifiedPairedFreeMate
+
+#check Zpd.PaperM2.FourCubeFlipClassification.exists_classifiedPairedFreeMate_perfectMatching_of_sharpResidual
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.exists_classifiedPairedFreeMate_perfectMatching_of_sharpResidual
+
+#check Zpd.PaperM2.FourCubeFlipClassification.PairedImageDiscrepancy
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.PairedImageDiscrepancy
+
+#check Zpd.PaperM2.FourCubeFlipClassification.not_pairedBaseUpToFlips_of_pairedImageDiscrepancy
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.not_pairedBaseUpToFlips_of_pairedImageDiscrepancy
+
+#check Zpd.PaperM2.FourCubeFlipClassification.SharpPairAlternative
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.SharpPairAlternative
+
+#check Zpd.PaperM2.FourCubeFlipClassification.sharpPairAlternative_of_commonMatching_of_posImage_ne
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.sharpPairAlternative_of_commonMatching_of_posImage_ne
+
+#check Zpd.PaperM2.FourCubeFlipClassification.PairwiseSharpPairAlternative
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.PairwiseSharpPairAlternative
+
+#check Zpd.PaperM2.FourCubeFlipClassification.pairwiseSharpPairAlternative_of_sharpResidual
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.pairwiseSharpPairAlternative_of_sharpResidual
+
+#check Zpd.PaperM2.FourCubeFlipClassification.qFiveC1Reversed
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.qFiveC1Reversed
+
+#check Zpd.PaperM2.FourCubeFlipClassification.qFiveReversedCommonMatching
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.qFiveReversedCommonMatching
+
+#check Zpd.PaperM2.FourCubeFlipClassification.qFiveReversed_pairwiseDistinctPosImage
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.qFiveReversed_pairwiseDistinctPosImage
+
+#check Zpd.PaperM2.FourCubeFlipClassification.qFiveReversedSharpResidual
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.qFiveReversedSharpResidual
+
+#check Zpd.PaperM2.FourCubeFlipClassification.qFiveReversedHigherDetected
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.qFiveReversedHigherDetected
+
+#check Zpd.PaperM2.FourCubeFlipClassification.qFiveC1Reversed_coeff_ne_zero
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.qFiveC1Reversed_coeff_ne_zero
+
+#check Zpd.PaperM2.FourCubeFlipClassification.qFiveC0Reversed_pairedBaseUpToFlips
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.qFiveC0Reversed_pairedBaseUpToFlips
+
+#check Zpd.PaperM2.FourCubeFlipClassification.qFiveC0Reversed_classifiedPairedFreeMate
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.qFiveC0Reversed_classifiedPairedFreeMate
+
+#check Zpd.PaperM2.FourCubeFlipClassification.qFiveC1Reversed_edges_ne_qFiveC0
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.qFiveC1Reversed_edges_ne_qFiveC0
+
+#check Zpd.PaperM2.FourCubeFlipClassification.qFiveC0Reversed_not_orientedPairedBase
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.qFiveC0Reversed_not_orientedPairedBase
+
+#check Zpd.PaperM2.FourCubeFlipClassification.qFiveReversed_verified_nonOriented_sharpResidual_package
+#print axioms Zpd.PaperM2.FourCubeFlipClassification.qFiveReversed_verified_nonOriented_sharpResidual_package
+
+/- PaperNullstellensatzM2TerminalMovedPivot: 67 declarations. -/
+#check Zpd.PaperM2.TerminalMovedPivot.FixedLabels
+#print axioms Zpd.PaperM2.TerminalMovedPivot.FixedLabels
+
+#check Zpd.PaperM2.TerminalMovedPivot.TerminalMovedSupport
+#print axioms Zpd.PaperM2.TerminalMovedPivot.TerminalMovedSupport
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalMovedSupport_symm
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalMovedSupport_symm
+
+#check Zpd.PaperM2.TerminalMovedPivot.free_of_not_pairedAt
+#print axioms Zpd.PaperM2.TerminalMovedPivot.free_of_not_pairedAt
+
+#check Zpd.PaperM2.TerminalMovedPivot.transport_positions_of_symm_ne
+#print axioms Zpd.PaperM2.TerminalMovedPivot.transport_positions_of_symm_ne
+
+#check Zpd.PaperM2.TerminalMovedPivot.base_eq_at_common_transport_position
+#print axioms Zpd.PaperM2.TerminalMovedPivot.base_eq_at_common_transport_position
+
+#check Zpd.PaperM2.TerminalMovedPivot.base_moves_at_differing_transport_position
+#print axioms Zpd.PaperM2.TerminalMovedPivot.base_moves_at_differing_transport_position
+
+#check Zpd.PaperM2.TerminalMovedPivot.common_transport_position_lt_moved
+#print axioms Zpd.PaperM2.TerminalMovedPivot.common_transport_position_lt_moved
+
+#check Zpd.PaperM2.TerminalMovedPivot.sameBlock_of_support_transport_of_terminalMovedSupport
+#print axioms Zpd.PaperM2.TerminalMovedPivot.sameBlock_of_support_transport_of_terminalMovedSupport
+
+#check Zpd.PaperM2.TerminalMovedPivot.partSum_eq_of_ne_zero_of_terminalMovedSupport
+#print axioms Zpd.PaperM2.TerminalMovedPivot.partSum_eq_of_ne_zero_of_terminalMovedSupport
+
+#check Zpd.PaperM2.TerminalMovedPivot.partSum_eq_of_orientedPairedBase_of_terminalMovedSupport
+#print axioms Zpd.PaperM2.TerminalMovedPivot.partSum_eq_of_orientedPairedBase_of_terminalMovedSupport
+
+#check Zpd.PaperM2.TerminalMovedPivot.fixedLabels_of_pairedOnly
+#print axioms Zpd.PaperM2.TerminalMovedPivot.fixedLabels_of_pairedOnly
+
+#check Zpd.PaperM2.TerminalMovedPivot.TerminalMovedFourGeometry
+#print axioms Zpd.PaperM2.TerminalMovedPivot.TerminalMovedFourGeometry
+
+#check Zpd.PaperM2.TerminalMovedPivot.FourFixedLabels
+#print axioms Zpd.PaperM2.TerminalMovedPivot.FourFixedLabels
+
+#check Zpd.PaperM2.TerminalMovedPivot.partSum_fourCube_eq_coefficientSum_mul_of_terminalMovedGeometry
+#print axioms Zpd.PaperM2.TerminalMovedPivot.partSum_fourCube_eq_coefficientSum_mul_of_terminalMovedGeometry
+
+#check Zpd.PaperM2.TerminalMovedPivot.partSum_fourCube_eq_zero_of_fixedLabels_of_coefficientSum_eq_zero
+#print axioms Zpd.PaperM2.TerminalMovedPivot.partSum_fourCube_eq_zero_of_fixedLabels_of_coefficientSum_eq_zero
+
+#check Zpd.PaperM2.TerminalMovedPivot.exists_moved_of_detected_fourCube_of_terminalMovedGeometry
+#print axioms Zpd.PaperM2.TerminalMovedPivot.exists_moved_of_detected_fourCube_of_terminalMovedGeometry
+
+#check Zpd.PaperM2.TerminalMovedPivot.exists_fourFixedLabels_cover_three
+#print axioms Zpd.PaperM2.TerminalMovedPivot.exists_fourFixedLabels_cover_three
+
+#check Zpd.PaperM2.TerminalMovedPivot.coefficientSum_eq_zero_of_higherDetected_of_terminalMovedGeometry
+#print axioms Zpd.PaperM2.TerminalMovedPivot.coefficientSum_eq_zero_of_higherDetected_of_terminalMovedGeometry
+
+#check Zpd.PaperM2.TerminalMovedPivot.pairCover_of_detected_fourCube_of_orientedPairedBases
+#print axioms Zpd.PaperM2.TerminalMovedPivot.pairCover_of_detected_fourCube_of_orientedPairedBases
+
+#check Zpd.PaperM2.TerminalMovedPivot.higherDetected_of_coefficientSum_eq_zero_of_terminalMovedGeometry
+#print axioms Zpd.PaperM2.TerminalMovedPivot.higherDetected_of_coefficientSum_eq_zero_of_terminalMovedGeometry
+
+#check Zpd.PaperM2.TerminalMovedPivot.higherDetected_iff_coefficientSum_eq_zero_of_terminalMovedGeometry
+#print axioms Zpd.PaperM2.TerminalMovedPivot.higherDetected_iff_coefficientSum_eq_zero_of_terminalMovedGeometry
+
+#check Zpd.PaperM2.TerminalMovedPivot.detected_fourCube_of_freePivot_of_orientedPairedBases
+#print axioms Zpd.PaperM2.TerminalMovedPivot.detected_fourCube_of_freePivot_of_orientedPairedBases
+
+#check Zpd.PaperM2.TerminalMovedPivot.middleConnected_fourCube_of_coverDependentFreePivot_of_orientedPairedBases
+#print axioms Zpd.PaperM2.TerminalMovedPivot.middleConnected_fourCube_of_coverDependentFreePivot_of_orientedPairedBases
+
+#check Zpd.PaperM2.TerminalMovedPivot.not_forall_posImage_eq_of_orientedPairedBase_of_base_ne
+#print axioms Zpd.PaperM2.TerminalMovedPivot.not_forall_posImage_eq_of_orientedPairedBase_of_base_ne
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivotEdges
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivotEdges
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivotEdges_disjoint
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivotEdges_disjoint
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivotBase0
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivotBase0
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivotBase1
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivotBase1
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivotBase2
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivotBase2
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivotBase3
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivotBase3
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivotCube
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivotCube
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivotC0
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivotC0
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivotC1
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivotC1
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivotC2
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivotC2
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivotC3
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivotC3
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivotPairs
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivotPairs
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivot_oriented01
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivot_oriented01
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivot_oriented02
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivot_oriented02
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivot_oriented03
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivot_oriented03
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalMovedSupport_refl_of_fixed_iff_lt
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalMovedSupport_refl_of_fixed_iff_lt
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivotBase1_fixed_iff
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivotBase1_fixed_iff
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivotBase2_fixed_iff
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivotBase2_fixed_iff
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivotBase3_fixed_iff
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivotBase3_fixed_iff
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivot_moved01
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivot_moved01
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivot_moved02
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivot_moved02
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivot_moved03
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivot_moved03
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivotGeometry
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivotGeometry
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivot_freePosition_four
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivot_freePosition_four
+
+#check Zpd.PaperM2.TerminalMovedPivot.not_terminalFreeEdges_terminalPivotEdges
+#print axioms Zpd.PaperM2.TerminalMovedPivot.not_terminalFreeEdges_terminalPivotEdges
+
+#check Zpd.PaperM2.TerminalMovedPivot.not_terminalPivotOldGeometry
+#print axioms Zpd.PaperM2.TerminalMovedPivot.not_terminalPivotOldGeometry
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivotCoefficientSum
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivotCoefficientSum
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivotHigherDetected
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivotHigherDetected
+
+#check Zpd.PaperM2.TerminalMovedPivot.base_ne_of_apply_ne
+#print axioms Zpd.PaperM2.TerminalMovedPivot.base_ne_of_apply_ne
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivot_pairwiseBaseNe
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivot_pairwiseBaseNe
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivot_pairwiseDistinctPosImage
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivot_pairwiseDistinctPosImage
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivotCommonMatching
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivotCommonMatching
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivotSharpResidual
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivotSharpResidual
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivotCubePairs0
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivotCubePairs0
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivotBase2_free_seven
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivotBase2_free_seven
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivot_freePivot_C2
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivot_freePivot_C2
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivotDetectedSet
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivotDetectedSet
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivotDetectedSet_card
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivotDetectedSet_card
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivotDetectedSet_pairCover
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivotDetectedSet_pairCover
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivotDetected
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivotDetected
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivotMiddleConnected
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivotMiddleConnected
+
+#check Zpd.PaperM2.TerminalMovedPivot.terminalPivot_verified_sharpResidual_package
+#print axioms Zpd.PaperM2.TerminalMovedPivot.terminalPivot_verified_sharpResidual_package
+
+/- PaperNullstellensatzM2TwoProfileFiveScalar: 25 declarations. -/
+#check Zpd.PaperM2.TwoProfileFiveScalar.card_inter_pair_eq_indicator
+#print axioms Zpd.PaperM2.TwoProfileFiveScalar.card_inter_pair_eq_indicator
+
+#check Zpd.PaperM2.TwoProfileFiveScalar.card_inter_triple_eq_indicator
+#print axioms Zpd.PaperM2.TwoProfileFiveScalar.card_inter_triple_eq_indicator
+
+#check Zpd.PaperM2.TwoProfileFiveScalar.card_inter_four_eq_indicator
+#print axioms Zpd.PaperM2.TwoProfileFiveScalar.card_inter_four_eq_indicator
+
+#check Zpd.PaperM2.TwoProfileFiveScalar.card_union_pair_private_inter
+#print axioms Zpd.PaperM2.TwoProfileFiveScalar.card_union_pair_private_inter
+
+#check Zpd.PaperM2.TwoProfileFiveScalar.SeparatedFive
+#print axioms Zpd.PaperM2.TwoProfileFiveScalar.SeparatedFive
+
+#check Zpd.PaperM2.TwoProfileFiveScalar.decidableSeparatedFive
+#print axioms Zpd.PaperM2.TwoProfileFiveScalar.decidableSeparatedFive
+
+#check Zpd.PaperM2.TwoProfileFiveScalar.separatedFive_of_not_nearOrDisjoint
+#print axioms Zpd.PaperM2.TwoProfileFiveScalar.separatedFive_of_not_nearOrDisjoint
+
+#check Zpd.PaperM2.TwoProfileFiveScalar.separatedFive_of_complement_scalar_separation
+#print axioms Zpd.PaperM2.TwoProfileFiveScalar.separatedFive_of_complement_scalar_separation
+
+#check Zpd.PaperM2.TwoProfileFiveScalar.eq_pair_of_card_two_of_subset_triple
+#print axioms Zpd.PaperM2.TwoProfileFiveScalar.eq_pair_of_card_two_of_subset_triple
+
+#check Zpd.PaperM2.TwoProfileFiveScalar.exists_common_and_private_of_distinct_pairs
+#print axioms Zpd.PaperM2.TwoProfileFiveScalar.exists_common_and_private_of_distinct_pairs
+
+#check Zpd.PaperM2.TwoProfileFiveScalar.exists_distinguished_decompositions
+#print axioms Zpd.PaperM2.TwoProfileFiveScalar.exists_distinguished_decompositions
+
+#check Zpd.PaperM2.TwoProfileFiveScalar.exists_twoProfile_coordinates
+#print axioms Zpd.PaperM2.TwoProfileFiveScalar.exists_twoProfile_coordinates
+
+#check Zpd.PaperM2.TwoProfileFiveScalar.TwoProfileFifthType
+#print axioms Zpd.PaperM2.TwoProfileFiveScalar.TwoProfileFifthType
+
+#check Zpd.PaperM2.TwoProfileFiveScalar.fifthProfile_type_of_coordinates
+#print axioms Zpd.PaperM2.TwoProfileFiveScalar.fifthProfile_type_of_coordinates
+
+#check Zpd.PaperM2.TwoProfileFiveScalar.coordinateSum
+#print axioms Zpd.PaperM2.TwoProfileFiveScalar.coordinateSum
+
+#check Zpd.PaperM2.TwoProfileFiveScalar.AdjacentCoordinate
+#print axioms Zpd.PaperM2.TwoProfileFiveScalar.AdjacentCoordinate
+
+#check Zpd.PaperM2.TwoProfileFiveScalar.separatedFive_compl_right
+#print axioms Zpd.PaperM2.TwoProfileFiveScalar.separatedFive_compl_right
+
+#check Zpd.PaperM2.TwoProfileFiveScalar.not_separatedFive_of_quad
+#print axioms Zpd.PaperM2.TwoProfileFiveScalar.not_separatedFive_of_quad
+
+#check Zpd.PaperM2.TwoProfileFiveScalar.subset_compl_of_card_inter_zero
+#print axioms Zpd.PaperM2.TwoProfileFiveScalar.subset_compl_of_card_inter_zero
+
+#check Zpd.PaperM2.TwoProfileFiveScalar.adjacentCoordinate_of_separatedFive_of_type
+#print axioms Zpd.PaperM2.TwoProfileFiveScalar.adjacentCoordinate_of_separatedFive_of_type
+
+#check Zpd.PaperM2.TwoProfileFiveScalar.not_three_separatedFive_of_two_thirdProfiles
+#print axioms Zpd.PaperM2.TwoProfileFiveScalar.not_three_separatedFive_of_two_thirdProfiles
+
+#check Zpd.PaperM2.TwoProfileFiveScalar.not_three_new_five_scalars_of_two_third_profiles
+#print axioms Zpd.PaperM2.TwoProfileFiveScalar.not_three_new_five_scalars_of_two_third_profiles
+
+#check Zpd.PaperM2.TwoProfileFiveScalar.CanonicalOneProfileCandidate
+#print axioms Zpd.PaperM2.TwoProfileFiveScalar.CanonicalOneProfileCandidate
+
+#check Zpd.PaperM2.TwoProfileFiveScalar.decidableCanonicalOneProfileCandidate
+#print axioms Zpd.PaperM2.TwoProfileFiveScalar.decidableCanonicalOneProfileCandidate
+
+#check Zpd.PaperM2.TwoProfileFiveScalar.canonical_one_profile_three_candidate_obstruction
+#print axioms Zpd.PaperM2.TwoProfileFiveScalar.canonical_one_profile_three_candidate_obstruction
+
+/- PaperNullstellensatzM2TargetFourUnsaturatedCoefficientBase: 29 declarations. -/
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.insertions
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.insertions
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.structuralPermutations
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.structuralPermutations
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.mem_insertions_erase
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.mem_insertions_erase
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.mem_structuralPermutations_of_perm
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.mem_structuralPermutations_of_perm
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.alternate
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.alternate
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.evenWord
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.evenWord
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.oddWord
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.oddWord
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.alternate_evenWord_oddWord
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.alternate_evenWord_oddWord
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.mem_evenWord
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.mem_evenWord
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.mem_oddWord
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.mem_oddWord
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.nodup_evenWord
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.nodup_evenWord
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.nodup_oddWord
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.nodup_oddWord
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.perm_of_nodup_of_mem_iff
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.perm_of_nodup_of_mem_iff
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.oddRunCount_ofFn
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.oddRunCount_ofFn
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.runCover_eq_and_oddGap_eq_one_of_residual_ne_zero_of_card_five
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.runCover_eq_and_oddGap_eq_one_of_residual_ne_zero_of_card_five
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.residual_ne_zero_of_isolates_of_scalar_ne
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.residual_ne_zero_of_isolates_of_scalar_ne
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.alternatingWords
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.alternatingWords
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.goodTwoProfileWord
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.goodTwoProfileWord
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.noGoodTwoProfileWord
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.noGoodTwoProfileWord
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.not_goodTwoProfileWord_of_certificate
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.not_goodTwoProfileWord_of_certificate
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.exists_commonWord_data_of_two_thirdProfiles_of_new_five_scalar
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.exists_commonWord_data_of_two_thirdProfiles_of_new_five_scalar
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.canonicalE
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.canonicalE
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.canonicalG
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.canonicalG
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.canonicalPE
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.canonicalPE
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.canonicalPG
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.canonicalPG
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.noGoodTwoProfileWord_01689
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.noGoodTwoProfileWord_01689
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.noGoodTwoProfileWord_02689
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.noGoodTwoProfileWord_02689
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.noGoodTwoProfileWord_03489
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.noGoodTwoProfileWord_03489
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.noGoodTwoProfileWord_03589
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.noGoodTwoProfileWord_03589
+
+/- PaperNullstellensatzM2TargetFourUnsaturatedCoefficient: 15 declarations. -/
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.baseForward_compl
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.baseForward_compl
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.baseOdd_compl
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.baseOdd_compl
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.not_goodTwoProfileWord_of_parityEndpoint
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.not_goodTwoProfileWord_of_parityEndpoint
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.TwoProfileCandidate
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.TwoProfileCandidate
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.decidableTwoProfileCandidate
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.decidableTwoProfileCandidate
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.twoProfileCandidates
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.twoProfileCandidates
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.twoProfileCandidates_eq
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.twoProfileCandidates_eq
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.mem_alternatingWords_swap_aux
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.mem_alternatingWords_swap_aux
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.mem_alternatingWords_swap
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.mem_alternatingWords_swap
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.noGoodTwoProfileWord_swap_true
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.noGoodTwoProfileWord_swap_true
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.exists_certificate_of_mem_twoProfileCandidates
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.exists_certificate_of_mem_twoProfileCandidates
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.false_of_canonical_twoProfileCandidate_of_parityEndpoint
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.false_of_canonical_twoProfileCandidate_of_parityEndpoint
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.canonicalPE_eq
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.canonicalPE_eq
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.canonicalPG_eq
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.canonicalPG_eq
+
+#check Zpd.PaperM2.TargetFourUnsaturatedCoefficient.not_new_five_scalar_of_canonical_two_thirdProfiles
+#print axioms Zpd.PaperM2.TargetFourUnsaturatedCoefficient.not_new_five_scalar_of_canonical_two_thirdProfiles
+
+/- PaperNullstellensatzM2BalancedProperSupport: 9 declarations. -/
+#check Zpd.PaperM2.BalancedProperSupport.exists_minimalDetected_scalar_eq_zero_of_proper_support_general
+#print axioms Zpd.PaperM2.BalancedProperSupport.exists_minimalDetected_scalar_eq_zero_of_proper_support_general
+
+#check Zpd.PaperM2.BalancedProperSupport.exists_minimalDetected_scalar_ne_zero_of_target_ne_zero_general
+#print axioms Zpd.PaperM2.BalancedProperSupport.exists_minimalDetected_scalar_ne_zero_of_target_ne_zero_general
+
+#check Zpd.PaperM2.BalancedProperSupport.card_inter_eq_two_of_scalar_ne_of_minimalDetected_balanced
+#print axioms Zpd.PaperM2.BalancedProperSupport.card_inter_eq_two_of_scalar_ne_of_minimalDetected_balanced
+
+#check Zpd.PaperM2.BalancedProperSupport.exists_twoSided_minimal_four_of_target_support_eq_sixteen
+#print axioms Zpd.PaperM2.BalancedProperSupport.exists_twoSided_minimal_four_of_target_support_eq_sixteen
+
+#check Zpd.PaperM2.BalancedProperSupport.scalar_eq_or_splitTwo_of_target_support_eq_sixteen
+#print axioms Zpd.PaperM2.BalancedProperSupport.scalar_eq_or_splitTwo_of_target_support_eq_sixteen
+
+#check Zpd.PaperM2.BalancedProperSupport.partSum_smul_local
+#print axioms Zpd.PaperM2.BalancedProperSupport.partSum_smul_local
+
+#check Zpd.PaperM2.BalancedProperSupport.minimalDetected_of_eq_smul
+#print axioms Zpd.PaperM2.BalancedProperSupport.minimalDetected_of_eq_smul
+
+#check Zpd.PaperM2.BalancedProperSupport.thirtyTwo_le_wordSupport_source_of_twoColor_zero_total_proper
+#print axioms Zpd.PaperM2.BalancedProperSupport.thirtyTwo_le_wordSupport_source_of_twoColor_zero_total_proper
+
+#check Zpd.PaperM2.BalancedProperSupport.exists_minimal_balanced_colorVector_of_twoColor
+#print axioms Zpd.PaperM2.BalancedProperSupport.exists_minimal_balanced_colorVector_of_twoColor
+
+/- PaperNullstellensatzM2PairedResidualScalarDichotomy: 3 declarations. -/
+#check Zpd.PaperM2.PairedResidualScalarDichotomy.lam_eq_of_disjoint_minimalDetected_of_compl_allowed
+#print axioms Zpd.PaperM2.PairedResidualScalarDichotomy.lam_eq_of_disjoint_minimalDetected_of_compl_allowed
+
+#check Zpd.PaperM2.PairedResidualScalarDichotomy.lam_eq_or_deficiencyTwo_tripartition_of_disjoint_topBand
+#print axioms Zpd.PaperM2.PairedResidualScalarDichotomy.lam_eq_or_deficiencyTwo_tripartition_of_disjoint_topBand
+
+#check Zpd.PaperM2.PairedResidualScalarDichotomy.exists_disjoint_topBand_residual_pair_scalar_dichotomy_of_minimalDetected_four
+#print axioms Zpd.PaperM2.PairedResidualScalarDichotomy.exists_disjoint_topBand_residual_pair_scalar_dichotomy_of_minimalDetected_four

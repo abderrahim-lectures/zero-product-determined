@@ -319,3 +319,21 @@ exactly `[propext, Classical.choice, Quot.sound]`, 1 with `[propext]`, 2 with
 inherited P143–P150 strict token-scan self-tests. These are finite and formal
 evidence only, not a proof of `TargetMinimalFourExclusion`, `PartitionLemma`
 or `thm:source`.
+
+## P152 global tripartite asymmetry, flip-classified four-cubes, terminal moved pivots, two-profile scalars and residual scalar bounds
+
+The subdirectory `p152_checks/` holds the P152 exact certificate checks.
+Dependencies: Python 3 standard library and `sha256sum`. Run from that directory:
+
+```bash
+bash run_checks.sh
+```
+
+It verifies the complete 218-declaration axiom audit (191 with axiom set
+exactly `[propext, Classical.choice, Quot.sound]`, 13 with
+`[propext, Quot.sound]`, 5 with `[Quot.sound]`, 4 with `[propext]`, 5
+axiom-free, 0 `sorryAx`, 0 Lean errors), and runs the P152 and inherited
+P143–P151 strict token-scan self-tests. These are finite and formal evidence
+only, not a proof of `TargetMinimalFourExclusion`, `PartitionLemma` or
+`thm:source`.
+
