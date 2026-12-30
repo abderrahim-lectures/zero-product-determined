@@ -337,3 +337,18 @@ P143–P151 strict token-scan self-tests. These are finite and formal evidence
 only, not a proof of `TargetMinimalFourExclusion`, `PartitionLemma` or
 `thm:source`.
 
+## P153 arbitrary-label two-profile exclusion, oriented cube normalization, near-balanced residuals and two-summand cancellation
+
+The subdirectory `p153_checks/` holds the P153 exact certificate checks.
+Dependencies: Python 3 standard library and `sha256sum`. Run from that directory:
+
+```bash
+bash run_checks.sh
+```
+
+It verifies the complete 119-declaration axiom audit (109 with axiom set
+exactly `[propext, Classical.choice, Quot.sound]`, 9 with
+`[propext, Quot.sound]`, 1 with `[Quot.sound]`, 0 `sorryAx`, 0 Lean errors),
+and runs the P153 and inherited P143–P152 strict token-scan self-tests. These
+are finite and formal evidence only, not a proof of `TargetMinimalFourExclusion`,
+`PartitionLemma` or `thm:source`.
