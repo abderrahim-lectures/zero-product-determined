@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the LaTeX programme report for the zero-product-determined programme.
+"""Build the LaTeX program report for the zero-product-determined program.
 
 Reads the same site data as the public page (tools/site_data.py and the paper
 files) and writes report/zero-product-determined-report.tex.  Run with
@@ -24,7 +24,7 @@ import report_publish as P  # noqa: E402
 import site_data as D  # noqa: E402
 
 KEY = "zero-product-determined"
-REPORT_TITLE = "Zero Product Determined Algebras: programme report"
+REPORT_TITLE = "Zero Product Determined Algebras: program report"
 REPORT_SLUG = "zero-product-determined-programme-report"
 AUTHORS = ["Abderrahim Adrabi"]
 SOURCE_URL = "https://github.com/abderrahim-lectures/zero-product-determined"
@@ -58,15 +58,15 @@ def _abstract(papers: list, proof: dict) -> str:
     statuses = ", ".join(f"{k} {st[k]}" for k in
                          ("proved", "cited", "open", "refuted") if st.get(k))
     return (
-        f"This report records the state of the algebraic programme on zero product determined "
-        f"algebras and its progress. The programme consists of {len(papers)} papers. "
+        f"This report records the state of the algebraic program on zero product determined "
+        f"algebras and its progress. The program consists of {len(papers)} papers. "
         f"This version lists {len(D.SIMPLE_PROVED)} proved entries, {len(D.SIMPLE_REFUTED)} refuted "
         f"or corrected entries and {len(D.SIMPLE_OPEN)} still open entries in simple terms, "
         f"{len(D.CONJECTURES)} conjectures of other authors with their state, the trial log, "
         f"the Lean formalization status ({formal['complete']} complete, {formal['partial']} partial), "
         f"and {len(D.REFERENCES)} references. "
         f"The proof graph has {proof['nodes']} nodes: {statuses}. "
-        f"The programme website {D.SITE_URL} holds the live version of this content."
+        f"The program website {D.SITE_URL} holds the live version of this content."
     )
 
 
@@ -110,7 +110,7 @@ def _papers() -> str:
                     + ", ".join(links) + ". \\emph{Lean formalization:} " + T.escape_text(status) + ".")
     return "\n".join([
         r"\section{Papers}",
-        r"\noindent The programme papers with their alphaXiv and PDF links and their Lean "
+        r"\noindent The program papers with their alphaXiv and PDF links and their Lean "
         r"formalization status.",
         "",
         f"{formal_complete} of {len(D.PAPERS)} papers are fully formalized in Lean. "
@@ -127,7 +127,7 @@ def _timeline() -> str:
         rows.append("\\textbf{" + T.escape_text(date) + " --- " + _r(title) + ".} " + _r(text))
     return "\n".join([
         r"\section{Timeline}",
-        r"\noindent The algebraic zpd literature and the start of the programme.",
+        r"\noindent The algebraic zpd literature and the start of the program.",
         "",
         T.items(rows, "enumerate"),
     ])
@@ -136,7 +136,7 @@ def _timeline() -> str:
 def _results() -> str:
     return "\n".join([
         r"\section{Results in simple terms}",
-        r"\noindent Programme results in one bullet per paper.",
+        r"\noindent Program results in one bullet per paper.",
         "",
         r"\subsection*{Proved (" + str(len(D.SIMPLE_PROVED)) + ")}",
         T.items([_r(t) for t in D.SIMPLE_PROVED]),
@@ -153,11 +153,11 @@ def _conjectures() -> str:
     rows = []
     for stmt, who, state, ours in D.CONJECTURES:
         rows.append(_r(stmt) + " \\emph{State:} " + _r(state) + " (" + _r(who) + "). "
-                    + "\\emph{The programme:} " + _r(ours))
+                    + "\\emph{The program:} " + _r(ours))
     return "\n".join([
         r"\section{Conjectures of other authors and their state}",
         r"\noindent Problems stated in the algebraic literature, one bullet each: the statement, "
-        r"its source, its present state, and the place of the question in this programme.",
+        r"its source, its present state, and the place of the question in this program.",
         "",
         T.items(rows),
     ])
@@ -170,7 +170,7 @@ def _progress(proof: dict) -> str:
     return "\n".join([
         r"\section{Progress}",
         r"\noindent A short log of each OMM trial and its result, and the proof graph of the "
-        r"programme.",
+        r"program.",
         "",
         f"The proof graph has {proof['nodes']} nodes, and {proof['lean']} of them name a Lean "
         f"declaration. The node status is: {statuses}.",
@@ -192,7 +192,7 @@ def _lean(proof: dict) -> str:
                         r">{\raggedright\arraybackslash}p{10.7cm}")
     return "\n".join([
         r"\section{Lean checks}",
-        r"\noindent The algebraic foundation is formalized over Mathlib, and the programme "
+        r"\noindent The algebraic foundation is formalized over Mathlib, and the program "
         r"papers publish exact Lean certificates that run with the Lean toolchain alone.",
         "",
         f"The repository has {proof['lean_files']} Lean source files under lean/Research/, and "
@@ -225,7 +225,7 @@ def _references() -> str:
 def _cite() -> str:
     return "\n".join([
         r"\section{Cite this work}",
-        r"\noindent Please cite the programme page; each paper carries its own bib entry in its "
+        r"\noindent Please cite the program page; each paper carries its own bib entry in its "
         r"LaTeX source.",
         "",
         r"\begin{lstlisting}",
@@ -233,7 +233,7 @@ def _cite() -> str:
         r"\end{lstlisting}",
         "",
         r"\noindent This report is version \reportversion, compiled \reportdate. "
-        r"It mirrors the programme page at \url{" + D.SITE_URL + r"}.",
+        r"It mirrors the program page at \url{" + D.SITE_URL + r"}.",
     ])
 
 
@@ -244,6 +244,8 @@ def build_document() -> dict:
         _progress(proof), _lean(proof), _references(), _cite(),
     ])
     abstract = _abstract(D.PAPERS, proof)
+    T.assert_us_english(abstract)
+    T.assert_us_english(body)
     return {
         "title": REPORT_TITLE,
         "slug": REPORT_SLUG,
