@@ -11,3 +11,6 @@ paper/build/
 
 # Python build artifacts
 __pycache__/
+
+# Programme report build
+report/build/

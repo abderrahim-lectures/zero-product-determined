@@ -29,6 +29,7 @@ node "$LAYOUT" docs/code/source/Foundation.lean.html
 node "$LAYOUT" docs/code/source/FzpdM2ExamplesF3Stack/M11FS6Factor1.lean.html
 
 if [ "${1:-}" = "--push" ]; then
+  bash "$REPO/tools/update_report.sh" --publish || echo "update_site: programme report update failed" >&2
   PLAYWRIGHT_PYTHON="${PLAYWRIGHT_PYTHON:-/home/adrabi/dev/research-ideas/tools/graph-env/.venv/bin/python}"
   if [ ! -x "$PLAYWRIGHT_PYTHON" ]; then
     echo "update_site: Playwright Python is required before --push: $PLAYWRIGHT_PYTHON" >&2
@@ -37,7 +38,7 @@ if [ "${1:-}" = "--push" ]; then
   PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-$HOME/.cache/ms-playwright}" \
     PYTHONDONTWRITEBYTECODE=1 "$PLAYWRIGHT_PYTHON" -I -B tools/test_site_browser.py
   if [ -n "$(git status --porcelain)" ]; then
-    git add README.md DEVELOPMENT.md CONTRIBUTORS.md docs tools paper pdf checks lean
+    git add README.md DEVELOPMENT.md CONTRIBUTORS.md docs tools paper pdf checks lean report
     if ! git diff --cached --quiet; then
       git -c user.name="Abderrahim Adrabi" \
           -c user.email="184391033+abderrahim-lectures@users.noreply.github.com" \
@@ -45,4 +46,8 @@ if [ "${1:-}" = "--push" ]; then
       git push origin main
     fi
   fi
+fi
+
+if [ "${1:-}" != "--push" ]; then
+  bash "$REPO/tools/update_report.sh" || echo "update_site: programme report update failed" >&2
 fi
