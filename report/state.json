@@ -1,16 +1,16 @@
 {
  "programme": "zero-product-determined",
  "title": "Zero Product Determined Algebras: program report",
- "slug": "zero-product-determined-programme-report",
+ "slug": "zero-product-determined-program-report",
  "authors": [
   "Abderrahim Adrabi"
  ],
  "abstract_plain": "This report records the state of the algebraic program on zero product determined algebras and its progress. The program consists of 20 papers. This version lists 26 proved entries, 9 refuted or corrected entries and 9 still open entries in simple terms, 10 conjectures of other authors with their state, the trial log, the Lean formalization status (18 complete, 2 partial), and 52 references. The proof graph has 375 nodes: proved 294, cited 63, open 16, refuted 2. The program website https://abderrahim-lectures.github.io/zero-product-determined/ holds the live version of this content.",
- "version": 2,
- "content_sha256": "ad6a104dd682c7fe99c99f87918276f666149ad9a68037ad38f38362258e4fe9",
+ "version": 3,
+ "content_sha256": "23213559241ba458e330c011cc22765cd4fc18e389b34a73706b77db575eae62",
  "date": "2026-12-31",
  "tex": "report/zero-product-determined-report.tex",
- "pdf": "pdf/zero-product-determined-report-v2.pdf",
+ "pdf": "pdf/zero-product-determined-report-v3.pdf",
  "history": [
   {
    "version": 1,
@@ -21,8 +21,13 @@
    "version": 2,
    "date": "2026-12-31",
    "sha256": "ad6a104dd682c7fe99c99f87918276f666149ad9a68037ad38f38362258e4fe9"
+  },
+  {
+   "version": 3,
+   "date": "2026-12-31",
+   "sha256": "23213559241ba458e330c011cc22765cd4fc18e389b34a73706b77db575eae62"
   }
  ],
  "alphaxiv_url": "https://www.alphaxiv.org/abs/2612.zero-product-determined-programme-report",
- "published_version": 2
+ "published_version": 3
 }
