@@ -29,6 +29,14 @@ class ReportTexTest(unittest.TestCase):
         self.assertEqual(T.render_mixed("*it* and <em>that</em>"), "\\emph{it} and \\emph{that}")
         self.assertEqual(T.render_mixed("$a,b$"), "\\(a,\\allowbreak{}b\\)")
 
+    def test_regressions(self):
+        self.assertEqual(T.render_mixed("`\u03b1\u2087`"),
+                         "\\texttt{\\ensuremath{\\alpha}\\ensuremath{{}_{7}}}")
+        self.assertEqual(T.render_mixed("*Low $x$ form*"), "\\emph{Low \\(x\\) form}")
+        self.assertNotIn("chat-", T.strip_internal("a `chat-abcdef1234` b"))
+        self.assertNotIn("results/scripts", T.strip_internal("`bash results/scripts/x.sh`"))
+        self.assertNotIn("project record", T.strip_internal("the project record"))
+
 
 class ReportDocumentTest(unittest.TestCase):
     def test_sections_present(self):
@@ -45,6 +53,11 @@ class ReportDocumentTest(unittest.TestCase):
         self.assertEqual(P.content_hash(doc), P.content_hash(dict(doc)))
         changed = dict(doc, body_tex=doc["body_tex"] + "\nextra")
         self.assertNotEqual(P.content_hash(doc), P.content_hash(changed))
+
+    def test_no_internal_identifiers(self):
+        body = M.build_document()["body_tex"]
+        for bad in ("chat-", "results/scripts", "ledger/", "project record", "/home/adrabi"):
+            self.assertNotIn(bad, body)
 
 
 if __name__ == "__main__":
