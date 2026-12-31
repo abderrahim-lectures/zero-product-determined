@@ -25,7 +25,7 @@ import site_data as D  # noqa: E402
 
 KEY = "zero-product-determined"
 REPORT_TITLE = "Zero Product Determined Algebras: program report"
-REPORT_SLUG = "zero-product-determined-programme-report"
+REPORT_SLUG = "zero-product-determined-program-report"
 AUTHORS = ["Abderrahim Adrabi"]
 SOURCE_URL = "https://github.com/abderrahim-lectures/zero-product-determined"
 AFFILIATION = ("Faculty of Sciences, Mohammed V University in Rabat, Morocco; "
